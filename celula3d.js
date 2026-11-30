@@ -111,7 +111,7 @@ function montar(el,op){
   op=op||{};
   var cont=document.createElement('div');cont.className='c3';el.appendChild(cont);
   var cv=document.createElement('canvas');cv.className='c3-cv';cv.setAttribute('role','img');
-  cv.setAttribute('aria-label','Modelo tridimensional de una célula cortada para ver su interior. Arrastra para girar.');cv.tabIndex=0;cont.appendChild(cv);
+  cv.setAttribute('aria-label','Modelo tridimensional de una célula cortada para ver su interior. Arrastra o usa las flechas para girar, más y menos para acercar; elige un organelo en la lista.');cv.tabIndex=0;cont.appendChild(cv);
   var rend=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
   rend.localClippingEnabled=true;rend.setClearColor(0x000000,0);
   var scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1.5,0.1,100);
@@ -132,6 +132,9 @@ function montar(el,op){
   bt('＋','Acercar',function(){vista.R=Math.max(2.5,vista.R/1.2);sucio=true;});
   bt('－','Alejar',function(){vista.R=Math.min(26,vista.R*1.2);sucio=true;});
   bt('⌂','Restablecer la vista',function(){volver();});
+  var sel=document.createElement('select');sel.className='c3-sel';sel.setAttribute('aria-label','Elegir organelo (alternativa al toque)');barra.appendChild(sel);
+  sel.addEventListener('change',function(){if(!sel.value||estado.modo!=='celula')return;seleccionar(sel.value);if(op.alTocar)op.alTocar(sel.value);});
+  function llenarSel(){sel.innerHTML='<option value="">Elegir organelo…</option>';Object.keys(orgs).concat(['membrana','citoplasma']).concat(estado.tipo!=='animal'?['pared']:[]).concat(estado.tipo==='procariota'?['capsula']:[]).forEach(function(id){var o=document.createElement('option');o.value=id;o.textContent=nombre(id);sel.appendChild(o);});}
   var bAisl=bt('🔍 Ver por dentro','Ver el organelo elegido solo, cortado, con sus partes',function(){if(estado.sel&&MODELO[estado.sel])aislar(estado.sel);});
   var bVolver=bt('← Volver a la célula','Volver a la célula completa',function(){volver();});
   var partes=document.createElement('div');partes.className='c3-partes';partes.hidden=true;cont.appendChild(partes);
@@ -141,7 +144,7 @@ function montar(el,op){
     bCorte.classList.toggle('on',estado.corte);bAuto.classList.toggle('on',estado.auto);
     bAisl.hidden=estado.modo!=='celula'||!estado.sel||!MODELO[estado.sel]||(estado.sel==='pared'&&estado.tipo==='procariota');
     bVolver.hidden=estado.modo==='celula';
-    bCorte.hidden=estado.modo!=='celula'&&!aisladoTieneCorte();
+    bCorte.hidden=estado.modo!=='celula'&&!aisladoTieneCorte();sel.hidden=estado.modo!=='celula';if(estado.sel&&sel.value!==estado.sel&&estado.modo==='celula')sel.value=estado.sel;
     if(estado.modo==='celula'){pie.hidden=false;pie.textContent='Arrastra para girar · toca un organelo para ver qué es · el corte deja ver adentro';}
     sucio=true;
   }
@@ -209,7 +212,7 @@ function montar(el,op){
     // rótulos HTML
     Object.keys(orgs).forEach(function(id){if(id==='ribosoma')return;
       var d=document.createElement('span');d.className='c3-etq';d.textContent=nombre(id);d.hidden=!estado.etq;cont.appendChild(d);etiquetas.push({el:d,g:orgs[id][0],id:id});});
-    aplicarCorte();
+    aplicarCorte();llenarSel();
     vista.tx=vista.ty=vista.tz=0;vista.R=Rbase();vista.th=0.75;vista.ph=1.18;
     if(estado.tipo==='procariota'){vista.th=0.55;}
     sucio=true;
@@ -383,11 +386,11 @@ if(!document.getElementById('c3-css')){
   st.textContent='.c3{position:relative;width:100%;height:min(66vh,520px);min-height:340px;background:radial-gradient(circle at 50% 38%,#fff,#dfeaf4 80%);border-radius:14px;overflow:hidden;border:1px solid #cbd5e1}'+
   '.c3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.c3-cv:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}'+
   '.c3-bar{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}'+
-  '.c3-bar button{pointer-events:auto;font:600 12px Outfit,system-ui,sans-serif;padding:5px 10px;min-height:32px;border-radius:8px;border:1px solid #94a3b8;background:rgba(255,255,255,.93);color:#0f172a;cursor:pointer}'+
+  '.c3-bar select{pointer-events:auto;font:600 12px Outfit,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid #94a3b8;background:rgba(255,255,255,.93);color:#0f172a;max-width:190px}.c3-bar button{pointer-events:auto;font:600 12px Outfit,system-ui,sans-serif;padding:5px 10px;min-height:44px;min-width:44px;border-radius:8px;border:1px solid #94a3b8;background:rgba(255,255,255,.93);color:#0f172a;cursor:pointer}'+
   '.c3-bar button.on{background:#0f172a;color:#fff;border-color:#0f172a}.c3-bar button[hidden]{display:none}'+
   '.c3-partes{position:absolute;right:8px;bottom:8px;max-width:min(46%,260px);max-height:62%;overflow:auto;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.93);border:1px solid #cbd5e1;border-radius:10px;padding:8px;font:500 12px Outfit,system-ui,sans-serif;color:#0f172a}'+
   '.c3-partes b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#475569}'+
-  '.c3-partes button{text-align:left;font:600 12px Outfit,system-ui,sans-serif;padding:5px 8px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;min-height:30px}'+
+  '.c3-partes button{text-align:left;font:600 12px Outfit,system-ui,sans-serif;padding:5px 8px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;min-height:44px}'+
   '.c3-partes button.on{background:#0f172a;color:#fff;border-color:#0f172a}'+
   '.c3-tip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font:600 12px Outfit,system-ui,sans-serif;padding:4px 8px;border-radius:6px;z-index:3}'+
   '.c3-pie{position:absolute;left:8px;bottom:8px;max-width:50%;font:500 11.5px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.88);border-radius:8px;padding:5px 9px;pointer-events:none}'+

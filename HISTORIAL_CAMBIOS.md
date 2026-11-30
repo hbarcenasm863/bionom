@@ -6,6 +6,12 @@
 
 ---
 
+## Versión 2.94 — 30 de noviembre de 2026 · Auditoría MEN y accesibilidad de la célula 3D
+
+Se aplicó: chip «3D» sin el emoji 🧊; lista desplegable «Elegir organelo» en la barra 3D (permite elegir con teclado o lector de pantalla, y avisa en el panel de la ficha); botones a 44 px; descripción del lienzo con las teclas; nota «Modelos 3D de elaboración propia (Blender)»; un chequeo nuevo sobre las crestas con explicación de cada opción. `sw.js` v106.
+
+---
+
 ## Versión 2.93 — 30 de noviembre de 2026 · Célula en 3D con organelos modelados en Blender
 
 **Contexto.** El docente pidió que el modelo de célula fuera tridimensional y más parecido al de los libros de texto en cada organelo.

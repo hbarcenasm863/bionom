@@ -234,7 +234,7 @@
     <h2><span class="n">06</span> Las partes de la célula</h2>
     <p class="lead">Gira la célula en 3D (está cortada para que veas adentro) y toca cualquier organelo para saber qué es, qué hace y a qué se parecería si la célula fuera una ciudad. Con «Ver por dentro» abres el organelo y ves sus partes. Cambia de célula con los botones.</p>
     <div class="ctrl">
-      <div class="chips cel-vista" role="group" aria-label="Tipo de vista" id="cel-vista" hidden><button class="chip" data-vista="3d">🧊 3D</button><button class="chip on" data-vista="2d">✏️ Esquema</button></div>
+      <div class="chips cel-vista" role="group" aria-label="Tipo de vista" id="cel-vista" hidden><button class="chip" data-vista="3d">3D</button><button class="chip on" data-vista="2d">✏️ Esquema</button></div>
       <div class="chips cel-tipos" role="group" aria-label="Tipo de célula"><button class="chip on" data-cel="animal">🐾 Animal</button><button class="chip" data-cel="vegetal">🌿 Vegetal</button><button class="chip" data-cel="procariota">🦠 Bacteria</button></div>
       <label><input type="checkbox" id="etq"> Mostrar nombres</label>
       <button type="button" class="cn-btn" id="btn-juego">🎯 Jugar: ¿quién soy?</button>
@@ -245,6 +245,11 @@
         <div class="fig" id="cel-fig"><div id="cel3d-box" hidden></div><div id="cel3d-msg" class="ayuda" hidden></div><svg id="cel-svg" viewBox="0 0 600 420" role="group" aria-label="Célula interactiva"></svg><div class="ayuda" id="cel-ayuda">Toca una parte de la célula</div></div>
       </div>
       <div class="det" id="cel-det" aria-live="polite"><div class="vacio"><div style="font-size:3rem">👆</div>Toca una parte de la célula para ver su información.</div></div>
+    </div>
+    <p style="font-size:.85rem;opacity:.85;margin:6px 0">Modelos 3D de elaboración propia (Blender); no son fotografías y no están a escala real.</p>
+    <div class="chequeo" data-ok="1" data-exp="Las crestas son los pliegues de la membrana interna de la mitocondria: aumentan la superficie donde se produce el ATP.">
+      <div class="q">En el modelo 3D, ¿en qué organelo se ven las <b>crestas</b>?</div>
+      <div class="ops"><button class="op" data-por="No: el aparato de Golgi tiene sáculos apilados, no crestas.">Aparato de Golgi</button><button class="op" data-por="Correcto: las crestas son pliegues de la membrana interna de la mitocondria.">Mitocondria</button><button class="op" data-por="No: el cloroplasto tiene pilas de tilacoides (grana), no crestas.">Cloroplasto</button><button class="op" data-por="No: el núcleo tiene poros en su envoltura, no crestas.">Núcleo</button></div>
     </div>
     <div class="dato">Las mitocondrias y los cloroplastos tienen <b>su propio ADN</b> y se dividen solos, como bacterias. Lynn Margulis propuso que hace millones de años eran bacterias que entraron a otra célula y se quedaron a vivir allí: la <b>teoría endosimbiótica</b>.</div>
     <div class="chequeo" data-ok="3" data-exp="Las células vegetales tienen mitocondrias además de cloroplastos: los cloroplastos fabrican la glucosa y las mitocondrias la «queman» para sacar energía.">
@@ -560,7 +565,7 @@ function activar3d(){
   var gl=false;try{gl=!!(window.WebGLRenderingContext&&(cv.getContext('webgl2')||cv.getContext('webgl')));}catch(e){}
   if(!gl)return;                         // sin WebGL se queda el esquema 2D
   cargando3d=true;var m=document.getElementById('cel3d-msg');m.hidden=false;m.textContent='Cargando el modelo 3D… (se descarga una sola vez)';
-  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=1');}).then(function(){return cargarJS('celula3d.js?v=1');}).then(function(){
+  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=1');}).then(function(){return cargarJS('celula3d.js?v=2');}).then(function(){
     m.hidden=true;
     vista3d=CEL3D.montar(document.getElementById('cel3d-box'),{tipo:tipo,nombres:nombresCel(),alTocar:function(id){tocar(id);}});
     document.getElementById('cel-vista').hidden=false;
