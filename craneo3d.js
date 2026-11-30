@@ -22,13 +22,14 @@ function montar(el,op){
   var mesh=new T.Mesh(geo(ids[0]),mat);sc.add(mesh);
   var cred=document.createElement('div');cred.className='c3d-cred';cont.appendChild(cred);
   var vi={th:-1.1,ph:1.4,R:44},auto=true,sucio=true,visible=true,ult=0,sel=0;
-  var bG=bt('⟳ Girar','Giro automático',function(){auto=!auto;bG.classList.toggle('on',auto);});bG.classList.add('on');
+  var bG=bt('⟳ Girar','Giro automático',function(){auto=!auto;bG.classList.toggle('on',auto);bG.setAttribute('aria-pressed',auto);});bG.setAttribute('aria-pressed','true');bG.classList.add('on');
   bt('＋','Acercar',function(){vi.R=Math.max(20,vi.R/1.2);sucio=true;});bt('－','Alejar',function(){vi.R=Math.min(90,vi.R*1.2);sucio=true;});
   bt('⌂','Restablecer la vista',function(){vi.th=-1.1;vi.ph=1.4;vi.R=44;sucio=true;});
   var tl=document.createElement('input');tl.type='range';tl.min=20;tl.max=290;tl.value=Math.round(vi.ph*100);tl.className='c3d-tilt';tl.setAttribute('aria-label','Inclinación vertical (en pantallas táctiles)');tl.addEventListener('input',function(){vi.ph=tl.value/100;sucio=true;});barra.appendChild(tl);
   function elegir(i,aviso){
     sel=i;var p=D[ids[i]];mesh.geometry=geo(ids[i]);
-    cred.innerHTML='<b>'+esc(op.nombres[i])+'</b> · modelo 3D «'+esc(p.titulo)+'» de '+esc(p.autor)+', <a href="'+esc(p.url)+'" rel="noopener">Sketchfab</a>, licencia '+esc(p.lic)+'. Simplificado y reorientado con Blender; mostrado al mismo tamaño que los demás.';
+    cred.innerHTML='<b>'+esc(op.nombres[i])+'</b> · '+esc(p.autor)+(p.anio?' ('+esc(p.anio)+')':' (s. f.)')+'. <i>'+esc(p.titulo)+'</i> [Modelo 3D]. Sketchfab. <a href="'+esc(p.url)+'" rel="noopener">'+esc(p.url)+'</a>. Licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'+esc(p.lic)+'</a>. Simplificado y reorientado con Blender; mostrado al mismo tamaño que los demás.';
+    cv.setAttribute('aria-label','Cráneo de '+op.nombres[i]+' en 3D. Arrastra o usa las flechas para girar, más y menos para acercar.');
     sucio=true;if(aviso&&op.alElegir)op.alElegir(i);
   }
   var ptrs=new Map(),arr=null,p0=0,R0=0,tac=false;

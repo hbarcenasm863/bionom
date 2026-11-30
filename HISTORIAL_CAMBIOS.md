@@ -6,6 +6,23 @@
 
 ---
 
+## Versión 2.102 — 30 de noviembre de 2026 · Auditorías de los cráneos 3D (paleoantropología y MEN/accesibilidad) aplicadas
+
+- **Textos de las tarjetas (paleoantropología):** Sahelanthropus «posiblemente caminaba erguido… se discute»; erectus «de los primeros en salir de África», uso del fuego «indicios… discutido»; «Lucy» no tiene cráneo (el modelo es de la especie); neandertal «ancestros fuera de África» y rasgo biológico; habilis «hay herramientas más antiguas»; el último botón dice «desde hace 0,3 Ma»; aviso de que un cerebro mayor no es más inteligencia; «ninguno es un fósil original» y «ramas de un mismo arbusto».
+- **MEN y didáctica:** etiqueta «Profundización 10.°–11.°» (sin DBA propio; apoyo en el 9.6), dos chequeos con explicación, párrafo de la tarjeta dividido (los detalles de copias y reconstrucciones van en un desplegable).
+- **Accesibilidad y uso:** la comparación de volumen usa una **fila de botones de 44 px** bajo el lienzo en lugar de etiquetas flotantes (que se cortaban en 390 px); sin WebGL se ocultan ambas tarjetas; con ahorro de datos hay botón de carga en cada tarjeta; `aria-label` con la especie y `aria-pressed`.
+- **Créditos:** formato APA con año y «[Modelo 3D]», licencia enlazada y `vendor/LICENSE-three.txt` (MIT).
+- Embriones: encuadre y placenta corregidos (2.101). `sw.js` v115.
+- Pendiente: panel docente (`dba-bio.js`: regla «sin DBA propio» para homininos), tabla accesible de volúmenes y el modelo de *H. habilis* es una recreación interpretativa (ya se declara).
+
+---
+
+## Versión 2.101 — 30 de noviembre de 2026 · Revisión del desarrollo embrionario
+
+Revisadas con capturas las 15 etapas. Ajustes: la placenta ahora crece con la edad (más pequeña a las 8 semanas, antes desproporcionada), y los embriones de 4, 6 y 8 semanas se encuadran más grandes dentro del saco. `sw.js` v113.
+
+---
+
 ## Versión 2.100 — 30 de noviembre de 2026 · Cráneos de homininos en 3D (escaneos CC BY)
 
 **Contexto.** El docente desbloqueó Sketchfab para el entorno y dio un token de la API (no se guardó en ningún archivo). Se descargaron seis cráneos con licencia **CC BY 4.0** (los CC BY-NC se descartaron): *Sahelanthropus* (geronimo0232), *A. afarensis*, *H. habilis*, *H. erectus* y *H. neanderthalensis* (Museo de Historia Natural de la Universitat de València) y *H. sapiens* (escáner de TC, SusanElaineJones).

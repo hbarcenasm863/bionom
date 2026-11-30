@@ -340,16 +340,25 @@
   </section>
 
   <section class="sec" id="humana">
-    <h2><span class="n">11</span> La evolución humana</h2>
+    <h2><span class="n">11</span> La evolución humana <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h2>
     <p class="lead">No venimos del chimpancé: los dos <b>compartimos un antepasado</b> que vivió en África hace unos 7 millones de años. Desde entonces aparecieron muchas especies de nuestro linaje (los homininos, que muchos textos aún llaman homínidos); hoy, de ese linaje, solo quedamos nosotros. No es una escalera sino un arbusto: varias especies vivieron a la vez. Toca cada una.</p>
     <div class="homi" id="homi"></div>
     <div class="card" id="homi-t" style="margin-top:10px" aria-live="polite"></div>
+    <div class="chequeo" data-ok="1" data-exp="Humanos y chimpancés compartimos un antepasado que vivió hace unos 7 millones de años. Ninguno desciende del otro, y la evolución humana es un arbusto: varias especies vivieron a la vez.">
+      <div class="q">¿Cuál afirmación es correcta?</div>
+      <div class="ops"><button class="op" data-por="No: no venimos del chimpancé actual; los dos descendemos de un antepasado común.">Los humanos venimos del chimpancé actual.</button><button class="op" data-por="Correcto: compartimos un antepasado común de hace unos 7 millones de años.">Humanos y chimpancés compartimos un antepasado común.</button><button class="op" data-por="No: varias especies de homininos vivieron al mismo tiempo (un arbusto, no una escalera).">Solo vivió una especie de hominino a la vez.</button></div>
+    </div>
+    <div class="chequeo" data-ok="2" data-exp="1350 ÷ 400 ≈ 3,4: el volumen se compara dividiendo, no restando. Y un cerebro más grande no prueba más inteligencia: el neandertal tenía más volumen que Homo sapiens.">
+      <div class="q">Con las esferas de volumen: ¿cuántas veces cabe el cerebro de un chimpancé actual (400 cm³) en el de <i>H. sapiens</i> (1350 cm³)?</div>
+      <div class="ops"><button class="op" data-por="No: 1350 − 400 = 950 es una resta; para «cuántas veces» se divide.">950 veces.</button><button class="op" data-por="No: eso sería comparar casi iguales; 1350 es mucho mayor que 400.">Casi igual: 1 vez.</button><button class="op" data-por="Correcto: 1350 ÷ 400 ≈ 3,4.">Unas 3,4 veces.</button></div>
+    </div>
     <div class="card" style="margin-top:10px"><h3>Los cráneos, en 3D</h3>
-      <p style="font-size:.92rem;color:var(--cn-dim)">Gira cada cráneo y compara: frente, mandíbula, cara y tamaño del cráneo cambian entre especies. Se muestran <b>del mismo tamaño</b> para comparar la forma; el tamaño real del cerebro está en la tarjeta y en la comparación de abajo. Los de <i>A. afarensis</i> y <i>H. neanderthalensis</i> son copias de fósiles; el de <i>H. habilis</i> y el de <i>H. erectus</i> son reconstrucciones; el de <i>Sahelanthropus</i> está deformado por la fosilización; el de <i>H. sapiens</i> es un escáner (TC) de un cráneo humano actual.</p>
+      <p style="font-size:.92rem;color:var(--cn-dim)">Elige la especie en las tarjetas de arriba y gira el cráneo. Se muestran <b>del mismo tamaño</b> para comparar la forma: frente, cara y mandíbula cambian.</p>
+      <details style="font-size:.88rem;margin:4px 0"><summary>¿Qué son estos modelos?</summary><p>Ninguno es un fósil original: son copias o reconstrucciones hechas por museos y particulares, y pueden tener errores. Copias de fósiles: <i>A. afarensis</i> y <i>H. neanderthalensis</i>. Reconstrucciones: <i>H. habilis</i> y <i>H. erectus</i>. <i>Sahelanthropus</i> está deformado por la fosilización. <i>H. sapiens</i> es un escáner (TC) de un cráneo humano actual (los primeros <i>H. sapiens</i>, de hace 300 000 años, tenían el cráneo más alargado). Estos cráneos no son antepasados directos unos de otros: son ramas de un mismo arbusto.</p></details>
       <div id="crn3d-box"></div>
     </div>
     <div class="card" style="margin-top:10px"><h3>¿Qué tanto creció el cerebro? (volumen en 3D)</h3>
-      <p style="font-size:.92rem;color:var(--cn-dim)">Cada esfera tiene el <b>mismo volumen</b> que el cerebro de esa especie (no su forma). El cubo es <b>1 litro</b>. Toca una esfera para ver su tarjeta. Los volúmenes son promedios aproximados: varían entre individuos.</p>
+      <p style="font-size:.92rem;color:var(--cn-dim)">Cada esfera tiene el <b>mismo volumen</b> que el cerebro de esa especie (no su forma). El cubo es <b>1 litro</b>. Toca una esfera para ver su tarjeta. Los volúmenes son promedios aproximados: varían entre individuos. Un cerebro más grande no significa más inteligencia: el neandertal tenía más volumen que <i>H. sapiens</i> y un cuerpo más robusto.</p>
       <div id="homi3d-box"></div>
       <p style="font-size:.8rem;opacity:.8;margin:6px 0">Visor 3D hecho con three.js (licencia MIT). El volumen de una esfera es 4/3 · π · r³.</p>
     </div>
@@ -612,15 +621,15 @@ nuevaMaz();
 
 /* ═══ Evolución humana ═══ */
 var HOM=[
- ['Sahelanthropus','7','🦍',350,'Uno de los homínidos más antiguos conocidos (Chad, África). Probablemente ya caminaba algo erguido.','Biológico: inicio del bipedalismo.'],
- ['Australopithecus afarensis («Lucy»)','3,2','🚶',450,'Medía cerca de 1,1 m. Caminaba en dos patas, pero su cerebro era como el de un chimpancé y aún trepaba a los árboles.','Biológico: bipedalismo completo; cerebro pequeño.'],
- ['Homo habilis','2,4','⛏️',600,'El «hombre hábil»: fabricaba herramientas de piedra, de las primeras conocidas, para cortar carne y romper huesos.','Cultural: primeras herramientas.'],
- ['Homo erectus','1,9','🔥',900,'Cuerpo parecido al nuestro. Dominó el fuego, cocinaba los alimentos y fue el primero en salir de África hacia Asia y Europa.','Biológico: cuerpo alto, cerebro más grande. Cultural: fuego, viajes.'],
- ['Homo neanderthalensis','0,4 a 0,04','🦴',1450,'Vivió en Europa y Asia en clima frío. Enterraba a sus muertos y fabricaba herramientas complejas. Las personas de fuera de África tenemos entre un 1 % y un 2 % de su ADN.','Cultural: entierros, adornos.'],
- ['Homo sapiens','0,3 hasta hoy','🧑',1350,'Nuestra especie apareció en África hace unos 300 000 años y se extendió por todo el planeta. Lenguaje complejo, arte, agricultura y ciudades.','Cultural: lenguaje simbólico, arte, agricultura, ciencia.']
+ ['Sahelanthropus','7','🦍',350,'Uno de los homininos más antiguos conocidos (Chad, África). Su cráneo sugiere que posiblemente caminaba erguido, pero los científicos aún lo discuten.','Biológico: posibles indicios de bipedalismo.'],
+ ['Australopithecus afarensis (especie de «Lucy»)','3,2','🚶',450,'Medía cerca de 1,1 m. «Lucy» es un esqueleto parcial sin cráneo; el cráneo 3D es una reconstrucción de la especie. Caminaba en dos patas, pero su cerebro era como el de un chimpancé y aún trepaba a los árboles.','Biológico: bipedalismo completo; cerebro pequeño.'],
+ ['Homo habilis','2,4','⛏️',600,'El «hombre hábil»: fabricaba herramientas de piedra para cortar carne y romper huesos (hay herramientas más antiguas, de autor incierto).','Cultural: primeras herramientas.'],
+ ['Homo erectus','1,9','🔥',900,'Cuerpo de proporciones parecidas a las nuestras. Fue de los primeros homininos en salir de África hacia Asia y Europa, y hay indicios de que usó el fuego, aunque su uso habitual es posterior.','Biológico: cuerpo alto, cerebro más grande. Cultural: viajes, uso del fuego (discutido).'],
+ ['Homo neanderthalensis','0,4 a 0,04','🦴',1450,'Vivió en Europa y Asia en clima frío. Enterraba a sus muertos y fabricaba herramientas complejas. Las personas con ancestros fuera de África tenemos entre un 1 % y un 2 % de su ADN.','Biológico: cuerpo robusto adaptado al frío. Cultural: entierros, adornos.'],
+ ['Homo sapiens (humano actual)','0,3 hasta hoy','🧑',1350,'Nuestra especie apareció en África hace unos 300 000 años y se extendió por todo el planeta. Lenguaje complejo, arte, agricultura y ciudades.','Cultural: lenguaje simbólico, arte, agricultura, ciencia.']
 ];
 var hb=document.getElementById('homi');
-hb.innerHTML=HOM.map(function(h,i){return '<button type="button" data-i="'+i+'"><div style="font-size:2rem">'+h[2]+'</div><b style="font-size:.85rem">'+h[0]+'</b><div class="ma">hace '+h[1]+' Ma</div></button>';}).join('');
+hb.innerHTML=HOM.map(function(h,i){return '<button type="button" data-i="'+i+'"><div style="font-size:2rem">'+h[2]+'</div><b style="font-size:.85rem">'+h[0]+'</b><div class="ma">'+(h[1].indexOf('hasta hoy')>0?'desde hace 0,3 Ma':'hace '+h[1]+' Ma')+'</div></button>';}).join('');
 var vistH={};
 function verH(i){var h=HOM[i];vistH[i]=1;document.dispatchEvent(new CustomEvent('homi-ver',{detail:i}));hb.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i);});
   document.getElementById('homi-t').innerHTML='<h3>'+h[2]+' '+h[0]+'</h3><p style="color:var(--cn-naranja-tx);font-weight:800">Hace '+h[1]+' millones de años</p><p>'+h[4]+'</p><p style="margin-top:6px"><b>Cambios:</b> '+h[5]+'</p><p style="margin-top:8px;font-size:.9rem"><b>Volumen del cerebro:</b> ~'+h[3]+' cm³</p><div style="background:#eef3ef;border-radius:999px"><div class="cereb" style="width:'+(h[3]/1500*100)+'%"></div></div>';
@@ -630,13 +639,13 @@ hb.querySelectorAll('button').forEach(function(b){b.onclick=function(){verH(+b.g
 (function(){
   var box=document.getElementById('homi3d-box');if(!box)return;
   var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
-  if(!gl){box.parentNode.hidden=true;return;}
+  if(!gl){box.parentNode.hidden=true;var cb0=document.getElementById('crn3d-box');if(cb0)cb0.parentNode.hidden=true;return;}
   var v3=null;var cr3=null;
   function js(s){return new Promise(function(ok,mal){var t=document.createElement('script');t.src=s;t.onload=ok;t.onerror=mal;document.head.appendChild(t);});}
-  function cargar(){js('vendor/three.min.js?v=1').then(function(){return js('homi3d.js?v=1');}).then(function(){return js('homi3d-datos.js?v=1');}).then(function(){return js('craneo3d.js?v=1');}).then(function(){var cb=document.getElementById('crn3d-box');if(cb&&window.CRANEO3D){cr3=CRANEO3D.montar(cb,{ids:['sahel','afarensis','habilis','erectus','neander','sapiens'],nombres:HOM.map(function(x){return x[0];}),alElegir:function(i){verH(i);}});document.addEventListener('homi-ver',function(e){cr3.elegir(e.detail);});}}).then(function(){v3=HOMI3D.montar(box,{datos:HOM,alElegir:function(i){verH(i);}});document.addEventListener('homi-ver',function(e){v3.elegir(e.detail);});}).catch(function(){box.textContent='No se pudo cargar la comparación 3D.';});}
+  function cargar(){js('vendor/three.min.js?v=1').then(function(){return js('homi3d.js?v=2');}).then(function(){return js('homi3d-datos.js?v=2');}).then(function(){return js('craneo3d.js?v=2');}).then(function(){var cb=document.getElementById('crn3d-box');if(cb&&window.CRANEO3D){cr3=CRANEO3D.montar(cb,{ids:['sahel','afarensis','habilis','erectus','neander','sapiens'],nombres:HOM.map(function(x){return x[0];}),alElegir:function(i){verH(i);}});document.addEventListener('homi-ver',function(e){cr3.elegir(e.detail);});}}).then(function(){v3=HOMI3D.montar(box,{datos:HOM,alElegir:function(i){verH(i);}});document.addEventListener('homi-ver',function(e){v3.elegir(e.detail);});}).catch(function(){box.textContent='No se pudo cargar la comparación 3D.';});}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'400px'});io.observe(box);}
-  else{var b=document.createElement('button');b.type='button';b.className='cn-btn';b.textContent='Cargar la comparación 3D (≈ 2,5 MB)';b.addEventListener('click',function(){b.remove();cargar();});box.appendChild(b);}
+  else{['crn3d-box','homi3d-box'].forEach(function(id){var c=document.getElementById(id);if(!c)return;var b=document.createElement('button');b.type='button';b.className='cn-btn';b.textContent='Cargar los modelos 3D (≈ 2,5 MB)';b.addEventListener('click',function(){document.querySelectorAll('#crn3d-box>button,#homi3d-box>button').forEach(function(x){x.remove();});cargar();});c.appendChild(b);});}
 })();
 
 /* ═══ Endémicas e invasoras ═══ */

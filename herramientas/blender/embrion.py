@@ -294,7 +294,8 @@ def feto(id_, p, placenta=True, saco=True):
     if placenta:
         fin = pts[-1]
         # la placenta forma parte de la pared del saco: un disco delgado pegado a su cara interna
-        parte('Placenta', esfera(0.42, loc=(fin.x - 0.05, fin.y + 0.02, fin.z), esc=(0.12, 1.0, 1.0)), '#a63a52', 1, 0.5)
+        pr = p.get('plac', 0.42)
+        parte('Placenta', esfera(pr, loc=(fin.x - 0.05, fin.y + 0.02, fin.z), esc=(0.12, 1.0, 1.0)), '#a63a52', 1, 0.5)
     if saco:
         parte('Saco amniótico (líquido amniótico)', esfera(r_saco, loc=tuple(cen), esc=(1.1, 0.85, 1.0), seg=32, anillos=20), '#c9e8f5', 0.14, 0.15)
     cerrar(id_, 'Cuerpo (piel)')
@@ -353,9 +354,9 @@ def embrion_c(id_, curva, cabeza, yemas, cola, cara, ojo):
 
 embrion_c('emb4', 250, 0.34, 0.05, 0.16, False, False)
 embrion_c('emb6', 215, 0.38, 0.4, 0.1, True, True)
-feto('emb8', dict(cabeza=0.42, ext=0.5, dedos=True, saco=1.3))
-feto('f12', dict(cabeza=0.36, ext=0.7, dedos=True, saco=1.45))
-feto('f20', dict(cabeza=0.33, ext=0.85, dedos=True, saco=1.4))
+feto('emb8', dict(cabeza=0.42, ext=0.5, dedos=True, saco=1.15, plac=0.2))
+feto('f12', dict(cabeza=0.36, ext=0.7, dedos=True, saco=1.3, plac=0.3))
+feto('f20', dict(cabeza=0.33, ext=0.85, dedos=True, saco=1.3, plac=0.36))
 feto('f28', dict(cabeza=0.31, ext=0.95, dedos=True, saco=1.25))
 feto('f36', dict(cabeza=0.30, ext=1.0, dedos=True, saco=1.1, gordo=1.15))
 feto('f40', dict(cabeza=0.30, ext=1.0, dedos=True, saco=1.05, gordo=1.25))

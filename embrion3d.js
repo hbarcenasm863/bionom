@@ -28,7 +28,7 @@ var ETAPAS=[
  ['f36','Feto de 36 semanas','Semana 36 del embarazo',320,'≈ 32 cm · 2,6 kg','Gana peso rápidamente (acumula grasa) y casi siempre se coloca cabeza abajo para el parto.'],
  ['f40','Listo para nacer','Semana 40 del embarazo',360,'≈ 36 cm · 3,4 kg','Ocupa casi todo el útero. Sus pulmones ya pueden respirar aire. Los tamaños son la longitud cráneo-nalga (sentado, de la cabeza a las nalgas); de la cabeza a los talones mide unos 50 cm, y su cabeza es cerca de ¼ de esa talla.']
 ];
-var ESC={cigoto:1.4,c2:1.4,c4:1.4,c8:1.4,morula:1.4,blastocisto:1.4,gastrula:1.3,emb4:1.5,emb6:1.5,emb8:1.5,f12:1.6,f20:1.6,f28:1.6,f36:1.6,f40:1.6};
+var ESC={cigoto:1.4,c2:1.4,c4:1.4,c8:1.4,morula:1.4,blastocisto:1.4,gastrula:1.3,emb4:2.0,emb6:1.9,emb8:1.8,f12:1.6,f20:1.6,f28:1.6,f36:1.6,f40:1.6};
 var CELULAS={cigoto:1,c2:1,c4:1,c8:1,morula:1,blastocisto:1,gastrula:1};
 
 function montar(el){

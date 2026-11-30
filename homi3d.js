@@ -11,6 +11,7 @@ function montar(el,op){
   var vista=document.createElement('div');vista.className='h3-vista';cont.appendChild(vista);
   var cv=document.createElement('canvas');cv.className='h3-cv';cv.tabIndex=0;cv.setAttribute('role','img');
   cv.setAttribute('aria-label','Esferas con el mismo volumen que el cerebro de cada especie, junto a un cubo de un litro. Arrastra para girar.');vista.appendChild(cv);
+  var fila=document.createElement('div');fila.className='h3-fila';cont.appendChild(fila);
   var info=document.createElement('div');info.className='h3-info';info.setAttribute('aria-live','polite');cont.appendChild(info);
   var rend=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});rend.setClearColor(0,0);
   var sc=new T.Scene(),cam=new T.PerspectiveCamera(30,2,0.1,500);
@@ -27,13 +28,12 @@ function montar(el,op){
     var r=rad(h.v),px=k*19;
     var m=new T.Mesh(new T.SphereGeometry(r,40,24),new T.MeshStandardMaterial({color:k===0?'#9ca3af':'#e58fa3',roughness:0.45,transparent:true,opacity:0.88}));
     m.position.set(px,0,0);m.userData.i=k;grupo.add(m);esf.push(m);
-    var s=document.createElement('span');s.className='h3-etq';s.textContent=(k===0?'Chimpancé':h.n.replace(' («Lucy»)','').replace('Australopithecus','A.').replace('Homo ','H. '))+' · '+h.v+' cm³';
-    s.dataset.i=k;vista.appendChild(s);etq.push({el:s,p:new T.Vector3(px,-8.4-(k%2)*3.6,0),k:k});
+    var s=document.createElement('button');s.type='button';s.className='h3-btn';s.dataset.i=k;s.innerHTML='<b>'+(k===0?'Chimpancé (ref.)':h.n.replace(' («Lucy»)','').replace('Australopithecus','A.').replace('Homo ','H. '))+'</b><br>'+h.v+' cm³';fila.appendChild(s);etq.push({el:s,k:k});
   });
   var sel=1,th=0.35,ph=1.4,R=120,auto=true,sucio=true,visible=true,ult=0;
   function elegir(i,aviso){
     sel=i+1;esf.forEach(function(m,k){m.material.emissive=new T.Color(k===sel?'#ff6b8a':'#000000');m.material.emissiveIntensity=k===sel?0.35:0;});
-    etq.forEach(function(e){if(e.k!==undefined)e.el.classList.toggle('on',e.k===sel);});
+    etq.forEach(function(e){if(e.k!==undefined){e.el.classList.toggle('on',e.k===sel);e.el.setAttribute('aria-pressed',e.k===sel);}});
     var h=lista[sel];info.innerHTML='<b>'+h.n+'</b>: volumen ≈ '+h.v+' cm³ → una esfera de radio ≈ '+rad(h.v).toFixed(1).replace('.',',')+' cm. '+(sel>0?'Es '+(h.v/400).toFixed(1).replace('.',',')+' veces el cerebro de un chimpancé actual.':'Referencia: los cerebros de los chimpancés actuales miden cerca de 400 cm³; no son antepasados nuestros.');
     sucio=true;if(aviso&&op.alElegir)op.alElegir(i);
   }
@@ -45,15 +45,15 @@ function montar(el,op){
     var b=cv.getBoundingClientRect(),rc=new T.Raycaster(),nd=new T.Vector2((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height)*2+1);rc.setFromCamera(nd,cam);
     var h=rc.intersectObjects(esf,false)[0];if(h&&h.object.userData.i>0)elegir(h.object.userData.i-1,true);});
   cv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){th=Math.max(-1.2,th-.12);sucio=true;}else if(e.key==='ArrowRight'){th=Math.min(1.2,th+.12);sucio=true;}});
-  vista.addEventListener('click',function(e){var t=e.target;if(t.dataset&&t.dataset.i>0)elegir(+t.dataset.i-1,true);});
+  fila.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&t.dataset.i>0)elegir(+t.dataset.i-1,true);else if(t&&t.dataset.i==='0')elegir(-1,false);});
   var dim=false,v3=new T.Vector3();
   function marco(ts){
     if(!cont.isConnected)return;requestAnimationFrame(marco);if(!visible||document.hidden)return;
     var W=vista.clientWidth,H=vista.clientHeight;if(!W||!H)return;var dpr=Math.min(2,window.devicePixelRatio||1);
     if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){rend.setPixelRatio(dpr);rend.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();sucio=true;}
-    if(!dim){dim=true;R=Math.max(150,200/Math.max(0.5,Math.min(2.4,W/H)));}
+    if(!dim){dim=true;R=Math.max(150,200/Math.max(0.5,Math.min(2.4,W/H)))*(W<560?1.2:1);}
     if(!sucio)return;sucio=false;pos();rend.render(sc,cam);
-    etq.forEach(function(e){v3.copy(e.p);grupo.localToWorld(v3);v3.project(cam);e.el.style.left=((v3.x+1)/2*W)+'px';e.el.style.top=((1-v3.y)/2*H)+'px';});
+    etq.forEach(function(e){if(!e.p)return;v3.copy(e.p);grupo.localToWorld(v3);v3.project(cam);e.el.style.left=((v3.x+1)/2*W)+'px';e.el.style.top=((1-v3.y)/2*H)+'px';});
   }
   if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting;sucio=true;}).observe(cont);
   elegir(0,false);requestAnimationFrame(marco);
@@ -61,7 +61,7 @@ function montar(el,op){
 }
 if(!document.getElementById('h3-css')){
   var st=document.createElement('style');st.id='h3-css';
-  st.textContent='.h3-vista{position:relative;height:min(46vh,360px);min-height:240px;background:radial-gradient(circle at 50% 40%,#fff,#e7e3f0 80%);border:1px solid #cbd5e1;border-radius:14px;overflow:hidden}'+
+  st.textContent='.h3-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:8px}.h3-btn{min-height:44px;padding:4px 8px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:#0f172a;font:600 .8rem Outfit,system-ui,sans-serif;cursor:pointer;line-height:1.25}.h3-btn.on{background:#0f172a;color:#fff;border-color:#0f172a}.h3-vista{position:relative;height:min(46vh,360px);min-height:240px;background:radial-gradient(circle at 50% 40%,#fff,#e7e3f0 80%);border:1px solid #cbd5e1;border-radius:14px;overflow:hidden}'+
   '.h3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.h3-cv:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}'+
   '.h3-etq{position:absolute;transform:translate(-50%,0);font:600 12.5px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.9);border:1px solid #94a3b8;border-radius:7px;padding:3px 7px;white-space:nowrap;cursor:pointer;min-height:24px}.h3-etq.on{background:#0f172a;color:#fff}'+
   '.h3-info{margin-top:8px;font-size:.95rem;line-height:1.5;background:#fdf6f3;border:1px solid #f0d9d0;border-left:5px solid #c2410c;border-radius:10px;padding:10px 12px}';
