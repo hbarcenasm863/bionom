@@ -182,7 +182,9 @@ def mito():
         for j in range(NT):
             bm.faces.new((rejilla[i][j], rejilla[i + 1][j], rejilla[i + 1][(j + 1) % NT], rejilla[i][(j + 1) % NT]))
     interna = malla_bm(bm, 'interna')
-    parte('Membrana interna y crestas', interna, '#d9552b', 0.88, 0.45, corte=True)
+    parte('Membrana interna y crestas', interna, '#b8421f', 0.9, 0.45, corte=True)
+    mat_ = esfera(0.9, (0.93, 0.4, 0.4), seg=40, anillos=20)
+    parte('Matriz mitocondrial', mat_, '#f8d7b0', 0.22, 0.4, corte=True)
     # matriz: gránulos y ADN mitocondrial
     gr = [esfera(0.035, loc=(random.uniform(-.75, .75), random.uniform(-.1, .1), random.uniform(-.18, .18)), seg=8, anillos=6) for _ in range(22)]
     parte('Ribosomas y gránulos de la matriz', gr, '#3a2a24', 1, 0.6)
@@ -218,11 +220,12 @@ def rer():
         o = placa(1.9 - k * 0.06, 1.25 - k * 0.04, 34, 22, ondas=lambda u, v, f=f: 0.04 * math.sin(u * 5 + f) * math.cos(v * 4 + f) + 0.025 * math.sin(v * 7 + f), grosor=0.028)
         o.location = (0, 0, k * 0.24); hojas.append(o)
         # ribosomas sobre la cara superior
-        for _ in range(46):
+        for _ in range(34):
             u = rr.uniform(-.85, .85); v = rr.uniform(-.85, .85)
             if u * u + v * v > .8: continue
             z = 0.04 * math.sin(u * 5 + f) * math.cos(v * 4 + f) + 0.025 * math.sin(v * 7 + f)
             rib.append(esfera(0.03, loc=((u * (1.9 - k * .06)) / 2, (v * (1.25 - k * .04)) / 2, k * 0.24 + z + 0.03), seg=7, anillos=5))
+            rib.append(esfera(0.03, loc=((-u * (1.9 - k * .06)) / 2, (-v * (1.25 - k * .04)) / 2, k * 0.24 + (0.04 * math.sin(-u * 5 + f) * math.cos(-v * 4 + f) + 0.025 * math.sin(-v * 7 + f)) - 0.03), seg=7, anillos=5))
     parte('Cisternas del retículo', hojas, '#5aa0cf', 1, 0.5)
     parte('Ribosomas', rib, '#d94f3d', 1, 0.5)
     cerrar('rer')
@@ -246,7 +249,8 @@ def golgi():
         w = 1.7 - abs(k - 2.4) * 0.12
         o = placa(w, 1.0 - 0.03 * k, 30, 18, ondas=lambda u, v: 0.015 * math.sin(u * 8) * math.cos(v * 5), grosor=0.04, curva=0.3)
         o.location = (0, 0, k * 0.25); sac.append(o)
-    parte('Sáculos (cisternas)', sac, '#f2a73f', 1, 0.4)
+    parte('Cisternas cis (reciben desde el RE)', sac[:3], '#f2a73f', 1, 0.4)
+    parte('Cisternas trans (despachan hacia afuera)', sac[3:], '#e0832a', 1, 0.4)
     ves = []
     for i in range(14):
         a = random.uniform(-0.95, 0.95); y = random.uniform(-0.45, 0.45); z = random.uniform(-0.1, 1.3)
@@ -309,16 +313,17 @@ def cloro():
     grana = []; lam = []
     cen = [(-0.55, 0.12, 0.05), (-0.2, -0.15, 0.12), (0.15, 0.1, -0.1), (0.5, -0.05, 0.08), (-0.35, 0.05, -0.18), (0.35, -0.2, -0.05), (0.0, 0.2, 0.1)]
     for (cx, cy, cz) in cen:
-        for k in range(7):
-            grana.append(cilindro(0.115, 0.02, loc=(cx, cy + (k - 3) * 0.032, cz), rot=(math.pi / 2, 0, 0), seg=18))
-    parte('Grana (pilas de tilacoides)', grana, '#1f7d2a', 1, 0.4)
+        for k in range(9):
+            grana.append(cilindro(0.115, 0.02, loc=(cx, cy + (k - 4) * 0.032, cz), rot=(math.pi / 2, 0, 0), seg=18))
+    parte('Grana: pilas de tilacoides (aquí está la clorofila)', grana, '#1f7d2a', 1, 0.4)
     for i in range(len(cen) - 1):
         a = cen[i]; b = cen[i + 1]
         lam.append(tubo([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.03, (a[2] + b[2]) / 2 + 0.05), b], 0.014, res=6))
     parte('Lamelas del estroma', lam, '#2fa23a', 1, 0.4)
     ad = toro(0.07, 0.01, loc=(0.2, 0.28, -0.1), rot=(1.2, 0.3, 0), seg=24, seg2=6)
     alm = esfera(0.09, loc=(-0.7, -0.18, -0.08), seg=14, anillos=8)
-    parte('ADN y gránulos de almidón', [ad, alm], '#f5f1d8', 1, 0.5)
+    parte('ADN del cloroplasto', ad, '#fff3a6', 1, 0.4, brillo=0.25)
+    parte('Gránulo de almidón', alm, '#f5f1d8', 1, 0.5)
     cerrar('cloroplasto')
 cloro()
 
@@ -329,9 +334,9 @@ def ribo():
     p = esfera(0.35, (1.0, 0.55, 0.85), loc=(0.05, 0, 0.25), seg=32, anillos=16); ruido(p, 0.04, 0.3)
     parte('Subunidad menor', p, '#f2c14e', 1, 0.5)
     arn = tubo([(-0.95, 0.0, 0.05), (-0.4, 0.03, 0.12), (0.0, 0.0, 0.05), (0.45, 0.02, 0.12), (0.95, 0.0, 0.05)], 0.022, res=6)
-    parte('ARN mensajero', arn, '#4a90e2', 1, 0.4)
+    parte('ARN mensajero (que lee el ribosoma)', arn, '#4a90e2', 1, 0.4)
     prot = [esfera(0.05, loc=(-0.15 - i * 0.12, -0.02 + 0.03 * math.sin(i), -0.5 - i * 0.07), seg=10, anillos=8) for i in range(8)]
-    parte('Proteína en formación', prot, '#3dbf88', 1, 0.4)
+    parte('Proteína que se está fabricando', prot, '#3dbf88', 1, 0.4)
     cerrar('ribosoma')
 ribo()
 
@@ -353,14 +358,14 @@ def membrana():
             cab2.append(esfera(0.06, loc=(x + 0.02, y, -0.25), seg=8, anillos=6))
             for dx in (-0.018, 0.018):
                 col2.append(cilindro(0.016, 0.21, loc=(x + 0.02 + dx, y, -0.135), seg=6))
-    parte('Cabezas hidrofílicas (afuera)', cab, '#f2c14e', 1, 0.4)
-    parte('Cabezas hidrofílicas (adentro)', cab2, '#f2c14e', 1, 0.4)
+    parte('Cabezas hidrofílicas (cara externa)', cab, '#f2c14e', 1, 0.4)
+    parte('Cabezas hidrofílicas (cara interna, hacia el citoplasma)', cab2, '#f2c14e', 1, 0.4)
     parte('Colas hidrofóbicas', col + col2, '#e9b44c', 1, 0.5)
-    can = [cilindro(0.1, 0.72, loc=(0.0, 0.0, 0.0), seg=24)]
-    for k in range(6):
-        a = k * math.pi / 3
-        can.append(cilindro(0.05, 0.74, loc=(0.12 * math.cos(a), 0.12 * math.sin(a), 0), seg=10))
-    parte('Proteína de canal', can, '#3a7bd5', 0.95, 0.35)
+    can = []
+    for k in range(8):   # 8 hélices en anillo: queda un poro (lumen) vacío en el centro
+        a = k * math.pi / 4
+        can.append(cilindro(0.045, 0.74, loc=(0.15 * math.cos(a), 0.15 * math.sin(a), 0), seg=10))
+    parte('Proteína de canal (con poro central)', can, '#3a7bd5', 0.95, 0.35)
     gl = []
     for (x, y) in [(0.55, 0.2), (-0.45, -0.3), (0.2, -0.5), (-0.6, 0.35)]:
         pts = [(x, y, 0.3), (x + 0.03, y + 0.04, 0.42), (x - 0.03, y + 0.1, 0.52), (x + 0.04, y + 0.16, 0.62)]

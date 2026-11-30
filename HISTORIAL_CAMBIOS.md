@@ -6,6 +6,20 @@
 
 ---
 
+## Versión 2.95 — 30 de noviembre de 2026 · Auditoría de biología celular aplicada
+
+Un agente experto en biología celular auditó los modelos. Se aplicó:
+- **Membrana:** la proteína de canal ahora tiene poro central (8 hélices en anillo); cabezas «cara externa» y «cara interna, hacia el citoplasma».
+- **Célula vegetal:** vacuola central grande (≈5×3,3×3,9), organelos en la periferia; pared en beige (antes verde, se confundía con los cloroplastos).
+- **Bacteria:** el flagelo atraviesa membrana, pared y cápsula; un solo plásmido modelado en la escena.
+- **Organelos:** cloroplasto con grana de 9 discos, ADN y almidón separados; mitocondria con matriz y crestas más contrastadas; Golgi con cisternas cis y trans; RE rugoso con ribosomas en ambas caras; nombres de las partes del ribosoma más claros.
+- **Proporciones:** mitocondrias y centriolo más pequeños, con la nota «tamaños exagerados».
+- **Fichas (ORG):** citoplasma sin «núcleo» para la bacteria, pili vs. fimbrias, «selectivamente permeable», analogías de la membrana y la cápsula, lisosomas se forman en el Golgi.
+- `sw.js` v107; `?v=` de los datos en `celula.html`.
+Pendiente: RE rugoso como red conectada con la envoltura nuclear, colesterol en la membrana, centriolo con microtúbulos A, B y C.
+
+---
+
 ## Versión 2.94 — 30 de noviembre de 2026 · Auditoría MEN y accesibilidad de la célula 3D
 
 Se aplicó: chip «3D» sin el emoji 🧊; lista desplegable «Elegir organelo» en la barra 3D (permite elegir con teclado o lector de pantalla, y avisa en el panel de la ficha); botones a 44 px; descripción del lienzo con las teclas; nota «Modelos 3D de elaboración propia (Blender)»; un chequeo nuevo sobre las crestas con explicación de cada opción. `sw.js` v106.

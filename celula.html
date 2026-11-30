@@ -246,7 +246,7 @@
       </div>
       <div class="det" id="cel-det" aria-live="polite"><div class="vacio"><div style="font-size:3rem">👆</div>Toca una parte de la célula para ver su información.</div></div>
     </div>
-    <p style="font-size:.85rem;opacity:.85;margin:6px 0">Modelos 3D de elaboración propia (Blender); no son fotografías y no están a escala real.</p>
+    <p style="font-size:.85rem;opacity:.85;margin:6px 0">Modelos 3D de elaboración propia (Blender); no son fotografías. Los tamaños están exagerados para poder verlos: en realidad el núcleo es varias veces mayor que una mitocondria.</p>
     <div class="chequeo" data-ok="1" data-exp="Las crestas son los pliegues de la membrana interna de la mitocondria: aumentan la superficie donde se produce el ATP.">
       <div class="q">En el modelo 3D, ¿en qué organelo se ven las <b>crestas</b>?</div>
       <div class="ops"><button class="op" data-por="No: el aparato de Golgi tiene sáculos apilados, no crestas.">Aparato de Golgi</button><button class="op" data-por="Correcto: las crestas son pliegues de la membrana interna de la mitocondria.">Mitocondria</button><button class="op" data-por="No: el cloroplasto tiene pilas de tilacoides (grana), no crestas.">Cloroplasto</button><button class="op" data-por="No: el núcleo tiene poros en su envoltura, no crestas.">Núcleo</button></div>
@@ -478,15 +478,15 @@ BIO.clasificar(document.getElementById('clas-tipos'),{
 
 /* ═══ Célula interactiva ═══ */
 var ORG={
- membrana:{n:'Membrana celular',ico:'💧',f:'Capa delgada y flexible de lípidos y proteínas que rodea la célula. Es <b>semipermeable</b>: decide qué entra y qué sale.',a:'Las murallas con puertas y vigilantes de la ciudad.',en:['animal','vegetal','procariota']},
- citoplasma:{n:'Citoplasma',ico:'💧',f:'Todo el interior de la célula entre la membrana y el núcleo: un líquido gelatinoso (citosol) donde flotan los organelos y ocurren muchas reacciones químicas.',a:'Las calles y el aire de la ciudad, donde todo se mueve.',en:['animal','vegetal','procariota']},
+ membrana:{n:'Membrana celular',ico:'💧',f:'Capa delgada y flexible de lípidos y proteínas que rodea la célula. Es <b>selectivamente permeable</b>: decide qué entra y qué sale.',a:'La aduana de la ciudad: revisa qué entra y qué sale.',en:['animal','vegetal','procariota']},
+ citoplasma:{n:'Citoplasma',ico:'💧',f:'Todo el interior de la célula, sin contar el núcleo (en la bacteria, todo el interior): un líquido gelatinoso (citosol) donde flotan los organelos y ocurren muchas reacciones químicas.',a:'Las calles y el aire de la ciudad, donde todo se mueve.',en:['animal','vegetal','procariota']},
  nucleo:{n:'Núcleo',ico:'🎯',f:'Guarda el <b>ADN</b>, con las instrucciones para fabricar todo lo que la célula necesita, y controla sus actividades. Está rodeado por una doble membrana con poros.',a:'La alcaldía, donde están los planos y se dan las órdenes.',en:['animal','vegetal']},
  nucleolo:{n:'Nucléolo',ico:'⚫',f:'Zona oscura dentro del núcleo donde se fabrican las piezas de los <b>ribosomas</b>.',a:'El taller de la alcaldía donde se arman las fábricas nuevas.',en:['animal','vegetal']},
  rer:{n:'Retículo endoplasmático rugoso',ico:'🏭',f:'Red de sacos y tubos aplanados pegada al núcleo, cubierta de ribosomas (por eso se ve «rugosa»). Fabrica y transporta <b>proteínas</b>.',a:'La zona industrial donde se fabrican productos.',en:['animal','vegetal']},
  rel:{n:'Retículo endoplasmático liso',ico:'🧴',f:'Red de tubos sin ribosomas. Fabrica <b>lípidos</b> (grasas) y ayuda a eliminar sustancias tóxicas; en el hígado es muy abundante.',a:'La planta que produce aceites y limpia contaminantes.',en:['animal','vegetal']},
  golgi:{n:'Aparato de Golgi',ico:'📦',f:'Pila de sacos aplanados que recibe las proteínas y lípidos, los modifica, los <b>empaca en vesículas</b> y los envía a su destino, dentro o fuera de la célula.',a:'La oficina de correos: empaca y despacha los paquetes.',en:['animal','vegetal']},
  mitocondria:{n:'Mitocondria',ico:'🔋',f:'Hace la <b>respiración celular</b>: usa oxígeno para «quemar» la glucosa y liberar energía en forma de ATP. Tiene su propio ADN.',a:'La central eléctrica de la ciudad.',en:['animal','vegetal']},
- lisosoma:{n:'Lisosoma',ico:'♻️',f:'Vesícula llena de <b>enzimas digestivas</b> que destruyen restos, organelos viejos y bacterias que entren a la célula.',a:'El servicio de reciclaje y recolección de basuras.',en:['animal']},
+ lisosoma:{n:'Lisosoma',ico:'♻️',f:'Vesícula llena de <b>enzimas digestivas</b> que destruyen restos, organelos viejos y bacterias que entren a la célula. Se forman en el aparato de Golgi.',a:'El servicio de reciclaje y recolección de basuras.',en:['animal']},
  centriolo:{n:'Centriolos',ico:'🧭',f:'Dos cilindros de microtúbulos, en ángulo recto, que organizan el <b>huso</b> que separa los cromosomas cuando la célula se divide.',a:'Los ingenieros que organizan una mudanza en dos casas.',en:['animal']},
  vacuola:{n:'Vacuola',ico:'🛢️',f:'Bolsa con membrana que guarda agua, nutrientes y desechos. En las plantas hay una <b>vacuola central enorme</b> que, llena de agua, mantiene la planta firme (turgencia).',a:'Los tanques de agua y las bodegas de la ciudad.',en:['animal','vegetal']},
  cloroplasto:{n:'Cloroplasto',ico:'🌞',f:'Tiene <b>clorofila</b> y hace la <b>fotosíntesis</b>: con luz, agua y CO₂ fabrica glucosa y libera oxígeno. Tiene su propio ADN.',a:'Los paneles solares que además fabrican comida.',en:['vegetal']},
@@ -495,8 +495,8 @@ var ORG={
  nucleoide:{n:'Nucleoide',ico:'🌀',f:'Zona del citoplasma de la bacteria donde está su ADN: un solo cromosoma circular, <b>sin membrana</b> alrededor.',a:'Los planos guardados en un escritorio abierto, sin oficina.',en:['procariota']},
  plasmido:{n:'Plásmidos',ico:'⭕',f:'Pequeños anillos de ADN extra. Pueden llevar genes de <b>resistencia a antibióticos</b> y pasarse de una bacteria a otra.',a:'Memorias USB con información extra que se prestan entre vecinos.',en:['procariota']},
  flagelo:{n:'Flagelo',ico:'〰️',f:'Prolongación larga que gira como una hélice y permite que la bacteria <b>se desplace</b>.',a:'El motor fuera de borda de una lancha.',en:['procariota']},
- capsula:{n:'Cápsula',ico:'🛡️',f:'Capa pegajosa por fuera de la pared de algunas bacterias. Las protege de secarse y de las defensas del cuerpo.',a:'Un impermeable que además confunde a la policía.',en:['procariota']},
- pili:{n:'Pili (fimbrias)',ico:'📎',f:'Pelitos cortos con los que la bacteria se <b>pega</b> a superficies o a otras bacterias para pasarles plásmidos.',a:'Ganchos y velcro para agarrarse.',en:['procariota']}
+ capsula:{n:'Cápsula',ico:'🛡️',f:'Capa pegajosa por fuera de la pared de algunas bacterias. Las protege de secarse y de las defensas del cuerpo.',a:'Un impermeable que además protege de los ataques.',en:['procariota']},
+ pili:{n:'Pili (fimbrias)',ico:'📎',f:'Pelitos cortos con los que la bacteria se <b>pega</b> a superficies (fimbrias). Unos más largos, los pili sexuales, sirven para pasar plásmidos a otra bacteria.',a:'Ganchos y velcro para agarrarse.',en:['procariota']}
 };
 var NS='http://www.w3.org/2000/svg';
 function Z(id,inner,lx,ly){return '<g class="zona" data-o="'+id+'" tabindex="0" role="button" aria-label="'+ORG[id].n+'">'+inner+(lx!=null?'<text class="etq" x="'+lx+'" y="'+ly+'" text-anchor="middle" fill="#10261a" stroke="#fff" stroke-width="3" paint-order="stroke">'+ORG[id].n.split(' ')[0]+(id==='rer'?' rugoso':id==='rel'?' liso':'')+'</text>':'')+'</g>';}
@@ -565,7 +565,7 @@ function activar3d(){
   var gl=false;try{gl=!!(window.WebGLRenderingContext&&(cv.getContext('webgl2')||cv.getContext('webgl')));}catch(e){}
   if(!gl)return;                         // sin WebGL se queda el esquema 2D
   cargando3d=true;var m=document.getElementById('cel3d-msg');m.hidden=false;m.textContent='Cargando el modelo 3D… (se descarga una sola vez)';
-  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=1');}).then(function(){return cargarJS('celula3d.js?v=2');}).then(function(){
+  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=2');}).then(function(){return cargarJS('celula3d.js?v=3');}).then(function(){
     m.hidden=true;
     vista3d=CEL3D.montar(document.getElementById('cel3d-box'),{tipo:tipo,nombres:nombresCel(),alTocar:function(id){tocar(id);}});
     document.getElementById('cel-vista').hidden=false;
