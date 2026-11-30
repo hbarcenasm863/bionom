@@ -6,6 +6,13 @@
 
 ---
 
+## Versión 2.106 — 30 de noviembre de 2026 · Auditoría del embrión de 6 semanas aplicada
+
+El experto en embriología dijo que el modelo de 6 semanas era engañoso bajo el título «Ojos y extremidades» (no muestra ni ojos ni paletas). Cambios: la etapa se llama «Embrión de 6 semanas (modelo aproximado)» y su texto abre en negrita con «este modelo NO muestra ojos ni paletas» y remite al Atlas 3D (Carnegie 17); tamaño «≈ 10 a 14 mm»; la etapa de 4 semanas dice «entre las semanas 4 y 5»; la de 8 semanas avisa del cambio de estilo y dice «estructuras principales» (antes «todos los órganos»); el crédito del de 6 semanas es autosuficiente («se simplificó la malla… y se abrió la curvatura; no es obra del autor ni cuenta con su aval»). `sw.js` v119.
+Pendiente: modelar las paletas y los ojos a mano para que el de 6 semanas deje de ser aproximado.
+
+---
+
 ## Versión 2.105 — 30 de noviembre de 2026 · Embrión de 6 semanas esculpido (adaptación)
 
 El de 6 semanas pasa de ser un modelo esquemático propio a una **adaptación de la escultura CC BY de Aaron Ellis**: `embrion6.py` abre la curvatura en C (coordenadas polares con peso por radio para no aplastar el abdomen), `embrion.py` lo importa igual que el de 4 semanas y el pie cita al autor, el tipo de modelo y los cambios. Datos 3,1 MB. Es una mejora modesta: queda más estirado y con la misma riqueza de detalle que el de 4 semanas, pero **sin paletas ni ojos pigmentados** (el texto lo dice); alargar las yemas automáticamente deformaba el abdomen. `sw.js` v118.

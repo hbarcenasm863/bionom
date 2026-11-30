@@ -394,7 +394,7 @@ _i = sys.argv.index('--')
 if len(sys.argv) > _i + 2:
     escultura('emb4', sys.argv[_i + 2], 'escultura digital hecha por observación; no es un escaneo de un espécimen real', 'se simplificó la malla, se coloreó y se orientó con Blender, y se agregó el saco amniótico')
 if len(sys.argv) > _i + 3:
-    escultura('emb6', sys.argv[_i + 3], 'escultura digital; esta versión es una adaptación nuestra (menos enrollada) y no es un espécimen real', 'además de lo anterior, se abrió la curvatura en C para representar un embrión algo mayor')
+    escultura('emb6', sys.argv[_i + 3], 'escultura digital; esta versión es una adaptación nuestra (menos enrollada) y no es un espécimen real', 'se simplificó la malla, se coloreó, se orientó, se agregó el saco amniótico y se abrió la curvatura en C (adaptación hecha con Blender; no es obra del autor ni cuenta con su aval)')
 
 with open(SALIDA, 'w', encoding='utf-8') as f:
     f.write('/* GENERADO por herramientas/blender/embrion.py (Blender): no editar a mano.\n   Etapas del desarrollo embrionario humano (cada una normalizada a extensión 1 sobre el cuerpo; int16 ÷ 8000; base64). */\n')
