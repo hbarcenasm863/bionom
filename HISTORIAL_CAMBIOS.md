@@ -6,6 +6,16 @@
 
 ---
 
+## Versión 2.99 — 30 de noviembre de 2026 · Pendientes: peso, nivel al final, embriones más realistas y volumen cerebral en 3D
+
+- **Peso:** los modelos del embrión pasan de 1,8 a 1,3 MB (subdivisión de nivel 1; a cambio la piel se ve un poco más facetada). Los botones de carga manual avisan el peso (≈ 2 MB el embrión, ≈ 2,5 MB la célula) y las tarjetas 3D mencionan la licencia MIT de three.js.
+- **Celular:** la etiqueta de nivel y la nota pasan al final de la tarjeta, para llegar antes al modelo.
+- **Embriones de 4 y 6 semanas** más cercanos a los estadios de Carnegie 12 a 17: corazón más prominente, arcos faríngeos, prominencia del hígado y extremidades en forma de paleta.
+- **Evolución humana (`evolucion.html`, sección 11):** nuevo visor `homi3d.js` «¿Qué tanto creció el cerebro?»: esferas del **mismo volumen** que el cerebro de cada especie (350, 450, 600, 900, 1450 y 1350 cm³, los valores de las tarjetas), un cubo de 1 litro de referencia y el chimpancé actual (≈ 400 cm³) rotulado como referencia, no como antepasado. Tocar una esfera abre su tarjeta. No usa Blender (son esferas). **Siguen sin cráneos 3D:** no hay fósiles con licencia libre al alcance del entorno.
+- `sw.js` v111.
+
+---
+
 ## Versión 2.98 — 30 de noviembre de 2026 · Auditorías del desarrollo embrionario 3D aplicadas, con los PDF del Atlas 3D de Carnegie
 
 **Contexto.** El docente subió 14 PDF del *3D Atlas of Human Embryology* (estadios de Carnegie 7 a 23, Amsterdam UMC) y pidió recordar las auditorías. Dos agentes (embriología; currículo MEN, didáctica y accesibilidad) auditaron el visor.

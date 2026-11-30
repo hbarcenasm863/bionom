@@ -145,7 +145,7 @@ def esqueleto(verts, aristas):
     for i, v in enumerate(verts):
         me.skin_vertices[0].data[i].radius = (v[3], v[4])
     me.skin_vertices[0].data[0].use_root = True
-    ss = o.modifiers.new('sub', 'SUBSURF'); ss.levels = 2; ss.render_levels = 2
+    ss = o.modifiers.new('sub', 'SUBSURF'); ss.levels = 1; ss.render_levels = 1
     return o
 
 def cuerpo(p):
@@ -328,12 +328,24 @@ def embrion_c(id_, curva, cabeza, yemas, cola, cara, ojo):
     o = esqueleto(V, A)
     parte('Cuerpo (piel)', o, PIEL, 1, 0.55)
     cH, TH, NH = col(0.62)
-    parte('Corazón (ya late)', esfera(0.085, loc=(cH.x + NH.x * 0.13, cH.y + NH.y * 0.13, 0), seg=16, anillos=10), '#b02a3c', 1, 0.4)
+    parte('Corazón (ya late)', esfera(0.11 if yemas > 0.2 else 0.095, loc=(cH.x + NH.x * 0.13, cH.y + NH.y * 0.13, 0), seg=16, anillos=10), '#b02a3c', 1, 0.4)
     pts = [col(t)[0] - col(t)[2] * (0.08 + 0.04 * math.sin(math.pi * t / 1.0)) for t in [0.1 + 0.08 * k for k in range(11)]]
     parte('Tubo neural (futuro cerebro y médula espinal)', tubo([col(t)[0] - col(t)[2] * 0.1 for t in [0.05 + 0.09 * k for k in range(11)]], 0.018, res=6), '#6c8fb3', 1, 0.5)
     if ojo:
         ce, Te, Ne = col(0.93)
         parte('Ojos (esbozos)', [esfera(0.028, loc=(ce.x + Ne.x * 0.05, ce.y + Ne.y * 0.05, z * 0.07)) for z in (1, -1)], '#4a3a3a', 1, 0.5)
+    # arcos faríngeos (pliegues junto a la cabeza), prominencia del hígado y extremidades en forma de paleta (como en los estadios de Carnegie 12 a 17)
+    ca, Ta, Na = col(0.8)
+    parte('Arcos faríngeos (formarán cara y cuello)', [esfera(0.05, loc=(ca.x + Na.x * 0.07 + Ta.x * 0.045 * k, ca.y + Na.y * 0.07 + Ta.y * 0.045 * k, 0.0), esc=(0.7, 1.0, 1.6)) for k in (-1, 0, 1)], '#e9a99a', 1, 0.5)
+    if yemas > 0.2:
+        cl, Tl, Nl = col(0.46)
+        parte('Prominencia del hígado', esfera(0.1, loc=(cl.x + Nl.x * 0.1, cl.y + Nl.y * 0.1, 0.0)), '#c98a6a', 1, 0.5)
+        pal = []
+        for z in (1, -1):
+            for t_, tam in ((0.72, 0.07), (0.15, 0.08)):
+                cp, Tp, Np = col(t_)
+                pal.append(esfera(1.0, loc=(cp.x + Np.x * (0.1 + 0.2 * yemas) , cp.y + Np.y * (0.1 + 0.2 * yemas), z * (0.12 + 0.1 * yemas)), esc=(tam * 0.5, tam * (0.8 + yemas), tam * 0.35)))
+        parte('Extremidades en paleta (futuras manos y pies)', pal, PIEL2, 1, 0.55)
     cc, Tc, Nc = col(0.3)
     parte('Cordón umbilical (corto)', tubo([cc + Nc * 0.06, cc + Nc * 0.16 + Tc * 0.05, cc + Nc * 0.3 + Tc * 0.12], 0.03, res=6), '#ece0bb', 1, 0.5)
     parte('Saco amniótico (líquido amniótico)', esfera(0.95, loc=(0.0, 0.42, 0), esc=(1.05, 0.95, 0.95), seg=28, anillos=18), '#c9e8f5', 0.14, 0.15)

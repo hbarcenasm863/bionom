@@ -219,9 +219,10 @@
       <h3>Del cigoto al feto, en 3D</h3>
       <div class="glos-mini" style="margin:6px 0"><b>Palabras clave:</b> <b>cigoto</b> (la primera célula), <b>mórula</b> (bolita maciza), <b>blastocisto</b> (esfera hueca de unas 100 células; en otros animales se llama blástula), <b>gástrula</b> (tres capas), <b>embrión</b> (hasta la semana 8 tras la fecundación) y <b>feto</b> (desde entonces hasta el parto).</div>
       <p style="font-size:.92rem;color:var(--cn-dim)">Mueve la barra para recorrer 15 etapas, desde una sola célula hasta el feto listo para nacer. Gira cada modelo y toca una parte de la lista para resaltarla. <b>Los modelos no están a escala entre sí</b>: el tamaño real aparece en el rótulo y en la barra (escala logarítmica). Las semanas del embarazo se cuentan desde el primer día de la última menstruación (cumplidas), 2 más que desde la fecundación; cada etapa dice cuál se usa. Las edades y tamaños de los embriones siguen los <i>estadios de Carnegie</i> del <a href="http://3datlasofhumanembryology.com" rel="noopener">Atlas 3D de embriología humana</a> (Amsterdam UMC), donde puedes ver modelos de especímenes reales.</p>
-      <p style="font-size:.9rem;margin:6px 0;padding:6px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 8.°–9.° · DBA 8.5 (reproducción y desarrollo). Las primeras divisiones se conectan con el DBA 6.4 (mitosis). Los fetos de 12 a 40 semanas son <b>profundización 9.°</b>.</p>
       <div id="emb3d-box" data-pantalla="Desarrollo embrionario 3D"></div>
       <div id="emb3d-msg" class="dato" hidden></div>
+      <p style="font-size:.9rem;margin:6px 0;padding:6px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 8.°–9.° · DBA 8.5 (reproducción y desarrollo). Las primeras divisiones se conectan con el DBA 6.4 (mitosis). Los fetos de 12 a 40 semanas son <b>profundización 9.°</b>.</p>
+      <p style="font-size:.8rem;opacity:.8;margin:6px 0">Visor 3D hecho con three.js (licencia MIT).</p>
     </div>
     <div class="lado">
       <div data-anim="embrion"></div>
@@ -331,7 +332,7 @@
       .then(function(){m.hidden=true;EMBRION3D.montar(document.getElementById('emb3d-box'));}).catch(function(){m.textContent='No se pudieron cargar los modelos 3D; usa la animación de abajo.';});}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(document.getElementById('desarrollo'));}
-  else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='cn-btn';b.textContent='Cargar los modelos 3D';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
+  else{sec.hidden=false;var b=document.createElement('button');b.type='button';b.className='cn-btn';b.textContent='Cargar los modelos 3D (≈ 2 MB)';b.addEventListener('click',function(){b.remove();cargar();});sec.appendChild(b);}
 })();
 </script>
 <script src="embrion-fig.js?v=2"></script>
