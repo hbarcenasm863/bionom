@@ -6,6 +6,15 @@
 
 ---
 
+## Versión 2.108 — 30 de noviembre de 2026 · Flechas con rótulos en cada etapa del desarrollo embrionario
+
+**Pedido de un docente:** flechas que señalen las estructuras importantes en cada modelo embrionario.
+**Cambios (`embrion3d.js`).** Botón «↗ Flechas» (activo por defecto, con `aria-pressed`) que dibuja rótulos a los lados con una flecha a la estructura: cigoto (zona pelúcida, citoplasma, pronúcleos, cuerpos polares), 2/4/8 células y mórula (zona pelúcida, blastómeras, núcleos), blastocisto (trofoblasto, cavidad, masa celular interna), disco trilaminar (las tres capas, cavidad amniótica, saco vitelino), embriones de 4 y 6 semanas (cabeza, arcos faríngeos, somitas, yema del brazo, cola, saco) y fetos de 12 a 40 semanas (cabeza, ojos, mano, espalda, pierna y pie, cordón, placenta, saco). Las partes del modelo se encuentran por nombre; los puntos de los cuerpos se calibraron con rayos sobre cada malla. Los rótulos se acomodan sin solaparse, se recalculan al girar y al acercar, y en celular se separan más y se oculta el crédito mientras haya flechas (vuelve al apagarlas). Se ocultan al resaltar una parte de la lista.
+Límites: los puntos de los cuerpos son fijos (si se gira mucho una flecha puede apuntar a un lado oculto del cuerpo); las flechas del embrión de 4 y 6 semanas solo cubren estructuras visibles en la escultura. `sw.js` v121.
+Pendiente: auditoría; pintar de color cada estructura señalada.
+
+---
+
 ## Versión 2.107 — 30 de noviembre de 2026 · Intento de paletas en el embrión de 6 semanas
 
 Se probaron paletas de manos y pies (elipsoides aplanados pegados a las yemas, posiciones medidas sobre la malla), pero se ven como bultos sueltos y confunden: se dejaron **desactivadas** (`PALETAS = False` en `embrion6.py`) y el texto sigue diciendo que el modelo no muestra ojos ni paletas. Alargar las yemas automáticamente tampoco funcionó (deformaba el abdomen). Para hacerlo bien hace falta esculpirlas a mano en Blender con interfaz. `sw.js` v120.
