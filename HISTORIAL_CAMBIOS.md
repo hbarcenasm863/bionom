@@ -6,6 +6,18 @@
 
 ---
 
+## Versión 2.92 — 30 de noviembre de 2026 · Modelos 3D con mejor dibujo
+
+**Contexto.** El docente pidió mejorar los modelos de los tres sitios.
+
+**Cambios.**
+- `modelo3d.js`: los enlaces ahora se dibujan como cilindros con borde oscuro, color y brillo, y las esferas con una iluminación más marcada. Se puede acercar con Ctrl o Mayús + rueda (no se bloquea el desplazamiento normal de la página) y el doble toque restablece la vista.
+- `sw.js`: `bionom-v103` → `v104`. `revisar-sintaxis.js` sin errores.
+
+**Pendiente.** La geometría de la clorofila y la melanina sigue siendo un modelo muy simplificado; mejorarla requiere coordenadas reales (por ejemplo, de PubChem) y la auditoría con agentes expertos.
+
+---
+
 ## Versión 2.91 — 26 de noviembre de 2026 · Lote 8: 9 preguntas Saber de nivel alto
 
 **Contexto.** El docente pidió preguntas de nivel 4, el más alto de la prueba Saber 11. El banco tenía solo 13.
