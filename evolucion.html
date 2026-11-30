@@ -344,6 +344,10 @@
     <p class="lead">No venimos del chimpancé: los dos <b>compartimos un antepasado</b> que vivió en África hace unos 7 millones de años. Desde entonces aparecieron muchas especies de nuestro linaje (los homininos, que muchos textos aún llaman homínidos); hoy, de ese linaje, solo quedamos nosotros. No es una escalera sino un arbusto: varias especies vivieron a la vez. Toca cada una.</p>
     <div class="homi" id="homi"></div>
     <div class="card" id="homi-t" style="margin-top:10px" aria-live="polite"></div>
+    <div class="card" style="margin-top:10px"><h3>Los cráneos, en 3D</h3>
+      <p style="font-size:.92rem;color:var(--cn-dim)">Gira cada cráneo y compara: frente, mandíbula, cara y tamaño del cráneo cambian entre especies. Se muestran <b>del mismo tamaño</b> para comparar la forma; el tamaño real del cerebro está en la tarjeta y en la comparación de abajo. Los de <i>A. afarensis</i> y <i>H. neanderthalensis</i> son copias de fósiles; el de <i>H. habilis</i> y el de <i>H. erectus</i> son reconstrucciones; el de <i>Sahelanthropus</i> está deformado por la fosilización; el de <i>H. sapiens</i> es un escáner (TC) de un cráneo humano actual.</p>
+      <div id="crn3d-box"></div>
+    </div>
     <div class="card" style="margin-top:10px"><h3>¿Qué tanto creció el cerebro? (volumen en 3D)</h3>
       <p style="font-size:.92rem;color:var(--cn-dim)">Cada esfera tiene el <b>mismo volumen</b> que el cerebro de esa especie (no su forma). El cubo es <b>1 litro</b>. Toca una esfera para ver su tarjeta. Los volúmenes son promedios aproximados: varían entre individuos.</p>
       <div id="homi3d-box"></div>
@@ -627,12 +631,12 @@ hb.querySelectorAll('button').forEach(function(b){b.onclick=function(){verH(+b.g
   var box=document.getElementById('homi3d-box');if(!box)return;
   var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
   if(!gl){box.parentNode.hidden=true;return;}
-  var v3=null;
+  var v3=null;var cr3=null;
   function js(s){return new Promise(function(ok,mal){var t=document.createElement('script');t.src=s;t.onload=ok;t.onerror=mal;document.head.appendChild(t);});}
-  function cargar(){js('vendor/three.min.js?v=1').then(function(){return js('homi3d.js?v=1');}).then(function(){v3=HOMI3D.montar(box,{datos:HOM,alElegir:function(i){verH(i);}});document.addEventListener('homi-ver',function(e){v3.elegir(e.detail);});}).catch(function(){box.textContent='No se pudo cargar la comparación 3D.';});}
+  function cargar(){js('vendor/three.min.js?v=1').then(function(){return js('homi3d.js?v=1');}).then(function(){return js('homi3d-datos.js?v=1');}).then(function(){return js('craneo3d.js?v=1');}).then(function(){var cb=document.getElementById('crn3d-box');if(cb&&window.CRANEO3D){cr3=CRANEO3D.montar(cb,{ids:['sahel','afarensis','habilis','erectus','neander','sapiens'],nombres:HOM.map(function(x){return x[0];}),alElegir:function(i){verH(i);}});document.addEventListener('homi-ver',function(e){cr3.elegir(e.detail);});}}).then(function(){v3=HOMI3D.montar(box,{datos:HOM,alElegir:function(i){verH(i);}});document.addEventListener('homi-ver',function(e){v3.elegir(e.detail);});}).catch(function(){box.textContent='No se pudo cargar la comparación 3D.';});}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'400px'});io.observe(box);}
-  else{var b=document.createElement('button');b.type='button';b.className='cn-btn';b.textContent='Cargar la comparación 3D (≈ 0,6 MB)';b.addEventListener('click',function(){b.remove();cargar();});box.appendChild(b);}
+  else{var b=document.createElement('button');b.type='button';b.className='cn-btn';b.textContent='Cargar la comparación 3D (≈ 2,5 MB)';b.addEventListener('click',function(){b.remove();cargar();});box.appendChild(b);}
 })();
 
 /* ═══ Endémicas e invasoras ═══ */

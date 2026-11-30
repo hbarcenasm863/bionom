@@ -6,6 +6,19 @@
 
 ---
 
+## Versión 2.100 — 30 de noviembre de 2026 · Cráneos de homininos en 3D (escaneos CC BY)
+
+**Contexto.** El docente desbloqueó Sketchfab para el entorno y dio un token de la API (no se guardó en ningún archivo). Se descargaron seis cráneos con licencia **CC BY 4.0** (los CC BY-NC se descartaron): *Sahelanthropus* (geronimo0232), *A. afarensis*, *H. habilis*, *H. erectus* y *H. neanderthalensis* (Museo de Historia Natural de la Universitat de València) y *H. sapiens* (escáner de TC, SusanElaineJones).
+
+**Cambios.**
+- `herramientas/blender/homininos.py` (reemplaza el intento paramétrico descartado): Blender une, orienta (cara a +x, arriba +z), centra, escala a 20 cm y simplifica cada escaneo a ≈ 22 000 triángulos → `homi3d-datos.js` (1,6 MB, con autor, título, enlace y licencia de cada uno). `herramientas/blender/cranios/` tiene `rot.json` (orientaciones) y `LEEME.md` (fuentes y pasos; los .glb originales no se suben).
+- `craneo3d.js` (nuevo): visor con giro, zoom, teclado, inclinación táctil y la **cita del autor bajo cada cráneo**. `evolucion.html` (sección 11): tarjeta «Los cráneos, en 3D» sincronizada con las tarjetas de las especies y con la comparación de volumen cerebral; aclara cuáles son copias, reconstrucciones o escáner y que el de *Sahelanthropus* está deformado. Todos se muestran al mismo tamaño.
+- `sw.js` v112.
+
+**Pendiente.** Auditoría con expertos (paleoantropología; MEN y accesibilidad). El de *H. sapiens* es un cráneo actual, no *H. sapiens* temprano. Los escaneos son de terceros: si el autor retira el modelo, la licencia CC BY ya concedida permite seguir usando la copia, pero conviene conservar los enlaces.
+
+---
+
 ## Versión 2.99 — 30 de noviembre de 2026 · Pendientes: peso, nivel al final, embriones más realistas y volumen cerebral en 3D
 
 - **Peso:** los modelos del embrión pasan de 1,8 a 1,3 MB (subdivisión de nivel 1; a cambio la piel se ve un poco más facetada). Los botones de carga manual avisan el peso (≈ 2 MB el embrión, ≈ 2,5 MB la célula) y las tarjetas 3D mencionan la licencia MIT de three.js.
