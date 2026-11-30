@@ -6,6 +6,14 @@
 
 ---
 
+## Versión 2.104 — 30 de noviembre de 2026 · Embrión de 6 semanas y auditoría del de 4 semanas
+
+**Búsqueda.** No hay modelos de 5 a 7 semanas con licencia libre y descargable en Sketchfab (el autor de la escultura de 4 semanas tiene uno de 8 y otro de 2 semanas, pero no son descargables). Se enriqueció el modelo propio de 6 semanas: somitas a lo largo de la espalda, ojos con pigmento, corazón más grande, arcos faríngeos, hígado y paletas, y su texto aclara que es un modelo esquemático.
+**Auditoría del de 4 semanas (aplicada):** el pie dice que es una **escultura hecha por observación, no un escaneo**; edad «final de la semana 4» y «≈ 3 a 5 mm (Carnegie 12 a 14)»; los ojos son solo un engrosamiento; botón «Ocultar saco» en esas etapas; etiqueta corta «Cuerpo del embrión»; el crédito lista los cambios (malla simplificada, coloreada y orientada).
+**Pendiente.** El de 6 semanas sigue siendo más simple que el de 4; lo ideal es una escultura equivalente (se puede esculpir en Blender con más tiempo o pedirla). `sw.js` v117.
+
+---
+
 ## Versión 2.103 — 30 de noviembre de 2026 · Embrión de 4 semanas con una escultura CC BY
 
 **Contexto.** Los modelos del Atlas 3D de Embriología son CC BY-NC-ND (no se pueden adaptar). El docente pidió buscar otra fuente libre en Sketchfab.

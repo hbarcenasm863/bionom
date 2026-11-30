@@ -331,10 +331,18 @@ def embrion_c(id_, curva, cabeza, yemas, cola, cara, ojo):
     cH, TH, NH = col(0.62)
     parte('Corazón (ya late)', esfera(0.11 if yemas > 0.2 else 0.095, loc=(cH.x + NH.x * 0.13, cH.y + NH.y * 0.13, 0), seg=16, anillos=10), '#b02a3c', 1, 0.4)
     pts = [col(t)[0] - col(t)[2] * (0.08 + 0.04 * math.sin(math.pi * t / 1.0)) for t in [0.1 + 0.08 * k for k in range(11)]]
-    parte('Tubo neural (futuro cerebro y médula espinal)', tubo([col(t)[0] - col(t)[2] * 0.1 for t in [0.05 + 0.09 * k for k in range(11)]], 0.018, res=6), '#6c8fb3', 1, 0.5)
+    parte('Tubo neural (futuro cerebro y médula espinal; se dibuja por fuera para verlo)', tubo([col(t)[0] - col(t)[2] * 0.1 for t in [0.05 + 0.09 * k for k in range(11)]], 0.018, res=6), '#6c8fb3', 1, 0.5)
     if ojo:
         ce, Te, Ne = col(0.93)
-        parte('Ojos (esbozos)', [esfera(0.028, loc=(ce.x + Ne.x * 0.05, ce.y + Ne.y * 0.05, z * 0.07)) for z in (1, -1)], '#4a3a3a', 1, 0.5)
+        parte('Ojos (con retina pigmentada)' if yemas > 0.2 else 'Ojos (engrosamiento: placoda óptica)', [esfera(0.028, loc=(ce.x + Ne.x * 0.05, ce.y + Ne.y * 0.05, z * 0.07)) for z in (1, -1)], '#4a3a3a', 1, 0.5)
+    # somitas: bloques a lo largo de la espalda (más numerosos y pequeños a las 6 semanas)
+    nsom = 18 if yemas > 0.2 else 12
+    som = []
+    for k in range(nsom):
+        t_ = 0.04 + 0.7 * k / (nsom - 1); cs_, Ts_, Ns_ = col(t_)
+        for z in (1, -1):
+            som.append(esfera(0.028 if yemas > 0.2 else 0.034, loc=(cs_.x - Ns_.x * 0.085, cs_.y - Ns_.y * 0.085, z * 0.045), esc=(0.9, 0.9, 1.0), seg=8, anillos=6))
+    parte('Somitas (formarán vértebras y músculos)', som, '#efae9c', 1, 0.55)
     # arcos faríngeos (pliegues junto a la cabeza), prominencia del hígado y extremidades en forma de paleta (como en los estadios de Carnegie 12 a 17)
     ca, Ta, Na = col(0.8)
     parte('Arcos faríngeos (formarán cara y cuello)', [esfera(0.05, loc=(ca.x + Na.x * 0.07 + Ta.x * 0.045 * k, ca.y + Na.y * 0.07 + Ta.y * 0.045 * k, 0.0), esc=(0.7, 1.0, 1.6)) for k in (-1, 0, 1)], '#e9a99a', 1, 0.5)
@@ -374,14 +382,14 @@ if len(sys.argv) > sys.argv.index('--') + 2:
     for pl in ob.data.polygons: pl.use_smooth = True
     ACT.clear()
     # rotación: la escultura viene con el eje largo en y; se deja tal cual y se corrige con ROT_EMB4 si hace falta
-    parte('Cuerpo (escultura con somitas, yemas de las extremidades y arcos faríngeos)', ob, PIEL, 1, 0.55)
+    parte('Cuerpo del embrión', ob, PIEL, 1, 0.55)
     V, F = ACT[0]['V'], ACT[0]['F']
     xs = [v[0] for v in V]; ys = [v[1] for v in V]; zs = [v[2] for v in V]
     ce = ((min(xs)+max(xs))/2, (min(ys)+max(ys))/2, (min(zs)+max(zs))/2); L = max(max(xs)-min(xs), max(ys)-min(ys), max(zs)-min(zs))
     sac = esfera(L * 0.8, loc=ce, esc=(1.0, 1.0, 1.0), seg=28, anillos=18)
     parte('Saco amniótico (líquido amniótico)', sac, '#c9e8f5', 0.14, 0.15)
-    cerrar('emb4', 'Cuerpo (escultura con somitas, yemas de las extremidades y arcos faríngeos)')
-    ETAPAS['emb4']['cred'] = {'autor': 'Aaron Ellis (aellis43)', 'anio': '2014', 'titulo': 'Human Embryo 4 Week', 'url': 'https://sketchfab.com/3d-models/human-embryo-4-week-ab17a7cde30047c9897753a0440ef770', 'lic': 'CC BY 4.0'}
+    cerrar('emb4', 'Cuerpo del embrión')
+    ETAPAS['emb4']['cred'] = {'tipo': 'escultura digital hecha por observación (no es un escaneo de un espécimen real; úsala como ilustración aproximada)', 'autor': 'Aaron Ellis (aellis43)', 'anio': '2014', 'titulo': 'Human Embryo 4 Week', 'url': 'https://sketchfab.com/3d-models/human-embryo-4-week-ab17a7cde30047c9897753a0440ef770', 'lic': 'CC BY 4.0'}
 
 with open(SALIDA, 'w', encoding='utf-8') as f:
     f.write('/* GENERADO por herramientas/blender/embrion.py (Blender): no editar a mano.\n   Etapas del desarrollo embrionario humano (cada una normalizada a extensión 1 sobre el cuerpo; int16 ÷ 8000; base64). */\n')
