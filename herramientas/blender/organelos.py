@@ -227,6 +227,13 @@ def rer():
             rib.append(esfera(0.03, loc=((u * (1.9 - k * .06)) / 2, (v * (1.25 - k * .04)) / 2, k * 0.24 + z + 0.03), seg=7, anillos=5))
             rib.append(esfera(0.03, loc=((-u * (1.9 - k * .06)) / 2, (-v * (1.25 - k * .04)) / 2, k * 0.24 + (0.04 * math.sin(-u * 5 + f) * math.cos(-v * 4 + f) + 0.025 * math.sin(-v * 7 + f)) - 0.03), seg=7, anillos=5))
     parte('Cisternas del retículo', hojas, '#5aa0cf', 1, 0.5)
+    conn = []
+    for k in range(5):   # rampas que unen una cisterna con la siguiente: es una sola red continua
+        for sg, yy in ((1, 0.18), (-1, -0.22)):
+            hx = (1.9 - k * 0.06) / 2 * 0.88
+            conn.append(tubo([(sg * hx, yy, k * 0.24), (sg * (hx + 0.14), yy, k * 0.24 + 0.12), (sg * hx, yy, (k + 1) * 0.24)], 0.035, res=6))
+    conn.append(tubo([(-0.85, 0.0, 0.0), (-1.1, 0.02, -0.1), (-1.38, 0.0, -0.28)], 0.05, res=6))
+    parte('Conexiones entre cisternas y con la envoltura nuclear', conn, '#4a8fc0', 1, 0.5)
     parte('Ribosomas', rib, '#d94f3d', 1, 0.5)
     cerrar('rer')
 rer()
@@ -271,27 +278,28 @@ liso()
 # Centriolos: dos cilindros de 9 tripletes de microtúbulos, en ángulo recto
 def centriolo():
     def uno(rot, loc):
-        objs = []
+        objs = []; rueda = []
         for k in range(9):
             a = k * 2 * math.pi / 9
-            for j in range(3):
-                dx = (j - 1) * 0.03
-                x = 0.27 * math.cos(a) - dx * math.sin(a); y = 0.27 * math.sin(a) + dx * math.cos(a)
-                c = cilindro(0.028, 1.0, loc=(x, y, 0), seg=8); c.rotation_euler = (0, 0, 0)
-                objs.append(c)
-        for o in objs:
-            o.parent = None
-        # agrupa y gira
+            t = (-math.sin(a), math.cos(a)); n = (math.cos(a), math.sin(a))
+            inc = math.radians(40)
+            for j in range(3):   # A (completo), B y C (incompletos), alineados con una inclinación de unos 40°
+                d = 0.05 * j
+                x = 0.27 * n[0] + d * (math.cos(inc) * t[0] + math.sin(inc) * n[0]); y = 0.27 * n[1] + d * (math.cos(inc) * t[1] + math.sin(inc) * n[1])
+                objs.append(cilindro(0.026 if j == 0 else 0.022, 1.0, loc=(x, y, 0), seg=10))
+            rueda.append(cilindro(0.008, 0.25, loc=(0.135 * n[0], 0.135 * n[1], -0.45), rot=(0, 0, 0), seg=6))
+            rueda[-1].rotation_euler = (math.pi / 2, 0, a + math.pi / 2)
+        hub = cilindro(0.04, 0.05, loc=(0, 0, -0.45), seg=12)
         em = nuevo(bpy.data.meshes.new('vacio'), 'grupo')
-        for o in objs: o.parent = em
+        for o in objs + rueda + [hub]: o.parent = em
         em.rotation_euler = Euler(rot); em.location = loc
         bpy.context.view_layer.update()
-        return objs
-    a = uno((0, 0, 0), (0, 0, 0))
-    b = uno((math.pi / 2, 0, 0), (0, 0.66, 0.0))
-    # el segundo se ve desde el costado; se deja el primero «de frente»
-    parte('Tripletes de microtúbulos (centriolo 1)', a, '#e3b33a', 1, 0.4)
-    parte('Tripletes de microtúbulos (centriolo 2)', b, '#c9961d', 1, 0.4)
+        return objs, rueda + [hub]
+    a1, r1 = uno((0, 0, 0), (0, 0, 0))
+    b1, r2 = uno((math.pi / 2, 0, 0), (0, 0.66, 0.0))
+    parte('Tripletes de microtúbulos (centriolo 1)', a1, '#e3b33a', 1, 0.4)
+    parte('Tripletes de microtúbulos (centriolo 2)', b1, '#c9961d', 1, 0.4)
+    parte('Rueda de carreta (base de cada centriolo)', r1 + r2, '#8a6508', 1, 0.5)
     cerrar('centriolo')
 centriolo()
 
@@ -358,6 +366,10 @@ def membrana():
             cab2.append(esfera(0.06, loc=(x + 0.02, y, -0.25), seg=8, anillos=6))
             for dx in (-0.018, 0.018):
                 col2.append(cilindro(0.016, 0.21, loc=(x + 0.02 + dx, y, -0.135), seg=6))
+    chol = []
+    for (x, y) in [(-.62, .2), (-.18, -.3), (.3, .18), (.7, -.2), (-.45, -.38), (.05, .35), (.52, .38)]:
+        chol.append(cilindro(0.028, 0.2, loc=(x, y, 0.14), seg=8)); chol.append(esfera(0.04, loc=(x, y, 0.25), seg=8, anillos=6))
+    parte('Colesterol (en las células animales)', chol, '#d97706', 1, 0.5)
     parte('Cabezas hidrofílicas (cara externa)', cab, '#f2c14e', 1, 0.4)
     parte('Cabezas hidrofílicas (cara interna, hacia el citoplasma)', cab2, '#f2c14e', 1, 0.4)
     parte('Colas hidrofóbicas', col + col2, '#e9b44c', 1, 0.5)

@@ -6,6 +6,17 @@
 
 ---
 
+## Versión 2.96 — 30 de noviembre de 2026 · Pendientes de la auditoría celular y accesibilidad
+
+- **RE rugoso** como una sola red: las cisternas ahora están unidas por rampas y una prolongación sale hacia la envoltura nuclear (parte «Conexiones entre cisternas y con la envoltura nuclear»).
+- **Membrana:** parte nueva «Colesterol (en las células animales)».
+- **Centriolo:** los tripletes tienen el microtúbulo A completo y B y C incompletos, inclinados unos 40°; parte nueva «Rueda de carreta».
+- **Táctil:** deslizador de inclinación vertical en el visor 3D (solo aparece en pantallas táctiles, donde el arrastre vertical desplaza la página).
+- **Currículo:** etiqueta «Nivel» en la sección 3D (DBA 6.4 y 6.5; «Ver por dentro» es profundización 10.°–11.°).
+- `sw.js` v108; `?v=` de los datos.
+
+---
+
 ## Versión 2.95 — 30 de noviembre de 2026 · Auditoría de biología celular aplicada
 
 Un agente experto en biología celular auditó los modelos. Se aplicó:
