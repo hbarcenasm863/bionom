@@ -6,6 +6,13 @@
 
 ---
 
+## Versión 2.105 — 30 de noviembre de 2026 · Embrión de 6 semanas esculpido (adaptación)
+
+El de 6 semanas pasa de ser un modelo esquemático propio a una **adaptación de la escultura CC BY de Aaron Ellis**: `embrion6.py` abre la curvatura en C (coordenadas polares con peso por radio para no aplastar el abdomen), `embrion.py` lo importa igual que el de 4 semanas y el pie cita al autor, el tipo de modelo y los cambios. Datos 3,1 MB. Es una mejora modesta: queda más estirado y con la misma riqueza de detalle que el de 4 semanas, pero **sin paletas ni ojos pigmentados** (el texto lo dice); alargar las yemas automáticamente deformaba el abdomen. `sw.js` v118.
+Pendiente: paletas de manos y pies esculpidas a mano; auditoría del cambio.
+
+---
+
 ## Versión 2.104 — 30 de noviembre de 2026 · Embrión de 6 semanas y auditoría del de 4 semanas
 
 **Búsqueda.** No hay modelos de 5 a 7 semanas con licencia libre y descargable en Sketchfab (el autor de la escultura de 4 semanas tiene uno de 8 y otro de 2 semanas, pero no son descargables). Se enriqueció el modelo propio de 6 semanas: somitas a lo largo de la espalda, ojos con pigmento, corazón más grande, arcos faríngeos, hígado y paletas, y su texto aclara que es un modelo esquemático.
