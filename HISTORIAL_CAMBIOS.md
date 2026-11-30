@@ -6,6 +6,22 @@
 
 ---
 
+## Versión 2.97 — 30 de noviembre de 2026 · Desarrollo embrionario en 3D con Blender
+
+**Contexto.** El docente pidió arreglar con Blender las animaciones de las etapas del desarrollo embrionario y de la evolución. La animación anterior del desarrollo era un esquema plano (solo mostraba el cigoto y pocas etapas).
+
+**Cambios.**
+- `herramientas/blender/embrion.py` (nuevo): 15 modelos hechos en Blender: cigoto (con pronúcleos y cuerpos polares), 2, 4 y 8 células, mórula, blastocisto (trofoblasto, cavidad y masa celular interna), disco trilaminar (ectodermo, mesodermo y endodermo, saco vitelino y cavidad amniótica), embrión en C de 4 y 6 semanas (corazón, tubo neural, ojos, yemas de las extremidades), embrión de 8 semanas y fetos de 12, 20, 28, 36 y 40 semanas (cuerpo con el modificador Skin y Subdivision, cabeza, ojos, cordón umbilical, placenta y saco amniótico), con la proporción de la cabeza que baja de ≈ 42 % a ≈ 25 % del cuerpo.
+- `embrion3d-datos.js` (generado, 1,6 MB) y `embrion3d.js` (nuevo): visor con barra de etapas, edad (semanas del embarazo, como en la página), tamaño real con barra logarítmica, texto de cada etapa y lista de partes que se resaltan; botón para ocultar saco, cordón y placenta.
+- `reproduccion.html` (sección 07): tarjeta «Del cigoto al feto, en 3D» (carga perezosa, solo con WebGL), etiqueta de nivel y dos chequeos con explicación (capas germinales y segmentación).
+- `sw.js` v109.
+
+**Evolución humana: no se aplicó.** Se intentó modelar cráneos de homininos de forma paramétrica en Blender, pero el resultado no se parecía a un cráneo y no era científicamente fiable, así que se descartó (no se subió). Para hacerlo bien hacen falta modelos 3D reales de fósiles con licencia libre (por ejemplo, de los repositorios de museos) o reconstrucciones de un especialista.
+
+**Pendiente.** Los fetos son modelos didácticos (proporciones, no anatomía detallada): conviene auditarlos con un experto en embriología. Las etapas de células no muestran todos los detalles reales (por ejemplo, la compactación de la mórula). No probado en celular real.
+
+---
+
 ## Versión 2.96 — 30 de noviembre de 2026 · Pendientes de la auditoría celular y accesibilidad
 
 - **RE rugoso** como una sola red: las cisternas ahora están unidas por rampas y una prolongación sale hacia la envoltura nuclear (parte «Conexiones entre cisternas y con la envoltura nuclear»).
