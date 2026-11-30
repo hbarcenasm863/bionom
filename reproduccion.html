@@ -328,7 +328,7 @@
   function js(s){return new Promise(function(ok,mal){var t=document.createElement('script');t.src=s;t.onload=ok;t.onerror=mal;document.head.appendChild(t);});}
   var hecho=false,m=document.getElementById('emb3d-msg');
   function cargar(){if(hecho)return;hecho=true;sec.hidden=false;m.hidden=false;m.textContent='Cargando los modelos 3D… (se descargan una sola vez)';
-    js('vendor/three.min.js?v=1').then(function(){return js('embrion3d-datos.js?v=7');}).then(function(){return js('embrion3d.js?v=7');})
+    js('vendor/three.min.js?v=1').then(function(){return js('embrion3d-datos.js?v=9');}).then(function(){return js('embrion3d.js?v=9');})
       .then(function(){m.hidden=true;EMBRION3D.montar(document.getElementById('emb3d-box'));}).catch(function(){m.textContent='No se pudieron cargar los modelos 3D; usa la animación de abajo.';});}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(document.getElementById('desarrollo'));}

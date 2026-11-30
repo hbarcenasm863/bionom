@@ -56,6 +56,26 @@ for p, t, r in zip(P, ang, rad):
 for v, p in zip(V, new): v.co = p
 # 3. cabeza: se agranda levemente alrededor de su centro (el extremo más alto en z del arco)
 head = max(new, key=lambda p: (p.y - cy) * math.cos(theta_mid + math.pi * 0.5) * 0 + p.z * 0 + (p - Vector((0, cy, cz))).length)
+# 2. paletas de manos y pies: elipsoides aplanados pegados a la punta de cada yema (posiciones medidas sobre la malla adaptada, relativas al centro de su caja)
+cx0 = (min(p.x for p in new) + max(p.x for p in new)) / 2; cy0 = (min(p.y for p in new) + max(p.y for p in new)) / 2; cz0 = (min(p.z for p in new) + max(p.z for p in new)) / 2
+def paleta(rel, semi, rot_z=0.0):
+    b = bmesh.new(); bmesh.ops.create_uvsphere(b, u_segments=24, v_segments=14, radius=1.0)
+    for v in b.verts:
+        v.co = Vector((v.co.x * semi[0], v.co.y * semi[1], v.co.z * semi[2]))
+        v.co.rotate(__import__('mathutils').Euler((0, 0, rot_z)))
+        v.co += Vector((cx0 + rel[0], cy0 + rel[1], cz0 + rel[2]))
+    me = bpy.data.meshes.new('paleta'); b.to_mesh(me); b.free()
+    ob = bpy.data.objects.new('paleta', me); bpy.context.collection.objects.link(ob); return ob
+PALETAS = False   # se probaron elipsoides como paletas, pero se ven como bultos sueltos y no mejoran el modelo
+pals = []
+for lado in ((1, -1) if PALETAS else ()):
+    pals.append(paleta((lado * 1.40, 0.60, -0.10), (0.36, 0.07, 0.30)))      # mano
+    pals.append(paleta((lado * 0.95, -1.14, -1.65), (0.30, 0.07, 0.25)))    # pie
+bpy.ops.object.select_all(action='DESELECT')
+for ob in pals + [o]: ob.select_set(True)
+bpy.context.view_layer.objects.active = o
+bpy.ops.object.join()
+o = bpy.context.object
 bpy.ops.object.mode_set(mode='OBJECT')
 bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
 for p in o.data.polygons: p.use_smooth = True

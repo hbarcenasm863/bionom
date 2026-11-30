@@ -6,6 +6,12 @@
 
 ---
 
+## Versión 2.107 — 30 de noviembre de 2026 · Intento de paletas en el embrión de 6 semanas
+
+Se probaron paletas de manos y pies (elipsoides aplanados pegados a las yemas, posiciones medidas sobre la malla), pero se ven como bultos sueltos y confunden: se dejaron **desactivadas** (`PALETAS = False` en `embrion6.py`) y el texto sigue diciendo que el modelo no muestra ojos ni paletas. Alargar las yemas automáticamente tampoco funcionó (deformaba el abdomen). Para hacerlo bien hace falta esculpirlas a mano en Blender con interfaz. `sw.js` v120.
+
+---
+
 ## Versión 2.106 — 30 de noviembre de 2026 · Auditoría del embrión de 6 semanas aplicada
 
 El experto en embriología dijo que el modelo de 6 semanas era engañoso bajo el título «Ojos y extremidades» (no muestra ni ojos ni paletas). Cambios: la etapa se llama «Embrión de 6 semanas (modelo aproximado)» y su texto abre en negrita con «este modelo NO muestra ojos ni paletas» y remite al Atlas 3D (Carnegie 17); tamaño «≈ 10 a 14 mm»; la etapa de 4 semanas dice «entre las semanas 4 y 5»; la de 8 semanas avisa del cambio de estilo y dice «estructuras principales» (antes «todos los órganos»); el crédito del de 6 semanas es autosuficiente («se simplificó la malla… y se abrió la curvatura; no es obra del autor ni cuenta con su aval»). `sw.js` v119.
