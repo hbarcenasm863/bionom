@@ -19,7 +19,7 @@ var ETAPAS=[
  ['morula','Mórula','Día 4',0.14,'≈ 0,14 mm','Una bolita maciza de 16 a 32 células, parecida a una mora. Las de afuera ya empiezan a diferenciarse de las de adentro.'],
  ['blastocisto','Blastocisto','Día 5 a 7 (semana 3 del embarazo)',0.2,'≈ 0,2 mm','En los humanos la blástula se llama <b>blastocisto</b>: una esfera hueca de unas 100 células. Tiene el <b>trofoblasto</b> (capa externa, formará la placenta), una <b>cavidad</b> con líquido y la <b>masa celular interna</b> (formará el embrión). Sale de la zona pelúcida y hacia el día 6 a 7 se implanta en el endometrio (la pared del útero).'],
  ['gastrula','Disco trilaminar (gástrula)','Días 15 a 19 tras la fecundación (semana 4 del embarazo)',0.5,'≈ 0,5 mm (estadios de Carnegie 7 y 8)','La gástrula: se forman las tres capas que originarán todos los órganos. <b>Ectodermo</b> (piel y sistema nervioso), <b>mesodermo</b> (músculos, huesos, corazón) y <b>endodermo</b> (intestino, pulmones, hígado). Arriba queda la cavidad amniótica y abajo el saco vitelino. Aquí las capas se dibujan separadas para verlas; en realidad están pegadas formando un disco.'],
- ['emb4','Embrión en C','4 semanas tras la fecundación (semana 6 del embarazo)',3,'≈ 3 mm (estadio de Carnegie 12; como una semilla de ajonjolí)','Cuerpo curvado en forma de C, con cola. El <b>tubo neural</b> (futuro cerebro y médula espinal) se cierra y el <b>corazón</b> ya late. Aparecen las yemas de los brazos. (El tubo neural se dibuja por fuera para poder verlo; en realidad está dentro del cuerpo.)'],
+ ['emb4','Embrión en C','4 semanas tras la fecundación (semana 6 del embarazo)',3,'≈ 3 mm (estadio de Carnegie 12; como una semilla de ajonjolí)','Cuerpo curvado en forma de C, con cola. Se ven los <b>somitas</b> (los bloques a lo largo de la espalda, que formarán vértebras y músculos), los <b>arcos faríngeos</b> junto a la cabeza (formarán cara y cuello) y las yemas de los brazos. El <b>tubo neural</b> (futuro cerebro y médula) ya se cerró y el <b>corazón</b> late.'],
  ['emb6','Ojos y extremidades','6 semanas tras la fecundación (semana 8 del embarazo)',10,'≈ 10 mm (estadio de Carnegie 17; como un frijol pequeño)','Se forman los ojos y crecen las yemas de brazos y piernas. La cola todavía se ve y desaparece hacia las 8 semanas. El corazón late unas 150 veces por minuto.'],
  ['emb8','Fin del periodo de embrión','8 semanas tras la fecundación (semana 10 del embarazo)',30,'≈ 3 cm (estadio de Carnegie 23; como una uva)','Todos los órganos principales ya están formados y se ven los dedos. A partir de aquí se llama <b>feto</b>. La cabeza es casi la mitad de la longitud cráneo-nalga.'],
  ['f12','Feto de 12 semanas','Semana 12 del embarazo',60,'≈ 6 cm · 14 g','Mueve brazos y piernas (la madre aún no lo siente) y sus órganos sexuales empiezan a distinguirse. Termina el primer trimestre.'],
@@ -64,7 +64,7 @@ function montar(el){
   bt('⌂','Restablecer la vista',function(){vi.th=0.6;vi.ph=1.35;vi.R=base();sucio=true;});
   var tl=document.createElement('input');tl.type='range';tl.min=20;tl.max=290;tl.value=Math.round(vi.ph*100);tl.className='e3-tilt';tl.setAttribute('aria-label','Inclinación vertical (en pantallas táctiles)');tl.addEventListener('input',function(){vi.ph=tl.value/100;sucio=true;});barraS.appendChild(tl);
   var tip=document.createElement('div');tip.className='e3-tip';tip.hidden=true;vista.appendChild(tip);
-  var pie=document.createElement('div');pie.className='e3-pie';pie.textContent='Modelos 3D de elaboración propia (Blender): proporciones didácticas, no son fotografías. El saco se dibuja mayor que en la realidad para ver al feto.';vista.appendChild(pie);
+  var pie=document.createElement('div');pie.className='e3-pie';pie.innerHTML='Modelos 3D de elaboración propia (Blender): proporciones didácticas, no son fotografías. El saco se dibuja mayor que en la realidad para ver al feto.';vista.appendChild(pie);
 
   function base(){var a=Math.max(0.3,vista.clientWidth/Math.max(1,vista.clientHeight||1));return 6.2*Math.max(1,1.2/a);}
   function limpiar(){while(raiz.children.length){var o=raiz.children[0];raiz.remove(o);o.traverse(function(x){if(x.material)x.material.dispose();});}}
@@ -83,6 +83,7 @@ function montar(el){
       var bt2=document.createElement('button');bt2.type='button';bt2.textContent=p.n;bt2.addEventListener('click',function(){est.parte=est.parte===p.n?null:p.n;resaltar();});partes.appendChild(bt2);
     });
     envBtn.hidden=!!CELULAS[id];
+    var cr=d.cred;pie.innerHTML=cr?'Modelo 3D de '+cr.autor+' ('+cr.anio+'). <i>'+cr.titulo+'</i> [Modelo 3D]. Sketchfab. <a href="'+cr.url+'" rel="noopener">'+cr.url+'</a>. Licencia <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">'+cr.lic+'</a>. Simplificado con Blender; se le agregó el saco amniótico.':'Modelos 3D de elaboración propia (Blender): proporciones didácticas, no son fotografías. El saco se dibuja mayor que en la realidad para ver al feto.';
     raiz.scale.setScalar(ESC[id]||1);
     est.parte=null;sucio=true;
   }
@@ -127,7 +128,7 @@ if(!document.getElementById('e3-css')){
   '.e3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.e3-cv:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}'+
   '.e3-bar{position:absolute;top:8px;left:8px;display:flex;gap:5px}.e3-bar button{font:600 12px Outfit,system-ui,sans-serif;padding:5px 10px;min-height:44px;min-width:44px;border-radius:8px;border:1px solid #94a3b8;background:rgba(255,255,255,.93);color:#0f172a;cursor:pointer}.e3-bar button.on{background:#0f172a;color:#fff;border-color:#0f172a}'+
   '.e3-tilt{display:none}@media(pointer:coarse){.e3-tilt{display:block;width:110px;min-height:44px}}'+
-  '.e3-pie{position:absolute;left:8px;bottom:8px;max-width:92%;font:500 13px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.88);border-radius:8px;padding:4px 9px;pointer-events:none}'+
+  '.e3-pie{position:absolute;left:8px;bottom:8px;max-width:92%;max-height:46%;overflow:auto;font:500 13px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.88);border-radius:8px;padding:4px 9px;pointer-events:auto}'+
   '.e3-tip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font:600 12px Outfit,system-ui,sans-serif;padding:4px 8px;border-radius:6px}'+
   '.e3-ctl{display:flex;flex-direction:column;gap:9px}.e3-tit{margin:0;font-size:1.3rem}.e3-edad{font:700 .85rem "JetBrains Mono",monospace;color:#9a4b0f}'+
   '.e3-ctl input[type=range]{width:100%;min-height:32px}.e3-nav{display:flex;gap:8px}.e3-nav button,.e3-env,.e3-partes button{font:600 .88rem Outfit,system-ui,sans-serif;padding:8px 12px;min-height:44px;border-radius:10px;border:1.5px solid #94a3b8;background:#fff;color:#0f172a;cursor:pointer}'+

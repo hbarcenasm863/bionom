@@ -6,6 +6,14 @@
 
 ---
 
+## Versión 2.103 — 30 de noviembre de 2026 · Embrión de 4 semanas con una escultura CC BY
+
+**Contexto.** Los modelos del Atlas 3D de Embriología son CC BY-NC-ND (no se pueden adaptar). El docente pidió buscar otra fuente libre en Sketchfab.
+**Cambios.** Se revisaron los modelos de embriones y fetos con licencia CC BY (los CC0 no hay). Solo mejoró uno: «Human Embryo 4 Week» de **Aaron Ellis** (2014), que reemplaza al embrión de 4 semanas propio: tiene somitas, yemas de los brazos y arcos faríngeos. `embrion.py` lo importa y simplifica con Blender (≈ 62 000 triángulos), le agrega el saco amniótico y guarda su crédito; `embrion3d.js` muestra ese crédito (formato APA, licencia enlazada, «simplificado con Blender») bajo el visor en esa etapa; el texto de la etapa menciona somitas y arcos faríngeos. Datos: 2,3 MB. `herramientas/blender/embriones/LEEME.md` documenta fuente y pasos. `sw.js` v116.
+**Pendiente.** El de 6 semanas sigue siendo propio y se ve muy distinto del de 4: conviene buscar o esculpir uno equivalente. Auditar el cambio.
+
+---
+
 ## Versión 2.102 — 30 de noviembre de 2026 · Auditorías de los cráneos 3D (paleoantropología y MEN/accesibilidad) aplicadas
 
 - **Textos de las tarjetas (paleoantropología):** Sahelanthropus «posiblemente caminaba erguido… se discute»; erectus «de los primeros en salir de África», uso del fuego «indicios… discutido»; «Lucy» no tiene cráneo (el modelo es de la especie); neandertal «ancestros fuera de África» y rasgo biológico; habilis «hay herramientas más antiguas»; el último botón dice «desde hace 0,3 Ma»; aviso de que un cerebro mayor no es más inteligencia; «ninguno es un fósil original» y «ramas de un mismo arbusto».

@@ -361,6 +361,28 @@ feto('f28', dict(cabeza=0.31, ext=0.95, dedos=True, saco=1.25))
 feto('f36', dict(cabeza=0.30, ext=1.0, dedos=True, saco=1.1, gordo=1.15))
 feto('f40', dict(cabeza=0.30, ext=1.0, dedos=True, saco=1.05, gordo=1.25))
 
+# ── Embrión de 4 semanas: escultura de Aaron Ellis (CC BY, Sketchfab), mucho más fiel que el modelo propio ──
+# Uso opcional: blender -b -P embrion.py -- salida.js ruta/emb4.obj   (el .obj se obtiene del .glb con trimesh; ver embriones/LEEME.md)
+if len(sys.argv) > sys.argv.index('--') + 2:
+    ruta = sys.argv[sys.argv.index('--') + 2]
+    bpy.ops.wm.obj_import(filepath=ruta)
+    ob = [o for o in bpy.context.scene.objects if o.type == 'MESH'][-1]
+    bpy.context.view_layer.objects.active = ob
+    nf = len(ob.data.polygons)
+    dm = ob.modifiers.new('dec', 'DECIMATE'); dm.ratio = min(1.0, 62000.0 / nf); dm.use_collapse_triangulate = True
+    bpy.ops.object.modifier_apply(modifier='dec')
+    for pl in ob.data.polygons: pl.use_smooth = True
+    ACT.clear()
+    # rotación: la escultura viene con el eje largo en y; se deja tal cual y se corrige con ROT_EMB4 si hace falta
+    parte('Cuerpo (escultura con somitas, yemas de las extremidades y arcos faríngeos)', ob, PIEL, 1, 0.55)
+    V, F = ACT[0]['V'], ACT[0]['F']
+    xs = [v[0] for v in V]; ys = [v[1] for v in V]; zs = [v[2] for v in V]
+    ce = ((min(xs)+max(xs))/2, (min(ys)+max(ys))/2, (min(zs)+max(zs))/2); L = max(max(xs)-min(xs), max(ys)-min(ys), max(zs)-min(zs))
+    sac = esfera(L * 0.8, loc=ce, esc=(1.0, 1.0, 1.0), seg=28, anillos=18)
+    parte('Saco amniótico (líquido amniótico)', sac, '#c9e8f5', 0.14, 0.15)
+    cerrar('emb4', 'Cuerpo (escultura con somitas, yemas de las extremidades y arcos faríngeos)')
+    ETAPAS['emb4']['cred'] = {'autor': 'Aaron Ellis (aellis43)', 'anio': '2014', 'titulo': 'Human Embryo 4 Week', 'url': 'https://sketchfab.com/3d-models/human-embryo-4-week-ab17a7cde30047c9897753a0440ef770', 'lic': 'CC BY 4.0'}
+
 with open(SALIDA, 'w', encoding='utf-8') as f:
     f.write('/* GENERADO por herramientas/blender/embrion.py (Blender): no editar a mano.\n   Etapas del desarrollo embrionario humano (cada una normalizada a extensión 1 sobre el cuerpo; int16 ÷ 8000; base64). */\n')
     f.write('window.EMBRION3D_DATOS=' + json.dumps(ETAPAS, ensure_ascii=False, separators=(',', ':')) + ';\n')
