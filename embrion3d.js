@@ -12,21 +12,21 @@ function geo(id,i){var k=id+'#'+i;if(GEO[k])return GEO[k];var p=D[id].partes[i],
 
 /* [id, título, edad, tamaño en mm (cráneo-nalga o diámetro), tamaño en texto, texto, escala de cámara] */
 var ETAPAS=[
- ['cigoto','Cigoto','Día 1 tras la fecundación (semana 3 del embarazo)',0.12,'0,12 mm (como un grano de sal muy fino)','Una sola célula con 46 cromosomas: 23 del óvulo y 23 del espermatozoide. Los dos núcleos (pronúcleos) están por unirse. La zona pelúcida la protege mientras baja por la trompa de Falopio. Los cuerpos polares son restos de la división del óvulo.'],
- ['c2','2 células','Día 1,5',0.12,'≈ 0,12 mm (no crece: se divide)','Primera división por mitosis. Cada célula (blastómera) es más pequeña, pero el conjunto mide lo mismo que el cigoto: en esta etapa el embrión se parte sin aumentar de tamaño.'],
- ['c4','4 células','Día 2',0.12,'≈ 0,12 mm','Cuatro blastómeras. Todas pueden, por ahora, dar origen a cualquier tejido (son totipotentes).'],
- ['c8','8 células','Día 3',0.12,'≈ 0,12 mm','Ocho células. Cada una tiene su núcleo. Siguen dentro de la zona pelúcida y avanzan hacia el útero.'],
+ ['cigoto','Cigoto','Día 1 tras la fecundación (final de la semana 2 del embarazo)',0.12,'0,12 mm (un punto casi invisible a simple vista)','Una sola célula que tendrá 46 cromosomas: 23 del óvulo y 23 del espermatozoide. Los dos núcleos (pronúcleos) se acercan; sus cromosomas se juntarán al preparar la primera división. La zona pelúcida la protege mientras baja por la trompa de Falopio. Los cuerpos polares son restos de la división del óvulo.'],
+ ['c2','2 células','Día 1,5 tras la fecundación',0.12,'≈ 0,12 mm (no crece: se divide)','Primera división por mitosis. Cada célula (blastómera) es más pequeña, pero el conjunto mide lo mismo que el cigoto: en esta etapa el embrión se parte sin aumentar de tamaño.'],
+ ['c4','4 células','Día 2',0.12,'≈ 0,12 mm','Cuatro blastómeras. Todas pueden, por ahora, dar origen a cualquier tejido (son totipotentes: «pueden formar todo»).'],
+ ['c8','8 células','Día 3',0.12,'≈ 0,12 mm','Ocho células, cada una con su núcleo. A partir de aquí se pegan unas a otras (compactación). Siguen dentro de la zona pelúcida y avanzan hacia el útero.'],
  ['morula','Mórula','Día 4',0.14,'≈ 0,14 mm','Una bolita maciza de 16 a 32 células, parecida a una mora. Las de afuera ya empiezan a diferenciarse de las de adentro.'],
- ['blastocisto','Blastocisto','Día 5 a 7 (semana 3 del embarazo)',0.2,'≈ 0,2 mm','Esfera hueca de unas 100 células: el <b>trofoblasto</b> (capa externa, formará la placenta), una <b>cavidad</b> con líquido y la <b>masa celular interna</b> (formará el embrión). Hacia el día 6 a 7 se implanta en el endometrio.'],
- ['gastrula','Disco trilaminar','Semana 3 tras la fecundación (semana 5 del embarazo)',1,'≈ 1 mm','La gástrula: se forman las tres capas que originarán todos los órganos. <b>Ectodermo</b> (piel y sistema nervioso), <b>mesodermo</b> (músculos, huesos, corazón) y <b>endodermo</b> (intestino, pulmones, hígado). Debajo, el saco vitelino; arriba, la cavidad amniótica.'],
- ['emb4','Embrión en C','4 semanas tras la fecundación (semana 6 del embarazo)',4,'≈ 4 mm (como una semilla de ajonjolí)','Cuerpo curvado en forma de C, con cola. El <b>tubo neural</b> (futuro cerebro y médula espinal) se cierra y el <b>corazón</b> ya late. Aparecen las yemas de los brazos.'],
- ['emb6','Ojos y extremidades','6 semanas tras la fecundación (semana 8 del embarazo)',13,'≈ 13 mm (como un frijol)','Se forman los ojos y crecen las yemas de brazos y piernas. La cola casi desaparece. El corazón late unas 150 veces por minuto.'],
- ['emb8','Fin del periodo de embrión','8 semanas tras la fecundación (semana 10 del embarazo)',30,'≈ 3 cm (como una uva)','Todos los órganos principales ya están formados y se ven los dedos. A partir de aquí se llama <b>feto</b>. La cabeza es casi la mitad del cuerpo.'],
- ['f12','Feto de 12 semanas','Semana 12 del embarazo',60,'≈ 6 cm · 14 g','Mueve brazos y piernas (la madre aún no lo siente) y los órganos sexuales ya están formados. Termina el primer trimestre.'],
- ['f20','Feto de 20 semanas','Semana 20 del embarazo',160,'≈ 16 cm · 300 g','La madre siente sus movimientos. Ya oye sonidos, como los latidos y la voz de su madre. Mitad del embarazo.'],
+ ['blastocisto','Blastocisto','Día 5 a 7 (semana 3 del embarazo)',0.2,'≈ 0,2 mm','En los humanos la blástula se llama <b>blastocisto</b>: una esfera hueca de unas 100 células. Tiene el <b>trofoblasto</b> (capa externa, formará la placenta), una <b>cavidad</b> con líquido y la <b>masa celular interna</b> (formará el embrión). Sale de la zona pelúcida y hacia el día 6 a 7 se implanta en el endometrio (la pared del útero).'],
+ ['gastrula','Disco trilaminar (gástrula)','Días 15 a 19 tras la fecundación (semana 4 del embarazo)',0.5,'≈ 0,5 mm (estadios de Carnegie 7 y 8)','La gástrula: se forman las tres capas que originarán todos los órganos. <b>Ectodermo</b> (piel y sistema nervioso), <b>mesodermo</b> (músculos, huesos, corazón) y <b>endodermo</b> (intestino, pulmones, hígado). Arriba queda la cavidad amniótica y abajo el saco vitelino. Aquí las capas se dibujan separadas para verlas; en realidad están pegadas formando un disco.'],
+ ['emb4','Embrión en C','4 semanas tras la fecundación (semana 6 del embarazo)',3,'≈ 3 mm (estadio de Carnegie 12; como una semilla de ajonjolí)','Cuerpo curvado en forma de C, con cola. El <b>tubo neural</b> (futuro cerebro y médula espinal) se cierra y el <b>corazón</b> ya late. Aparecen las yemas de los brazos. (El tubo neural se dibuja por fuera para poder verlo; en realidad está dentro del cuerpo.)'],
+ ['emb6','Ojos y extremidades','6 semanas tras la fecundación (semana 8 del embarazo)',10,'≈ 10 mm (estadio de Carnegie 17; como un frijol pequeño)','Se forman los ojos y crecen las yemas de brazos y piernas. La cola todavía se ve y desaparece hacia las 8 semanas. El corazón late unas 150 veces por minuto.'],
+ ['emb8','Fin del periodo de embrión','8 semanas tras la fecundación (semana 10 del embarazo)',30,'≈ 3 cm (estadio de Carnegie 23; como una uva)','Todos los órganos principales ya están formados y se ven los dedos. A partir de aquí se llama <b>feto</b>. La cabeza es casi la mitad de la longitud cráneo-nalga.'],
+ ['f12','Feto de 12 semanas','Semana 12 del embarazo',60,'≈ 6 cm · 14 g','Mueve brazos y piernas (la madre aún no lo siente) y sus órganos sexuales empiezan a distinguirse. Termina el primer trimestre.'],
+ ['f20','Feto de 20 semanas','Semana 20 del embarazo',160,'≈ 16 cm · 300 g','La madre siente sus movimientos. Hacia estas semanas empieza a oír sonidos, como los latidos de su madre. Mitad del embarazo.'],
  ['f28','Feto de 28 semanas','Semana 28 del embarazo',250,'≈ 25 cm · 1 kg','Abre los ojos, y duerme y despierta en ciclos. Los pulmones siguen madurando. Comienza el tercer trimestre.'],
- ['f36','Feto de 36 semanas','Semana 36 del embarazo',320,'≈ 32 cm · 2,6 kg','Gana peso rápidamente y casi siempre se coloca cabeza abajo para el parto.'],
- ['f40','Listo para nacer','Semana 40 del embarazo',360,'≈ 36 cm · 3,4 kg','Ocupa casi todo el útero. Sus pulmones ya pueden respirar aire. (Los tamaños son la longitud cráneo-nalga: sentado, de la cabeza a las nalgas.)']
+ ['f36','Feto de 36 semanas','Semana 36 del embarazo',320,'≈ 32 cm · 2,6 kg','Gana peso rápidamente (acumula grasa) y casi siempre se coloca cabeza abajo para el parto.'],
+ ['f40','Listo para nacer','Semana 40 del embarazo',360,'≈ 36 cm · 3,4 kg','Ocupa casi todo el útero. Sus pulmones ya pueden respirar aire. Los tamaños son la longitud cráneo-nalga (sentado, de la cabeza a las nalgas); de la cabeza a los talones mide unos 50 cm, y su cabeza es cerca de ¼ de esa talla.']
 ];
 var ESC={cigoto:1.4,c2:1.4,c4:1.4,c8:1.4,morula:1.4,blastocisto:1.4,gastrula:1.3,emb4:1.5,emb6:1.5,emb8:1.5,f12:1.6,f20:1.6,f28:1.6,f36:1.6,f40:1.6};
 var CELULAS={cigoto:1,c2:1,c4:1,c8:1,morula:1,blastocisto:1,gastrula:1};
@@ -64,7 +64,7 @@ function montar(el){
   bt('⌂','Restablecer la vista',function(){vi.th=0.6;vi.ph=1.35;vi.R=base();sucio=true;});
   var tl=document.createElement('input');tl.type='range';tl.min=20;tl.max=290;tl.value=Math.round(vi.ph*100);tl.className='e3-tilt';tl.setAttribute('aria-label','Inclinación vertical (en pantallas táctiles)');tl.addEventListener('input',function(){vi.ph=tl.value/100;sucio=true;});barraS.appendChild(tl);
   var tip=document.createElement('div');tip.className='e3-tip';tip.hidden=true;vista.appendChild(tip);
-  var pie=document.createElement('div');pie.className='e3-pie';pie.textContent='Modelos 3D de elaboración propia (Blender): proporciones didácticas, no son fotografías.';vista.appendChild(pie);
+  var pie=document.createElement('div');pie.className='e3-pie';pie.textContent='Modelos 3D de elaboración propia (Blender): proporciones didácticas, no son fotografías. El saco se dibuja mayor que en la realidad para ver al feto.';vista.appendChild(pie);
 
   function base(){var a=Math.max(0.3,vista.clientWidth/Math.max(1,vista.clientHeight||1));return 6.2*Math.max(1,1.2/a);}
   function limpiar(){while(raiz.children.length){var o=raiz.children[0];raiz.remove(o);o.traverse(function(x){if(x.material)x.material.dispose();});}}
@@ -73,7 +73,7 @@ function montar(el){
     titulo.textContent=e[1];edad.textContent=e[2];tam.innerHTML='<b>Tamaño real:</b> '+e[4];txt.innerHTML=e[5];
     // barra de tamaño en escala logarítmica (0,1 mm … 400 mm)
     var f=(Math.log10(e[3])-Math.log10(0.1))/(Math.log10(400)-Math.log10(0.1));barra.firstChild.style.width=Math.max(3,Math.min(100,f*100))+'%';barra.setAttribute('title','Escala logarítmica: de 0,1 mm a 40 cm');
-    rng.value=est.i;
+    rng.value=est.i;rng.setAttribute('aria-valuetext',e[1]+': '+e[2]);
     partes.innerHTML='';
     d.partes.forEach(function(p,k){
       var envo=/Saco|Cordón|Placenta|Cavidad amni|Saco vitelino/.test(p.n)&&!CELULAS[id];
@@ -90,7 +90,7 @@ function montar(el){
     var n=est.parte;raiz.children.forEach(function(me){var m=me.material,on=n&&me.userData.parte===n;m.emissiveIntensity=on?0.5:0.04;m.opacity=n?(on?Math.max(m.userData.a,0.95):Math.min(m.userData.a,0.18)):m.userData.a;});
     [].forEach.call(partes.children,function(x){x.classList.toggle('on',x.textContent===n);});sucio=true;
   }
-  function ir(i){est.i=Math.max(0,Math.min(ETAPAS.length-1,i));armar();}
+  function ir(i){est.i=Math.max(0,Math.min(ETAPAS.length-1,i));vi.ph=ETAPAS[est.i][0]==='gastrula'?0.8:1.35;armar();}
 
   var ptrs=new Map(),arr=null,p0=0,R0=0,tac=false;
   function pos(){var s=Math.sin(vi.ph);cam.position.set(vi.R*s*Math.sin(vi.th),vi.R*Math.cos(vi.ph),vi.R*s*Math.cos(vi.th));cam.lookAt(0,0,0);}
@@ -127,7 +127,7 @@ if(!document.getElementById('e3-css')){
   '.e3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.e3-cv:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}'+
   '.e3-bar{position:absolute;top:8px;left:8px;display:flex;gap:5px}.e3-bar button{font:600 12px Outfit,system-ui,sans-serif;padding:5px 10px;min-height:44px;min-width:44px;border-radius:8px;border:1px solid #94a3b8;background:rgba(255,255,255,.93);color:#0f172a;cursor:pointer}.e3-bar button.on{background:#0f172a;color:#fff;border-color:#0f172a}'+
   '.e3-tilt{display:none}@media(pointer:coarse){.e3-tilt{display:block;width:110px;min-height:44px}}'+
-  '.e3-pie{position:absolute;left:8px;bottom:8px;max-width:92%;font:500 11.5px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.88);border-radius:8px;padding:4px 9px;pointer-events:none}'+
+  '.e3-pie{position:absolute;left:8px;bottom:8px;max-width:92%;font:500 13px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.88);border-radius:8px;padding:4px 9px;pointer-events:none}'+
   '.e3-tip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font:600 12px Outfit,system-ui,sans-serif;padding:4px 8px;border-radius:6px}'+
   '.e3-ctl{display:flex;flex-direction:column;gap:9px}.e3-tit{margin:0;font-size:1.3rem}.e3-edad{font:700 .85rem "JetBrains Mono",monospace;color:#9a4b0f}'+
   '.e3-ctl input[type=range]{width:100%;min-height:32px}.e3-nav{display:flex;gap:8px}.e3-nav button,.e3-env,.e3-partes button{font:600 .88rem Outfit,system-ui,sans-serif;padding:8px 12px;min-height:44px;border-radius:10px;border:1.5px solid #94a3b8;background:#fff;color:#0f172a;cursor:pointer}'+

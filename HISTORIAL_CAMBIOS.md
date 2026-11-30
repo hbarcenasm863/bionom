@@ -6,6 +6,22 @@
 
 ---
 
+## Versión 2.98 — 30 de noviembre de 2026 · Auditorías del desarrollo embrionario 3D aplicadas, con los PDF del Atlas 3D de Carnegie
+
+**Contexto.** El docente subió 14 PDF del *3D Atlas of Human Embryology* (estadios de Carnegie 7 a 23, Amsterdam UMC) y pidió recordar las auditorías. Dos agentes (embriología; currículo MEN, didáctica y accesibilidad) auditaron el visor.
+
+**Con el Atlas (solo como referencia, no se copió ni redistribuyó ninguna malla: son archivos protegidos por derechos de autor).** Se verificaron edades y tamaños por estadio de Carnegie: CS7 (15–17 d, 0,43 mm), CS8 (17–19 d, 0,61 mm), CS12 (26–30 d, 2,9 mm), CS17 (42–44 d, 10,6 mm) y CS23 (56–60 d, 30 mm). Se corrigieron: disco trilaminar ≈ 0,5 mm y «días 15 a 19»; embrión en C ≈ 3 mm; embrión de 6 semanas ≈ 10 mm (antes 13). La página enlaza al Atlas (http://3datlasofhumanembryology.com) para ver los especímenes reales.
+
+**Cambios.**
+- `herramientas/blender/embrion.py` → `embrion3d-datos.js`: saco amniótico proporcionado por etapa (antes desmesurado); placenta mucho más delgada; cordón con **tres vasos trenzados** (una vena más ancha y dos arterias); masa celular interna pegada a un polo del blastocisto; saco vitelino de otro tono; cabeza ≈ ⅓ de la longitud cráneo-nalga a término y más grasa en los fetos de 36 y 40 semanas.
+- `embrion3d.js`: edades con semanas cumplidas (cigoto: final de la semana 2); textos corregidos (pronúcleos con 23 cromosomas, blastocisto sale de la zona pelúcida, la cola desaparece hacia las 8 semanas, «empiezan a distinguirse», «empieza a oír», cabeza ≈ ¼ de la talla total); vista inclinada para el disco trilaminar; `aria-valuetext` de la barra de etapas; pie a 13 px y aviso del saco.
+- `reproduccion.html`: etiqueta de nivel corregida (**8.°–9.°, DBA 8.5**; antes citaba por error el 7.2, que es de química), palabras clave, tercer chequeo («¿desde qué semana del embarazo se llama feto?»), explicación del chequeo de segmentación corregida («hasta la mórula») y aclaración de la convención de semanas.
+- `bio.css`: botón «Pantalla completa» a 44 px de alto. `sw.js` v110.
+
+**Pendiente.** Mover la etiqueta de nivel y la nota al final de la tarjeta (celular), avisar el peso de la descarga en el botón y bajar el peso de los datos, mencionar la licencia MIT de three.js, y hacer los modelos más parecidos a los especímenes del Atlas (los de 4 y 6 semanas siguen siendo esquemáticos: les faltan el corazón prominente, los arcos faríngeos y las extremidades en paleta). **Evolución humana:** no se encontraron cráneos 3D con licencia libre accesibles desde el entorno; sigue sin visor.
+
+---
+
 ## Versión 2.97 — 30 de noviembre de 2026 · Desarrollo embrionario en 3D con Blender
 
 **Contexto.** El docente pidió arreglar con Blender las animaciones de las etapas del desarrollo embrionario y de la evolución. La animación anterior del desarrollo era un esquema plano (solo mostraba el cigoto y pocas etapas).

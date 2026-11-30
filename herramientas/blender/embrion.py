@@ -119,7 +119,7 @@ for o, p in zip(tro, fib(64, 0.82)):
     o.rotation_euler = Vector((0, 0, 1)).rotation_difference(Vector(p)).to_euler()
 parte('Trofoblasto (formará la placenta)', tro, '#e9a99a', 1, 0.4)
 parte('Cavidad del blastocisto (líquido)', esfera(0.72, seg=32, anillos=20), '#bfe3f2', 0.22, 0.2)
-masa = [esfera(0.16, loc=(0.0 + 0.16 * math.cos(a), 0.0 + 0.16 * math.sin(a), 0.5 - 0.06 * k), seg=14, anillos=8) for k, a in enumerate([0, 1.3, 2.6, 3.9, 5.2, 0.7, 2.0, 3.3])]
+masa = [esfera(0.15, loc=(0.2 * math.cos(a) * (0.4 + 0.1 * (k % 3)), 0.2 * math.sin(a) * (0.4 + 0.1 * (k % 3)), 0.66 - 0.07 * (k // 4) - 0.03 * (k % 3)), seg=14, anillos=8) for k, a in enumerate([0, 1.3, 2.6, 3.9, 5.2, 0.7, 2.0, 3.3])]   # pegada al trofoblasto de un polo
 parte('Masa celular interna (formará el embrión)', masa, '#d8638a', 1, 0.4)
 cerrar('blastocisto')
 
@@ -130,7 +130,7 @@ parte('Ectodermo (piel y sistema nervioso)', d1, '#2f6f9e', 1, 0.4)
 parte('Mesodermo (músculos, huesos, corazón)', d2, '#c0392b', 1, 0.4)
 parte('Endodermo (intestino, pulmones, hígado)', d3, '#d9a21a', 1, 0.4)
 parte('Cavidad amniótica', esfera(1.0, loc=(0, 0, 0.62), esc=(1.15, 1.5, 0.55)), '#bfe3f2', 0.18, 0.2)
-parte('Saco vitelino', esfera(0.62, loc=(0, 0, -0.78), esc=(1.0, 1.1, 0.9)), '#f1d98c', 0.8, 0.4)
+parte('Saco vitelino', esfera(0.62, loc=(0, 0, -0.78), esc=(1.0, 1.1, 0.9)), '#e8c4f0', 0.45, 0.4)
 cerrar('gastrula')
 
 # ───────── cuerpos con el modificador Skin ─────────
@@ -223,10 +223,10 @@ def cuerpo(p):
 def cuerpo_fetal(p):
     """Esqueleto de un feto en posición fetal (vista lateral: dorso hacia +x, vientre hacia −x), con articulaciones escritas a mano.
     Todas las medidas están en unidades de la longitud cráneo-nalga (CRL = 1). p: cabeza (proporción), ext (0.4–1: tamaño de las extremidades), dedos."""
-    ch = p['cabeza']; ext = p['ext']; sp = 1 - ch
+    ch = p['cabeza']; ext = p['ext']; sp = 1 - ch; g = p.get('gordo', 1.0)
     V = []; A = []
     def v(x, y, z, rx, ry):
-        V.append((x, y, z, rx, ry)); return len(V) - 1
+        V.append((x, y, z, rx * g, ry * g)); return len(V) - 1
     def S(s): return (0.26 * math.sin(math.pi * s * 0.92) * (1 + 0.4 * ch) - 0.16 * s ** 3, s * sp)
     col = []
     for s, ap, an in [(0.0, 0.10, 0.10), (0.14, 0.14, 0.12), (0.32, 0.16, 0.125), (0.52, 0.17, 0.125), (0.72, 0.15, 0.13), (0.9, 0.10, 0.09)]:
@@ -264,7 +264,7 @@ def cuerpo_fetal(p):
     ojos = [Vector((hc[0] - ch * 0.42, hc[1] + ch * 0.1, z * ch * 0.2)) for z in (1, -1)]
     return [o, cabeza, nariz, menton] + orejas, ombligo, ojos
 
-def vena_cordon(ombligo, L, largo=0.7, hacia=(-1.0, 0.55, 0.0)):
+def vena_cordon(ombligo, L, largo=0.9, hacia=(-1.0, 0.55, 0.0)):
     d = Vector(hacia).normalized()
     pts = []
     for k in range(9):
@@ -278,13 +278,25 @@ def feto(id_, p, placenta=True, saco=True):
     L = 1.0
     parte('Cuerpo (piel)', o, PIEL, 1, 0.55)
     parte('Ojos (con los párpados cerrados)', [esfera(0.02, loc=tuple(e), esc=(0.7, 1.0, 1.0)) for e in ojos], '#a86f68', 1, 0.5)
-    pts = vena_cordon(ombligo, L)
-    parte('Cordón umbilical (una vena y dos arterias)', tubo(pts, 0.028, res=8), '#ece0bb', 1, 0.5)
+    largo = p.get('cordon', 0.9)
+    pts = vena_cordon(ombligo, L, largo=largo)
+    # el cordón lleva una vena (más gruesa) y dos arterias, trenzadas
+    def hebra(dx, rad):
+        q = []
+        for k, c in enumerate(pts):
+            t = k / (len(pts) - 1); ang = t * 14 + dx
+            q.append(c + Vector((0.0, 0.022 * math.cos(ang), 0.022 * math.sin(ang))))
+        return tubo(q, rad, res=6)
+    parte('Cordón umbilical: vena (más ancha)', hebra(0.0, 0.016), '#6f8fd0', 1, 0.5)
+    parte('Cordón umbilical: dos arterias', [hebra(2.1, 0.011), hebra(4.2, 0.011)], '#d46a6a', 1, 0.5)
+    r_saco = p.get('saco', 1.05)
+    cen = Vector((-0.15, 0.45, 0.0))
     if placenta:
         fin = pts[-1]
-        parte('Placenta', esfera(0.34, loc=(fin.x - 0.12, fin.y + 0.06, fin.z), esc=(0.28, 1.0, 1.1)), '#a63a52', 1, 0.5)
+        # la placenta forma parte de la pared del saco: un disco delgado pegado a su cara interna
+        parte('Placenta', esfera(0.42, loc=(fin.x - 0.05, fin.y + 0.02, fin.z), esc=(0.12, 1.0, 1.0)), '#a63a52', 1, 0.5)
     if saco:
-        parte('Saco amniótico (líquido amniótico)', esfera(1.05, loc=(-0.15, 0.45, 0), esc=(1.1, 0.85, 1.0), seg=32, anillos=20), '#c9e8f5', 0.14, 0.15)
+        parte('Saco amniótico (líquido amniótico)', esfera(r_saco, loc=tuple(cen), esc=(1.1, 0.85, 1.0), seg=32, anillos=20), '#c9e8f5', 0.14, 0.15)
     cerrar(id_, 'Cuerpo (piel)')
 
 def embrion_c(id_, curva, cabeza, yemas, cola, cara, ojo):
@@ -329,12 +341,12 @@ def embrion_c(id_, curva, cabeza, yemas, cola, cara, ojo):
 
 embrion_c('emb4', 250, 0.34, 0.05, 0.16, False, False)
 embrion_c('emb6', 215, 0.38, 0.4, 0.1, True, True)
-feto('emb8', dict(cabeza=0.42, ext=0.5, dedos=True))
-feto('f12', dict(cabeza=0.36, ext=0.7, dedos=True))
-feto('f20', dict(cabeza=0.31, ext=0.85, dedos=True))
-feto('f28', dict(cabeza=0.28, ext=0.95, dedos=True))
-feto('f36', dict(cabeza=0.265, ext=1.0, dedos=True))
-feto('f40', dict(cabeza=0.255, ext=1.0, dedos=True))
+feto('emb8', dict(cabeza=0.42, ext=0.5, dedos=True, saco=1.3))
+feto('f12', dict(cabeza=0.36, ext=0.7, dedos=True, saco=1.45))
+feto('f20', dict(cabeza=0.33, ext=0.85, dedos=True, saco=1.4))
+feto('f28', dict(cabeza=0.31, ext=0.95, dedos=True, saco=1.25))
+feto('f36', dict(cabeza=0.30, ext=1.0, dedos=True, saco=1.1, gordo=1.15))
+feto('f40', dict(cabeza=0.30, ext=1.0, dedos=True, saco=1.05, gordo=1.25))
 
 with open(SALIDA, 'w', encoding='utf-8') as f:
     f.write('/* GENERADO por herramientas/blender/embrion.py (Blender): no editar a mano.\n   Etapas del desarrollo embrionario humano (cada una normalizada a extensión 1 sobre el cuerpo; int16 ÷ 8000; base64). */\n')

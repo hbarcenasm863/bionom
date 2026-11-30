@@ -217,8 +217,9 @@
     <p class="lead">Después de la fecundación, el cigoto se divide una y otra vez hasta formar un embrión. Las primeras etapas son muy parecidas en todos los animales.</p>
     <div class="card" id="emb3d-sec" hidden>
       <h3>Del cigoto al feto, en 3D</h3>
-      <p style="font-size:.92rem;color:var(--cn-dim)">Mueve la barra para recorrer 15 etapas, desde una sola célula hasta el feto listo para nacer. Gira cada modelo y toca una parte de la lista para resaltarla. <b>Los modelos no están a escala entre sí</b>: el tamaño real aparece en el rótulo y en la barra (escala logarítmica). Las semanas son del embarazo, contadas desde la última menstruación (2 más que desde la fecundación).</p>
-      <p style="font-size:.82rem;margin:6px 0;padding:4px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 6.°–7.° · DBA 6.4 y 7.2 en lo básico (etapas, capas germinales). Las etapas por semana y el saco, el cordón y la placenta son <b>profundización 8.°–9.°</b>.</p>
+      <div class="glos-mini" style="margin:6px 0"><b>Palabras clave:</b> <b>cigoto</b> (la primera célula), <b>mórula</b> (bolita maciza), <b>blastocisto</b> (esfera hueca de unas 100 células; en otros animales se llama blástula), <b>gástrula</b> (tres capas), <b>embrión</b> (hasta la semana 8 tras la fecundación) y <b>feto</b> (desde entonces hasta el parto).</div>
+      <p style="font-size:.92rem;color:var(--cn-dim)">Mueve la barra para recorrer 15 etapas, desde una sola célula hasta el feto listo para nacer. Gira cada modelo y toca una parte de la lista para resaltarla. <b>Los modelos no están a escala entre sí</b>: el tamaño real aparece en el rótulo y en la barra (escala logarítmica). Las semanas del embarazo se cuentan desde el primer día de la última menstruación (cumplidas), 2 más que desde la fecundación; cada etapa dice cuál se usa. Las edades y tamaños de los embriones siguen los <i>estadios de Carnegie</i> del <a href="http://3datlasofhumanembryology.com" rel="noopener">Atlas 3D de embriología humana</a> (Amsterdam UMC), donde puedes ver modelos de especímenes reales.</p>
+      <p style="font-size:.9rem;margin:6px 0;padding:6px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 8.°–9.° · DBA 8.5 (reproducción y desarrollo). Las primeras divisiones se conectan con el DBA 6.4 (mitosis). Los fetos de 12 a 40 semanas son <b>profundización 9.°</b>.</p>
       <div id="emb3d-box" data-pantalla="Desarrollo embrionario 3D"></div>
       <div id="emb3d-msg" class="dato" hidden></div>
     </div>
@@ -231,9 +232,13 @@
       <div class="q">¿Qué capa del disco trilaminar origina el sistema nervioso y la piel?</div>
       <div class="ops"><button class="op" data-por="Correcto: el ectodermo forma la piel, el pelo, las uñas y el sistema nervioso.">Ectodermo.</button><button class="op" data-por="No: el mesodermo forma músculos, huesos, corazón y sangre.">Mesodermo.</button><button class="op" data-por="No: el endodermo forma el revestimiento del intestino, los pulmones y el hígado.">Endodermo.</button></div>
     </div>
-    <div class="chequeo" data-ok="2" data-exp="En la segmentación el cigoto se divide por mitosis sin crecer: dos células, cuatro, ocho… El conjunto sigue midiendo casi lo mismo (≈ 0,12 mm) hasta el blastocisto.">
+    <div class="chequeo" data-ok="2" data-exp="En la segmentación el cigoto se divide por mitosis sin crecer: dos células, cuatro, ocho… El conjunto sigue midiendo casi lo mismo (≈ 0,12 mm) hasta la mórula; después el blastocisto se expande.">
       <div class="q">Durante los primeros días (2, 4, 8 células), el embrión…</div>
-      <div class="ops"><button class="op" data-por="No: las células se dividen sin crecer, así que el conjunto casi no cambia de tamaño.">duplica su tamaño en cada división.</button><button class="op" data-por="No: las células no se unen; se dividen por mitosis.">tiene menos células cada día.</button><button class="op" data-por="Correcto: se divide por mitosis y las células son cada vez más pequeñas.">se divide en células cada vez más pequeñas y casi no cambia de tamaño.</button></div>
+      <div class="ops"><button class="op" data-por="No: las células se dividen sin crecer, así que el conjunto casi no cambia de tamaño.">duplica su tamaño en cada división.</button><button class="op" data-por="No: el número de células aumenta con cada división.">tiene menos células cada día.</button><button class="op" data-por="Correcto: se divide por mitosis y las células son cada vez más pequeñas.">se divide en células cada vez más pequeñas y casi no cambia de tamaño.</button></div>
+    </div>
+    <div class="chequeo" data-ok="1" data-exp="Hasta las 8 semanas después de la fecundación (semana 10 del embarazo) se llama embrión; desde entonces, feto. Las semanas del embarazo se cuentan desde la última menstruación, por eso son 2 más.">
+      <div class="q">Con el visor 3D: ¿desde qué semana <b>del embarazo</b> se le llama feto?</div>
+      <div class="ops"><button class="op" data-por="No: en la semana 6 del embarazo (4 desde la fecundación) todavía es un embrión con forma de C.">Semana 6.</button><button class="op" data-por="Correcto: 8 semanas tras la fecundación son 10 del embarazo; ahí termina el periodo de embrión.">Semana 10.</button><button class="op" data-por="No: en la semana 20 ya es un feto desde hace mucho; la madre empieza a sentir sus movimientos.">Semana 20.</button></div>
     </div>
     <h3 style="margin-top:16px">Así se ven de verdad al microscopio</h3>
     <div class="fotos"><div data-foto="cigoto" data-pie="Cigoto humano (día 1)"></div><div data-foto="em8" data-pie="Embrión de 8 células por segmentación (día 3)"></div><div data-foto="blasto" data-pie="Blastocisto (día 5): hueco por dentro"></div></div>
@@ -322,7 +327,7 @@
   function js(s){return new Promise(function(ok,mal){var t=document.createElement('script');t.src=s;t.onload=ok;t.onerror=mal;document.head.appendChild(t);});}
   var hecho=false,m=document.getElementById('emb3d-msg');
   function cargar(){if(hecho)return;hecho=true;sec.hidden=false;m.hidden=false;m.textContent='Cargando los modelos 3D… (se descargan una sola vez)';
-    js('vendor/three.min.js?v=1').then(function(){return js('embrion3d-datos.js?v=1');}).then(function(){return js('embrion3d.js?v=1');})
+    js('vendor/three.min.js?v=1').then(function(){return js('embrion3d-datos.js?v=2');}).then(function(){return js('embrion3d.js?v=2');})
       .then(function(){m.hidden=true;EMBRION3D.montar(document.getElementById('emb3d-box'));}).catch(function(){m.textContent='No se pudieron cargar los modelos 3D; usa la animación de abajo.';});}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(document.getElementById('desarrollo'));}
