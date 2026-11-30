@@ -6,6 +6,20 @@
 
 ---
 
+## Versión 2.93 — 30 de noviembre de 2026 · Célula en 3D con organelos modelados en Blender
+
+**Contexto.** El docente pidió que el modelo de célula fuera tridimensional y más parecido al de los libros de texto en cada organelo.
+
+**Cambios.**
+- `herramientas/blender/organelos.py` (nuevo): 16 modelos hechos en Blender: mitocondria (doble membrana con crestas), núcleo (envoltura doble con poros, cromatina y nucléolo), retículo rugoso (cisternas con ribosomas), retículo liso (túbulos), Golgi (sáculos y vesículas), lisosoma, centriolos (9 tripletes), vacuola, cloroplasto (grana y lamelas), ribosoma (subunidades, ARNm y proteína), membrana (bicapa con canal), pared de celulosa, nucleoide, plásmido, flagelo y pili.
+- `celula3d-datos.js` (generado, 2 MB), `vendor/three.min.js` (three.js r149), `celula3d.js` (nuevo): células animal, vegetal y bacteria cortadas, que se giran, se acercan y se tocan; «Ver por dentro» abre el organelo con la lista de sus partes (se resaltan al tocarlas); rótulos con «Mostrar nombres»; el juego «¿quién soy?» funciona igual.
+- `celula.html`: interruptor 🧊 3D / ✏️ Esquema. Carga perezosa al llegar a la sección (no si hay ahorro de datos); sin WebGL se queda el esquema 2D. El juego toma los organelos de `ORG` por tipo de célula.
+- `sw.js`: `bionom-v104` → `v105`. `CLAUDE.md`: fila nueva en la tabla de arquitectura.
+
+**Pendiente.** Auditoría con agentes expertos (no se lanzó): conviene revisar que cada organelo sea fiel al libro de texto. Probado con Playwright (escritorio y celular simulado) con renderizado por software; no se probó en un celular real ni se midió el rendimiento. Los sáculos del Golgi y las cisternas del RER podrían separarse más. Las proporciones no están a escala, y los modelos 3D no llevan cita APA porque son de elaboración propia.
+
+---
+
 ## Versión 2.92 — 30 de noviembre de 2026 · Modelos 3D con mejor dibujo
 
 **Contexto.** El docente pidió mejorar los modelos de los tres sitios.

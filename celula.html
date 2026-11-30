@@ -30,6 +30,10 @@
 #cel-svg text{font:700 13px Outfit;pointer-events:none}
 .etq-on #cel-svg .etq{display:block}
 #cel-svg .etq{display:none}
+.cel-vista{margin-bottom:6px}
+#cel3d-box .c3{border:0}
+#cel-fig.v3d{padding:6px}
+#cel-fig.v3d #cel-svg,#cel-fig.v3d #cel-ayuda{display:none}
 .juego-cel{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff7ec;border:1.5px solid #f5c58c;border-radius:12px;padding:10px 14px;margin-bottom:10px}
 .juego-cel b{color:#a4570c}
 .osmo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -228,8 +232,9 @@
   <!-- ═══ PARTES ═══ -->
   <section class="sec" id="partes">
     <h2><span class="n">06</span> Las partes de la célula</h2>
-    <p class="lead">Toca cualquier parte de la célula para saber qué es, qué hace y a qué se parecería si la célula fuera una ciudad. Cambia de célula con los botones.</p>
+    <p class="lead">Gira la célula en 3D (está cortada para que veas adentro) y toca cualquier organelo para saber qué es, qué hace y a qué se parecería si la célula fuera una ciudad. Con «Ver por dentro» abres el organelo y ves sus partes. Cambia de célula con los botones.</p>
     <div class="ctrl">
+      <div class="chips cel-vista" role="group" aria-label="Tipo de vista" id="cel-vista" hidden><button class="chip" data-vista="3d">🧊 3D</button><button class="chip on" data-vista="2d">✏️ Esquema</button></div>
       <div class="chips cel-tipos" role="group" aria-label="Tipo de célula"><button class="chip on" data-cel="animal">🐾 Animal</button><button class="chip" data-cel="vegetal">🌿 Vegetal</button><button class="chip" data-cel="procariota">🦠 Bacteria</button></div>
       <label><input type="checkbox" id="etq"> Mostrar nombres</label>
       <button type="button" class="cn-btn" id="btn-juego">🎯 Jugar: ¿quién soy?</button>
@@ -237,7 +242,7 @@
     <div class="lado">
       <div>
         <div class="juego-cel" id="juego-cel" hidden><span id="jc-preg"></span><span><b id="jc-pts">0</b> aciertos · <button type="button" class="cn-btn" id="jc-salir" style="min-height:32px;padding:4px 10px">Salir</button></span></div>
-        <div class="fig" id="cel-fig"><svg id="cel-svg" viewBox="0 0 600 420" role="group" aria-label="Célula interactiva"></svg><div class="ayuda">Toca una parte de la célula</div></div>
+        <div class="fig" id="cel-fig"><div id="cel3d-box" hidden></div><div id="cel3d-msg" class="ayuda" hidden></div><svg id="cel-svg" viewBox="0 0 600 420" role="group" aria-label="Célula interactiva"></svg><div class="ayuda" id="cel-ayuda">Toca una parte de la célula</div></div>
       </div>
       <div class="det" id="cel-det" aria-live="polite"><div class="vacio"><div style="font-size:3rem">👆</div>Toca una parte de la célula para ver su información.</div></div>
     </div>
@@ -545,13 +550,43 @@ function pintarCel(){svgC.innerHTML=DIBUJO[tipo]();
     z.addEventListener('click',function(e){e.stopPropagation();tocar(z.getAttribute('data-o'));});
     z.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tocar(z.getAttribute('data-o'));}});
   });}
-var vistos={};
+var vistos={},vista3d=null,en3d=false,cargando3d=false;
+/* ═══ Vista 3D (carga perezosa: three.js + modelos hechos en Blender) ═══ */
+function cargarJS(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal(new Error(src));};document.head.appendChild(s);});}
+function nombresCel(){var n={};Object.keys(ORG).forEach(function(k){n[k]=ORG[k].n.replace('Retículo endoplasmático rugoso','RE rugoso').replace('Retículo endoplasmático liso','RE liso').replace('Membrana celular','Membrana').replace('Aparato de Golgi','Golgi');});return n;}
+function activar3d(){
+  if(vista3d||cargando3d)return;
+  var cv=document.createElement('canvas');
+  var gl=false;try{gl=!!(window.WebGLRenderingContext&&(cv.getContext('webgl2')||cv.getContext('webgl')));}catch(e){}
+  if(!gl)return;                         // sin WebGL se queda el esquema 2D
+  cargando3d=true;var m=document.getElementById('cel3d-msg');m.hidden=false;m.textContent='Cargando el modelo 3D… (se descarga una sola vez)';
+  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=1');}).then(function(){return cargarJS('celula3d.js?v=1');}).then(function(){
+    m.hidden=true;
+    vista3d=CEL3D.montar(document.getElementById('cel3d-box'),{tipo:tipo,nombres:nombresCel(),alTocar:function(id){tocar(id);}});
+    document.getElementById('cel-vista').hidden=false;
+    poner3d(true);
+  }).catch(function(){cargando3d=false;m.textContent='No se pudo cargar el modelo 3D; usa el esquema.';});
+}
+function poner3d(on){
+  en3d=!!on&&!!vista3d;
+  document.getElementById('cel3d-box').hidden=!en3d;
+  document.getElementById('cel-fig').classList.toggle('v3d',en3d);
+  document.querySelectorAll('[data-vista]').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-vista')==='3d')===en3d);});
+  if(en3d){vista3d.etiquetas(document.getElementById('etq').checked);}
+}
+document.querySelectorAll('[data-vista]').forEach(function(b){b.addEventListener('click',function(){poner3d(b.getAttribute('data-vista')==='3d');});});
+(function(){var sec=document.getElementById('partes');if(!sec)return;
+  var ahorro=navigator.connection&&navigator.connection.saveData;
+  if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar3d();}},{rootMargin:'400px'});io.observe(sec);}
+  else{var bv=document.getElementById('cel-vista');bv.hidden=false;var b3=bv.querySelector('[data-vista="3d"]');b3.addEventListener('click',activar3d);}
+})();
 var OF={nucleo:['o_nucleo','Núcleo visto con microscopio electrónico'],golgi:['o_golgi','Aparato de Golgi al microscopio electrónico'],cloroplasto:['k_elodea','Cloroplastos (los granos verdes) en una hoja de <i>Elodea</i>'],pared:['k_cebolla','Paredes celulares en la epidermis de cebolla'],vacuola:['k_plasmo','Cebolla morada: el color está en la vacuola, que aquí se encogió por ósmosis']};
 function verOrg(id){
   var o=ORG[id];
   svgC.querySelectorAll('.zona').forEach(function(z){z.classList.toggle('on',z.getAttribute('data-o')===id);});
   var nom={animal:'🐾 animal',vegetal:'🌿 vegetal',procariota:'🦠 bacteria'};
   detC.innerHTML='<h3><span>'+o.ico+'</span>'+o.n+'</h3><p>'+o.f+'</p>'+(OF[id]?FOTO(OF[id][0],OF[id][1]):'')+'<div class="analog">'+o.a+'</div><p style="margin-top:10px;font-size:.88rem"><b>Está en la célula:</b> '+['animal','vegetal','procariota'].map(function(t){return '<span class="tag" style="'+(o.en.indexOf(t)<0?'opacity:.35;text-decoration:line-through':'')+'">'+nom[t]+'</span>';}).join('')+'</p>';
+  if(vista3d&&en3d)vista3d.seleccionar(id);
   vistos[id]=1;if(Object.keys(vistos).length>=10)BIO.marcarSeccion('partes');
 }
 function tocar(id){
@@ -560,7 +595,7 @@ function tocar(id){
   else{document.getElementById('jc-preg').innerHTML='❌ Eso es <b>'+ORG[id].n+'</b>. Intenta otra vez: '+juego.txt;}
 }
 function sigJuego(){
-  var ids=[].slice.call(svgC.querySelectorAll('.zona')).map(function(z){return z.getAttribute('data-o');}).filter(function(i){return i!==juego.obj;});
+  var ids=Object.keys(ORG).filter(function(i){return ORG[i].en.indexOf(tipo)>=0&&i!==juego.obj;});
   juego.obj=ids[Math.floor(Math.random()*ids.length)];
   var f=ORG[juego.obj].a;
   juego.txt='¿Dónde está… <b>«'+f.replace(/\.$/,'')+'»</b>?';
@@ -570,11 +605,11 @@ document.getElementById('btn-juego').addEventListener('click',function(){juego={
 document.getElementById('jc-salir').addEventListener('click',function(){juego=null;document.getElementById('juego-cel').hidden=true;});
 document.querySelectorAll('[data-cel]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-cel]').forEach(function(x){x.classList.toggle('on',x===b);});
-  tipo=b.getAttribute('data-cel');pintarCel();
+  tipo=b.getAttribute('data-cel');pintarCel();if(vista3d)vista3d.setTipo(tipo);
   detC.innerHTML='<div class="vacio"><div style="font-size:3rem">👆</div>Toca una parte de la célula '+b.textContent.trim().toLowerCase()+'.</div>';
   if(juego)sigJuego();
 });});
-document.getElementById('etq').addEventListener('change',function(){document.getElementById('cel-fig').classList.toggle('etq-on',this.checked);});
+document.getElementById('etq').addEventListener('change',function(){document.getElementById('cel-fig').classList.toggle('etq-on',this.checked);if(vista3d)vista3d.etiquetas(this.checked);});
 pintarCel();
 
 /* ═══ Ósmosis ═══ */
