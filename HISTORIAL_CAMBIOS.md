@@ -6,6 +6,13 @@
 
 ---
 
+## Versión 2.109 — 1 de diciembre de 2026 · Auditoría de las flechas aplicada
+
+Corregido: «Ojos» sin «párpados cerrados» desde las 28 semanas (el texto dice que abre los ojos); sin rótulos de saco, cordón o placenta cuando se ocultan; **las flechas de los cuerpos se atenúan cuando el punto queda detrás** (rayo desde la cámara) y el lado de cada rótulo queda fijo mientras se gira; se quitó «Yema del brazo» del embrión de 6 semanas (contradecía su aviso); rótulos más claros («Cavidad…», «Pronúcleos (dentro de la célula)», «Ectodermo (capa de arriba)», «Trofoblasto (formará la placenta)», «Saco amniótico (bolsa con líquido)», «Cuerpos polares (restos del óvulo)»); el cordón apunta a las arterias (sobre el cordón, no sobre la placenta); en celular se reserva más espacio abajo y la letra sube a 13,5 px; los rótulos son aria-hidden y hay una lista oculta equivalente para lectores de pantalla. `sw.js` v122.
+Pendiente: en el cigoto y en 2/4/8 células los núcleos no se ven por dentro (citoplasma opaco): la flecha lo aclara con el rótulo; faltan corazón y tubo neural en los embriones de 4 y 6 semanas porque la escultura no los trae como partes.
+
+---
+
 ## Versión 2.108 — 30 de noviembre de 2026 · Flechas con rótulos en cada etapa del desarrollo embrionario
 
 **Pedido de un docente:** flechas que señalen las estructuras importantes en cada modelo embrionario.
