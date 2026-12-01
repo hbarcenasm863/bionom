@@ -6,6 +6,12 @@
 
 ---
 
+## Versión 2.110 — 1 de diciembre de 2026 · Pendientes del desarrollo embrionario
+
+Revisados los pendientes: **resuelto** el cigoto con los pronúcleos invisibles (la célula ahora es translúcida y se ven los dos pronúcleos; la flecha de «Citoplasma» apunta al interior); en 2/4/8 células y mórula los núcleos ya se ven por transparencia (se comprobó con capturas); el texto del embrión de 6 semanas es más corto (los controles flotantes de tamaño de letra ya no lo tapan). **Sin resolver (a propósito):** paletas y ojos pigmentados del de 6 semanas (los intentos automáticos deformaban el modelo: requieren esculpido manual), y flechas de corazón y tubo neural en 4 y 6 semanas (la escultura no los trae como partes y no se puede asegurar a qué estructura corresponde cada relieve). `sw.js` v123.
+
+---
+
 ## Versión 2.109 — 1 de diciembre de 2026 · Auditoría de las flechas aplicada
 
 Corregido: «Ojos» sin «párpados cerrados» desde las 28 semanas (el texto dice que abre los ojos); sin rótulos de saco, cordón o placenta cuando se ocultan; **las flechas de los cuerpos se atenúan cuando el punto queda detrás** (rayo desde la cámara) y el lado de cada rótulo queda fijo mientras se gira; se quitó «Yema del brazo» del embrión de 6 semanas (contradecía su aviso); rótulos más claros («Cavidad…», «Pronúcleos (dentro de la célula)», «Ectodermo (capa de arriba)», «Trofoblasto (formará la placenta)», «Saco amniótico (bolsa con líquido)», «Cuerpos polares (restos del óvulo)»); el cordón apunta a las arterias (sobre el cordón, no sobre la placenta); en celular se reserva más espacio abajo y la letra sube a 13,5 px; los rótulos son aria-hidden y hay una lista oculta equivalente para lectores de pantalla. `sw.js` v122.

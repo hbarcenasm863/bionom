@@ -92,7 +92,7 @@ def blastomeras(centros, r):
 
 # 1) cigoto: una célula grande con dos pronúcleos y dos cuerpos polares
 zona(1.0)
-parte('Cigoto (una sola célula)', esfera(0.82, seg=36, anillos=22), CEL, 1, 0.4)
+parte('Cigoto (una sola célula)', esfera(0.82, seg=36, anillos=22), CEL, 0.5, 0.4)
 parte('Pronúcleos (del óvulo y del espermatozoide)', [esfera(0.2, loc=(-0.2, 0, 0.05), seg=16, anillos=10), esfera(0.2, loc=(0.2, 0, -0.05), seg=16, anillos=10)], NUC, 1, 0.5)
 parte('Cuerpos polares', [esfera(0.08, loc=(0.0, 0.0, 0.9), seg=10, anillos=6), esfera(0.06, loc=(0.1, 0.0, 0.95), seg=10, anillos=6)], '#e8d9d0', 1, 0.5)
 cerrar('cigoto')
