@@ -6,6 +6,18 @@
 
 ---
 
+## Versión 2.113 — 7 de diciembre de 2026 · `tarjetas.js` y `acceso-docente.js` pasan a ser archivos comunes de los tres sitios
+
+**Contexto.** El docente pidió aplicar también a ChromaNom e IonNom las tres mejoras de la versión 2.112. Para que el mismo archivo sirva en los tres sitios se generalizaron dos archivos de BioNom; el comportamiento en BioNom no cambia.
+
+- `tarjetas.js`: bloque `SITIO` al inicio (selector de secciones, encabezado, índice, prefijo de almacenamiento y colores); si la página no tiene índice arma las tarjetas con el `<h2>` de cada sección y agrega un selector «ir a…»; lo que queda entre secciones viaja con la anterior; los enlaces `#sección` se atienden en la fase de captura (así también funcionan los que tienen `onclick` propio); las tarjetas se marcan como vistas al llegar a su final (`bionom_tarjetas`) además de lo que ya registraba `bio.js`; las secciones sin icono muestran su número.
+- `acceso-docente.js`: bloque `SITIO` (nombre, logo, colores, prefijo); los colores pasaron a variables.
+- `sw.js` → `bionom-v127`; `tarjetas.js?v=2` en las 12 páginas y `acceso-docente.js?v=2` en `docente.html`.
+- **Probado.** Las 12 páginas siguen abriendo cada tarjeta sin errores; enlace directo, Atrás, índice, pie, «todo seguido» e impresión; flujo de acceso con servidor simulado.
+- **Regla nueva para los tres sitios:** si se cambia `tarjetas.js` o `acceso-docente.js`, se copia a los otros dos conservando su bloque `SITIO`.
+
+---
+
 ## Versión 2.112 — 7 de diciembre de 2026 · Bienvenida paso a paso, modo tarjetas y accesos del panel docente
 
 **Contexto.** Un colega docente de biología dijo que BioNom está bien, pero con tres mejoras: (1) la navegación por niveles de organización es magnífica, pero falta una **ventana de bienvenida que dé el paso a paso**, porque al bajar del mapa todo se siente confuso y cargado; (2) las secciones tienen **demasiada información para desplazarse**: sería mejor un tema general (por ejemplo «La célula») con **tarjetas** que se recorran de ida y vuelta; (3) el panel docente debería tener **contraseñas que el administrador pueda repartir**.

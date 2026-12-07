@@ -1,12 +1,13 @@
 /* ════════════════════════════════════════════════════════════════════════
    acceso-docente.js — Códigos de acceso al panel docente (versión 2.112).
+   El mismo archivo en BioNom, ChromaNom e IonNom: solo cambia el bloque SITIO.
    Pedido de un colega docente: que el panel docente tenga contraseñas y que el
    administrador (el docente dueño del sitio) pueda repartirlas.
 
    CÓMO FUNCIONA
    - Cada docente recibe un código personal (por ejemplo K7MQ-4WXD). Sin un
      código válido, docente.html muestra solo la pantalla de acceso.
-   - Los códigos viven en la hoja «Docentes» del Google Sheets de BioNom y los
+   - Los códigos viven en la hoja «Docentes» del Google Sheets del sitio y los
      valida bionom-analytics.gs (acción docenteLogin). El administrador los crea,
      revoca o borra desde esta misma pantalla (botón «Soy el administrador»), con
      su clave de administrador, que NO está en el repositorio: se guarda en las
@@ -31,7 +32,14 @@ var CFG=window.BIONOM_ACCESO||{};
 var URL_ACCESO=CFG.url!=null?CFG.url:'';          // ← pegar aquí la URL «/exec» del Apps Script
 var ACTIVO=CFG.activo!=null?CFG.activo:false;     // ← cambiar a true para exigir código
 var DIAS_SESION=14;
-var LLAVE='bionom_docente';
+/* ── lo único que cambia de un sitio a otro ── */
+var SITIO={
+  clave:'bionom',nombre:'BioNom',inicio:'index.html',
+  logo:'icons/logo.webp',logoAncho:150,logoAlto:92,
+  c:{b:'#15803d',bd:'#14532d',bl:'#e7f6ec',brd:'#cfe1d5',tx:'#10261a',dim:'#3c5446',
+     bg:'linear-gradient(160deg,#eef9ef,#eaf5fc 55%,#fff6ec)'}
+};
+var LLAVE=SITIO.clave+'_docente';
 if(!ACTIVO||!URL_ACCESO)return;
 
 function leerSesion(){try{var s=JSON.parse(localStorage.getItem(LLAVE)||'null');if(s&&s.codigo&&Date.now()-s.ts<DIAS_SESION*864e5)return s;}catch(e){}return null;}
@@ -46,40 +54,40 @@ var sesion=leerSesion();
 if(!sesion)raiz.classList.add('acc-bloq');
 
 var st=document.createElement('style');
-st.textContent=[
+st.textContent=['.acc-fondo,.acc-chip{--a-b:'+SITIO.c.b+';--a-bd:'+SITIO.c.bd+';--a-bl:'+SITIO.c.bl+';--a-brd:'+SITIO.c.brd+';--a-tx:'+SITIO.c.tx+';--a-dim:'+SITIO.c.dim+';--a-bg:'+SITIO.c.bg+';--a-sans:var(--cn-sans,var(--sans,Outfit,system-ui,sans-serif));--a-serif:var(--cn-serif,var(--serif,Fraunces,serif));--a-mono:var(--cn-mono,var(--mono,monospace))}',
 'html.acc-bloq body>*:not(.acc-fondo):not(script):not(style){display:none!important}',
-'.acc-fondo{position:fixed;inset:0;z-index:500;overflow:auto;background:linear-gradient(160deg,#eef9ef,#eaf5fc 55%,#fff6ec);display:flex;align-items:center;justify-content:center;padding:16px}',
-'.acc-caja{width:min(460px,100%);background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(15,60,35,.2);padding:26px 24px 20px;border:1px solid #d6e4da;color:#10261a;font-family:Outfit,system-ui,sans-serif}',
+'.acc-fondo{position:fixed;inset:0;z-index:500;overflow:auto;background:var(--a-bg);display:flex;align-items:center;justify-content:center;padding:16px}',
+'.acc-caja{width:min(460px,100%);background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(15,60,35,.2);padding:26px 24px 20px;border:1px solid var(--a-brd);color:var(--a-tx);font-family:var(--a-sans)}',
 '.acc-caja.ancha{width:min(760px,100%)}',
 '.acc-caja img{display:block;width:150px;height:auto;margin:0 auto 6px}',
-'.acc-caja h1,.acc-caja h2{font-family:Fraunces,serif;font-weight:800;color:#14532d;margin:6px 0 6px;line-height:1.2;text-align:center;font-size:1.5rem}',
-'.acc-caja p{margin:0 0 12px;line-height:1.5;text-align:center;color:#3c5446}',
-'.acc-caja label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px;color:#14532d}',
-'.acc-caja input{width:100%;box-sizing:border-box;padding:12px 14px;font:700 1.15rem "JetBrains Mono",monospace;letter-spacing:.12em;text-align:center;border:2px solid #cfe1d5;border-radius:12px;background:#fff;color:#10261a;text-transform:uppercase}',
-'.acc-caja input.txt{font:600 1rem Outfit,sans-serif;letter-spacing:0;text-align:left;text-transform:none}',
-'.acc-caja input:focus{outline:3px solid #f08c1e;outline-offset:1px;border-color:#15803d}',
-'.acc-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 20px;border-radius:999px;border:2px solid #cfe1d5;background:#fff;color:#14532d;font:700 .98rem Outfit,sans-serif;cursor:pointer}',
-'.acc-b:hover:not(:disabled){border-color:#15803d}.acc-b:disabled{opacity:.55;cursor:wait}',
-'.acc-b.pri{background:#15803d;border-color:#15803d;color:#fff;width:100%;margin-top:12px}.acc-b.pri:hover:not(:disabled){background:#14532d}',
+'.acc-caja h1,.acc-caja h2{font-family:var(--a-serif);font-weight:800;color:var(--a-bd);margin:6px 0 6px;line-height:1.2;text-align:center;font-size:1.5rem}',
+'.acc-caja p{margin:0 0 12px;line-height:1.5;text-align:center;color:var(--a-dim)}',
+'.acc-caja label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px;color:var(--a-bd)}',
+'.acc-caja input{width:100%;box-sizing:border-box;padding:12px 14px;font:700 1.15rem var(--a-mono);letter-spacing:.12em;text-align:center;border:2px solid var(--a-brd);border-radius:12px;background:#fff;color:var(--a-tx);text-transform:uppercase}',
+'.acc-caja input.txt{font:600 1rem var(--a-sans);letter-spacing:0;text-align:left;text-transform:none}',
+'.acc-caja input:focus{outline:3px solid #f08c1e;outline-offset:1px;border-color:var(--a-b)}',
+'.acc-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 20px;border-radius:999px;border:2px solid var(--a-brd);background:#fff;color:var(--a-bd);font:700 .98rem var(--a-sans);cursor:pointer}',
+'.acc-b:hover:not(:disabled){border-color:var(--a-b)}.acc-b:disabled{opacity:.55;cursor:wait}',
+'.acc-b.pri{background:var(--a-b);border-color:var(--a-b);color:#fff;width:100%;margin-top:12px}.acc-b.pri:hover:not(:disabled){background:var(--a-bd)}',
 '.acc-b.chico{min-height:34px;padding:4px 12px;font-size:.82rem}',
 '.acc-b.rojo{color:#a11d12;border-color:#f0c3be}',
 '.acc-msg{min-height:1.4em;margin:10px 0 0;text-align:center;font-weight:700;font-size:.92rem}',
-'.acc-msg.mal{color:#a11d12}.acc-msg.ok{color:#15803d}',
+'.acc-msg.mal{color:#a11d12}.acc-msg.ok{color:var(--a-b)}',
 '.acc-pie{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.88rem}',
-'.acc-pie a,.acc-pie button{color:#14532d;background:none;border:0;font:600 .88rem Outfit,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}',
-'.acc-nuevo{margin:12px 0;padding:14px;border-radius:14px;background:#e7f6ec;border:2px solid #15803d;text-align:center}',
-'.acc-nuevo .cod{font:800 1.9rem "JetBrains Mono",monospace;letter-spacing:.14em;color:#14532d;margin:4px 0}',
+'.acc-pie a,.acc-pie button{color:var(--a-bd);background:none;border:0;font:600 .88rem var(--a-sans);text-decoration:underline;cursor:pointer;padding:4px}',
+'.acc-nuevo{margin:12px 0;padding:14px;border-radius:14px;background:var(--a-bl);border:2px solid var(--a-b);text-align:center}',
+'.acc-nuevo .cod{font:800 1.9rem var(--a-mono);letter-spacing:.14em;color:var(--a-bd);margin:4px 0}',
 '.acc-tabla{width:100%;border-collapse:collapse;font-size:.86rem;margin:8px 0}',
-'.acc-tabla th{background:#14532d;color:#fff;text-align:left;padding:6px 8px;font-weight:700}',
-'.acc-tabla td{border-bottom:1px solid #e1efe5;padding:6px 8px;vertical-align:middle}',
-'.acc-tabla td.c{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.06em;white-space:nowrap}',
+'.acc-tabla th{background:var(--a-bd);color:#fff;text-align:left;padding:6px 8px;font-weight:700}',
+'.acc-tabla td{border-bottom:1px solid var(--a-brd);padding:6px 8px;vertical-align:middle}',
+'.acc-tabla td.c{font-family:var(--a-mono);font-weight:700;letter-spacing:.06em;white-space:nowrap}',
 '.acc-tabla tr.off td{color:#8a9a90;background:#f6f8f6}',
 '.acc-env{overflow-x:auto}',
 '.acc-fila{display:grid;grid-template-columns:2fr 1fr;gap:10px}',
 '.acc-fila.tres{grid-template-columns:2fr 1fr 1fr}',
 '@media(max-width:520px){.acc-fila,.acc-fila.tres{grid-template-columns:1fr}}',
-'.acc-chip{position:fixed;left:12px;bottom:12px;z-index:90;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;border:1.5px solid #cfe1d5;box-shadow:0 4px 14px rgba(0,0,0,.14);font:700 .82rem Outfit,sans-serif;color:#14532d}',
-'.acc-chip button{border:0;background:#f1f5f2;border-radius:999px;padding:5px 10px;font:700 .78rem Outfit,sans-serif;color:#14532d;cursor:pointer}',
+'.acc-chip{position:fixed;left:12px;bottom:12px;z-index:90;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--a-brd);box-shadow:0 4px 14px rgba(0,0,0,.14);font:700 .82rem var(--a-sans);color:var(--a-bd)}',
+'.acc-chip button{border:0;background:var(--a-bl);border-radius:999px;padding:5px 10px;font:700 .78rem var(--a-sans);color:var(--a-bd);cursor:pointer}',
 '@media print{.acc-chip,.acc-fondo{display:none!important}}',
 '@media(max-width:700px){.acc-chip{bottom:72px}}'
 ].join('\n');
@@ -101,7 +109,7 @@ function admin(clave,datos){
 var fondo=null;
 function nuevoFondo(){if(!fondo){fondo=document.createElement('div');fondo.className='acc-fondo';fondo.setAttribute('role','dialog');fondo.setAttribute('aria-modal','true');document.body.appendChild(fondo);}return fondo;}
 function cerrarFondo(){if(fondo){fondo.remove();fondo=null;}raiz.classList.remove('acc-bloq');}
-function logo(){return '<img src="icons/logo.webp" alt="BioNom" width="150" height="92">';}
+function logo(){return '<img src="'+SITIO.logo+'" alt="'+SITIO.nombre+'" width="'+SITIO.logoAncho+'" height="'+SITIO.logoAlto+'" style="width:'+SITIO.logoAncho+'px">';}
 
 /* ── pantalla de entrada ── */
 function pantallaEntrada(aviso){
@@ -113,7 +121,7 @@ function pantallaEntrada(aviso){
    '<button class="acc-b pri" type="submit" id="acc-ok">Entrar</button></form>'+
    '<p class="acc-msg'+(aviso?' mal':'')+'" id="acc-m" role="status" aria-live="polite">'+esc(aviso||'')+'</p>'+
    '<div class="acc-pie"><span style="width:100%;text-align:center;color:#587363">¿No tienes código? Pídelo al administrador del sitio.</span>'+
-   '<a href="index.html">← Volver a BioNom</a><button type="button" id="acc-adm">🔑 Soy el administrador</button></div></div>';
+   '<a href="'+SITIO.inicio+'">← Volver a '+SITIO.nombre+'</a><button type="button" id="acc-adm">🔑 Soy el administrador</button></div></div>';
   var inp=f.querySelector('#acc-cod'),msg=f.querySelector('#acc-m'),btn=f.querySelector('#acc-ok');
   inp.focus();
   inp.addEventListener('input',function(){var n=normal(inp.value).slice(0,8);inp.value=n.length>4?n.slice(0,4)+'-'+n.slice(4):n;});
