@@ -6,6 +6,36 @@
 
 ---
 
+## Versión 2.112 — 7 de diciembre de 2026 · Bienvenida paso a paso, modo tarjetas y accesos del panel docente
+
+**Contexto.** Un colega docente de biología dijo que BioNom está bien, pero con tres mejoras: (1) la navegación por niveles de organización es magnífica, pero falta una **ventana de bienvenida que dé el paso a paso**, porque al bajar del mapa todo se siente confuso y cargado; (2) las secciones tienen **demasiada información para desplazarse**: sería mejor un tema general (por ejemplo «La célula») con **tarjetas** que se recorran de ida y vuelta; (3) el panel docente debería tener **contraseñas que el administrador pueda repartir**.
+
+**1. Bienvenida y portada (`bienvenida.js`, `index.html`).**
+- Ventana de 5 pasos (bienvenida · curso · el mapa · la ruta y las tarjetas · practicar). Se abre sola la primera vez (`bionom_bienvenida`) y se reabre con «👋 ¿Cómo empiezo?» o `index.html?bienvenida=1`. En el paso 2 el estudiante escoge Básico, Medio o Completo y se guarda en `bionom_nivel_juego` (el mismo que usa el Juego). Accesible: `role=dialog`, foco atrapado, Esc, flechas y foco de regreso.
+- Debajo del título, tira de «3 pasos» (tocar un nivel · seguir la ruta · practicar).
+- Lo de abajo del mapa se limpió: los 22 mosaicos pasaron a una **ruta numerada de 10 módulos** en tres grupos, con «Tu siguiente paso» según lo visitado y las subpáginas (Microscopio, Funciones, Nutrición) colgando de su módulo; Juego, Hojas de referencia y Docente quedan aparte; el reto de ordenar los niveles quedó plegado.
+
+**2. Modo tarjetas (`tarjetas.js`, 12 páginas de contenido).** Cada página es un tema general y cada sección es una tarjeta: se ve un mazo con número, ícono, título y descripción, y avance «n de N vistas»; al abrir una se ven solo esa, con barra «Todas las tarjetas · ‹ Anterior · n de N · Siguiente ›» arriba y botones al pie. Usa el índice `.toc` y las `.sec[id]` que ya existían (el HTML de las páginas solo ganó una línea `<script>`). «Ver todo seguido» devuelve la página larga (`bionom_vista`, o `?vista=todo`); un enlace con `#sección` abre su tarjeta; el botón Atrás del navegador funciona; al imprimir sale todo. Las tarjetas ocultas son `display:none` (la narración solo lee lo visible) y al abrir una se lanza `resize`.
+
+**3. Accesos del panel docente (`acceso-docente.js`, `docente.html`, `bionom-analytics.gs`).**
+- Cada docente recibe un código personal (`K7MQ-4WXD`); sin código, `docente.html` muestra solo la pantalla de acceso. Desde esa pantalla, «🔑 Soy el administrador» (con la clave de administrador) permite **crear códigos** (con vigencia y código personalizado opcionales), **revocarlos, reactivarlos y borrarlos**, y ver último ingreso y número de ingresos. La sesión se recuerda 14 días y se revalida en cada visita con internet: un código revocado deja de servir en la siguiente.
+- Backend: hoja «Docentes» (Código · Nombre · Estado · Creado · Vence · Último ingreso · Ingresos), `GET ?accion=docenteLogin` y `POST {accion:'adminDocentes'}`. La clave de administrador **no está en el repositorio**: se guarda en la propiedad `ADMIN_CLAVE` del Apps Script. 6 claves equivocadas bloquean al administrador 15 minutos. Atajo de editor: `crearDocenteDesdeEditor()`.
+- **Está apagado** (`ACTIVO=false` y URL vacía en `acceso-docente.js`): el panel se abre como siempre hasta que el docente haga los pasos de abajo.
+
+**Otros archivos.** `sw.js` → `bionom-v126` (agrega los tres archivos nuevos). `README.md` (secciones «Cómo se navega» y «Accesos del panel docente») y `CLAUDE.md` (fila de arquitectura).
+
+**Probado (Playwright).** Las 12 páginas: tarjetas abren una a una sin errores y sin lienzos que pierdan tamaño (los que ya estaban a 0 en la página larga siguen igual); enlaces directos, Atrás, índice, pie, «todo seguido», recarga e impresión; bienvenida (primera vez, no repite, reabre, Esc, nivel guardado); ruta de la portada en computador y celular; flujo completo de acceso con un servidor simulado (código malo, bueno, sesión, administrador, crear, revocar y expulsión). `revisar-sintaxis.js` sin errores; el `.gs` compila.
+
+**Pasos manuales pendientes (el docente).**
+1. Copiar `bionom-analytics.gs` al editor de Apps Script y **crear una nueva versión** de la implementación (el Modo Estudiante sigue desactivado, pero este paso es necesario para los accesos). Recordar: redesplegar no recalcula estadísticas.
+2. Configuración del proyecto → Propiedades de la secuencia de comandos → agregar `ADMIN_CLAVE` con la clave elegida.
+3. En `acceso-docente.js` poner la URL `/exec` en `URL_ACCESO` y `ACTIVO=true`; subir a `main`.
+4. Entrar a `docente.html` como administrador y crear los códigos de los colegas.
+
+**Pendiente / sin resolver.** (a) No hubo auditoría de agentes: no se agregó contenido de preguntas, solo navegación. (b) El acceso al panel **no es una caja fuerte**: BioNom es un sitio estático y los bancos con las claves son archivos públicos; el código frena a quien entra por el menú y deja saber quién usa el panel. (c) Los textos de las tarjetas salen de la primera frase de cada sección (`.lead`); si alguna queda poco clara, se ajusta en su sección. (d) Una página nueva con índice y 4 o más secciones recibe el modo tarjetas poniéndole `<script src="tarjetas.js">` antes de `text-zoom.js`.
+
+---
+
 ## Versión 2.111 — 7 de diciembre de 2026 · Preguntas de la carpeta «04 Biblioteca» del Drive
 
 **Contexto.** El docente pidió revisar los archivos de preguntas de su carpeta de Drive «04 Biblioteca», pasar a los repositorios las que sirvan y conseguir o dibujar las imágenes y gráficas que falten.

@@ -24,6 +24,24 @@ Se publica con GitHub Pages y se puede instalar como aplicación (PWA).
 | `docente.html` | Docente | Guías de 4 sesiones, talleres, evaluaciones tipo Saber 11, laberintos, crucigramas, ahorcado, sopa de letras, criptograma genético, mapa conceptual y detective biológico, con versiones y clave. |
 | `referencias.html` | Hojas de referencia | 11 hojas de una página carta, con logo, marca de agua y licencia, para ver o descargar en PDF: niveles de organización, método científico e informe, microscopio, célula, mitosis y meiosis, clasificación, sistemas del cuerpo, biomoléculas y nutrición, genética mendeliana, código genético y ecosistemas. |
 
+## Cómo se navega (versión 2.112)
+
+- **Bienvenida paso a paso** (`bienvenida.js`): al entrar por primera vez a la portada se abre una guía de 5 pasos (incluye escoger el nivel Básico, Medio o Completo, que usa el Juego). Se vuelve a abrir con el botón «¿Cómo empiezo?» o con `index.html?bienvenida=1`.
+- **Ruta de estudio** (portada): los 10 módulos en orden, en tres grupos, con «Tu siguiente paso» y las subpáginas colgando de su módulo. El reto de ordenar los niveles quedó plegado.
+- **Modo tarjetas** (`tarjetas.js`, las 12 páginas de contenido): cada página es un tema general y cada sección es una tarjeta. Se ve el mazo, se abre una tarjeta y se va y viene con «‹ Anterior», «Siguiente ›» o «Todas las tarjetas». «Ver todo seguido» devuelve la página larga (se recuerda en el equipo; también `?vista=todo`). Un enlace con `#sección` abre esa tarjeta, y al imprimir sale todo.
+
+## Accesos del panel docente (versión 2.112)
+
+El panel docente (`docente.html`) puede exigir un **código personal**, que reparte el administrador. Está **apagado** hasta que se haga esto (usa el mismo Apps Script del Modo Estudiante, pasos 1 a 6 de la sección siguiente):
+
+1. Copiar `bionom-analytics.gs` actualizado al editor de Apps Script y **crear una nueva versión** de la implementación.
+2. En el editor: ⚙️ **Configuración del proyecto → Propiedades de la secuencia de comandos → Agregar propiedad**: nombre `ADMIN_CLAVE`, valor = la clave de administrador que elija el docente (no va en el repositorio).
+3. En `acceso-docente.js`: pegar la URL `/exec` en `URL_ACCESO` y cambiar `ACTIVO` a `true`. Subir a `main`.
+4. Abrir `docente.html`, tocar **🔑 Soy el administrador**, escribir la clave y crear un código por colega (nombre, vigencia opcional). Cada código sale como `K7MQ-4WXD`.
+5. Para quitar un acceso: **Revocar** (deja de servir en la siguiente visita de esa persona) o **Borrar**. También se puede editar la hoja «Docentes» del Google Sheets (columna Estado: `activo` o `revocado`).
+
+Tras 6 claves de administrador equivocadas, el administrador queda bloqueado 15 minutos. Límite: BioNom es un sitio estático; el acceso frena a quien entra por el menú, pero no es una caja fuerte (los archivos de preguntas son públicos).
+
 ## Modo Estudiante
 
 Funciona igual que en IonNom: `bionom-analytics.gs` es el backend en Google

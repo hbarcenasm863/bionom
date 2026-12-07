@@ -66,6 +66,35 @@
 .mods a .v{margin-left:auto;color:var(--cn-ok);font-size:.8rem}
 .nav-niv{display:flex;justify-content:space-between;margin-top:12px}
 
+
+.inicio-pasos{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--cn-brd);border-radius:var(--cn-r);box-shadow:var(--cn-sh);padding:12px 16px;margin:0 0 22px}
+.inicio-pasos ol{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0;flex:1 1 420px}
+.inicio-pasos li{display:flex;gap:9px;align-items:center;font-size:.95rem;flex:1 1 190px}
+.inicio-pasos .np{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cn-brand);color:#fff;font-weight:800;display:grid;place-items:center}
+.reto-det>summary{cursor:pointer;font-family:var(--cn-serif);font-weight:800;font-size:1.25rem;color:var(--cn-brand-d);padding:12px 16px;border:1.5px dashed var(--cn-brd);border-radius:var(--cn-r);background:#fff;list-style:none}
+.reto-det>summary::-webkit-details-marker{display:none}
+.reto-det>summary::after{content:' ▾';color:var(--cn-brand)}
+.reto-det[open]>summary{margin-bottom:12px;border-style:solid}
+.reto-det[open]>summary::after{content:' ▴'}
+.ruta-sig{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#e7f6ec,#fff);border:2px solid var(--cn-brand);border-radius:var(--cn-r);padding:14px 18px;margin:0 0 18px}
+.ruta-sig b{font-size:1.1rem;color:var(--cn-brand-d)}.ruta-sig small{display:block;color:var(--cn-dim)}
+.ruta-g{margin:0 0 20px}
+.ruta-g>h3{margin:0 0 4px;font-family:var(--cn-serif);font-size:1.15rem;color:var(--cn-brand-d)}
+.ruta-g>p{margin:0 0 10px;color:var(--cn-dim);font-size:.93rem}
+.ruta-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ruta-c{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 14px 12px 56px;border-radius:var(--cn-r);background:#fff;border:1.5px solid var(--cn-brd);box-shadow:var(--cn-sh);text-decoration:none;color:var(--cn-tx)}
+.ruta-c:hover{border-color:var(--cn-brand);box-shadow:var(--cn-sh-h)}
+.ruta-c .rn{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--cn-brand-l);color:var(--cn-brand-d);font-weight:800;display:grid;place-items:center}
+.ruta-c.hecho .rn{background:var(--cn-brand);color:#fff}
+.ruta-c b{color:var(--cn-brand-d)}.ruta-c small{color:var(--cn-dim);line-height:1.35}
+.ruta-c .rs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ruta-c .rs a{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#f3f8f4;border:1px solid var(--cn-brd);color:var(--cn-brand-d);text-decoration:none}
+.ruta-c .rs a:hover{background:var(--cn-brand-l);border-color:var(--cn-brand)}
+.ruta-c .v{font-size:.78rem;font-weight:800;color:var(--cn-ok)}
+.ruta-t2{margin:26px 0 8px;font-family:var(--cn-serif);color:var(--cn-brand-d);font-size:1.15rem}
+.ruta-extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ruta-extra a{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:var(--cn-r);background:#fff;border:1.5px solid var(--cn-brd);text-decoration:none;color:var(--cn-tx)}
+.ruta-extra a:hover{border-color:var(--cn-brand)}.ruta-extra .e{font-size:1.6rem}.ruta-extra small{display:block;color:var(--cn-dim)}
 .ordenar .slot{display:flex;gap:6px;flex-wrap:wrap;min-height:46px;padding:8px;border:2px dashed var(--cn-brd);border-radius:12px;background:#fff;margin-bottom:10px;align-items:center}
 .ordenar .slot .ficha{cursor:pointer}
 .modulos-g a.mod{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:var(--cn-r);background:#fff;border:1px solid var(--cn-brd);box-shadow:var(--cn-sh);text-decoration:none;color:var(--cn-tx);position:relative}
@@ -90,6 +119,15 @@
   </header>
   <div id="contador-preguntas" aria-live="polite"></div>
 
+  <section class="inicio-pasos" aria-label="Cómo empezar en tres pasos">
+    <ol>
+      <li><span class="np">1</span><span><b>Toca un nivel</b> del mapa y mira su ejemplo.</span></li>
+      <li><span class="np">2</span><span><b>Sigue tu ruta</b> de módulos, tarjeta por tarjeta.</span></li>
+      <li><span class="np">3</span><span><b>Practica</b> con el Juego y las hojas de referencia.</span></li>
+    </ol>
+    <button type="button" class="cn-btn" id="btn-bienvenida">👋 ¿Cómo empiezo?</button>
+  </section>
+
   <section class="sec" id="mapa" aria-label="Mapa de niveles de organización">
     <div class="ejemplos" role="group" aria-label="Ejemplo para recorrer los niveles">
       <span>Recorre los niveles con:</span>
@@ -104,7 +142,8 @@
   </section>
 
   <section class="sec" id="ordenar">
-    <h2><span class="n">◆</span> Reto: ordena los niveles</h2>
+   <details class="reto-det">
+    <summary><span class="n">◆</span> Reto opcional: ordena los niveles</summary>
     <p class="lead">Toca los niveles <b>del más pequeño al más grande</b>. Si te equivocas, la ficha tiembla y puedes volver a intentar.</p>
     <div class="ordenar card">
       <div class="slot" id="ord-ok" aria-label="Tu orden"></div>
@@ -112,12 +151,16 @@
       <p id="ord-fb" style="margin-top:10px;font-weight:600" aria-live="polite"></p>
       <button type="button" class="cn-btn" id="ord-reset" style="margin-top:8px">🔄 Otra vez</button>
     </div>
+   </details>
   </section>
 
   <section class="sec" id="modulos">
-    <h2><span class="n">◆</span> Módulos</h2>
-    <p class="lead">Cada módulo explica con figuras que se tocan, explicaciones paso a paso, chequeos rápidos y narración en voz alta. Al final de todos, el <b>Juego</b> repasa todo lo visto.</p>
-    <div class="grid g3 modulos-g" id="mods-g"></div>
+    <h2><span class="n">◆</span> Tu ruta de estudio</h2>
+    <p class="lead">Diez módulos en orden. Cada uno es un tema general que se abre en <b>tarjetas</b>: eliges una, la estudias y sigues con la siguiente.</p>
+    <div id="ruta-sig" aria-live="polite"></div>
+    <div id="ruta"></div>
+    <h3 class="ruta-t2">Para practicar y consultar</h3>
+    <div class="ruta-extra" id="ruta-extra"></div>
   </section>
 </main>
 <footer class="site-foot"></footer>
@@ -280,11 +323,30 @@ var mods=BIO.MODULOS.filter(function(m){return m.niveles;}),vis=mods.filter(func
 var pct=vis/mods.length,R=26,C=2*Math.PI*R;
 document.getElementById('prog').innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="#e1efe5" stroke-width="8"/><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="#2e7d4f" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(C*pct)+' '+C+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" style="font:800 15px Outfit;fill:#14532d">'+vis+'/'+mods.length+'</text></svg><div><b>Tu recorrido</b><small>'+(vis?'Módulos visitados en este dispositivo':'Aún no has abierto ningún módulo')+'</small></div>';
 
-// tarjetas de módulos
-document.getElementById('mods-g').innerHTML=BIO.MODULOS.filter(function(m){return m.id!=='inicio';}).map(function(m){
-  var desc={microscopio:'Laboratorio virtual: prepara láminas, enfoca con los tornillos, mide células y compara con fotos reales.',funciones:'Cómo respiran, circulan, excretan, se regulan y se defienden distintos grupos de seres vivos, y la física de sus fluidos.',nutricion:'Biomoléculas, el agua, dieta balanceada, deporte, sustancias que hacen daño, enfermedades transmisibles y antibióticos.',celula:'Historia del descubrimiento, tipos de célula y sus partes en una célula que se toca.',division:'Cromosomas, ciclo celular, mitosis y meiosis, y qué pasa cuando la división falla.',reinos:'Cómo se clasifican los seres vivos: dominios, los modelos de 5, 6 y 7 reinos y una clave para clasificar.',sistemas:'Del tejido al sistema: recorre el cuerpo humano y cómo se coordinan sus sistemas.',reproduccion:'Tipos de reproducción en cada grupo, la flor, el sistema reproductor humano, embarazo, anticoncepción e ITS.',genetica:'Mendel y sus arvejas, el cuadro de Punnett, el ADN y cómo se fabrica una proteína.',evolucion:'Lamarck, Darwin, las evidencias y una simulación de selección natural.',ecosistemas:'Componentes, cadenas y redes tróficas, flujo de energía, ciclos y relaciones.',regiones:'Mapa interactivo: los ecosistemas de cada región natural de Colombia.',ambiente:'Efecto invernadero, El Niño y La Niña, océanos, energías y tu huella de carbono.',juego:'Repaso con preguntas de todos los temas, con la explicación de cada respuesta.',docente:'Talleres, evaluaciones, ahorcado y sopa de letras para imprimir o proyectar.'}[m.id];
-  return '<a class="mod'+(m.padre?' sub':'')+'" href="'+m.href+'"><span class="e">'+m.ico+'</span><b>'+m.full+'</b>'+(m.padre?'<small style="color:var(--cn-brand-d);font-weight:700">Subpágina de '+BIO.MODULOS.filter(function(p){return p.id===m.padre;})[0].full+'</small>':'')+'<small>'+desc+'</small>'+(BIO.visitas[m.id]?'<span class="v">✓ visitado</span>':'')+'</a>';
+// ruta de estudio: 10 módulos en orden, agrupados; las subpáginas cuelgan de su módulo
+var RUTA=[
+ {t:'La unidad de la vida y su diversidad',d:'Empieza aquí: qué es una célula y cómo se clasifican los seres vivos.',m:['celula','division','reinos']},
+ {t:'Los seres vivos y su ambiente',d:'Cómo se relacionan entre sí y con el lugar donde viven, con énfasis en Colombia.',m:['ecosistemas','regiones','ambiente']},
+ {t:'El cuerpo, la herencia y el cambio',d:'Cómo funciona un organismo, cómo se reproduce, qué hereda y cómo evoluciona.',m:['sistemas','reproduccion','genetica','evolucion']}
+];
+var DESC={celula:'Historia, tipos de célula, partes, transporte y energía.',division:'Cromosomas, mitosis y meiosis.',reinos:'Dominios, reinos y una clave para clasificar.',ecosistemas:'Cadenas tróficas, energía, ciclos y relaciones.',regiones:'Mapa interactivo de las regiones naturales.',ambiente:'Efecto invernadero, El Niño y tu huella de carbono.',sistemas:'Del tejido al sistema: el cuerpo humano.',reproduccion:'Tipos de reproducción, embarazo y desarrollo.',genetica:'Mendel, Punnett, ADN y proteínas.',evolucion:'Darwin, evidencias y selección natural.',
+  microscopio:'Laboratorio virtual',funciones:'Funciones vitales comparadas',nutricion:'Nutrición y salud'};
+var orden=[];RUTA.forEach(function(g){g.m.forEach(function(id){orden.push(id);});});
+function mod(id){return BIO.MODULOS.filter(function(m){return m.id===id;})[0];}
+var num=0,sigId=orden.filter(function(id){return !BIO.visitas[id];})[0];
+document.getElementById('ruta').innerHTML=RUTA.map(function(g,gi){
+  return '<div class="ruta-g"><h3>'+(gi+1)+'. '+g.t+'</h3><p>'+g.d+'</p><div class="ruta-l">'+g.m.map(function(id){
+    var m=mod(id),hijos=BIO.MODULOS.filter(function(h){return h.padre===id;});num++;
+    return '<div class="ruta-c'+(BIO.visitas[id]?' hecho':'')+'"><span class="rn" aria-hidden="true">'+(BIO.visitas[id]?'✓':num)+'</span>'+
+      '<a href="'+m.href+'" style="text-decoration:none;color:inherit"><b>'+m.ico+' '+m.full+'</b></a><small>'+DESC[id]+'</small>'+
+      (hijos.length?'<span class="rs">'+hijos.map(function(h){return '<a href="'+h.href+'">'+h.ico+' '+h.txt+'</a>';}).join('')+'</span>':'')+
+      (BIO.visitas[id]?'<span class="v">✓ visitado</span>':'')+'</div>';}).join('')+'</div></div>';
 }).join('');
+var rs=document.getElementById('ruta-sig');
+if(sigId){var ms=mod(sigId);rs.innerHTML='<div class="ruta-sig"><div><small>Tu siguiente paso</small><b>'+ms.ico+' '+ms.full+'</b></div><a class="cn-btn cn-btn--primary" href="'+ms.href+'">'+(Object.keys(BIO.visitas).some(function(k){return orden.indexOf(k)>=0;})?'Continuar →':'Empezar →')+'</a></div>';}
+else rs.innerHTML='<div class="ruta-sig"><div><small>¡Recorriste los 10 módulos!</small><b>🎮 Repasa todo en el Juego</b></div><a class="cn-btn cn-btn--primary" href="juego.html">Ir al Juego →</a></div>';
+document.getElementById('ruta-extra').innerHTML=[['juego','Repaso con preguntas, pistas y explicación.'],['referencias','Resúmenes de una página para repasar o imprimir.'],['docente','Guías, talleres y evaluaciones para la clase.']].map(function(x){
+  var m=mod(x[0]);return '<a href="'+m.href+'"><span class="e">'+m.ico+'</span><span><b>'+m.full+'</b><small>'+x[1]+'</small></span></a>';}).join('');
 
 // reto de ordenar
 var pool=document.getElementById('ord-pool'),ok=document.getElementById('ord-ok'),fb=document.getElementById('ord-fb');
@@ -306,6 +368,7 @@ document.getElementById('ord-reset').addEventListener('click',reto);
 reto();
 })();
 </script>
+<script src="bienvenida.js?v=1"></script>
 <script src="text-zoom.js?v=13"></script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>
