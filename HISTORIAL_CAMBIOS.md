@@ -24,12 +24,14 @@ Informes completos en `revision-lote9-2026-12/`.
 **Código.**
 - `saber-icfes.js` (igual en los tres sitios): muestra el crédito `fuente` de las preguntas adaptadas; las opciones gráficas (`opsGraf`) ya dibujan barras y líneas; las tablas en la evaluación a dos columnas ajustan el texto en vez de cortarse.
 - `herramientas/generar-saber-juego.js`: pasa `fuente` al juego.
-- `MATRIZ_DBA.md`: columna Saber actualizada (6.4 +35, 6.5 +9, 7.3 +49, 7.4 +42, 8.4 +32, 8.5 +18, 9.4 +20, 9.5 +15, 9.6 +28, 10.4 +4, 11.5 +12; «sin DBA» de 152 a 258).
+- `MATRIZ_DBA.md`: columna Saber actualizada (6.4 +35, 6.5 +9, 7.3 +49, 7.4 +42, 8.4 +32, 8.5 +18, 9.4 +20, 9.5 +15, 9.6 +28, 10.4 +4, 11.5 +9; «sin DBA» de 152 a 261).
 - `sw.js` → `bionom-v124`; `docente-datos.js?v=45`, `saber-icfes.js?v=5`, `saber-juego.js?v=22`.
 
 **Probado.** `revisar-sintaxis.js` sin errores; `docente.html` y `juego.html` sin errores en Playwright; evaluación de 7.°/8.° con crédito, SVG y tablas bien dibujados.
 
-**Pendiente (decisión del docente).** cn6-9, cn6-62 y cn7-37 vienen de cuadernillos de 6.°/7.° pero quedaron con DBA 11.5 (curso 11) porque es el único DBA que las nombra: decidir si se dejan así o se marcan `sin`. Muchas preguntas de primaria/básica quedaron «sin DBA»: no afecta el juego, pero se notan en el filtro por DBA.
+**Decisión del docente (misma sesión).** cn6-9, cn6-62 y cn7-37 (cuadernillos de 6.°/7.°), que habían quedado con DBA 11.5, pasan a **«sin DBA»** con solo su tema (Ambiente, curso 7). `MATRIZ_DBA.md`: 11.5 queda con 95 preguntas Saber.
+
+**Pendiente.** Muchas preguntas de primaria/básica quedaron «sin DBA»: no afecta el juego, pero se notan en el filtro por DBA.
 
 ---
 
