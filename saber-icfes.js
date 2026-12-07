@@ -251,7 +251,7 @@ function esqHTML(f){
 function opsGrafHTML(q){
   if(!q.opsGraf)return '';
   return '<div class="icfes-ops-graf">'+q.opsGraf.map(function(g,i){
-    var s=g.tipo==='xy'?xyHTML(g):(g.tipo==='tp'?tpHTML(g):(g.svg||''));
+    var s=g.tipo==='xy'?xyHTML(g):(g.tipo==='tp'?tpHTML(g):(g.svg||(g.x?grafHTML(g):'')));
     return '<div class="og" role="group" aria-label="Opción '+'ABCD'.charAt(i)+'"><b>'+'ABCD'.charAt(i)+')</b><br>'+s+'</div>';}).join('')+'</div>';
 }
 
@@ -260,7 +260,8 @@ function extraHTML(q){return (q.icfes?imgsHTML(q.img):'')+tablaHTML(q.tabla)+gra
 // Figura con las opciones A–D dibujadas (las opciones no se barajan).
 function opsImgHTML(q){return q.opsGraf?opsGrafHTML(q):(q.imgOps?imgsHTML(q.imgOps,'ops'):'');}
 function creditoHTML(q){
-  if(!q.icfes)return '';
+  // Preguntas adaptadas de otros cuadernillos (lote 9): su crédito va en q.fuente.
+  if(!q.icfes)return q.fuente?'<div class="icfes-cred">'+e(q.fuente)+'</div>':'';
   return '<div class="icfes-cred">Pregunta '+q.icfes+' del <i>Cuadernillo de preguntas Saber 11.º, Prueba Ciencias Naturales</i> (Icfes, 2026). Uso académico, sin ánimo de lucro.</div>';
 }
 /* Matriz de la evaluación para el docente: competencia, afirmación y
@@ -424,7 +425,7 @@ function css(){
     '.icfes-mat table{border-collapse:collapse;width:100%;font-size:.78em}.icfes-mat th,.icfes-mat td{border:1px solid #999;padding:3px 5px;vertical-align:top;text-align:left}.icfes-mat th{background:#eef2f6}'+
     '.icfes-res,.icfes-cita{font-size:.78em;margin:6px 0}'+
     '.dcol-ancho{border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:4px 0;margin:2px 0 6px}.dcol{display:flex;gap:16px;align-items:stretch;margin:2px 0 6px}.dcol-c{flex:1 1 0;min-width:0}.dcol-c+.dcol-c{border-left:1px solid #ddd;padding-left:16px}'+
-    '.dcol .icfes-tab{font-size:.72em;width:100%;table-layout:fixed}.dcol .icfes-tab th,.dcol .icfes-tab td{padding:1px 2px;overflow-wrap:anywhere;hyphens:auto}';
+    '.dcol .icfes-tab{font-size:.72em;width:100%;table-layout:fixed}.dcol .icfes-tab th,.dcol .icfes-tab td{padding:1px 2px;white-space:normal;overflow-wrap:break-word;hyphens:auto}';
   (document.head||document.documentElement).appendChild(s);
 }
 if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',css);else css();}

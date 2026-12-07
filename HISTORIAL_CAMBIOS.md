@@ -6,6 +6,33 @@
 
 ---
 
+## Versión 2.111 — 7 de diciembre de 2026 · Preguntas de la carpeta «04 Biblioteca» del Drive
+
+**Contexto.** El docente pidió revisar los archivos de preguntas de su carpeta de Drive «04 Biblioteca», pasar a los repositorios las que sirvan y conseguir o dibujar las imágenes y gráficas que falten.
+
+**Fuentes revisadas.** Cuadernillos de Ciencias Naturales Saber 6.° a 11.°, el archivo de claves «CODIGOS RESPUESTAS», «biol20031», «Biologia2010» y «BiologiaIcfesMejorSaber11». Los PDF pesan más de 10 MB y el conector no deja bajarlos: se usó solo su texto, y **todas las figuras se rehicieron** como esquemas SVG, tablas (`tabla`) o gráficas (`graf`) que sustentan la clave.
+
+**Qué entró.** **370 preguntas Saber** adaptadas en `docente-datos.js` (bloque `L9` al final): 6.°: 40, 7.°: 96, 8.°: 83, 9.°: 87, 10.°: 27, 11.°: 37. Cada una lleva `c`, `af`, `ev`, `nd`, `dba`, `curso` y el campo nuevo **`fuente`** con el crédito del cuadernillo, más `orig` (código de origen). Las de reinos que nombran el modelo llevan `m`. Se descartaron las de física y astronomía, las que dependían de una figura imposible de reconstruir y los duplicados (biol2003 está contenido en MejorSaber11). `saber-juego.js` regenerado (1265 preguntas).
+
+**Auditoría.** Unos 20 agentes: 4 redactores (6.°–7.°, 8.°–9.°, 10.°–11.° y libros de biología) y, por lote, expertos en ciencia (7), Icfes + datos (6), currículo MEN (6) y figuras (4). Hallazgos principales:
+- La hoja de respuestas del cuadernillo de 10.° tiene claves equivocadas (cn10-21, 24, 25, 29, 30 y 33): se usó la clave verificada por los expertos. También se corrigieron cn6-38 (quinua) y cn6-56 (titanio).
+- Correcciones científicas: Redi (1668), síndrome de Patau, fermentación, anemia falciforme (se quitó «no sufren malaria»: los portadores la sufren menos grave), avispas del brevo, tabla de delfines, entre otras.
+- Figuras: la balanza de cn6-41 contradecía la clave; varias opciones gráficas con escalas que delataban la respuesta se igualaron; textos alternativos (`aria-label`) que daban la clave se neutralizaron.
+- DBA que no existen en `dba-bio.js` (p. ej. el 7.1 de física) quedaron como `sin`; el curso nunca queda por debajo del grado del DBA.
+Informes completos en `revision-lote9-2026-12/`.
+
+**Código.**
+- `saber-icfes.js` (igual en los tres sitios): muestra el crédito `fuente` de las preguntas adaptadas; las opciones gráficas (`opsGraf`) ya dibujan barras y líneas; las tablas en la evaluación a dos columnas ajustan el texto en vez de cortarse.
+- `herramientas/generar-saber-juego.js`: pasa `fuente` al juego.
+- `MATRIZ_DBA.md`: columna Saber actualizada (6.4 +35, 6.5 +9, 7.3 +49, 7.4 +42, 8.4 +32, 8.5 +18, 9.4 +20, 9.5 +15, 9.6 +28, 10.4 +4, 11.5 +12; «sin DBA» de 152 a 258).
+- `sw.js` → `bionom-v124`; `docente-datos.js?v=45`, `saber-icfes.js?v=5`, `saber-juego.js?v=22`.
+
+**Probado.** `revisar-sintaxis.js` sin errores; `docente.html` y `juego.html` sin errores en Playwright; evaluación de 7.°/8.° con crédito, SVG y tablas bien dibujados.
+
+**Pendiente (decisión del docente).** cn6-9, cn6-62 y cn7-37 vienen de cuadernillos de 6.°/7.° pero quedaron con DBA 11.5 (curso 11) porque es el único DBA que las nombra: decidir si se dejan así o se marcan `sin`. Muchas preguntas de primaria/básica quedaron «sin DBA»: no afecta el juego, pero se notan en el filtro por DBA.
+
+---
+
 ## Versión 2.110 — 1 de diciembre de 2026 · Pendientes del desarrollo embrionario
 
 Revisados los pendientes: **resuelto** el cigoto con los pronúcleos invisibles (la célula ahora es translúcida y se ven los dos pronúcleos; la flecha de «Citoplasma» apunta al interior); en 2/4/8 células y mórula los núcleos ya se ven por transparencia (se comprobó con capturas); el texto del embrión de 6 semanas es más corto (los controles flotantes de tamaño de letra ya no lo tapan). **Sin resolver (a propósito):** paletas y ojos pigmentados del de 6 semanas (los intentos automáticos deformaban el modelo: requieren esculpido manual), y flechas de corazón y tubo neural en 4 y 6 semanas (la escultura no los trae como partes y no se puede asegurar a qué estructura corresponde cada relieve). `sw.js` v123.
