@@ -7,11 +7,12 @@
    CÓMO FUNCIONA
    - Cada docente recibe un código personal (por ejemplo K7MQ-4WXD). Sin un
      código válido, docente.html muestra solo la pantalla de acceso.
-   - Los códigos viven en la hoja «Docentes» del Google Sheets del sitio y los
-     valida bionom-analytics.gs (acción docenteLogin). El administrador los crea,
+   - Los códigos viven en la hoja «Docentes» de su propio Google Sheets y los
+     valida un Apps Script APARTE (accesos-docentes.gs), el mismo para los tres
+     sitios y sin relación con los scripts del Modo Estudiante (acción docenteLogin). El administrador los crea,
      revoca o borra desde esta misma pantalla (botón «Soy el administrador»), con
      su clave de administrador, que NO está en el repositorio: se guarda en las
-     propiedades del script (ADMIN_CLAVE).
+     propiedades de ese script (ADMIN_CLAVE).
    - Una sesión válida se recuerda 14 días en el equipo (bionom_docente). Cada vez
      que se abre el panel con internet se vuelve a preguntar al servidor, así que
      un código revocado deja de servir en la siguiente visita.
@@ -29,7 +30,7 @@
 (function(){
 'use strict';
 var CFG=window.BIONOM_ACCESO||{};
-var URL_ACCESO=CFG.url!=null?CFG.url:'';          // ← pegar aquí la URL «/exec» del Apps Script
+var URL_ACCESO=CFG.url!=null?CFG.url:'';          // ← pegar aquí la URL «/exec» del script de accesos de docentes (accesos-docentes.gs)
 var ACTIVO=CFG.activo!=null?CFG.activo:false;     // ← cambiar a true para exigir código
 var DIAS_SESION=14;
 /* ── lo único que cambia de un sitio a otro ── */
@@ -99,7 +100,7 @@ function pedir(url,opc){
   opc=opc||{};opc.signal=c.signal;
   return fetch(url,opc).then(function(r){clearTimeout(t);return r.json();});
 }
-function verificar(codigo){return pedir(URL_ACCESO+'?accion=docenteLogin&codigo='+encodeURIComponent(codigo));}
+function verificar(codigo){return pedir(URL_ACCESO+'?accion=docenteLogin&sitio='+encodeURIComponent(SITIO.clave)+'&codigo='+encodeURIComponent(codigo));}
 function admin(clave,datos){
   datos.accion='adminDocentes';datos.clave=clave;
   // text/plain evita la consulta previa (preflight) que Apps Script no responde
@@ -131,7 +132,7 @@ function pantallaEntrada(aviso){
     btn.disabled=true;msg.className='acc-msg';msg.textContent='Comprobando…';
     verificar(c).then(function(r){
       if(r&&r.ok&&r.valido){guardarSesion({codigo:c,nombre:r.nombre||'',ts:Date.now()});sesion=leerSesion();cerrarFondo();ponerChip();}
-      else if(r&&r.ok){btn.disabled=false;msg.className='acc-msg mal';msg.textContent=r.motivo==='inactivo'?'Ese código ya no está activo. Pide uno nuevo al administrador.':'Ese código no existe. Revisa que esté bien escrito.';}
+      else if(r&&r.ok){btn.disabled=false;msg.className='acc-msg mal';msg.textContent=r.motivo==='inactivo'?'Ese código ya no está activo. Pide uno nuevo al administrador.':r.motivo==='otro_sitio'?'Ese código no sirve en este sitio. Pídele al administrador que lo habilite aquí.':'Ese código no existe. Revisa que esté bien escrito.';}
       else throw new Error('fallo');
     }).catch(function(){btn.disabled=false;msg.className='acc-msg mal';msg.textContent='No se pudo comprobar el código. Revisa tu conexión a internet e inténtalo otra vez.';});
   });
@@ -170,12 +171,13 @@ function pantallaAdmin(clave,lista,nuevo,error){
    '<form id="adm-n"><div class="acc-fila tres"><div><label for="n-nom">Nombre del docente</label><input class="txt" id="n-nom" maxlength="80" required></div>'+
    '<div><label for="n-dias">Vigencia (días)</label><input class="txt" id="n-dias" inputmode="numeric" placeholder="sin límite"></div>'+
    '<div><label for="n-cod">Código (opcional)</label><input class="txt" id="n-cod" maxlength="12" placeholder="automático" style="text-transform:uppercase"></div></div>'+
+   '<label for="n-sit">¿Dónde sirve este código?</label><select class="txt" id="n-sit" style="width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid var(--a-brd);border-radius:12px;font:600 1rem var(--a-sans);background:#fff;color:var(--a-tx)"><option value="todos">En los tres sitios (BioNom, ChromaNom e IonNom)</option><option value="'+SITIO.clave+'">Solo en '+SITIO.nombre+'</option></select>'+
    '<button class="acc-b pri" type="submit" id="n-ok">➕ Crear código</button></form>'+
    '<p class="acc-msg mal" id="adm-e" role="alert">'+esc(error||'')+'</p>'+
-   '<div class="acc-env"><table class="acc-tabla"><thead><tr><th>Docente</th><th>Código</th><th>Estado</th><th>Vence</th><th>Último ingreso</th><th>Veces</th><th></th></tr></thead><tbody>'+
-   (lista.length?lista.map(function(d,i){return '<tr class="'+(d.vigente?'':'off')+'"><td>'+esc(d.nombre)+'</td><td class="c">'+esc(d.codigo)+'</td><td>'+(d.vigente?'✅ activo':(d.estado==='activo'?'⌛ vencido':'⛔ revocado'))+'</td><td>'+fmt(d.vence)+'</td><td>'+fmt(d.ultimo)+'</td><td>'+d.ingresos+'</td>'+
+   '<div class="acc-env"><table class="acc-tabla"><thead><tr><th>Docente</th><th>Código</th><th>Estado</th><th>Vence</th><th>Último ingreso</th><th>Veces</th><th>Sitios</th><th></th></tr></thead><tbody>'+
+   (lista.length?lista.map(function(d,i){return '<tr class="'+(d.vigente?'':'off')+'"><td>'+esc(d.nombre)+'</td><td class="c">'+esc(d.codigo)+'</td><td>'+(d.vigente?'✅ activo':(d.estado==='activo'?'⌛ vencido':'⛔ revocado'))+'</td><td>'+fmt(d.vence)+'</td><td>'+fmt(d.ultimo)+'</td><td>'+d.ingresos+'</td><td>'+esc(d.sitios==='todos'||!d.sitios?'todos':d.sitios)+'</td>'+
      '<td style="white-space:nowrap"><button type="button" class="acc-b chico" data-a="'+(d.estado==='activo'?'revocado':'activo')+'" data-i="'+i+'">'+(d.estado==='activo'?'Revocar':'Reactivar')+'</button> <button type="button" class="acc-b chico rojo" data-a="eliminar" data-i="'+i+'">Borrar</button></td></tr>';}).join(''):
-     '<tr><td colspan="7" style="text-align:center;color:#587363;padding:14px">Todavía no hay docentes. Crea el primer código arriba.</td></tr>')+
+     '<tr><td colspan="8" style="text-align:center;color:#587363;padding:14px">Todavía no hay docentes. Crea el primer código arriba.</td></tr>')+
    '</tbody></table></div>'+
    '<div class="acc-pie"><button type="button" id="adm-sal">'+(sesion?'← Cerrar administración':'← Salir (volver al acceso)')+'</button></div></div>';
   var cp=f.querySelector('#adm-copiar');
@@ -183,7 +185,7 @@ function pantallaAdmin(clave,lista,nuevo,error){
   f.querySelector('#adm-sal').addEventListener('click',function(){sesion?cerrarFondo():pantallaEntrada();});
   f.querySelector('#adm-n').addEventListener('submit',function(e){
     e.preventDefault();var b=f.querySelector('#n-ok');b.disabled=true;
-    admin(clave,{op:'crear',nombre:f.querySelector('#n-nom').value,dias:+f.querySelector('#n-dias').value||0,codigo:f.querySelector('#n-cod').value}).then(function(r){
+    admin(clave,{op:'crear',nombre:f.querySelector('#n-nom').value,dias:+f.querySelector('#n-dias').value||0,codigo:f.querySelector('#n-cod').value,sitios:f.querySelector('#n-sit').value}).then(function(r){
       if(r&&r.ok)return admin(clave,{op:'listar'}).then(function(l){pantallaAdmin(clave,l.docentes||[],r);});
       var t={falta_nombre:'Escribe el nombre del docente.',codigo_corto:'El código debe tener al menos 6 letras o números.',codigo_repetido:'Ese código ya existe.',bloqueado:'Demasiados intentos. Espera unos minutos.'};
       b.disabled=false;f.querySelector('#adm-e').textContent=t[r&&r.error]||('No se pudo crear: '+(r&&r.error||'error'));

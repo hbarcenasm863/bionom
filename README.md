@@ -32,15 +32,15 @@ Se publica con GitHub Pages y se puede instalar como aplicación (PWA).
 
 ## Accesos del panel docente (versión 2.112)
 
-El panel docente (`docente.html`) puede exigir un **código personal**, que reparte el administrador. Está **apagado** hasta que se haga esto (usa el mismo Apps Script del Modo Estudiante, pasos 1 a 6 de la sección siguiente):
+El panel docente (`docente.html`) puede exigir un **código personal**, que reparte el administrador. Los códigos los valida un **script de Apps Script aparte** (`accesos-docentes.gs`, que vive en este repositorio y es el mismo para BioNom, ChromaNom e IonNom): una sola lista de códigos, y no hay que tocar ni redesplegar los scripts del Modo Estudiante. Está **apagado** hasta que se haga esto una sola vez:
 
-1. Copiar `bionom-analytics.gs` actualizado al editor de Apps Script y **crear una nueva versión** de la implementación.
-2. En el editor: ⚙️ **Configuración del proyecto → Propiedades de la secuencia de comandos → Agregar propiedad**: nombre `ADMIN_CLAVE`, valor = la clave de administrador que elija el docente (no va en el repositorio).
-3. En `acceso-docente.js`: pegar la URL `/exec` en `URL_ACCESO` y cambiar `ACTIVO` a `true`. Subir a `main`.
-4. Abrir `docente.html`, tocar **🔑 Soy el administrador**, escribir la clave y crear un código por colega (nombre, vigencia opcional). Cada código sale como `K7MQ-4WXD`.
-5. Para quitar un acceso: **Revocar** (deja de servir en la siguiente visita de esa persona) o **Borrar**. También se puede editar la hoja «Docentes» del Google Sheets (columna Estado: `activo` o `revocado`).
+1. En [script.google.com](https://script.google.com) crear un **proyecto nuevo** y pegar `accesos-docentes.gs`.
+2. ⚙️ **Configuración del proyecto → Propiedades de la secuencia de comandos → Agregar propiedad**: nombre `ADMIN_CLAVE`, valor = la clave de administrador (no va en el repositorio).
+3. **Implementar → Nueva implementación → Aplicación web**, «Ejecutar como: yo», «Quién tiene acceso: cualquier persona». Copiar la URL que termina en `/exec`. (La hoja «Accesos de docentes» se crea sola en Drive.)
+4. Pegar esa URL en `URL_ACCESO` de `acceso-docente.js` y cambiar `ACTIVO` a `true`; subir a `main`. Hacerlo en los tres sitios (la misma URL).
+5. Abrir `docente.html`, tocar **🔑 Soy el administrador**, escribir la clave y crear un código por colega (nombre, vigencia opcional y si sirve en los tres sitios o solo en uno). Cada código sale como `K7MQ-4WXD`. Se puede revocar, reactivar o borrar desde la misma pantalla, o editando la hoja «Docentes» (columna Estado: `activo` o `revocado`).
 
-Tras 6 claves de administrador equivocadas, el administrador queda bloqueado 15 minutos. Límite: BioNom es un sitio estático; el acceso frena a quien entra por el menú, pero no es una caja fuerte (los archivos de preguntas son públicos).
+Tras 6 claves de administrador equivocadas, el administrador queda bloqueado 15 minutos. Cada vez que se cambie `accesos-docentes.gs`: Implementar → Administrar implementaciones → Editar → Nueva versión. Límite: BioNom es un sitio estático; el acceso frena a quien entra por el menú, pero no es una caja fuerte (los archivos de preguntas son públicos).
 
 ## Modo Estudiante
 
