@@ -6,6 +6,14 @@
 
 ---
 
+## Versión 2.116 — 9 de diciembre de 2026 · Explicaciones antiguas sin referencias a la posición de las opciones
+
+**Contexto.** El sitio baraja las opciones al mostrarlas, así que las explicaciones no pueden decir «la segunda opción» o «(B)».
+
+**Cambios.** `docente-datos.js`: bloque al final que reescribe 57 explicaciones antiguas para identificar cada opción por su contenido (las de opciones dibujadas e inmóviles conservan sus letras; hay respaldo por tema y enunciado para los modelos de 6 y 7 reinos). `saber-juego.js`, `?v=` y `CACHE` (v130) actualizados.
+
+---
+
 ## Versión 2.115 — 9 de diciembre de 2026 · Todas las preguntas Saber con explicación
 
 **Contexto.** En el Constructor de ALDEBARAN_AI, las claves de los simulacros mostraban preguntas de BioNom sin explicación. El docente pidió escribir las que faltaban.
