@@ -6,6 +6,21 @@
 
 ---
 
+## Versión 2.115 — 9 de diciembre de 2026 · Todas las preguntas Saber con explicación
+
+**Contexto.** En el Constructor de ALDEBARAN_AI, las claves de los simulacros mostraban preguntas de BioNom sin explicación. El docente pidió escribir las que faltaban.
+
+**Cambios.**
+- `docente-datos.js`: bloque nuevo al final con la explicación de las **571 preguntas Saber** que no la tenían (12 temas). Cada una justifica la clave con el razonamiento biológico y refuta cada distractor con su error concreto, a nivel del curso. Se asignan por tema, enunciado, situación y opciones; para los modelos de 6 y 7 reinos, que cambian el texto de algunas preguntas, hay un respaldo por tema y enunciado, y las 8 preguntas propias de esos modelos tienen su explicación. Quedan **0 preguntas Saber sin explicación en cualquier modelo de reinos** (comprobado con Playwright en 5, 6 y 7 reinos).
+- Mismo bloque: 14 preguntas corregidas según la auditoría (un dato histórico de Mutis, tres preguntas que dependían del modelo de reinos sin nombrarlo, una que regalaba la clave, datos sin el rótulo «Datos de ejemplo»).
+- `saber-juego.js` regenerado; `?v=` y `CACHE` de `sw.js` subidos (v129).
+
+**Auditoría con agentes expertos (CLAUDE.md).** 12 redactores y 6 auditores independientes (resolvieron cada pregunta a ciegas): ninguna clave estaba mal; se reescribieron 77 explicaciones con errores biológicos reales (p. ej. decir que el agua se absorbe sobre todo en el intestino grueso, o que el ADN se identificó «mucho después de 1882») y se detectaron 14 preguntas con defecto. Como el sitio baraja las opciones, las explicaciones describen cada opción por su contenido, no por su posición.
+
+**Pendiente.** Las preguntas Saber con `c` y `af` vacíos o con un nivel (N1 a N4) en vez de un código de afirmación; preguntas Saber antiguas con referencias a la posición de las opciones en su explicación.
+
+---
+
 ## Versión 2.114 — 7 de diciembre de 2026 · Script aparte para las claves de docentes
 
 **Contexto.** El docente propuso que las claves de los docentes vivan en un script aparte. Es mejor: antes las funciones estaban metidas en los tres scripts del Modo Estudiante, lo que obligaba a redesplegar scripts que ya están en producción, y habría tres listas de códigos distintas.
