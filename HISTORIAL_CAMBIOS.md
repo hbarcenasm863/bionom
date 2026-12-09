@@ -6,6 +6,12 @@
 
 ---
 
+## Versión 2.118 — 9 de diciembre de 2026 · Segunda lectura de afirmaciones
+
+**Cambios.** `docente-datos.js`: las 489 afirmaciones nuevas de BioNom pasaron por una segunda lectura independiente; 101 tuvieron diferencia y un tercer experto decidió (casi siempre a favor de la segunda lectura); cambian `af` y `c`. Se retira una pregunta repetida de Colombia (mercurio de la minería en los peces; queda la más precisa). Nivel: de 6 preguntas con temas posiblemente universitarios (Krebs, CRISPR, PCR, etc.) ninguna supera los DBA de 10.° y 11.°. `saber-juego.js`, `?v=` y `CACHE` (v132) actualizados.
+
+---
+
 ## Versión 2.117 — 9 de diciembre de 2026 · Competencia y afirmación del Icfes en todas las preguntas Saber
 
 **Contexto.** 489 preguntas Saber no traían ni competencia (`c`) ni afirmación (`af`): el sitio las adivinaba por palabras clave.
