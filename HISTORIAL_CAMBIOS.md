@@ -6,6 +6,16 @@
 
 ---
 
+## Versión 2.117 — 9 de diciembre de 2026 · Competencia y afirmación del Icfes en todas las preguntas Saber
+
+**Contexto.** 489 preguntas Saber no traían ni competencia (`c`) ni afirmación (`af`): el sitio las adivinaba por palabras clave.
+
+**Cambios.** `docente-datos.js`: bloque al final que asigna `c` y `af` a esas 489 preguntas (uso 192 [I1 67, I2 128, I3 59, ver nota], explicación 199, indagación 36 aprox.; I3 solo en procesos de organismos), más las 8 preguntas propias de los modelos de 6 y 7 reinos (I2). Asignadas por clasificadores expertos; una muestra aleatoria la revisaron adjudicadores independientes (coincidencia de 81 % en 160 preguntas de BioNom e IonNom). Para los modelos de reinos que cambian el texto hay respaldo por tema y enunciado. Con 5, 6 y 7 reinos no queda ninguna pregunta sin `af` (Playwright). `saber-juego.js`, `?v=` y `CACHE` (v131) actualizados.
+
+**Pendiente.** Casi todas las asignó un solo clasificador sin segunda lectura; la frontera entre I1, I2 y E1 es subjetiva y podría ajustarse.
+
+---
+
 ## Versión 2.116 — 9 de diciembre de 2026 · Explicaciones antiguas sin referencias a la posición de las opciones
 
 **Contexto.** El sitio baraja las opciones al mostrarlas, así que las explicaciones no pueden decir «la segunda opción» o «(B)».
