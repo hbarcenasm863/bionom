@@ -6,6 +6,22 @@
 
 ---
 
+## Versión 2.120 — 10 de diciembre de 2026 · Célula 3D: rótulos con flechas en «Ver por dentro»
+
+**Contexto.** Al abrir un organelo en la célula 3D (por ejemplo el núcleo), la lista de partes tapaba casi todo el modelo en el celular. El docente propuso dos opciones: un letrero al tocar con el nombre y la función, o rótulos con flechas alrededor que dieran la descripción al tocarlos. Se hicieron las dos a la vez.
+
+**Cambios en `celula3d.js`.**
+- Se quita la caja con la lista de partes. Ahora cada parte tiene un **rótulo con flecha** a los lados del organelo (mitad a la izquierda, mitad a la derecha). La flecha apunta al borde visible de la parte y sigue al modelo cuando se gira, se acerca o se activa/quita el corte.
+- Al tocar un rótulo **o la parte en el modelo** se resalta y sale abajo una tarjeta con su nombre completo y **su función** (nuevo diccionario `INFO` con nombre corto y descripción de las 50 partes de los 17 organelos y estructuras). Tocar de nuevo o la ✕ la cierra.
+- El organelo se muestra algo más pequeño para que los rótulos no lo tapen, y el giro automático se apaga al abrirlo (con giro, los rótulos se movían y era difícil tocarlos).
+- `celula.html`: `celula3d.js?v=5`. `sw.js`: `bionom-v133`.
+
+**Verificación.** Con Chromium en pantalla de celular se revisaron núcleo, mitocondria, retículo rugoso y membrana: rótulos sin encimarse, flechas visibles y tarjeta al tocar; sin errores de consola. Revisión de sintaxis sin errores.
+
+**Pendiente.** Las descripciones de `INFO` no pasaron aún por los agentes expertos de la regla de auditoría (biología y currículo); conviene hacerlo en la próxima sesión.
+
+---
+
 ## Versión 2.119 — 9 de diciembre de 2026 · Aldebaran_AI: fórmulas, planeación y presentaciones
 
 **Contexto.** El docente pidió que Aldebaran_AI (el paquete portable que corre sin internet) dibuje fórmulas y estructuras, arme planeaciones y presentaciones .pptx sin depender del modelo local, con un diseño futurista, y que quede constancia en los tres repositorios.
