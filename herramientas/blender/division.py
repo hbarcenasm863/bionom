@@ -6,7 +6,8 @@ Cada pieza se modela con bmesh y lleva «claves de forma» (shape keys) de Blend
 morfismos para animar la película:
   · cromatida (larga y corta): clave «hilo» = cromatina desenrollada  ↔  base = cromátida condensada (con su
     centrómero estrechado). Dos grupos de caras: cuerpo y punta (la punta se recolorea en el entrecruzamiento).
-  · celula: esfera con polos sobre el eje X; clave «partida» = dos células hijas que se tocan en un punto.
+  · celula: esfera con polos sobre el eje X; clave «partida» = dos células hijas que se tocan en un punto y clave
+    «caja» = célula vegetal (cubo de esquinas redondeadas).
   · nucleo, centriolo (par en ángulo recto) y anillo contráctil.
 Se exporta como Float32 en base64 (las mallas son pequeñas). Las proporciones imitan las ilustraciones de los libros."""
 import bpy, bmesh, math, random, json, base64, struct, sys
@@ -190,7 +191,17 @@ def celula():
         return Vector((ex, math.cos(ang) * r, math.sin(ang) * r))
 
     con_clave(o, 'partida', partida)
-    return exportar(o, ['partida'])
+
+    def caja(vi, co):
+        # célula vegetal: la esfera se aplana hacia un cubo de esquinas redondeadas (mezcla entre cubo y esfera)
+        m = max(abs(co.x), abs(co.y), abs(co.z))
+        if m < 1e-6: return co.copy()
+        return co * ((1 - 0.55) + 0.55 * (co.length / m))
+
+    k2 = o.shape_key_add(name='caja')
+    for i, d in enumerate(k2.data):
+        d.co = caja(i, Vector(o.data.vertices[i].co))
+    return exportar(o, ['partida', 'caja'])
 
 
 def esfera_unitaria(nombre='nucleo', N=24):

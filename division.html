@@ -86,6 +86,15 @@
     <h3>🎬 La película en 3D</h3>
     <p>Mira la mitosis como una película corta, modelada en Blender. Dale a «Ver película», arrastra para girar la célula o salta a una fase.</p>
     <div class="card" id="peli-mitosis" data-pantalla="La mitosis en 3D" data-div3d="mitosis"><p class="ayuda" data-msg>Cargando la película 3D…</p></div>
+    <h3 style="margin-top:16px">🐾 Célula animal vs. 🌿 célula vegetal</h3>
+    <p>Cambia entre «Célula animal» y «Célula vegetal» en la película y compara. El reparto de los cromosomas es igual; cambia cómo se parte la célula.</p>
+    <div class="tbl-wrap"><table class="t">
+      <tr><th></th><th>🐾 Animal</th><th>🌿 Vegetal</th></tr>
+      <tr><td><b>Por fuera</b></td><td>Solo membrana; forma redondeada</td><td>Membrana y <b>pared celular</b> de celulosa; forma de caja</td></tr>
+      <tr><td><b>Huso</b></td><td>Se organiza desde los <b>centrosomas</b> (con centriolos) y tiene áster</td><td><b>Sin centriolos ni áster</b>: se organiza desde los polos</td></tr>
+      <tr><td><b>Citocinesis</b></td><td>Un <b>anillo contráctil</b> estrangula la célula desde afuera hacia adentro (surco)</td><td>Una <b>placa celular</b> de vesículas del Golgi crece desde el centro hacia afuera</td></tr>
+      <tr><td><b>Resultado</b></td><td>Dos células hijas idénticas, separadas por el cuello que se cierra</td><td>Dos células hijas idénticas, separadas por una <b>pared nueva</b></td></tr>
+    </table></div>
     <h3 style="margin-top:16px">Esquema por fases</h3>
     <div class="card lado" style="align-items:center">
       <svg id="mitosis" viewBox="0 0 320 240" style="width:100%" aria-hidden="true"></svg>
@@ -326,7 +335,7 @@ BIO.clasificar(document.getElementById('clas-div'),{cajas:[{id:'mi',titulo:'➗ 
 var cajas=document.querySelectorAll('[data-div3d]');if(!cajas.length)return;
 var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
 function js(src){return new Promise(function(ok,mal){var x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=function(){mal(new Error(src));};document.head.appendChild(x);});}
-var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=1');}).then(function(){return js('division3d.js?v=1');}));}
+var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=2');}).then(function(){return js('division3d.js?v=2');}));}
 function montar(el){if(el.getAttribute('data-listo'))return;el.setAttribute('data-listo','1');
   if(!gl){el.querySelector('[data-msg]').textContent='Tu equipo no puede mostrar 3D; usa el esquema de abajo.';return;}
   cargar().then(function(){el.innerHTML='';DIV3D.montar(el,el.getAttribute('data-div3d'));}).catch(function(){el.querySelector('[data-msg]').textContent='No se pudo cargar la película 3D; usa el esquema de abajo.';});}

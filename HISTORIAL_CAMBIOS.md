@@ -6,6 +6,22 @@
 
 ---
 
+## Versión 2.122 — 10 de diciembre de 2026 · Mitosis en célula vegetal y rótulos con flechas en cada fase
+
+**Contexto.** El docente pidió comparar la mitosis animal con la de la célula vegetal (que se divide distinto) y, después, que cada etapa lleve flechas en las partes importantes con explicaciones claras.
+
+**Cambios.**
+- `division.py`: nueva clave de forma «caja» en la célula (cubo de esquinas redondeadas) → `division3d-datos.js` regenerado.
+- `division3d.js`: selector «🐾 Célula animal / 🌿 Célula vegetal» en la película de la mitosis. La vegetal tiene pared celular, forma de caja, **sin centrosomas ni áster**, sin estrangulamiento y con **vesículas del Golgi que forman la placa celular**, que crece del centro hacia las paredes.
+- **Rótulos con flecha en todas las fases** (mitosis animal, mitosis vegetal y meiosis): aparecen cuando el movimiento termina, apuntan a la parte (cromosoma, centrosoma, fibras, quiasma, anillo, placa…); al tocarlos sale una tarjeta con la explicación, y bajo la película queda la lista «qué ver en esta fase» con las mismas explicaciones (también tocable).
+- `division.html`: tabla comparativa animal vs. vegetal (pared, huso, citocinesis, resultado); `?v=2` en los scripts nuevos. `sw.js`: `bionom-v135`.
+
+**Verificación.** Chromium en pantalla de celular: 6 + 6 + 9 fases con rótulos, tarjeta y selector, sin errores de consola.
+
+**Pendiente.** Auditoría con agentes expertos de los textos y rótulos (regla del repositorio). La meiosis sigue solo con célula animal.
+
+---
+
 ## Versión 2.121 — 10 de diciembre de 2026 · Película 3D de la mitosis y la meiosis (Blender)
 
 **Contexto.** Después de la célula 3D, el docente pidió una animación 3D hecha con Blender, «como una película pequeña», que muestre paso por paso la mitosis y la meiosis.
