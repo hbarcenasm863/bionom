@@ -6,6 +6,29 @@
 
 ---
 
+## Versión 2.121 — 10 de diciembre de 2026 · Película 3D de la mitosis y la meiosis (Blender)
+
+**Contexto.** Después de la célula 3D, el docente pidió una animación 3D hecha con Blender, «como una película pequeña», que muestre paso por paso la mitosis y la meiosis.
+
+**Archivos nuevos.**
+- `herramientas/blender/division.py`: modela en Blender (módulo `bpy`) las piezas: cromátida larga y corta (con centrómero estrechado, grupos de caras «cuerpo» y «punta» y clave de forma «hilo» para condensar/desenrollar), célula (clave «partida» que la estrangula en dos hijas), núcleo, par de centriolos y anillo contráctil. Se corre con `python herramientas/blender/division.py division3d-datos.js` (con `pip install bpy`) o con `blender -b -P …`.
+- `division3d-datos.js` (generado, 86 KB) y `division3d.js` (reproductor con three.js r149, copia local de `vendor/`).
+
+**Cómo funciona.** La película se define por *poses*: cada fase fija la posición de cada objeto y la animación mezcla una pose con la siguiente (giros con slerp; formas con las claves de Blender). Hay botones ▶ Ver película / ⏸, fase anterior y siguiente, barra de avance, velocidad ½×/1×/2×, chips de fase, texto de cada fase, giro con el dedo o el mouse, acercar/alejar y pantalla completa.
+- **Mitosis** (6 fases): interfase con copia del ADN, profase, metafase con fibras del huso, anafase, telofase con anillo contráctil y citocinesis. 4 cromosomas (rojo y azul = madre y padre).
+- **Meiosis** (9 fases): interfase, profase I con las parejas homólogas, entrecruzamiento (cambian de color los extremos y se marcan los quiasmas), metafase I, anafase I, telofase I, profase y metafase II con el huso girado 90°, anafase II y telofase II con 4 células. Lleva las letras de los alelos A, a, B, b y el botón «🎲 Otra orientación», que reparte al azar qué homólogo va a cada polo.
+
+**Cambios en `division.html`.** Dos recuadros nuevos («🎬 La película en 3D») arriba de los esquemas 2D de la mitosis y la meiosis; se cargan solo al llegar a ellos (y con un botón si hay ahorro de datos); sin WebGL queda el esquema 2D. `sw.js`: `bionom-v134`.
+
+**Verificación.** Con Chromium (celular) se recorrieron las 6 y 9 fases: sin errores de consola, cromosomas, fibras, anillos y células en su sitio. No se probó en un celular real ni la reproducción continua larga.
+
+**Pendiente.**
+- Auditoría con agentes expertos (biología, evaluación, currículo, accesibilidad) de los textos y de la secuencia, según la regla del repositorio; quedó sin hacer.
+- La célula es animal (citocinesis por anillo); la vegetal (placa celular) sigue solo en el esquema 2D.
+- Los cromosomas son esquemáticos y de igual tamaño de celda: no están a escala.
+
+---
+
 ## Versión 2.120 — 10 de diciembre de 2026 · Célula 3D: rótulos con flechas en «Ver por dentro»
 
 **Contexto.** Al abrir un organelo en la célula 3D (por ejemplo el núcleo), la lista de partes tapaba casi todo el modelo en el celular. El docente propuso dos opciones: un letrero al tocar con el nombre y la función, o rótulos con flechas alrededor que dieran la descripción al tocarlos. Se hicieron las dos a la vez.
