@@ -71,11 +71,11 @@ function montar(cont,op){
 
   /* ── polillas (dos formas) ── */
   var gAlas=parte(D.alas),gCuerpo=parte(D.cuerpo),gAnt=parte(D.antenas);
-  var CLARA={b:rgb(0xf3f0e6),m:rgb(0x6a645a)},OSCURA={b:rgb(0x2a2623),m:rgb(0x8a8378)};
-  function alas(f){var g=gAlas.clone();g.userData.a=gAlas.userData.a;return pintar(g,function(t){var d=suave((t-0.55)/0.3)*0.55;return mezcla(f.b,f.m,d);});}
+  var CLARA={b:rgb(0xf1eee2),m:rgb(0x3b362f)},OSCURA={b:rgb(0x2a2623),m:rgb(0x8a8378)};
+  function alas(f){var g=gAlas.clone();g.userData.a=gAlas.userData.a;return pintar(g,function(t){var d=suave((t-0.5)/0.25)*(f===CLARA?0.85:0.55);return mezcla(f.b,f.m,d);});}
   var gAl=[alas(CLARA),alas(OSCURA)];
   var mAl=new T.MeshStandardMaterial({vertexColors:true,roughness:0.85,side:T.DoubleSide});
-  var mCu=[new T.MeshStandardMaterial({color:0xd9d3c3,roughness:0.9}),new T.MeshStandardMaterial({color:0x14110f,roughness:0.9})];
+  var mCu=[new T.MeshStandardMaterial({color:0x7d756a,roughness:0.9}),new T.MeshStandardMaterial({color:0x14110f,roughness:0.9})];
   var mAn=new T.MeshStandardMaterial({color:0x5a4a3a,roughness:0.8});
   var polillas=[],R=1.0;
   var orden=[];for(var i=0;i<N;i++)orden.push(i);

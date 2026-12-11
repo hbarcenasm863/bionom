@@ -60,7 +60,7 @@ function montar(cont,op){
   function puntos(col,tam,n){var gg=new T.BufferGeometry();gg.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3));
     var m=new T.PointsMaterial({color:col,size:tam,sizeAttenuation:true,transparent:true,opacity:0.95,depthWrite:false,map:redondo,alphaTest:0.02});
     var p=new T.Points(gg,m);p.frustumCulled=false;scene.add(p);return p;}
-  var pC=puntos(0xf2f2f2,0.17,CAP),pH=puntos(0x7fd0ff,0.17,CAP),pO=puntos(0xff9a9a,0.26,CAP),pG=puntos(0xffd45c,0.24,60);
+  var pC=puntos(0xf2f2f2,0.24,CAP),pH=puntos(0x7fd0ff,0.24,CAP),pO=puntos(0xff9a9a,0.38,CAP),pG=puntos(0xffd45c,0.3,60);
 
   var rnd=Math.random,luz=op.luz===undefined?2:op.luz,co2=op.co2===undefined?3:op.co2;
   var parts=[],lotes=[],GL=[],nGlu=0,nO2=0,nCO2=0,nH2O=0,acum=0,Tt=0,sucio=true;
@@ -88,7 +88,7 @@ function montar(cont,op){
   function setLuz(v){luz=Math.max(0,Math.min(4,Math.round(+v||0)));fijar();}
   function setCo2(v){co2=Math.max(0,Math.min(4,Math.round(+v||0)));fijar();}
 
-  var vista={th:0.35,ph:1.35,R:8.6},auto=true,visible=true,ultimo=0,tFrame=0;
+  var vista={th:0.35,ph:1.35,R:7.4},auto=true,visible=true,ultimo=0,tFrame=0;
   var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reducir)auto=false;
   function posCam(){var s=Math.sin(vista.ph);cam.position.set(vista.R*s*Math.sin(vista.th),vista.R*Math.cos(vista.ph),vista.R*s*Math.cos(vista.th));cam.lookAt(0,0.1,0);}
 
@@ -117,7 +117,7 @@ function montar(cont,op){
     if(!visible||document.hidden||!tamano())return;
     var dt=Math.min(0.05,(t-ultimo)/1000||0.016);ultimo=t;tFrame=t/1000;Tt+=dt;
     /* tasa de lotes por segundo: 0 sin luz o sin CO2; sube con las dos */
-    var tasa=(luz>0&&co2>0)?0.13*luz*(0.35+0.65*co2/4):0;
+    var tasa=(luz>0&&co2>0)?0.26*luz*(0.35+0.65*co2/4):0;
     if(tasa>0&&parts.length<CAP-30){acum+=dt*tasa;while(acum>=1){acum-=1;lote();}}
     while(lotes.length&&lotes[0]<=Tt){lotes.shift();resuelve();}
     var kk=luz/4,pulso=reducir?1:0.85+0.15*Math.sin(tFrame*3);
