@@ -51,6 +51,7 @@ function montar(cont,op){
   var cCont=chip('g3-a'),cTasa=chip('g3-c'),cAyu=chip('g3-y','arrastra para girar'),cHer=chip('sl-her');
   cTasa.innerHTML='sobrevive: <b>visible 40 %</b> · <b>camuflada 80 %</b><br>los sobrevivientes se reproducen: la población vuelve a 40';
   cHer.innerHTML='<b>Herencia:</b> las crías salen del color de sus padres';
+  if(window.matchMedia&&matchMedia('(max-width:520px)').matches)cAyu.style.display='none';
   var ch={dis:chip('sl-ch sl-dis','Variación'),cam:chip('sl-ch sl-cam','Se camufla'),pre:chip('sl-ch sl-pre','Presión de selección'),caz:chip('sl-ch sl-caz','Es cazada')};
   var pie=document.createElement('div');pie.className='g3-leyenda';
   pie.innerHTML='<span><i style="background:#eeeade"></i>clara</span><span><i style="background:#2a2623;border:1px solid #9aa"></i>oscura</span>';cont.appendChild(pie);
@@ -84,10 +85,10 @@ function montar(cont,op){
   for(i=0;i<N;i++){
     var gr=new T.Group(),al=new T.Mesh(gAl[0],mAl),cu=new T.Mesh(gCuerpo,mCu[0]),an=new T.Mesh(gAnt,mAn);
     gr.add(al,cu,an);
-    var th=i*2.39996,yy=-1.75+3.5*((i*0.618034)%1);
+    var th=i*2.39996,yy=-1.7+3.4*(((i*13+5)%N)/(N-1));
     gr.position.set(Math.sin(th)*(R+0.015),yy,Math.cos(th)*(R+0.015));
     gr.rotation.set(0,th,0,'YXZ');gr.rotateZ((aleat()-.5)*0.9);               // la polilla apoya su espalda hacia afuera (+Z local)
-    gr.scale.setScalar(0.27);
+    gr.scale.setScalar(0.34);
     scene.add(gr);
     polillas.push({g:gr,al:al,cu:cu,rango:orden[i],oscura:false,nac:-9,th:th,y:yy,nx:Math.sin(th),nz:Math.cos(th)});
   }
@@ -152,7 +153,7 @@ function montar(cont,op){
     env+=(amb-env)*(1-Math.pow(0.01,dt));
     if(Math.abs(env-amb)<0.002)env=amb;
     if(Math.abs(env-(marco.ult===undefined?-9:marco.ult))>0.004){colorTronco(env);marco.ult=env;}
-    for(var i=0;i<N;i++){var p=polillas[i],k=suave((t0-p.nac)/0.6);var e=k<1?0.27*(0.3+0.7*(1-Math.pow(1-k,3))+0.15*Math.sin(k*3.14)):0.27;p.g.scale.setScalar(e);}
+    for(var i=0;i<N;i++){var p=polillas[i],k=suave((t0-p.nac)/0.6);var e=k<1?0.34*(0.3+0.7*(1-Math.pow(1-k,3))+0.15*Math.sin(k*3.14)):0.34;p.g.scale.setScalar(e);}
     /* ── ave: cada ciclo escoge una polilla (las visibles tres veces más que las camufladas) y la picotea ── */
     var c=Math.floor(t0/cic),u=(t0/cic)%1;
     if(c!==ciclo){ciclo=c;var tot=0,w=[];for(i=0;i<N;i++){w.push(camuflada(polillas[i])?1:3);tot+=w[i];}
@@ -170,9 +171,8 @@ function montar(cont,op){
     anillo.scale.setScalar(0.3+0.05*Math.sin(t0*12));anillo.material.opacity=golpe?(camuflada(ob)?0.0:0.95):0;
     /* ── chips ancladas ── */
     var mejorC=-1,mejorD=-1,mejorH=-1,sc=-9,sd_=-9,sh=-9,minoria=est&&est.claras<est.oscuras?0:1;   // minoría: 0 = claras, 1 = oscuras
-    for(i=0;i<N;i++){p=polillas[i];if(i===objetivo)continue;var fr=(p.nx*cam.position.x+p.nz*cam.position.z)/Math.hypot(cam.position.x,cam.position.z),ymal=Math.abs(p.y)>1.6?-1:0;
+    for(i=0;i<N;i++){p=polillas[i];if(i===objetivo)continue;var fr=(p.nx*cam.position.x+p.nz*cam.position.z)/Math.hypot(cam.position.x,cam.position.z);
       if(camuflada(p)&&fr>sc&&p.oscura===(est.oscuras>est.claras)){sc=fr;mejorC=i;}
-      if(p.oscura!==!!minoria&&false){}
     }
     for(i=0;i<N;i++){p=polillas[i];if(i===objetivo||i===mejorC)continue;fr=(p.nx*cam.position.x+p.nz*cam.position.z)/Math.hypot(cam.position.x,cam.position.z);
       if((minoria===1?p.oscura:!p.oscura)&&fr>sd_){sd_=fr;mejorD=i;}}

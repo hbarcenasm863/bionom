@@ -88,8 +88,8 @@ def agrega(clave, bm, sangre, nombre, anclaje, grupo):
     d = paquete(bm); d.update({'s': sangre, 'nom': nombre, 'a': [round(anclaje[0], 3), round(anclaje[1], 3), round(anclaje[2], 3)], 'g': grupo})
     parts[clave] = d
 
-agrega('AD', elipsoide(*AD), 'pobre', 'Aurícula derecha', AD[0] + V(-0.15, 0.1, 0.45), 'cam')
-agrega('AI', elipsoide(*AI), 'rica', 'Aurícula izquierda', AI[0] + V(0.2, 0.1, 0.0), 'cam')
+agrega('AD', elipsoide(*AD), 'pobre', 'Aurícula derecha', V(-1.45, 0.45, 0.3), 'cam')
+agrega('AI', elipsoide(*AI), 'rica', 'Aurícula izquierda', AI[0] + V(0.55, -0.15, 0.0), 'cam')
 agrega('VD', elipsoide(VD[0], VD[1], torsion=lambda p: ventriculo(p, -1)), 'pobre', 'Ventrículo derecho', VD[0] + V(-0.25, -0.1, 0.5), 'cam')
 agrega('VI', elipsoide(VI[0], VI[1], torsion=lambda p: ventriculo(p, 1)), 'rica', 'Ventrículo izquierdo', VI[0] + V(0.3, -0.2, 0.5), 'cam')
 # paredes musculares: la del ventrículo izquierdo es la más gruesa
@@ -102,7 +102,7 @@ agrega('PI', pared(VI[0], VI[1], 0.21, 1), 'musculo', 'Pared del ventrículo izq
 trazos = {
  'cavaSup': ([V(-0.95, 2.35, -0.15), V(-0.92, 1.7, -0.14), V(-0.86, 1.05, -0.12)], 0.17, 0.17, 'pobre', 'Vena cava superior', V(-1.0, 1.9, -0.1)),
  'cavaInf': ([V(-1.10, -1.95, -0.45), V(-1.05, -1.0, -0.38), V(-0.95, -0.2, -0.25), V(-0.85, 0.2, -0.15)], 0.18, 0.18, 'pobre', 'Vena cava inferior', V(-1.15, -1.1, -0.3)),
- 'pulmTronco': ([V(-0.28, 0.0, 0.5), V(-0.18, 0.55, 0.52), V(-0.02, 1.05, 0.40), V(0.12, 1.4, 0.25)], 0.16, 0.16, 'pobre', 'Arteria pulmonar', V(-0.25, 0.75, 0.6)),
+ 'pulmTronco': ([V(-0.28, 0.0, 0.5), V(-0.18, 0.55, 0.52), V(-0.02, 1.05, 0.40), V(0.12, 1.4, 0.25)], 0.16, 0.16, 'pobre', 'Arteria pulmonar', V(-0.55, 1.3, 0.6)),
  'pulmIzq': ([V(0.12, 1.4, 0.25), V(0.6, 1.62, 0.15), V(1.15, 1.7, 0.0), V(1.55, 1.62, -0.05)], 0.12, 0.10, 'pobre', 'Arteria pulmonar izquierda', V(0.9, 1.9, 0.1)),
  'pulmDer': ([V(0.12, 1.4, 0.25), V(-0.3, 1.58, 0.0), V(-0.95, 1.72, -0.2), V(-1.5, 1.7, -0.25)], 0.12, 0.10, 'pobre', 'Arteria pulmonar derecha', V(-0.9, 1.95, -0.1)),
  'aorta': ([V(0.30, 0.25, 0.05), V(0.28, 1.0, 0.0), V(0.35, 1.7, -0.05), V(0.75, 2.2, -0.25), V(1.2, 1.9, -0.5), V(1.25, 1.0, -0.6), V(1.2, -0.4, -0.62), V(1.15, -1.95, -0.62)], 0.21, 0.19, 'rica', 'Aorta', V(0.45, 2.2, -0.1)),

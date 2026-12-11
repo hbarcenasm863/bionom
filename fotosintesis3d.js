@@ -26,7 +26,7 @@ function montar(cont,op){
   function chip(cl,txt){var e=document.createElement('div');e.className='f3-chip '+cl;if(txt)e.innerHTML=txt;cont.appendChild(e);return e;}
   var chL=chip('f3-l','Luz'),chC=chip('f3-c','CO₂ entra'),chH=chip('f3-h','H₂O entra'),chO=chip('f3-o','O₂ sale'),chG=chip('f3-g','Glucosa: 0');
   var cEst=chip('f3-e'),cEq=chip('f3-q','6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂'),cAyu=chip('f3-y','arrastra para girar');
-  var proy=[[chL,new T.Vector3(-2.7,2.7,0)],[chC,new T.Vector3(-3.3,0.25,0)],[chH,new T.Vector3(0.1,-2.55,0)],[chO,new T.Vector3(1.9,2.75,0)],[chG,new T.Vector3(-0.3,-0.85,0.85)]];
+  var proy=[[chL,new T.Vector3(-2.7,2.0,0)],[chC,new T.Vector3(-3.3,0.25,0)],[chH,new T.Vector3(0.1,-2.55,0)],[chO,new T.Vector3(1.9,2.1,0)],[chG,new T.Vector3(-0.3,-0.85,0.85)]];
 
   var rend=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rend.setClearColor(0x000000,0);
   var scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,0.1,60);
@@ -49,9 +49,9 @@ function montar(cont,op){
   var lam=new T.Mesh(geo(D.lam),new T.MeshStandardMaterial({color:0x58c47f,roughness:0.5,emissive:0x0a3b1a,emissiveIntensity:0.3}));raiz.add(lam);
 
   /* sol y rayos */
-  var sol=new T.Mesh(new T.SphereGeometry(0.34,24,16),new T.MeshBasicMaterial({color:0xffd45c}));sol.position.set(-2.7,3.3,0);scene.add(sol);
+  var sol=new T.Mesh(new T.SphereGeometry(0.34,24,16),new T.MeshBasicMaterial({color:0xffd45c}));sol.position.set(-2.7,2.4,0);scene.add(sol);
   var rayos=[],mRayo=new T.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:0,depthWrite:false});
-  for(var r=0;r<5;r++){var a=new T.Vector3(-2.7,3.3,0),b=new T.Vector3(-1.2+r*0.55,0.6-r*0.05,(r-2)*0.3),d=b.clone().sub(a),L=d.length();
+  for(var r=0;r<5;r++){var a=new T.Vector3(-2.7,2.4,0),b=new T.Vector3(-1.2+r*0.55,0.6-r*0.05,(r-2)*0.3),d=b.clone().sub(a),L=d.length();
     var cy=new T.Mesh(new T.CylinderGeometry(0.035,0.035,L,6),mRayo);cy.position.copy(a.clone().add(b).multiplyScalar(0.5));
     cy.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());scene.add(cy);rayos.push(cy);}
 
@@ -76,7 +76,7 @@ function montar(cont,op){
     nCO2+=6;nH2O+=6;nGlu++;nO2+=6;
     if(GL.length<40)GL.push(V((rnd()-.5)*2.4,-0.55-rnd()*0.25,(rnd()-.5)*1.0));
     for(var i=0;i<6;i++){var g=D.grana[Math.floor(rnd()*D.grana.length)];
-      parts.push({k:2,t:Tt+rnd()*0.6,dur:2.6,a:V(g[0],g[1]+0.35,g[2]),b:V(g[0]*1.2+(rnd()-.5)*1.4,3.4+rnd()*0.3,(rnd()-.5)*1.6),w:rnd()*6.28});}
+      parts.push({k:2,t:Tt+rnd()*0.6,dur:2.6,a:V(g[0],g[1]+0.35,g[2]),b:V(g[0]*1.2+(rnd()-.5)*1.4,2.7+rnd()*0.3,(rnd()-.5)*1.6),w:rnd()*6.28});}
     chG.innerHTML='Glucosa: <b>'+nGlu+'</b>';
     cEst.innerHTML=texto();if(op.alCambiar)op.alCambiar({lotes:nGlu,co2:nCO2,h2o:nH2O,glucosa:nGlu,o2:nO2});
   }

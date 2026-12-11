@@ -79,7 +79,7 @@ function montar(cont,op){
   for(var i=0;i<NP;i++)part.push({r:i%2,s:rnd(),dx:(rnd()-.5)*0.11,dy:(rnd()-.5)*0.11,dz:(rnd()-.5)*0.11,v:0.9+rnd()*0.2});
   var cc=document.createElement('canvas');cc.width=cc.height=32;var x2=cc.getContext('2d'),gr=x2.createRadialGradient(16,16,2,16,16,15);gr.addColorStop(0,'#fff');gr.addColorStop(0.7,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');x2.fillStyle=gr;x2.fillRect(0,0,32,32);
   var gp=new T.BufferGeometry();gp.setAttribute('position',new T.BufferAttribute(new Float32Array(NP*3),3));gp.setAttribute('color',new T.BufferAttribute(new Float32Array(NP*3),3));
-  var pts=new T.Points(gp,new T.PointsMaterial({size:0.15,sizeAttenuation:true,vertexColors:true,transparent:true,opacity:0.98,depthWrite:false,map:new T.CanvasTexture(cc),alphaTest:0.02}));
+  var pts=new T.Points(gp,new T.PointsMaterial({size:0.21,sizeAttenuation:true,vertexColors:true,transparent:true,opacity:0.98,depthWrite:false,map:new T.CanvasTexture(cc),alphaTest:0.02}));
   pts.frustumCulled=false;pts.renderOrder=4;raiz.add(pts);
   var AZ=new T.Color(0x6f9bff),RO=new T.Color(0xff6a60),cTmp=new T.Color();
   function sobre(r,u){ // u: posición en índices del recorrido; 0 = pobre, 1 = rica
