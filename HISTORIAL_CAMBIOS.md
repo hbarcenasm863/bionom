@@ -6,7 +6,7 @@
 
 ---
 
-## Versión 2.120 — 11 de diciembre de 2026 · Ficha viva 3D: el glóbulo rojo y la ósmosis (piloto)
+## Versión 2.123 — 11 de diciembre de 2026 · Ficha viva 3D: el glóbulo rojo y la ósmosis (piloto)
 
 **Contexto.** El docente mostró las «fichas vivas» de otro sitio (escenas 3D que se giran con el dedo y reaccionan cuando se cambia una condición) y pidió probar ese estilo primero en BioNom, manteniendo lo 2D y haciendo lo 3D con Blender. Piloto: la sección «La ósmosis» de `celula.html`. Solo se tomó la idea; no se copió ningún código ni imagen de ese sitio.
 
@@ -14,7 +14,7 @@
 - `herramientas/blender/globulo.py` (nuevo): con Blender 4 (sin interfaz) construye una sola malla y le da tres formas con los mismos vértices: disco bicóncavo (ecuación de Evans y Fung), hinchado (medio hipotónico) y crenado (hipertónico). Se corre con `blender -b -P herramientas/blender/globulo.py -- globulo3d-datos.js`.
 - `globulo3d-datos.js` (generado) y `globulo3d.js` (nuevo): visor three.js con formas «morph», sal de afuera (más o menos puntos según la concentración), agua que entra o sale por la membrana, rótulos flotantes (afuera, estado de la célula, hipo/iso/hipertónico), giro con el dedo (en el celular solo de lado) y botón de pantalla completa.
 - `celula.html`: la ficha 3D se carga sola al llegar a la sección y usa el mismo control de sal de los dibujos 2D (que se conservan). Sin WebGL o con ahorro de datos, queda solo el 2D.
-- `sw.js` CACHE v133.
+- `sw.js` CACHE v136.
 - Probado en Chromium en computador y en celular (390 px): se monta sin errores y los tres estados (agua destilada, suero, agua de mar) se ven bien.
 
 **Pasos manuales.** Ninguno.
@@ -23,6 +23,58 @@
 1. Falta que el docente decida si el estilo le sirve antes de llevarlo a más temas de BioNom o a los videos de ChromaNom.
 2. La forma «hinchado» es una elipsoide; no dibuja la lisis (reventón) como tal.
 3. No hay narración de voz ni mascota.
+## Versión 2.122 — 10 de diciembre de 2026 · Mitosis en célula vegetal y rótulos con flechas en cada fase
+
+**Contexto.** El docente pidió comparar la mitosis animal con la de la célula vegetal (que se divide distinto) y, después, que cada etapa lleve flechas en las partes importantes con explicaciones claras.
+
+**Cambios.**
+- `division.py`: nueva clave de forma «caja» en la célula (cubo de esquinas redondeadas) → `division3d-datos.js` regenerado.
+- `division3d.js`: selector «🐾 Célula animal / 🌿 Célula vegetal» en la película de la mitosis. La vegetal tiene pared celular, forma de caja, **sin centrosomas ni áster**, sin estrangulamiento y con **vesículas del Golgi que forman la placa celular**, que crece del centro hacia las paredes.
+- **Rótulos con flecha en todas las fases** (mitosis animal, mitosis vegetal y meiosis): aparecen cuando el movimiento termina, apuntan a la parte (cromosoma, centrosoma, fibras, quiasma, anillo, placa…); al tocarlos sale una tarjeta con la explicación, y bajo la película queda la lista «qué ver en esta fase» con las mismas explicaciones (también tocable).
+- `division.html`: tabla comparativa animal vs. vegetal (pared, huso, citocinesis, resultado); `?v=2` en los scripts nuevos. `sw.js`: `bionom-v135`.
+
+**Verificación.** Chromium en pantalla de celular: 6 + 6 + 9 fases con rótulos, tarjeta y selector, sin errores de consola.
+
+**Pendiente.** Auditoría con agentes expertos de los textos y rótulos (regla del repositorio). La meiosis sigue solo con célula animal.
+
+---
+
+## Versión 2.121 — 10 de diciembre de 2026 · Película 3D de la mitosis y la meiosis (Blender)
+
+**Contexto.** Después de la célula 3D, el docente pidió una animación 3D hecha con Blender, «como una película pequeña», que muestre paso por paso la mitosis y la meiosis.
+
+**Archivos nuevos.**
+- `herramientas/blender/division.py`: modela en Blender (módulo `bpy`) las piezas: cromátida larga y corta (con centrómero estrechado, grupos de caras «cuerpo» y «punta» y clave de forma «hilo» para condensar/desenrollar), célula (clave «partida» que la estrangula en dos hijas), núcleo, par de centriolos y anillo contráctil. Se corre con `python herramientas/blender/division.py division3d-datos.js` (con `pip install bpy`) o con `blender -b -P …`.
+- `division3d-datos.js` (generado, 86 KB) y `division3d.js` (reproductor con three.js r149, copia local de `vendor/`).
+
+**Cómo funciona.** La película se define por *poses*: cada fase fija la posición de cada objeto y la animación mezcla una pose con la siguiente (giros con slerp; formas con las claves de Blender). Hay botones ▶ Ver película / ⏸, fase anterior y siguiente, barra de avance, velocidad ½×/1×/2×, chips de fase, texto de cada fase, giro con el dedo o el mouse, acercar/alejar y pantalla completa.
+- **Mitosis** (6 fases): interfase con copia del ADN, profase, metafase con fibras del huso, anafase, telofase con anillo contráctil y citocinesis. 4 cromosomas (rojo y azul = madre y padre).
+- **Meiosis** (9 fases): interfase, profase I con las parejas homólogas, entrecruzamiento (cambian de color los extremos y se marcan los quiasmas), metafase I, anafase I, telofase I, profase y metafase II con el huso girado 90°, anafase II y telofase II con 4 células. Lleva las letras de los alelos A, a, B, b y el botón «🎲 Otra orientación», que reparte al azar qué homólogo va a cada polo.
+
+**Cambios en `division.html`.** Dos recuadros nuevos («🎬 La película en 3D») arriba de los esquemas 2D de la mitosis y la meiosis; se cargan solo al llegar a ellos (y con un botón si hay ahorro de datos); sin WebGL queda el esquema 2D. `sw.js`: `bionom-v134`.
+
+**Verificación.** Con Chromium (celular) se recorrieron las 6 y 9 fases: sin errores de consola, cromosomas, fibras, anillos y células en su sitio. No se probó en un celular real ni la reproducción continua larga.
+
+**Pendiente.**
+- Auditoría con agentes expertos (biología, evaluación, currículo, accesibilidad) de los textos y de la secuencia, según la regla del repositorio; quedó sin hacer.
+- La célula es animal (citocinesis por anillo); la vegetal (placa celular) sigue solo en el esquema 2D.
+- Los cromosomas son esquemáticos y de igual tamaño de celda: no están a escala.
+
+---
+
+## Versión 2.120 — 10 de diciembre de 2026 · Célula 3D: rótulos con flechas en «Ver por dentro»
+
+**Contexto.** Al abrir un organelo en la célula 3D (por ejemplo el núcleo), la lista de partes tapaba casi todo el modelo en el celular. El docente propuso dos opciones: un letrero al tocar con el nombre y la función, o rótulos con flechas alrededor que dieran la descripción al tocarlos. Se hicieron las dos a la vez.
+
+**Cambios en `celula3d.js`.**
+- Se quita la caja con la lista de partes. Ahora cada parte tiene un **rótulo con flecha** a los lados del organelo (mitad a la izquierda, mitad a la derecha). La flecha apunta al borde visible de la parte y sigue al modelo cuando se gira, se acerca o se activa/quita el corte.
+- Al tocar un rótulo **o la parte en el modelo** se resalta y sale abajo una tarjeta con su nombre completo y **su función** (nuevo diccionario `INFO` con nombre corto y descripción de las 50 partes de los 17 organelos y estructuras). Tocar de nuevo o la ✕ la cierra.
+- El organelo se muestra algo más pequeño para que los rótulos no lo tapen, y el giro automático se apaga al abrirlo (con giro, los rótulos se movían y era difícil tocarlos).
+- `celula.html`: `celula3d.js?v=5`. `sw.js`: `bionom-v133`.
+
+**Verificación.** Con Chromium en pantalla de celular se revisaron núcleo, mitocondria, retículo rugoso y membrana: rótulos sin encimarse, flechas visibles y tarjeta al tocar; sin errores de consola. Revisión de sintaxis sin errores.
+
+**Pendiente.** Las descripciones de `INFO` no pasaron aún por los agentes expertos de la regla de auditoría (biología y currículo); conviene hacerlo en la próxima sesión.
 
 ---
 

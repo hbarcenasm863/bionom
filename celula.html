@@ -568,7 +568,7 @@ function activar3d(){
   var gl=false;try{gl=!!(window.WebGLRenderingContext&&(cv.getContext('webgl2')||cv.getContext('webgl')));}catch(e){}
   if(!gl)return;                         // sin WebGL se queda el esquema 2D
   cargando3d=true;var m=document.getElementById('cel3d-msg');m.hidden=false;m.textContent='Cargando el modelo 3D… (se descarga una sola vez)';
-  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=3');}).then(function(){return cargarJS('celula3d.js?v=4');}).then(function(){
+  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=3');}).then(function(){return cargarJS('celula3d.js?v=5');}).then(function(){
     m.hidden=true;
     vista3d=CEL3D.montar(document.getElementById('cel3d-box'),{tipo:tipo,nombres:nombresCel(),alTocar:function(id){tocar(id);}});
     document.getElementById('cel-vista').hidden=false;

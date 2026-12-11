@@ -83,6 +83,19 @@
   <section class="sec" id="mitosis-sec">
     <h2><span class="n">03</span> La mitosis</h2>
     <p class="lead">En la mitosis la célula reparte una <b>copia exacta</b> de cada cromosoma a cada célula hija. Esta célula tiene 4 cromosomas (en ti son 46). Avanza fase por fase o toca «Animar».</p>
+    <h3>🎬 La película en 3D</h3>
+    <p>Mira la mitosis como una película corta, modelada en Blender. Dale a «Ver película», arrastra para girar la célula o salta a una fase.</p>
+    <div class="card" id="peli-mitosis" data-pantalla="La mitosis en 3D" data-div3d="mitosis"><p class="ayuda" data-msg>Cargando la película 3D…</p></div>
+    <h3 style="margin-top:16px">🐾 Célula animal vs. 🌿 célula vegetal</h3>
+    <p>Cambia entre «Célula animal» y «Célula vegetal» en la película y compara. El reparto de los cromosomas es igual; cambia cómo se parte la célula.</p>
+    <div class="tbl-wrap"><table class="t">
+      <tr><th></th><th>🐾 Animal</th><th>🌿 Vegetal</th></tr>
+      <tr><td><b>Por fuera</b></td><td>Solo membrana; forma redondeada</td><td>Membrana y <b>pared celular</b> de celulosa; forma de caja</td></tr>
+      <tr><td><b>Huso</b></td><td>Se organiza desde los <b>centrosomas</b> (con centriolos) y tiene áster</td><td><b>Sin centriolos ni áster</b>: se organiza desde los polos</td></tr>
+      <tr><td><b>Citocinesis</b></td><td>Un <b>anillo contráctil</b> estrangula la célula desde afuera hacia adentro (surco)</td><td>Una <b>placa celular</b> de vesículas del Golgi crece desde el centro hacia afuera</td></tr>
+      <tr><td><b>Resultado</b></td><td>Dos células hijas idénticas, separadas por el cuello que se cierra</td><td>Dos células hijas idénticas, separadas por una <b>pared nueva</b></td></tr>
+    </table></div>
+    <h3 style="margin-top:16px">Esquema por fases</h3>
     <div class="card lado" style="align-items:center">
       <svg id="mitosis" viewBox="0 0 320 240" style="width:100%" aria-hidden="true"></svg>
       <div><div class="chips" id="fases" style="margin-bottom:10px"></div><div id="fase-t" aria-live="polite"></div><div class="ctrl"><button type="button" class="cn-btn" id="fa-ant">← Antes</button><button type="button" class="cn-btn cn-btn--primary" id="fa-sig">Siguiente fase →</button><button type="button" class="cn-btn" id="fa-play">▶ Animar</button></div></div>
@@ -113,6 +126,10 @@
   <section class="sec" id="meiosis">
     <h2><span class="n">05</span> La meiosis</h2>
     <p class="lead">Para formar óvulos y espermatozoides (o, en las plantas, las células que darán el polen), la célula hace <b>dos divisiones seguidas</b> y reparte <b>un cromosoma de cada pareja</b>. Esta célula tiene dos parejas de cromosomas (rojo: de la madre; azul: del padre). Las letras A, a, B y b marcan versiones de un mismo gen, llamadas <span class="term" data-def="Cada una de las versiones de un mismo gen, por ejemplo semilla amarilla (A) o verde (a).">alelos</span>: síguelas.</p>
+    <h3>🎬 La película en 3D</h3>
+    <p>Las dos divisiones de la meiosis, paso a paso, con entrecruzamiento y alelos. Toca «Otra orientación» para ver cómo cambia el reparto.</p>
+    <div class="card" id="peli-meiosis" data-pantalla="La meiosis en 3D" data-div3d="meiosis"><p class="ayuda" data-msg>Cargando la película 3D…</p></div>
+    <h3 style="margin-top:16px">Esquema por fases</h3>
     <div class="card lado" style="align-items:center">
       <svg id="meio" viewBox="0 0 360 250" aria-hidden="true"></svg>
       <div><div class="chips" id="mfases" style="margin-bottom:8px"></div><div id="mfase-t" aria-live="polite"></div>
@@ -310,6 +327,23 @@ cito();
 /* clasificar */
 BIO.clasificar(document.getElementById('clas-div'),{cajas:[{id:'mi',titulo:'➗ Mitosis'},{id:'me',titulo:'✂️ Meiosis'},{id:'am',titulo:'🤝 Las dos'}],
  fichas:[{t:'Forma espermatozoides',caja:'me'},{t:'Repara una herida en la piel',caja:'mi'},{t:'Produce 4 células distintas',caja:'me'},{t:'Produce 2 células idénticas',caja:'mi'},{t:'Hay entrecruzamiento',caja:'me'},{t:'De 46 a 23 cromosomas',caja:'me'},{t:'Hace crecer a un bebé',caja:'mi'},{t:'El ADN se copia antes de empezar',caja:'am',pista:'Las dos empiezan copiando el ADN en la interfase.'},{t:'Tiene profase, metafase, anafase y telofase',caja:'am',pista:'La meiosis repite esas fases dos veces.'},{t:'Ocurre en las anteras de una flor para formar polen',caja:'me'}]});
+})();
+</script>
+<script>
+/* Película 3D de la mitosis y la meiosis (Blender + three.js): se carga solo al llegar a ella y no con ahorro de datos */
+(function(){
+var cajas=document.querySelectorAll('[data-div3d]');if(!cajas.length)return;
+var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
+function js(src){return new Promise(function(ok,mal){var x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=function(){mal(new Error(src));};document.head.appendChild(x);});}
+var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=2');}).then(function(){return js('division3d.js?v=2');}));}
+function montar(el){if(el.getAttribute('data-listo'))return;el.setAttribute('data-listo','1');
+  if(!gl){el.querySelector('[data-msg]').textContent='Tu equipo no puede mostrar 3D; usa el esquema de abajo.';return;}
+  cargar().then(function(){el.innerHTML='';DIV3D.montar(el,el.getAttribute('data-div3d'));}).catch(function(){el.querySelector('[data-msg]').textContent='No se pudo cargar la película 3D; usa el esquema de abajo.';});}
+var ahorro=navigator.connection&&navigator.connection.saveData;
+cajas.forEach(function(el){
+  if(ahorro){el.querySelector('[data-msg]').innerHTML='<button type="button" class="cn-btn">▶ Cargar la película 3D</button>';el.querySelector('button').onclick=function(){montar(el);};return;}
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();montar(el);}},{rootMargin:'300px'});io.observe(el);}else montar(el);
+});
 })();
 </script>
 <script src="tarjetas.js?v=2"></script>

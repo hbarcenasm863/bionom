@@ -3,7 +3,7 @@
    Uso:  var v = CEL3D.montar(elemento, {tipo:'animal', alTocar:function(id){…}});
          v.setTipo('vegetal') · v.seleccionar(id) · v.aislar(id) · v.volver() · v.etiquetas(true) · v.tieneModelo(id)
    - Arrastrar gira (en el celular, solo de lado, para no bloquear el desplazamiento de la página); pellizco o Ctrl+rueda acerca.
-   - Tocar un organelo lo resalta y la cámara se acerca; «Ver por dentro» lo muestra solo, cortado, con la lista de sus partes.
+   - Tocar un organelo lo resalta y la cámara se acerca; «Ver por dentro» lo muestra solo, cortado, con rótulos y flechas en cada parte: al tocar uno (o la parte) aparece su función.
    Las proporciones imitan las ilustraciones de los libros de texto: no están a escala real. */
 (function(){
 var T=window.THREE,D=window.CEL3D_DATOS;
@@ -23,6 +23,59 @@ function geo(id,i){
 var PARTE_ID={'Nucléolo':'nucleolo','Poros nucleares':'nucleo','Ribosomas':'ribosoma','Subunidad mayor':'ribosoma','Subunidad menor':'ribosoma'};
 var MODELO={mitocondria:'mitocondria',nucleo:'nucleo',nucleolo:'nucleo',rer:'rer',rel:'rel',golgi:'golgi',lisosoma:'lisosoma',centriolo:'centriolo',vacuola:'vacuola',cloroplasto:'cloroplasto',
   ribosoma:'ribosoma',membrana:'membrana',pared:'pared',nucleoide:'nucleoide',plasmido:'plasmido',flagelo:'flagelo',pili:'pili'};
+
+
+/* ── nombre corto (para el rótulo) y función de cada parte, que se muestran al tocar ── */
+var INFO={
+ 'Membrana externa':['Membrana externa','Envoltura lisa que rodea al organelo y lo separa del citoplasma; deja pasar moléculas pequeñas.'],
+ 'Membrana interna y crestas':['Membrana interna y crestas','Se pliega en crestas que aumentan su superficie. Allí están la cadena respiratoria y la ATP sintasa, que fabrican la mayor parte del ATP.'],
+ 'Matriz mitocondrial':['Matriz','Interior de la mitocondria. Allí ocurre el ciclo de Krebs, que libera CO₂ y energía de los restos de la glucosa.'],
+ 'Ribosomas y gránulos de la matriz':['Ribosomas y gránulos','Ribosomas propios, parecidos a los de las bacterias, que fabrican algunas proteínas de la mitocondria. Los gránulos guardan iones como el calcio.'],
+ 'ADN mitocondrial':['ADN mitocondrial','ADN circular propio, que casi siempre se hereda de la madre. Es una de las pruebas de que las mitocondrias vienen de antiguas bacterias (teoría endosimbiótica).'],
+ 'Envoltura nuclear (membrana externa)':['Envoltura: membrana externa','Membrana externa del núcleo. Continúa con el retículo endoplasmático rugoso y suele tener ribosomas pegados.'],
+ 'Envoltura nuclear (membrana interna)':['Envoltura: membrana interna','Membrana interna del núcleo. Sostiene la cromatina y está revestida por la lámina nuclear, que le da forma al núcleo.'],
+ 'Poros nucleares':['Poros nucleares','Canales que controlan lo que entra y sale: por ellos salen los ARN mensajeros y entran las proteínas que el núcleo necesita.'],
+ 'Nucléolo':['Nucléolo','Zona densa sin membrana donde se fabrica el ARN ribosómico y se arman las subunidades de los ribosomas.'],
+ 'Cromatina (ADN)':['Cromatina (ADN)','ADN enrollado con proteínas llamadas histonas. Guarda la información genética y se condensa en cromosomas cuando la célula se divide.'],
+ 'Cisternas del retículo':['Cisternas','Sacos aplanados con ribosomas en su superficie. Allí se fabrican y se pliegan las proteínas que irán a la membrana, a los lisosomas o al exterior.'],
+ 'Conexiones entre cisternas y con la envoltura nuclear':['Conexiones','Uniones entre las cisternas y con la envoltura del núcleo: el retículo y la envoltura nuclear forman una sola red continua.'],
+ 'Ribosomas':['Ribosomas','Leen el ARN mensajero y arman proteínas. Los que están pegados al retículo mandan la proteína nueva al interior de sus cisternas.'],
+ 'Túbulos del retículo liso':['Túbulos','Red de tubos sin ribosomas. Fabrica lípidos como los fosfolípidos y los esteroides, almacena calcio y, en el hígado, ayuda a eliminar sustancias tóxicas.'],
+ 'Cisternas cis (reciben desde el RE)':['Cara cis (recibe)','Cara de entrada del Golgi: recibe las vesículas del retículo con proteínas recién fabricadas.'],
+ 'Cisternas trans (despachan hacia afuera)':['Cara trans (despacha)','Cara de salida del Golgi: ya modificados y clasificados, los productos se empacan en vesículas que van a la membrana, a los lisosomas o al exterior.'],
+ 'Vesículas de transporte':['Vesículas','Burbujas de membrana que llevan sustancias del retículo al Golgi y del Golgi a su destino.'],
+ 'Membrana del lisosoma':['Membrana','Encierra las enzimas para que no dañen al resto de la célula y mantiene el interior ácido.'],
+ 'Enzimas digestivas':['Enzimas digestivas','Digieren alimentos, microorganismos y organelos viejos. Funcionan en medio ácido, por eso trabajan dentro del lisosoma.'],
+ 'Tripletes de microtúbulos (centriolo 1)':['Centriolo 1','Cilindro de nueve grupos de tres microtúbulos. El par de centriolos organiza el huso que reparte los cromosomas en la división celular.'],
+ 'Tripletes de microtúbulos (centriolo 2)':['Centriolo 2','El otro centriolo del par; juntos forman el centrosoma y suelen quedar en ángulo recto.'],
+ 'Rueda de carreta (base de cada centriolo)':['Rueda de carreta','Estructura de nueve rayos, como una rueda de carreta, en la base del centriolo. Da la simetría de nueve y sostiene los tripletes.'],
+ 'Tonoplasto (membrana de la vacuola)':['Tonoplasto','Membrana de la vacuola. Controla el paso de agua e iones entre la vacuola y el citoplasma.'],
+ 'Agua, sales y nutrientes disueltos':['Contenido de la vacuola','Almacena agua, sales, azúcares y pigmentos. Al llenarse empuja contra la pared y mantiene firme (turgente) a la célula vegetal.'],
+ 'Grana: pilas de tilacoides (aquí está la clorofila)':['Grana (tilacoides)','Pilas de sacos con clorofila. Captan la luz y realizan las reacciones luminosas, que producen ATP, NADPH y oxígeno.'],
+ 'Lamelas del estroma':['Lamelas','Membranas que conectan las pilas de grana a través del estroma.'],
+ 'ADN del cloroplasto':['ADN del cloroplasto','ADN circular propio, con genes de proteínas de la fotosíntesis. También apoya la teoría endosimbiótica.'],
+ 'Gránulo de almidón':['Almidón','Reserva temporal de la glucosa que se produce en la fotosíntesis.'],
+ 'Subunidad mayor':['Subunidad mayor','Une los aminoácidos entre sí, formando los enlaces peptídicos de la proteína.'],
+ 'Subunidad menor':['Subunidad menor','Se une al ARN mensajero y lee sus codones de tres en tres.'],
+ 'ARN mensajero (que lee el ribosoma)':['ARN mensajero','Copia del gen que lleva las instrucciones; el ribosoma la recorre de tres en tres bases.'],
+ 'Proteína que se está fabricando':['Proteína nueva','Cadena de aminoácidos que crece a medida que el ribosoma avanza por el ARN mensajero.'],
+ 'Colesterol (en las células animales)':['Colesterol','Se mete entre los fosfolípidos de las células animales; da estabilidad a la membrana y regula su fluidez.'],
+ 'Cabezas hidrofílicas (cara externa)':['Cabezas: cara externa','Las cabezas de los fosfolípidos aman el agua y miran hacia el líquido de afuera de la célula.'],
+ 'Cabezas hidrofílicas (cara interna, hacia el citoplasma)':['Cabezas: cara interna','Las cabezas de la capa interna miran hacia el citoplasma, que también es acuoso.'],
+ 'Colas hidrofóbicas':['Colas hidrofóbicas','Cadenas de ácidos grasos que rechazan el agua. Forman el interior de la membrana, que frena el paso de iones y moléculas polares.'],
+ 'Proteína de canal (con poro central)':['Proteína de canal','Tiene un poro por donde pasan iones o moléculas específicas a favor de su gradiente (transporte pasivo).'],
+ 'Glucoproteínas / glucolípidos':['Glucoproteínas y glucolípidos','Azúcares unidos a proteínas o lípidos en la cara externa. Funcionan como «carné de identidad» para el reconocimiento entre células.'],
+ 'Capa 1 de microfibrillas de celulosa':['Capa 1 de celulosa','Microfibrillas de celulosa en una dirección; en capas cruzadas dan resistencia y forma a la célula.'],
+ 'Capa 2 de microfibrillas de celulosa':['Capa 2 de celulosa','Microfibrillas orientadas en otra dirección que la capa anterior; el cruce de capas hace la pared más fuerte.'],
+ 'Capa 3 de microfibrillas de celulosa':['Capa 3 de celulosa','Otra capa cruzada de celulosa; la pared resiste la presión del agua que entra a la célula.'],
+ 'Capa 4 de microfibrillas de celulosa':['Capa 4 de celulosa','Capa de celulosa que completa el entramado y protege y sostiene a la célula vegetal.'],
+ 'Cromosoma circular (ADN)':['Cromosoma circular','Molécula de ADN en anillo, sin membrana, en una región del citoplasma llamada nucleoide. Guarda casi todos los genes de la bacteria.'],
+ 'ADN circular extra':['ADN circular extra','Anillo pequeño de ADN que se copia aparte del cromosoma. Suele traer genes útiles, como la resistencia a antibióticos, y se puede pasar a otras bacterias.'],
+ 'Filamento':['Filamento','Hélice larga de proteína (flagelina) que gira como una hélice de barco y empuja a la bacteria.'],
+ 'Cuerpo basal (motor)':['Cuerpo basal (motor)','Motor molecular anclado en la membrana y la pared. Hace girar el filamento usando la energía de un gradiente de protones.'],
+ 'Pili (fimbrias)':['Pili','Filamentos finos que permiten adherirse a superficies y a otras células; el pilus sexual une bacterias para pasar ADN.']
+};
+function infoParte(n){return INFO[n]||[n,''];}
 
 /* ── una malla por parte; los materiales son únicos para poder resaltarlos ── */
 function material(p,corte){
@@ -137,7 +190,12 @@ function montar(el,op){
   var tl=document.createElement('input');tl.type='range';tl.min=25;tl.max=290;tl.value=Math.round(vista.ph*100);tl.className='c3-tilt';tl.setAttribute('aria-label','Inclinación vertical (en pantallas táctiles)');tl.addEventListener('input',function(){vista.ph=tl.value/100;sucio=true;});barra.appendChild(tl);
   var bAisl=bt('🔍 Ver por dentro','Ver el organelo elegido solo, cortado, con sus partes',function(){if(estado.sel&&MODELO[estado.sel])aislar(estado.sel);});
   var bVolver=bt('← Volver a la célula','Volver a la célula completa',function(){volver();});
-  var partes=document.createElement('div');partes.className='c3-partes';partes.hidden=true;cont.appendChild(partes);
+  var NS='http://www.w3.org/2000/svg';
+  var flechas=document.createElementNS(NS,'svg');flechas.setAttribute('class','c3-flechas');flechas.setAttribute('aria-hidden','true');
+  flechas.innerHTML='<defs><marker id="c3-pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker></defs>';
+  cont.appendChild(flechas);
+  var rots=[];      // rótulos de las partes del organelo: {n,el,lin,cand,k}
+  var partes=document.createElement('div');partes.className='c3-card';partes.hidden=true;cont.appendChild(partes);
   var tip=document.createElement('div');tip.className='c3-tip';tip.hidden=true;cont.appendChild(tip);
   var pie=document.createElement('div');pie.className='c3-pie';cont.appendChild(pie);
   function sync(){
@@ -253,21 +311,82 @@ function montar(el,op){
   }
   function aislar(id){
     var m=MODELO[id];if(!m||!D[m])return;
-    estado.modo='organelo';estado.aisl=id;estado.sel=id;estado.corte=true;
+    estado.modo='organelo';estado.aisl=id;estado.sel=id;estado.corte=true;estado.auto=false;
     raiz.visible=false;
     if(aisl)scene.remove(aisl);
     aisl=grupoOrg(id,{corte:planosCorte(ALARGADOS[m])});aisl.scale.setScalar(m==='flagelo'?3.2:m==='pared'||m==='membrana'?3.4:3.6);scene.add(aisl);
     aisl.traverse(function(x){if(x.isMesh)x.userData.org=id;});
-    vista.tx=vista.ty=vista.tz=0;vista.R=(ALARGADOS[m]||m==='flagelo'?6.4:7.0)*Math.max(1,1.55/Math.max(0.3,cont.clientWidth/Math.max(1,cont.clientHeight)));vista.th=0.7;vista.ph=1.2;objetivo=null;
-    partes.hidden=false;partes.innerHTML='<b>Partes de este organelo</b>';
-    var seen={};D[m].partes.forEach(function(p){
-      var b=document.createElement('button');b.type='button';b.textContent=p.n;b.addEventListener('click',function(){
-        partes.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
-        if(estado.parte===p.n){estado.parte=null;resaltarAisl(null);}else{estado.parte=p.n;b.classList.add('on');resaltarAisl(p.n);}
-      });partes.appendChild(b);});
-    estado.parte=null;
-    pie.textContent='Corte para ver el interior · toca una parte de la lista para resaltarla en el modelo.';pie.hidden=false;
+    vista.tx=vista.ty=vista.tz=0;vista.R=(ALARGADOS[m]||m==='flagelo'?8.8:10.0)*Math.max(1,1.55/Math.max(0.3,cont.clientWidth/Math.max(1,cont.clientHeight)));vista.th=0.7;vista.ph=1.2;objetivo=null;
+    partes.hidden=true;partes.innerHTML='';
+    armarRotulos(m);estado.parte=null;
+    pie.textContent='Toca un rótulo (o la parte en el modelo) para ver qué hace.';pie.hidden=false;
     sync();if(op.alAislar)op.alAislar(id);
+  }
+
+  /* ── rótulos con flecha alrededor del organelo aislado ── */
+  function quitarRotulos(){rots.forEach(function(r){r.el.remove();r.lin.remove();});rots=[];}
+  function armarRotulos(m){
+    quitarRotulos();var vistos={};
+    aisl.traverse(function(x){
+      if(!x.isMesh)return;var n=x.userData.parte;if(!n)return;
+      var r=vistos[n];
+      if(!r){
+        var el=document.createElement('button');el.type='button';el.className='c3-rot';el.textContent=infoParte(n)[0];el.setAttribute('aria-label',n+': ver qué hace');
+        (function(nn){el.addEventListener('click',function(){elegirParte(nn);});})(n);
+        var lin=document.createElementNS(NS,'line');lin.setAttribute('class','c3-lin');lin.setAttribute('marker-end','url(#c3-pt)');
+        cont.appendChild(el);flechas.appendChild(lin);
+        r=vistos[n]={n:n,el:el,lin:lin,cand:[],k:!!x.userData.k};rots.push(r);
+      }
+      // puntos de la superficie (de a muchos vértices) para apuntar la flecha a un borde visible de la parte
+      var pa=x.geometry.attributes.position,paso=Math.max(1,Math.floor(pa.count/160));
+      for(var i=0;i<pa.count;i+=paso)r.cand.push(new T.Vector3(pa.getX(i),pa.getY(i),pa.getZ(i)));
+    });
+  }
+  function elegirParte(n){
+    if(estado.parte===n){estado.parte=null;resaltarAisl(null);}
+    else{estado.parte=n;resaltarAisl(n);}
+    rots.forEach(function(r){r.el.classList.toggle('on',r.n===estado.parte);});
+    if(estado.parte){var f=infoParte(n);partes.hidden=false;partes.innerHTML='';
+      var h=document.createElement('b');h.textContent=n;var p=document.createElement('p');p.textContent=f[1];
+      var x=document.createElement('button');x.type='button';x.className='c3-x';x.textContent='✕';x.setAttribute('aria-label','Cerrar la descripción');x.addEventListener('click',function(){elegirParte(n);});
+      partes.appendChild(x);partes.appendChild(h);partes.appendChild(p);pie.hidden=true;}
+    else{partes.hidden=true;pie.hidden=estado.modo!=='organelo'&&estado.modo!=='celula';}
+    sucio=true;
+  }
+  function colocarRotulos(){
+    if(estado.modo!=='organelo'||!rots.length)return;
+    var W=cont.clientWidth,H=cont.clientHeight,v=new T.Vector3(),esc=aisl.scale.x,largo=!!ALARGADOS[MODELO[estado.aisl]];
+    cam.updateMatrixWorld();
+    var arr=[];
+    rots.forEach(function(r){
+      var pts=[],sx=0;
+      r.cand.forEach(function(c){
+        if(estado.corte&&r.k&&c.y>0&&c.z>0&&(largo||c.x>0))return;        // la parte recortada no se ve
+        v.copy(c).multiplyScalar(esc).project(cam);if(v.z>=1)return;
+        var p={x:(v.x+1)/2*W,y:(1-v.y)/2*H};pts.push(p);sx+=p.x;
+      });
+      r.pts=pts;r.cx=pts.length?sx/pts.length:W/2;r.el.hidden=!pts.length;r.lin.style.display=pts.length?'':'none';
+      if(pts.length)arr.push(r);
+    });
+    arr.sort(function(a,b){return a.cx-b.cx;});
+    var mit=Math.ceil(arr.length/2),lados=[arr.slice(0,mit),arr.slice(mit)];
+    var top=barra.offsetHeight+barra.offsetTop+8,bajo=H-8-(partes.hidden?0:partes.offsetHeight+8);
+    lados.forEach(function(g,li){
+      var izq=li===0;
+      g.forEach(function(r){ // punto de la parte más cercano al borde de su lado
+        var b=r.pts[0];r.pts.forEach(function(p){if(izq?p.x<b.x:p.x>b.x)b=p;});r.ax=b.x;r.ay=b.y;
+      });
+      g.sort(function(a,b){return a.ay-b.ay;});
+      var gap=4,y=top;
+      g.forEach(function(r){var h=r.el.offsetHeight||30;r.h=h;var d=Math.max(r.ay-h/2,y);r.y=d;y=d+h+gap;});
+      var lim=bajo;for(var i=g.length-1;i>=0;i--){var r=g[i];if(r.y+r.h>lim)r.y=lim-r.h;lim=r.y-gap;}
+      g.forEach(function(r){
+        r.el.style.top=Math.max(2,r.y)+'px';r.el.style.left=izq?'6px':'auto';r.el.style.right=izq?'auto':'6px';
+        var w=r.el.offsetWidth,x1=izq?6+w:W-6-w,y1=Math.max(2,r.y)+r.h/2;
+        r.lin.setAttribute('x1',x1);r.lin.setAttribute('y1',y1);r.lin.setAttribute('x2',r.ax);r.lin.setAttribute('y2',r.ay);
+        r.lin.classList.toggle('on',r.n===estado.parte);
+      });
+    });
   }
   var aisl=null;
   function resaltarAisl(n){
@@ -278,11 +397,11 @@ function montar(el,op){
   }
   function volver(){
     if(aisl){scene.remove(aisl);aisl=null;}
-    estado.modo='celula';estado.aisl=null;raiz.visible=true;partes.hidden=true;pie.hidden=true;estado.parte=null;
+    estado.modo='celula';estado.aisl=null;raiz.visible=true;partes.hidden=true;pie.hidden=true;estado.parte=null;quitarRotulos();
     vista.th=0.75;vista.ph=1.18;vista.tx=vista.ty=vista.tz=0;vista.R=Rbase();objetivo=null;
     aplicarCorte();resaltar(estado.sel);sync();
   }
-  function setTipo(t){estado.tipo=t;estado.sel=null;if(estado.modo!=='celula'){if(aisl){scene.remove(aisl);aisl=null;}estado.modo='celula';raiz.visible=true;partes.hidden=true;pie.hidden=true;}construir();sync();}
+  function setTipo(t){estado.tipo=t;estado.sel=null;if(estado.modo!=='celula'){if(aisl){scene.remove(aisl);aisl=null;}estado.modo='celula';raiz.visible=true;partes.hidden=true;pie.hidden=true;quitarRotulos();}construir();sync();}
 
   /* ── cámara y entrada ── */
   function pos(){
@@ -335,7 +454,7 @@ function montar(el,op){
   }
   function tocar(e){
     var q=que(e);if(!q){return;}
-    if(estado.modo==='organelo'){if(q.parte){var bs=partes.querySelectorAll('button');bs.forEach(function(b){if(b.textContent===q.parte)b.click();});}return;}
+    if(estado.modo==='organelo'){if(q.parte)elegirParte(q.parte);return;}
     seleccionar(q.id);if(op.alTocar)op.alTocar(q.id);
   }
   cv.addEventListener('pointerleave',function(){tip.hidden=true;});
@@ -363,6 +482,7 @@ function montar(el,op){
       var W=cont.clientWidth,H=cont.clientHeight,v=new T.Vector3();
       etiquetas.forEach(function(e){v.copy(e.g.position).project(cam);var ok=v.z<1;e.el.hidden=!ok;if(ok){e.el.style.left=((v.x+1)/2*W)+'px';e.el.style.top=((1-v.y)/2*H)+'px';}});
     }else etiquetas.forEach(function(e){e.el.hidden=true;});
+    colocarRotulos();
     rend.render(scene,cam);
   }
   var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -388,10 +508,13 @@ if(!document.getElementById('c3-css')){
   '.c3-bar{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}'+
   '.c3-tilt{display:none}@media(pointer:coarse){.c3-tilt{display:block;width:110px;min-height:44px;pointer-events:auto}}.c3-bar select{pointer-events:auto;font:600 12px Outfit,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid #94a3b8;background:rgba(255,255,255,.93);color:#0f172a;max-width:190px}.c3-bar button{pointer-events:auto;font:600 12px Outfit,system-ui,sans-serif;padding:5px 10px;min-height:44px;min-width:44px;border-radius:8px;border:1px solid #94a3b8;background:rgba(255,255,255,.93);color:#0f172a;cursor:pointer}'+
   '.c3-bar button.on{background:#0f172a;color:#fff;border-color:#0f172a}.c3-bar button[hidden]{display:none}'+
-  '.c3-partes{position:absolute;right:8px;bottom:8px;max-width:min(46%,260px);max-height:62%;overflow:auto;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.93);border:1px solid #cbd5e1;border-radius:10px;padding:8px;font:500 12px Outfit,system-ui,sans-serif;color:#0f172a}'+
-  '.c3-partes b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#475569}'+
-  '.c3-partes button{text-align:left;font:600 12px Outfit,system-ui,sans-serif;padding:5px 8px;border-radius:7px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;min-height:44px}'+
-  '.c3-partes button.on{background:#0f172a;color:#fff;border-color:#0f172a}'+
+  '.c3-card{position:absolute;left:8px;right:8px;bottom:8px;max-height:44%;overflow:auto;background:rgba(255,255,255,.97);border:1px solid #94a3b8;border-radius:12px;padding:10px 40px 10px 12px;font:500 13px/1.4 Outfit,system-ui,sans-serif;color:#0f172a;box-shadow:0 4px 14px rgba(15,23,42,.2);z-index:4}'+
+  '.c3-card b{display:block;font-size:14px;margin-bottom:3px}.c3-card p{margin:0}'+
+  '.c3-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;font-size:18px;color:#475569;cursor:pointer}'+
+  '.c3-flechas{position:absolute;top:0;left:0;width:100%!important;height:100%!important;max-width:none!important;pointer-events:none;z-index:1}'+
+  '.c3-lin{stroke:#0f172a;stroke-width:1.4;opacity:.75}.c3-lin.on{stroke-width:2.4;opacity:1}'+
+  '.c3-rot{position:absolute;z-index:2;max-width:27%;text-align:left;font:700 11.5px/1.2 Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.95);border:1.5px solid #0f172a;border-radius:8px;padding:6px 8px;min-height:36px;cursor:pointer}'+
+  '.c3-rot.on{background:#0f172a;color:#fff}.c3-rot[hidden]{display:none}'+
   '.c3-tip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font:600 12px Outfit,system-ui,sans-serif;padding:4px 8px;border-radius:6px;z-index:3}'+
   '.c3-pie{position:absolute;left:8px;bottom:8px;max-width:50%;font:500 11.5px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.88);border-radius:8px;padding:5px 9px;pointer-events:none}'+
   '.c3-etq{position:absolute;transform:translate(-50%,-50%);font:700 12px Outfit,system-ui,sans-serif;color:#10261a;background:rgba(255,255,255,.85);border:1px solid #94a3b8;border-radius:6px;padding:1px 6px;pointer-events:none;white-space:nowrap}';
