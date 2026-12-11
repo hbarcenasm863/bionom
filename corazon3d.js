@@ -35,22 +35,30 @@ var ROT=[
  ['aorta','Aorta','sangre rica en O₂ hacia el cuerpo','r',0],
  ['pulmTronco','Arteria pulmonar','lleva sangre pobre en O₂ a los pulmones','p',0],
  ['cavaSup','Vena cava superior','sangre pobre en O₂ de la cabeza y los brazos','p',1],
- ['cavaInf','Vena cava inferior','sangre pobre en O₂ del resto del cuerpo','p',1],
+ ['cavaInf','Vena cava inferior','sangre pobre en O₂ del abdomen y las piernas','p',1],
  ['venPulmIzqS','Venas pulmonares','traen sangre rica en O₂','r',1],
- ['pulmIzq','Pulmón','aquí la sangre recoge O₂','n',1]
+ ['pulmIzq','Pulmón','aquí la sangre recoge O₂ y suelta CO₂','n',1],
+ ['#a','Capilares del cuerpo','aquí la sangre entrega O₂ (no se dibujan)','n',0,[1.0,-1.95,-0.6]],
+ ['#b','Capilares de la cabeza','aquí la sangre entrega O₂ (no se dibujan)','n',1,[-0.55,2.9,-0.2]]
 ];
 
 function montar(cont,op){
   op=op||{};
   cont.classList.add('c3');
   var cv=document.createElement('canvas');cv.className='c3-cv';cv.tabIndex=0;
-  cv.setAttribute('role','img');cv.setAttribute('aria-label','Corazón de mamífero en 3D con su latido y el recorrido de la sangre. Arrastra para girarlo; las teclas 1 a 4 cambian la actividad física.');
+  cv.setAttribute('role','group');cv.setAttribute('aria-roledescription','modelo 3D interactivo');cv.setAttribute('aria-label','Corazón de mamífero en 3D con su latido y el recorrido de la sangre. Arrastra para girarlo; las teclas 1 a 4 cambian la actividad física; la tecla P pausa o reanuda la animación; las flechas giran el modelo.');
   cont.appendChild(cv);
   function chip(cl){var e=document.createElement('div');e.className='c3-chip '+cl;cont.appendChild(e);return e;}
-  var cFr=chip('c3-f'),cFase=chip('c3-s'),cGa=chip('c3-g'),cAyu=chip('c3-y');
-  cAyu.textContent='arrastra para girar';
+  var cFr=chip('c3-f');
+  var base=document.createElement('div');base.className='c3-base';cont.appendChild(base);
+  var fila1=document.createElement('div');fila1.className='c3-fila';base.appendChild(fila1);
+  function chip2(cl){var e=document.createElement('div');e.className='c3-chip '+cl;fila1.appendChild(e);return e;}
+  var cGa=chip2('c3-g'),cFase=chip2('c3-s c3-dia');cFase.setAttribute('aria-hidden','true');
+  var cAyu=document.createElement('span');cAyu.className='c3-y';cAyu.textContent='arrastra para girar';
   var pie=document.createElement('div');pie.className='c3-leyenda';
-  pie.innerHTML='<span><i style="background:#ff5a52"></i>rica en O₂ (roja)</span><span><i style="background:#5b8cff"></i>pobre en O₂ (azul)</span>';cont.appendChild(pie);
+  pie.innerHTML='<span><i style="background:#ff5a52"></i>rica en O₂ (roja)</span><span><i style="background:#5b8cff"></i>pobre en O₂ (se dibuja azul; en realidad es rojo oscuro)</span>';base.appendChild(pie);
+  var fila3=document.createElement('div');fila3.className='c3-fila';base.appendChild(fila3);
+  var bPausa=document.createElement('button');bPausa.type='button';bPausa.className='c3-pausa';bPausa.setAttribute('aria-pressed','false');fila3.appendChild(bPausa);fila3.appendChild(cAyu);
 
   var rend=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rend.setClearColor(0x000000,0);
   var scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,0.1,60);
@@ -105,6 +113,9 @@ function montar(cont,op){
     cGa.innerHTML='Gasto cardiaco ≈ <b>'+gasto(n)+' L/min</b> ('+n.vs+' mL por latido)';
     if(op.alCambiar)op.alCambiar(niv,n,gasto(n));
   }
+  var pausa=!!reducir;
+  function pintaPausa(){bPausa.textContent=pausa?'▶ Animar':'⏸ Pausar';bPausa.setAttribute('aria-pressed',pausa?'true':'false');bPausa.setAttribute('aria-label',pausa?'Reanudar la animación':'Pausar la animación');}
+  bPausa.addEventListener('click',function(){pausa=!pausa;pintaPausa();});pintaPausa();
   function nivel(k){k=Math.max(0,Math.min(3,+k||0));if(k===niv&&t0)return;niv=k;textos_();}
 
   /* ── entrada ── */
@@ -115,7 +126,7 @@ function montar(cont,op){
   cv.addEventListener('pointerup',suelta);cv.addEventListener('pointercancel',suelta);
   cv.addEventListener('keydown',function(e){var k=e.key;
     if(k==='ArrowLeft')vista.th-=0.2;else if(k==='ArrowRight')vista.th+=0.2;else if(k==='ArrowUp')vista.ph=Math.max(0.5,vista.ph-0.15);else if(k==='ArrowDown')vista.ph=Math.min(2.6,vista.ph+0.15);
-    else if(k>='1'&&k<='4'){nivel(+k-1);}else return;
+    else if(k>='1'&&k<='4'){nivel(+k-1);}else if(k==='p'||k==='P'){pausa=!pausa;pintaPausa();}else return;
     e.preventDefault();auto=false;});
 
   function tamano(){var W=cont.clientWidth,H=cont.clientHeight;if(!W||!H)return false;var dpr=Math.min(2,window.devicePixelRatio||1);

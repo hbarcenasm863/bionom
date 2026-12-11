@@ -333,8 +333,10 @@
     <div class="dato">⚠️ <b>Respirar no es lo mismo que la respiración celular.</b> Respirar es tomar aire con los pulmones (o branquias, o poros) para llevar oxígeno a las células. La respiración celular ocurre dentro de las células, sobre todo en las mitocondrias, y es la que libera la energía de la glucosa. ¡Las plantas y las bacterias no tienen pulmones, pero también hacen respiración celular!</div>
     <div id="f3-wrap" hidden><h3 style="margin-top:14px">Ficha viva en 3D: el cloroplasto trabajando</h3>
       <div id="f3-box" data-pantalla="Fotosíntesis en 3D"></div>
-      <div class="ctrl" style="margin:8px 0"><label>☀️ Luz: <b id="f3-lt">luz media</b> <input type="range" id="f3-luz" min="0" max="4" value="2" aria-label="Cantidad de luz"></label><label>CO₂: <b id="f3-ct">CO₂ medio</b> <input type="range" id="f3-co2" min="0" max="4" value="3" aria-label="Cantidad de CO2"></label></div>
-      <p class="ayuda" style="margin:8px 0 12px">🌿 <b>Ficha viva en 3D:</b> sube o baja la luz y el CO₂ y mira qué pasa. Por cada glucosa entran 6 CO₂ y 6 H₂O y salen 6 O₂. Gira el cloroplasto con el dedo. Las formas son didácticas, no a escala real.</p></div>
+      <div class="ctrl" style="margin:8px 0"><label>☀️ Luz: <b id="f3-lt">luz media</b> <input type="range" id="f3-luz" min="0" max="4" value="2" aria-label="Cantidad de luz" aria-valuetext="Luz 2 de 4: media"></label><label>CO₂: <b id="f3-ct">CO₂ medio</b> <input type="range" id="f3-co2" min="0" max="4" value="3" aria-label="Cantidad de CO2" aria-valuetext="CO₂ 3 de 4: mucho"></label></div>
+      <p id="f3-acum" aria-live="polite" style="margin:6px 0;font-weight:600">Todavía no se ha formado glucosa.</p>
+      <p class="ayuda" style="margin:8px 0 4px">🌿 <b>Ficha viva en 3D:</b> sube o baja la luz y el CO₂ y mira qué pasa. Por cada glucosa entran 6 CO₂ y 6 H₂O (balance neto) y salen 6 O₂. La luz aporta la energía que queda guardada en la glucosa. Con luz muy fuerte la planta real alcanza un tope; aquí es una simplificación. Gira el cloroplasto con el dedo. Las formas son didácticas, no a escala real.</p>
+      <p class="ayuda" style="margin:0 0 12px">Con el teclado: flechas giran; + y − cambian la luz; P pausa.</p></div>
     <div id="f3-ahorro" hidden><button class="cn-btn" type="button" id="f3-cargar">Ver el cloroplasto en 3D</button></div>
     <div class="chequeo" data-ok="1" data-exp="La fotosíntesis produce glucosa y oxígeno; la respiración celular los gasta. Los productos de una son los reactivos de la otra.">
       <div class="q">¿Qué es producto en la fotosíntesis y reactivo en la respiración celular?</div>
@@ -682,8 +684,8 @@ function activarF3(){
     document.getElementById('f3-ahorro').hidden=true;document.getElementById('f3-wrap').hidden=false;
     var L=document.getElementById('f3-luz'),C=document.getElementById('f3-co2'),LT=document.getElementById('f3-lt'),CT=document.getElementById('f3-ct');
     var NL=['sin luz','luz muy débil','luz media','luz fuerte','luz muy fuerte'],NC=['sin CO₂','poco CO₂','CO₂ medio','mucho CO₂','CO₂ al máximo'];
-    function et(){LT.textContent=NL[+L.value];CT.textContent=NC[+C.value];}
-    f3=FOTOSINTESIS3D.montar(document.getElementById('f3-box'),{luz:+L.value,co2:+C.value,alCambiar:function(e){if(e.luz!==undefined){L.value=e.luz;et();}}});
+    function et(){LT.textContent=NL[+L.value];CT.textContent=NC[+C.value];L.setAttribute('aria-valuetext','Luz '+L.value+' de 4: '+NL[+L.value]);C.setAttribute('aria-valuetext','CO₂ '+C.value+' de 4: '+NC[+C.value]);}
+    f3=FOTOSINTESIS3D.montar(document.getElementById('f3-box'),{luz:+L.value,co2:+C.value,alCambiar:function(e){if(e.luz!==undefined){L.value=e.luz;et();}if(e.glucosa!==undefined)document.getElementById('f3-acum').textContent='Hasta ahora: entraron '+e.co2+' CO₂ y '+e.h2o+' H₂O, se formaron '+e.glucosa+' moléculas de glucosa y salieron '+e.o2+' O₂.';}});
     L.addEventListener('input',function(){f3.luz(+L.value);et();});C.addEventListener('input',function(){f3.co2(+C.value);et();});et();
   }).catch(function(){f3carga=false;});
 }
