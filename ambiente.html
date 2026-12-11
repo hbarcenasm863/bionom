@@ -66,6 +66,16 @@
   <section class="sec" id="invernadero">
     <h2><span class="n">01</span> El efecto invernadero</h2>
     <p class="lead">La luz del Sol atraviesa la atmósfera y calienta el suelo y el mar. La Tierra devuelve ese calor como radiación infrarroja, pero algunos gases (<b>CO₂</b>, <b>metano</b>, <b>óxido nitroso</b> y vapor de agua) atrapan parte de él, como el vidrio de un invernadero. Sin ese efecto natural la Tierra estaría a −18 °C. El problema es que lo estamos <b>aumentando</b>. Mueve el control del CO₂.</p>
+    <div id="g3-wrap" hidden>
+      <div id="g3-box" data-pantalla="Efecto invernadero en 3D"></div>
+      <div class="card" style="margin-top:12px">
+        <label for="g3-nivel" style="font-weight:800">Gases de efecto invernadero (CO₂ en ppm)</label>
+        <input type="range" id="g3-nivel" min="0" max="4" step="1" value="2" style="width:100%" aria-describedby="g3-txt">
+        <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--cn-dim)"><span>280</span><span>350</span><span>420</span><span>550</span><span>700</span></div>
+        <p id="g3-txt" aria-live="polite" style="margin:8px 0 0"></p>
+        <p style="font-size:.84rem;color:var(--cn-dim);margin:6px 0 0"><b>Ficha viva en 3D:</b> gira la Tierra con el dedo. La luz amarilla del Sol entra; la Tierra devuelve calor como infrarrojo (naranja) y los gases devuelven una parte hacia el suelo (rojo). El efecto natural es necesario: sin él habría unos −18 °C y con él hay cerca de 15 °C. El problema es aumentarlo. Cifras aproximadas, valores didácticos.</p>
+      </div>
+    </div>
     <div class="card inv">
       <svg id="tierra" viewBox="0 0 400 300" aria-hidden="true"></svg>
       <div>
@@ -241,6 +251,28 @@ function verCO2(){var c=+co2.value,dt=3*Math.log(c/280)/Math.log(2);
   document.getElementById('co2-t').innerHTML='<div class="termo">+'+dt.toFixed(1).replace('.',',')+' °C</div><p>Calentamiento aproximado a largo plazo respecto a la era preindustrial.</p><p style="margin-top:6px">'+hito+'</p>'+(dt>1.5?'<p style="margin-top:6px;color:#b42318;font-weight:700">Por encima de 1,5 °C los científicos esperan daños graves: pérdida de la gran mayoría de los corales, más sequías e inundaciones, glaciares perdidos. Lo que pase depende de lo que hagamos desde ahora.</p>':'');
   if(c>=420)BIO.marcarSeccion('invernadero');}
 co2.oninput=verCO2;verCO2();
+/* Ficha viva 3D del efecto invernadero (carga perezosa) */
+(function(){
+var sec=document.getElementById('invernadero'),sl=document.getElementById('g3-nivel'),tx=document.getElementById('g3-txt'),g3=null,cargando=false,PPM=[280,350,420,550,700];
+if(!sec||!sl)return;
+if(navigator.connection&&navigator.connection.saveData)return;
+function cargarJS(src){return new Promise(function(ok,mal){var e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=function(){mal(new Error(src));};document.head.appendChild(e);});}
+function activar(){
+  if(g3||cargando)return;
+  var c=document.createElement('canvas'),gl=false;try{gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
+  if(!gl)return;
+  cargando=true;
+  (window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1')).then(function(){return cargarJS('invernadero3d-datos.js?v=1');}).then(function(){return cargarJS('invernadero3d.js?v=1');}).then(function(){
+    if(!window.INVERNADERO3D){cargando=false;return;}
+    document.getElementById('g3-wrap').hidden=false;
+    g3=INVERNADERO3D.montar(document.getElementById('g3-box'),{nivel:+sl.value,alCambiar:function(k,n){sl.value=k;tx.textContent='CO₂ cerca de '+n.ppm+' ppm ('+n.nom+'): '+n.txt;
+      if(+co2.value!==n.ppm){co2.value=n.ppm;verCO2();}}});
+    sl.addEventListener('input',function(){g3.nivel(+sl.value);});
+    co2.addEventListener('input',function(){var v=+co2.value,b=0;PPM.forEach(function(p,i){if(Math.abs(p-v)<Math.abs(PPM[b]-v))b=i;});g3.nivel(b);});
+  }).catch(function(){cargando=false;});
+}
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(sec);}
+})();
 // curva de Keeling (valores aproximados)
 var KD=[[1960,317],[1965,320],[1970,326],[1975,331],[1980,339],[1985,346],[1990,354],[1995,361],[2000,369],[2005,380],[2010,390],[2015,401],[2020,414],[2024,424]];
 function grafK(pred){var cv=document.getElementById('keel'),c=cv.getContext('2d'),W=900,H=260,px=50,py=24,x0=1960,x1=2050,y0=300,y1=500;

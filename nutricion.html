@@ -72,6 +72,16 @@
       <div><div class="chips" id="lab-al" role="group" aria-label="Alimento" style="margin-bottom:8px"></div><div class="chips" id="lab-re" role="group" aria-label="Reactivo"></div><p id="lab-t" aria-live="polite" style="margin-top:10px"></p></div>
       <svg id="tubo" viewBox="0 0 120 220" aria-hidden="true"></svg>
     </div>
+    <h3 style="margin-top:18px">⚙️ Una enzima y su sustrato: ¿qué pasa con el pH y la temperatura?</h3>
+    <p>Una <b>enzima</b> es una proteína que acelera una reacción sin gastarse. Su <b>sitio activo</b> es una hendidura donde encaja el <b>sustrato</b>. En la digestión, el agua parte el sustrato en dos <b>productos</b> (hidrólisis). Cambia el pH o la temperatura y mira la forma de la enzima.</p>
+    <div class="card" id="e3-ctl">
+      <div class="chips" id="e3-modo" role="group" aria-label="Condición que cambias"><button type="button" class="chip on" data-m="ph">pH</button><button type="button" class="chip" data-m="temp">Temperatura</button></div>
+      <div class="chips" id="e3-enz" role="group" aria-label="Enzima" style="margin-top:8px"><button type="button" class="chip on" data-e="pepsina">Pepsina (estómago)</button><button type="button" class="chip" data-e="amilasa">Amilasa (boca)</button><button type="button" class="chip" data-e="tripsina">Tripsina (intestino)</button></div>
+      <div class="ctrl" style="margin-top:10px"><label for="e3-val" id="e3-lab">pH</label><input type="range" id="e3-val" min="1" max="9" step="0.1" value="2"><b id="e3-txt"></b></div>
+      <p id="e3-exp" aria-live="polite" style="margin-top:8px"></p>
+    </div>
+    <div id="e3-wrap" hidden><div id="e3-box" data-pantalla="Enzima en 3D"></div><p class="ayuda" style="margin:8px 0 12px">Gira la enzima con el dedo. La enzima no se consume: queda lista para otra molécula. Es un modelo hecho en Blender: las formas son didácticas, no a escala real.</p></div>
+    <div id="e3-msg" class="ayuda" hidden></div>
     <div class="chequeo" data-ok="1" data-exp="El lugol (yodo) se pone azul oscuro con el almidón, la reserva de energía de las plantas como el maíz de la arepa.">
       <div class="q">A una arepa le pones lugol y se pone azul oscuro. ¿Qué biomolécula tiene?</div>
       <div class="ops"><button class="op" data-por="Las proteínas se detectan con Biuret, que se pone violeta.">Proteína</button><button class="op">Almidón (un carbohidrato)</button><button class="op" data-por="Los lípidos dejan una mancha traslúcida en el papel o se tiñen de rojo con Sudán III.">Lípido</button></div>
@@ -255,6 +265,56 @@ function verLab(){var a=AL[sa],r=RE[sr],pos=a[2][sr];vistL[sa+sr]=1;
 la.querySelectorAll('button').forEach(function(b){b.onclick=function(){sa=+b.dataset.a;la.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});verLab();};});
 lr.querySelectorAll('button').forEach(function(b){b.onclick=function(){sr=b.dataset.r;lr.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});verLab();};});
 verLab();
+
+/* ═══ Ficha viva 3D: enzima, pH y temperatura (carga perezosa) ═══ */
+(function(){
+var modo='ph',enz='pepsina',e3=null,carga=false;
+var OPT={pepsina:2,amilasa:6.9,tripsina:8},NOM={pepsina:'la pepsina',amilasa:'la amilasa salival',tripsina:'la tripsina'};
+var SUS={pepsina:['proteína','péptidos'],amilasa:['almidón','maltosa'],tripsina:['proteína','péptidos']};
+var val=document.getElementById('e3-val'),txt=document.getElementById('e3-txt'),exp=document.getElementById('e3-exp'),lab=document.getElementById('e3-lab');
+function fmt(v){return String(v).replace('.',',');}
+function texto(){
+  var v=+val.value,s=SUS[enz],pre,est;
+  if(modo==='temp'){
+    txt.textContent=v+' °C';
+    est=v>=50?'Por encima de unos 50 °C la proteína se <b>desnaturaliza</b>: pierde su forma, el sitio activo se deforma y el cambio no se revierte.':(v<30?'Con frío las moléculas se mueven poco y chocan menos: la reacción va lenta, pero la enzima <b>conserva su forma</b>.':'Cerca de 37 °C, la temperatura del cuerpo, la enzima trabaja mejor.');
+    exp.innerHTML=est+' El sustrato ('+s[0]+') + agua → 2 productos ('+s[1]+'): no se pierde ningún átomo.';
+  }else{
+    txt.textContent='pH '+fmt(v);
+    var dif=Math.abs(v-OPT[enz]);
+    est=dif<=0.6?'Está en su pH óptimo ('+fmt(OPT[enz])+'): el sitio activo tiene la forma justa y el sustrato encaja.':(dif<=1.6?'Se aleja del óptimo: el sitio activo se deforma un poco y la reacción se hace más lenta.':'Muy lejos del óptimo: la enzima pierde su forma, el sustrato ya no encaja y casi no hay reacción.');
+    exp.innerHTML='<b>'+NOM[enz].charAt(0).toUpperCase()+NOM[enz].slice(1)+'</b> trabaja mejor a pH cerca de '+fmt(OPT[enz])+'. '+est;
+  }
+  if(e3)e3.poner(modo,enz,v);
+}
+function cfg(){
+  if(modo==='temp'){val.min=0;val.max=70;val.step=1;if(+val.value<0||+val.value>70||!val.dataset.t)val.value=37;val.dataset.t=1;lab.textContent='Temperatura (°C)';}
+  else{val.min=1;val.max=9;val.step=0.1;val.value=OPT[enz];val.dataset.t='';lab.textContent='pH';}
+  document.getElementById('e3-enz').style.display=modo==='ph'?'':'none';
+}
+document.querySelectorAll('#e3-modo .chip').forEach(function(b){b.onclick=function(){modo=b.dataset.m;document.querySelectorAll('#e3-modo .chip').forEach(function(x){x.classList.toggle('on',x===b);});cfg();texto();};});
+document.querySelectorAll('#e3-enz .chip').forEach(function(b){b.onclick=function(){enz=b.dataset.e;document.querySelectorAll('#e3-enz .chip').forEach(function(x){x.classList.toggle('on',x===b);});val.value=OPT[enz];texto();};});
+val.addEventListener('input',texto);cfg();texto();
+function cargarJS(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal(new Error(src));};document.head.appendChild(s);});}
+function activar(){
+  if(e3||carga)return;
+  var cvt=document.createElement('canvas'),gl=false;try{gl=!!(window.WebGLRenderingContext&&(cvt.getContext('webgl2')||cvt.getContext('webgl')));}catch(e){}
+  if(!gl)return;
+  carga=true;
+  var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
+  pre.then(function(){return cargarJS('enzima3d-datos.js?v=1');}).then(function(){return cargarJS('enzima3d.js?v=1');}).then(function(){
+    if(!window.ENZIMA3D){carga=false;return;}
+    document.getElementById('e3-wrap').hidden=false;
+    e3=ENZIMA3D.montar(document.getElementById('e3-box'),{modo:modo,enz:enz,valor:+val.value});
+    if(window.BIO&&BIO.detectarPantalla)BIO.detectarPantalla();
+  }).catch(function(){carga=false;});
+}
+var sec=document.getElementById('moleculas'),ahorro=navigator.connection&&navigator.connection.saveData;
+if(sec&&!ahorro){
+  var msg=document.getElementById('e3-msg');
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(document.getElementById('e3-ctl'));}
+}else{var m=document.getElementById('e3-msg');if(m){m.hidden=false;m.textContent='Se omitió el modelo 3D por el ahorro de datos: la explicación de arriba sigue valiendo.';}}
+})();
 
 /* ═══ Plato saludable ═══ */
 var GRUPOS=[['cer','Cereales, raíces, tubérculos y plátanos','#e8b44a'],['fru','Frutas y verduras','#5cb85c'],['lac','Leche y derivados','#7fb2e6'],['pro','Carnes, huevos y leguminosas','#c0603a'],['gra','Grasas','#f2d36b'],['azu','Azúcares','#d77aa8']];

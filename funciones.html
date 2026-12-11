@@ -85,6 +85,14 @@
       <svg id="cor-svg" viewBox="0 0 300 220" role="img" aria-label="Esquema del corazón"></svg>
       <div><div class="chips" id="cor-b" role="group" aria-label="Grupo"></div><div id="cor-t" aria-live="polite" style="margin-top:10px"></div></div>
     </div>
+    <div id="c3-wrap" hidden>
+      <h3>El corazón de mamífero en acción</h3>
+      <p class="ayuda" style="margin:4px 0 8px">Escoge una actividad y mira cómo cambia el latido. La sangre <b>pobre en O₂</b> (azul) entra por el lado derecho y va a los pulmones; la <b>rica en O₂</b> (roja) vuelve al lado izquierdo y sale por la aorta. Gira el corazón con el dedo.</p>
+      <div class="chips" id="c3-b" role="group" aria-label="Nivel de actividad física"></div>
+      <div id="c3-box" data-pantalla="Corazón en 3D" style="margin-top:10px"></div>
+      <p class="ayuda" id="c3-t" aria-live="polite" style="margin:8px 0 12px"></p>
+      <p class="ayuda" style="margin:0 0 12px">Ficha viva en 3D hecha en Blender. Los valores son aproximados (adulto joven) y las formas son didácticas, no a escala clínica. Teclas 1 a 4: actividad.</p>
+    </div>
     <div class="dato">En las plantas no hay corazón: el <b>xilema</b> sube el agua y los minerales desde la raíz, y el <b>floema</b> reparte los azúcares que fabrican las hojas. Lo verás en la sección de fluidos.</div>
     <div class="chequeo" data-ok="1" data-exp="Con cuatro cavidades, la sangre con oxígeno y la sangre sin oxígeno nunca se mezclan: llega más oxígeno a los tejidos, algo clave para animales de sangre caliente.">
       <div class="q">¿Qué ventaja tiene el corazón de cuatro cavidades de aves y mamíferos?</div>
@@ -192,6 +200,32 @@ function verCor(k){vistC[k]=1;cb.querySelectorAll('button').forEach(function(b){
   document.getElementById('cor-svg').innerHTML=corazon(COR[k][1]);document.getElementById('cor-t').innerHTML='<h3>'+COR[k][0]+'</h3><p>'+COR[k][2]+'</p>';
   if(Object.keys(vistC).length>=4)BIO.marcarSeccion('circulacion');}
 cb.querySelectorAll('button').forEach(function(b){b.onclick=function(){verCor(b.dataset.k);};});verCor('pez');
+
+/* ═══ Ficha viva 3D del corazón (carga perezosa; sin WebGL o con ahorro de datos se queda el esquema 2D) ═══ */
+(function(){
+  var sec=document.getElementById('circulacion'),c3=null,cargando=false;if(!sec)return;
+  function cargarJS(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal(new Error(src));};document.head.appendChild(s);});}
+  var NOM=['Reposo','Caminar','Correr','Sprint'],LPM=[70,100,140,180];
+  function activar(){
+    if(c3||cargando)return;
+    var cvt=document.createElement('canvas'),gl=false;try{gl=!!(window.WebGLRenderingContext&&(cvt.getContext('webgl2')||cvt.getContext('webgl')));}catch(e){}
+    if(!gl)return;
+    cargando=true;
+    var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
+    pre.then(function(){return cargarJS('corazon3d-datos.js?v=1');}).then(function(){return cargarJS('corazon3d.js?v=1');}).then(function(){
+      if(!window.CORAZON3D){cargando=false;return;}
+      var b=document.getElementById('c3-b');
+      b.innerHTML=NOM.map(function(n,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-k="'+i+'">'+n+' · '+LPM[i]+' lpm</button>';}).join('');
+      document.getElementById('c3-wrap').hidden=false;
+      c3=CORAZON3D.montar(document.getElementById('c3-box'),{nivel:0,alCambiar:function(k,n){
+        b.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',+x.dataset.k===k);});
+        document.getElementById('c3-t').textContent=n.t;}});
+      b.querySelectorAll('button').forEach(function(x){x.onclick=function(){c3.nivel(+x.dataset.k);};});
+    }).catch(function(){cargando=false;});
+  }
+  var ahorro=navigator.connection&&navigator.connection.saveData;if(ahorro)return;
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(sec);}
+})();
 
 /* ═══ Excreción ═══ */
 BIO.clasificar(document.getElementById('clas-exc'),{

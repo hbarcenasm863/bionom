@@ -226,6 +226,16 @@
     </div>
     <div class="clave">No sobreviven «los más fuertes», sino los que <b>dejan más descendencia</b> en ese ambiente. Y si el ambiente cambia, cambia quién tiene ventaja.</div>
     <div class="clave">Ninguna polilla «decidió» volverse oscura. Las dos formas ya existían; el ambiente cambió y los pájaros se comieron más a las que se veían. Así, <b>generación tras generación cambia la frecuencia de los alelos en la población</b>: eso es la evolución por selección natural.</div>
+    <div id="sl-wrap" class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 6px">Mira la población en 3D: ¿por qué cambian las cantidades?</h3>
+      <p>Aquí no picoteas tú: un ave caza y los números salen de una regla sencilla. Empiezan <b>36 claras y 4 oscuras</b> (la <b>variación</b> ya existía). Cada generación sobrevive el <b>40 %</b> de las polillas que se ven y el <b>80 %</b> de las camufladas. Los sobrevivientes se reproducen y la población vuelve a 40.</p>
+      <div class="sim-bar"><div class="chips" role="group" aria-label="Tronco de la escena 3D"><button type="button" class="chip on" data-sl="0">Tronco claro y limpio</button><button type="button" class="chip" data-sl="1">Tronco oscuro por hollín</button></div>
+        <label style="font-weight:700">Generación: <b id="sl-gn">0</b> <input type="range" id="sl-gen" min="0" max="10" value="0" step="1" aria-label="Generación de 0 a 10" style="vertical-align:middle;width:min(220px,50vw)"></label></div>
+      <div id="sl-box" data-pantalla="Selección natural en 3D"></div>
+      <div id="sl-msg" class="ayuda" style="margin:8px 0">Arrastra para girar el tronco. El modelo se hizo en Blender; el ave y las cifras son didácticos.</div>
+      <div class="det" id="sl-t" aria-live="polite"></div>
+      <div class="clave">Ninguna polilla cambia de color durante su vida. Cambia <b>cuántas hay de cada color</b>, porque las camufladas dejan más crías. La selección actúa sobre la variación que ya existe.</div>
+    </div>
     <div class="dato col">Pasa lo mismo con las bacterias y los antibióticos: cada vez que se usa un antibiótico, sobreviven y se multiplican las bacterias más resistentes. Por eso solo se toman cuando el médico los receta, en la dosis y el tiempo que indica, y nunca para virus como el de la gripa.</div>
   </section>
 
@@ -701,6 +711,41 @@ BIO.clasificar(document.getElementById('clas-end'),{
       '<p style="margin:8px 0 0">'+(h[3]===0?'Casi no hay diferencias porque el ancestro común es muy reciente.':'Cuanto más lejano el ancestro común, más mutaciones se acumularon en cada linaje.')+'</p>';
     dibujar();if(window.BIO&&BIO.marcarSeccion)BIO.marcarSeccion('evidencias');});
   dibujar();
+})();
+</script>
+<script>
+/* ═══ Ficha viva 3D de la selección natural (carga perezosa; respaldo en texto sin WebGL) ═══ */
+(function(){
+var wrap=document.getElementById('sl-wrap');if(!wrap)return;
+var gen=document.getElementById('sl-gen'),gn=document.getElementById('sl-gn'),box=document.getElementById('sl-box'),msg=document.getElementById('sl-msg'),inf=document.getElementById('sl-t');
+var amb=0,v3=null,carga=false;
+function cargarJS(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal(new Error(src));};document.head.appendChild(s);});}
+function texto(e){
+  var claras=e.claras,osc=e.oscuras,vis=amb===0?osc:claras,cam=amb===0?claras:osc;
+  var c=amb===0?'Tronco claro: la polilla clara se camufla y la oscura se ve.':'Tronco oscuro: la polilla oscura se camufla y la clara se ve.';
+  inf.innerHTML='<b>Generación '+e.gen+':</b> '+claras+' claras y '+osc+' oscuras. '+c+' Sobreviven el 40 % de las visibles y el 80 % de las camufladas, y las crías heredan el color de sus padres.'+(e.gen===0?' Aún no ha actuado la selección: solo se ve la variación.':'');
+}
+function resumenTexto(){
+  var t=SELECCION3D.simular(amb,+gen.value),f=t[t.length-1];texto({gen:f.g,claras:f.claras,oscuras:f.oscuras});
+}
+function ver(){gn.textContent=gen.value;if(v3)v3.gen(+gen.value);else if(window.SELECCION3D)resumenTexto();}
+wrap.querySelectorAll('[data-sl]').forEach(function(b){b.addEventListener('click',function(){
+  amb=+b.getAttribute('data-sl');wrap.querySelectorAll('[data-sl]').forEach(function(x){x.classList.toggle('on',x===b);});
+  if(v3)v3.ambiente(amb);else if(window.SELECCION3D)resumenTexto();});});
+gen.addEventListener('input',ver);
+function activar(){
+  if(carga)return;carga=true;
+  var cvt=document.createElement('canvas'),gl=false;try{gl=!!(window.WebGLRenderingContext&&(cvt.getContext('webgl2')||cvt.getContext('webgl')));}catch(e){}
+  var ahorro=navigator.connection&&navigator.connection.saveData;
+  if(!gl||ahorro){box.hidden=true;msg.textContent=ahorro?'Ahorro de datos activado: no se carga la escena 3D. Usa los controles para ver las cifras.':'Tu equipo no puede mostrar la escena 3D. Usa los controles para ver las cifras.';
+    cargarJS('seleccion3d.js?v=1').then(resumenTexto).catch(function(){});return;}
+  var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
+  pre.then(function(){return cargarJS('seleccion3d-datos.js?v=1');}).then(function(){return cargarJS('seleccion3d.js?v=1');}).then(function(){
+    if(!window.SELECCION3D||!SELECCION3D.montar){box.hidden=true;resumenTexto();return;}
+    v3=SELECCION3D.montar(box,{ambiente:amb,gen:+gen.value,alCambiar:texto});
+  }).catch(function(){carga=false;box.hidden=true;});
+}
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(wrap);}else activar();
 })();
 </script>
 <script src="tarjetas.js?v=2"></script>
