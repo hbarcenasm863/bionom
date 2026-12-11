@@ -1,7 +1,7 @@
 """Red trófica y pirámide de energía en 3D para BioNom (Blender 4.x, sin interfaz).
 Uso:  blender -b -P herramientas/blender/trofica.py -- trofica3d-datos.js
 Piezas simples y reconocibles, hechas con figuras geométricas (esferas, conos, cilindros):
-  pasto, saltamontes (consumidor primario), rana (secundario), jaguar (terciario)  y  cuatro capas de terreno.
+  pasto, saltamontes (consumidor primario), rana (secundario), serpiente (terciario)  y  cuatro capas de terreno.
 Cada pieza se guarda como una malla sin índices (triángulos sueltos) con un color por vértice:
   p = posiciones (enteros de 16 bits / ESC),  c = colores (3 bytes por vértice).
 Los animales miran hacia +X; el eje vertical se pasa de Z (Blender) a Y (three.js) al guardar."""
@@ -78,25 +78,20 @@ for s in (1, -1):
     ra.caja((.28, s * .24, .1), (.06, .06, .22), GV); ra.esfera((.34, s * .27, .03), (.1, .06, .03), GV)
 ra.esfera((.5, 0, .3), (.03, .1, .02), '#7a2a2a')
 
-# ── jaguar (consumidor terciario, depredador tope) ──
-ja = Pieza(); AM = '#e0a02c'; OS = '#2a1a0a'
-ja.esfera((0, 0, .66), (.78, .28, .30), AM)
-ja.esfera((.5, 0, .72), (.35, .30, .32), AM)
-ja.esfera((.9, 0, .86), (.26, .25, .24), AM)
-ja.esfera((1.12, 0, .8), (.13, .14, .1), '#f4d9a0')
-ja.esfera((1.24, 0, .83), (.04, .06, .04), '#101820')
-for s in (1, -1):
-    ja.esfera((1.04, s * .12, .94), (.04, .04, .04), '#101820')
-    ja.esfera((.84, s * .17, 1.07), (.08, .06, .09), AM); ja.esfera((.84, s * .17, 1.07), (.04, .03, .05), OS)
-    for x in (.5, -.5):
-        ja.cono((x, s * .18, .3), .1, .08, .6, AM, seg=6); ja.esfera((x + .04, s * .18, .02), (.15, .1, .06), '#c98a22')
-for i, (x, y, z) in enumerate([(.3, .27, .8), (0, .28, .8), (-.3, .27, .76), (.15, .27, .6), (-.15, .28, .58), (-.45, .24, .66), (.45, .27, .62), (.6, .2, .95),
-                              (.15, 0, .96), (-.2, 0, .93), (-.5, 0, .85), (.5, .0, 1.0)]):
-    for s in (1, -1):
-        if abs(y) < .1 and s < 0: continue
-        ja.esfera((x, s * y, z), (.07, .04, .07), OS)
-for i, (x, z, r) in enumerate([(-.8, .75, .07), (-1.0, .92, .065), (-1.15, 1.12, .06), (-1.2, 1.32, .055)]):
-    ja.esfera((x, 0, z), (r, r, r * 1.3), AM if i < 3 else OS)
+# ── serpiente (consumidor terciario: come ranas y otros animales pequeños) ──
+ja = Pieza(); BA = '#8a6d2f'; BB = '#d1ab4e'; OS = '#2a1a0a'
+N = 22
+for i in range(N):
+    t = i / (N - 1.0)                                   # 0 = cola, 1 = cuello
+    x = -1.05 + 2.1 * t; y = 0.30 * math.sin(t * 2 * math.pi * 1.5)
+    r = 0.06 + 0.075 * math.sin(math.pi * min(1.0, t * 1.15)) ** 0.7 if t < 0.97 else 0.1
+    ja.esfera((x, y, r), (r * 1.5, r * 1.15, r * 1.0), BB if i % 3 == 0 else BA)
+    if i % 3 == 1: ja.esfera((x, y, r * 1.45), (r * .9, r * .7, r * .3), OS)    # manchas oscuras del lomo
+ja.esfera((1.2, 0.30 * math.sin(2 * math.pi * 1.5), .13), (.2, .14, .1), BA)        # cabeza
+for s_ in (1, -1):
+    ja.esfera((1.27, s_ * .08 + 0.30 * math.sin(2 * math.pi * 1.5), .2), (.04, .035, .04), '#ffd23f')
+    ja.esfera((1.29, s_ * .08 + 0.30 * math.sin(2 * math.pi * 1.5), .21), (.02, .02, .025), '#101820')
+ja.caja((1.45, 0.30 * math.sin(2 * math.pi * 1.5), .11), (.22, .015, .01), '#d62828')   # lengua
 
 # ── capas de terreno (cuatro niveles de la pirámide) ──
 RAD = [3.3, 2.45, 1.6, .95]; ALTO = .32
@@ -105,7 +100,7 @@ capas = []
 for k in range(4):
     c = Pieza(); c.cono((0, 0, ALTO / 2), RAD[k], RAD[k] * .985, ALTO, '#6b4a2d', seg=40, top=TOPS[k]); capas.append(c)
 
-datos = {'pasto': pasto.empaquetar(), 'saltamontes': sal.empaquetar(), 'rana': ra.empaquetar(), 'jaguar': ja.empaquetar(),
+datos = {'pasto': pasto.empaquetar(), 'saltamontes': sal.empaquetar(), 'rana': ra.empaquetar(), 'serpiente': ja.empaquetar(),
          'capas': [c.empaquetar() for c in capas], 'esc': ESC, 'radios': RAD, 'alto': ALTO}
 with open(SALIDA, 'w') as f:
     f.write('/* Generado por herramientas/blender/trofica.py (Blender). No editar a mano. */\nwindow.TROFICA3D_DATOS=' + json.dumps(datos) + ';\n')

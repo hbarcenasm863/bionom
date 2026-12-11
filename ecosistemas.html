@@ -114,21 +114,22 @@
     <div class="card piram">
       <svg id="pir" viewBox="0 0 420 300" aria-hidden="true"></svg>
       <div>
-        <label for="ene" style="font-weight:800">Energía que captan los productores (kcal)</label>
+        <label for="ene" style="font-weight:800">Energía que captan los productores (kJ, valores didácticos)</label>
         <input type="range" id="ene" min="1000" max="100000" step="1000" value="10000" style="width:100%">
         <div id="ene-info" aria-live="polite" style="margin-top:10px"></div>
       </div>
     </div>
-    <div id="t3-wrap" hidden>
+    <div id="t3-wrap">
       <h3 style="margin:18px 0 6px">Ficha viva: ¿qué pasa si quitamos una pieza?</h3>
-      <p class="ayuda" style="margin:0 0 10px">Gira la pirámide con el dedo y escoge una perturbación. Es un <b>modelo simplificado</b>: muestra qué sube o baja, no cifras reales. Cada capa del terreno es un nivel trófico.</p>
+      <p class="ayuda" style="margin:0 0 10px">Escoge una perturbación y gira la pirámide con el dedo. Es una cadena <b>ilustrativa y un modelo simplificado</b>: muestra qué sube o baja, no cifras reales. Cada capa del terreno es un nivel trófico. Valores didácticos, en kJ por m² por año.</p>
       <div id="t3-btns" role="group" aria-label="Perturbación" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
         <button class="cn-btn" type="button" data-p="0" aria-pressed="true">Equilibrio</button>
-        <button class="cn-btn" type="button" data-p="1" aria-pressed="false">Quitar el jaguar</button>
+        <button class="cn-btn" type="button" data-p="1" aria-pressed="false">Quitar la serpiente</button>
         <button class="cn-btn" type="button" data-p="2" aria-pressed="false">Quitar el pasto</button>
         <button class="cn-btn" type="button" data-p="3" aria-pressed="false">Añadir un contaminante</button>
+        <button class="cn-btn" type="button" id="t3-ver3d" hidden>Ver en 3D</button>
       </div>
-      <div id="t3-box" data-pantalla="Pirámide trófica en 3D"></div>
+      <div id="t3-box" data-pantalla="Pirámide trófica en 3D" hidden></div>
       <div id="t3-info" class="card" aria-live="polite" style="margin-top:12px"></div>
     </div>
     <div class="chequeo" data-ok="1" data-exp="Como en cada nivel se pierde cerca del 90 % de la energía, a los superdepredadores les llega muy poca: por eso hay pocos jaguares y necesitan territorios enormes.">
@@ -137,7 +138,7 @@
     </div>
     <p style="margin-top:12px"><span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></p>
     <div class="chequeo" data-ok="2" data-exp="La segunda ley de la termodinámica dice que en cada transformación parte de la energía se vuelve calor, que ya no sirve para hacer trabajo. Los seres vivos la pierden al respirar, moverse y mantener su temperatura: por eso solo pasa cerca del 10 %.">
-      <div class="q">Un chigüiro come 1000 kcal de pasto, pero al jaguar que se lo come le llegan unas 100 kcal. ¿Qué ley explica dónde quedó el resto?</div>
+      <div class="q">Un chigüiro come 1000 kJ de pasto, pero al jaguar que se lo come le llegan unos 100 kJ. ¿Qué ley explica dónde quedó el resto?</div>
       <div class="ops"><button class="op" data-por="La primera ley dice que la energía no se destruye; no explica por qué no se puede volver a usar.">La primera ley: la energía se destruyó.</button><button class="op" data-por="La energía no se acumula en el suelo: la mayor parte se volvió calor.">La energía se quedó guardada en el suelo.</button><button class="op">La segunda ley: la mayor parte se volvió calor al respirar y moverse.</button></div>
     </div>
     <div class="dato">Esto cumple las <b>leyes de la termodinámica</b>. La <b>primera ley</b>: la energía no se crea ni se destruye, solo se transforma (la luz del Sol pasa a energía química en la glucosa, y de ahí a movimiento y calor). La <b>segunda ley</b>: en cada transformación parte de la energía se pierde como calor que ya no se puede usar. Por eso la energía <b>fluye</b> en una sola dirección y no se recicla, mientras la materia sí.</div>
@@ -373,44 +374,53 @@ var PN=[['🌿 Productores','#2e9a5a'],['🐛 Consumidores 1.°','#e0a024'],['�
 function fmt(v){return v>=10?Math.round(v).toLocaleString('es-CO'):v.toLocaleString('es-CO',{maximumFractionDigits:1});}
 function verEne(){var E=+ene.value,h='',vals=[E,E/10,E/100,E/1000];
   for(var i=0;i<4;i++){var y=240-i*58,wb=380-i*90,wt=380-(i+1)*90+ (i===3?40:0),xb=(420-wb)/2,xt=(420-wt)/2;
-    h+='<path d="M'+xb+' '+(y+52)+' L'+(xb+wb)+' '+(y+52)+' L'+(xt+wt)+' '+y+' L'+xt+' '+y+'Z" fill="'+PN[i][1]+'" opacity=".9" stroke="#fff" stroke-width="2"/><text x="210" y="'+(y+24)+'" text-anchor="middle" style="font:800 13px Outfit" fill="#fff">'+PN[i][0]+'</text><text x="210" y="'+(y+42)+'" text-anchor="middle" style="font:700 12px JetBrains Mono" fill="#fff">'+fmt(vals[i])+' kcal</text>';
+    h+='<path d="M'+xb+' '+(y+52)+' L'+(xb+wb)+' '+(y+52)+' L'+(xt+wt)+' '+y+' L'+xt+' '+y+'Z" fill="'+PN[i][1]+'" opacity=".9" stroke="#fff" stroke-width="2"/><text x="210" y="'+(y+24)+'" text-anchor="middle" style="font:800 13px Outfit" fill="#fff">'+PN[i][0]+'</text><text x="210" y="'+(y+42)+'" text-anchor="middle" style="font:700 12px JetBrains Mono" fill="#fff">'+fmt(vals[i])+' kJ</text>';
     if(i<3)h+='<text x="'+(xb+wb-4)+'" y="'+(y+8)+'" text-anchor="end" style="font:700 11px Outfit" fill="#b42318">🔥 −90 % calor</text>';}
   h+='<text x="210" y="14" text-anchor="middle" style="font:700 12px Outfit" fill="#a4570c">☀️ Energía del Sol</text>';
   pir.innerHTML=h;
-  document.getElementById('ene-info').innerHTML='<p>Si los productores captan <b>'+fmt(E)+' kcal</b>, a los herbívoros les llegan <b>'+fmt(E/10)+'</b>, a los carnívoros <b>'+fmt(E/100)+'</b> y al superdepredador solo <b>'+fmt(E/1000)+' kcal</b>: ¡el 0,1 %!</p><p style="margin-top:6px;font-size:.92rem">Por eso las cadenas tróficas rara vez tienen más de 4 o 5 eslabones: arriba ya no queda energía suficiente.</p>';}
+  document.getElementById('ene-info').innerHTML='<p>Si los productores captan <b>'+fmt(E)+' kJ</b>, a los herbívoros les llegan <b>'+fmt(E/10)+'</b>, a los carnívoros <b>'+fmt(E/100)+'</b> y al superdepredador solo <b>'+fmt(E/1000)+' kJ</b>: ¡el 0,1 %!</p><p style="margin-top:6px;font-size:.92rem">Por eso las cadenas tróficas rara vez tienen más de 4 o 5 eslabones: arriba ya no queda energía suficiente.</p>';}
 ene.oninput=function(){verEne();BIO.marcarSeccion('energia');};verEne();
 
 /* ═══ Ficha viva 3D: red trófica y pirámide (carga perezosa; sin WebGL o con ahorro de datos se queda el dibujo 2D) ═══ */
-var t3=null,t3carga=false;
+var t3=null,t3carga=false,t3k=0;
+var T3EN=[[10000,1000,100,10],[10000,1000,100,0],[0,0,0,0],[10000,1000,100,10]];
 var T3TXT=[
- '<p><b>Equilibrio.</b> Cada nivel tiene la población que su alimento permite: muchas plantas, menos saltamontes, pocas ranas y un jaguar.</p>',
- '<p><b>Sin el depredador tope.</b> Las ranas casi no tienen quién las controle y se multiplican; comen más saltamontes y estos bajan. Con menos saltamontes sobre ellas, las plantas se recuperan. Al final, las ranas pueden agotar su alimento.</p>',
- '<p><b>Sin productores.</b> Sin plantas no entra energía al sistema. Los saltamontes se quedan sin comida, luego las ranas y por último el jaguar: la pérdida sube nivel por nivel, de abajo hacia arriba.</p>',
- '<p><b>Un contaminante que no se degrada.</b> Se acumula en el cuerpo y no se gasta como la energía. Cada consumidor come muchos individuos del nivel anterior y junta su carga: ×1, ×10, ×100 y ×1000. Por eso el depredador tope es el más afectado (bioacumulación).</p>'];
+ '<p><b>Equilibrio.</b> Cada nivel tiene la población que su alimento permite: mucho pasto, menos saltamontes, pocas ranas y una serpiente.</p>',
+ '<p><b>Sin la serpiente.</b> Las ranas casi no tienen quién las controle y se multiplican; comen más saltamontes y estos bajan. Con menos saltamontes sobre ellas, el pasto se recupera.</p><p><b>Es un estado pasajero:</b> con menos saltamontes, las ranas se quedarán sin alimento y bajarán. Ese exceso de ranas tampoco se sostiene.</p>',
+ '<p><b>Sin productores.</b> Sin pasto no entra energía al sistema. Los individuos que aparecen son los que agotan sus reservas y no se sostendrán: primero los saltamontes, luego las ranas y por último la serpiente. La pérdida sube nivel por nivel, de abajo hacia arriba.</p>',
+ '<p><b>Un contaminante persistente y liposoluble</b> (como el DDT, los PCB o el metilmercurio) no se degrada ni se elimina. En cada individuo hay <b>bioacumulación</b>; a lo largo de la cadena ocurre la <b>biomagnificación</b>: cada consumidor come muchos individuos del nivel anterior y suma su carga.</p><p><b>×N = veces más contaminante que en el productor.</b> Los valores ×10, ×100 y ×1000 son didácticos. Por eso el depredador tope es el más afectado.</p>'];
 function t3Tabla(en){
-  var N=['Productor','Consumidor primario','Consumidor secundario','Consumidor terciario'],h='<table style="width:100%;border-collapse:collapse;font-size:.92rem"><tr style="text-align:left"><th>Nivel</th><th>Recibe</th><th>Pasa (10 %)</th><th>Se pierde (90 %)</th></tr>';
-  for(var i=0;i<4;i++){var r=en[i],pasa=i<3?r/10:0;
-    h+='<tr style="border-top:1px solid #d6e2dc"><td>'+N[i]+'</td><td><b>'+fmt(r)+' kJ</b></td><td>'+(i<3?fmt(pasa)+' kJ':'—')+'</td><td>'+fmt(i<3?r-pasa:r)+' kJ'+(i===3&&r>0?' (se gasta en vivir; al morir pasa a los descomponedores)':'')+'</td></tr>';}
-  return h+'</table><p style="margin-top:8px;font-size:.9rem">La energía no desaparece: de 10 000 kJ, 9 000 se vuelven calor en el primer paso, 900 en el segundo, 90 en el tercero y 10 en el último. Todo suma 10 000 kJ.</p>';}
+  var N=['Productor','Consumidor primario','Consumidor secundario','Consumidor terciario'],tot=0,h='<table style="width:100%;border-collapse:collapse;font-size:.92rem"><tr style="text-align:left"><th>Nivel</th><th>Recibe</th><th>Pasa al siguiente</th><th>Se pierde (calor y restos)</th></tr>';
+  for(var i=0;i<4;i++){var r=en[i],pasa=i<3?en[i+1]:0,pierde=r-pasa;tot+=pierde;
+    h+='<tr style="border-top:1px solid #d6e2dc"><td>'+N[i]+'</td><td><b>'+fmt(r)+' kJ</b></td><td>'+(pasa>0?fmt(pasa)+' kJ ('+Math.round(pasa/r*100)+' %)':'—')+'</td><td>'+fmt(pierde)+' kJ'+(r>0?' ('+Math.round(pierde/r*100)+' %)':'')+'</td></tr>';}
+  h+='</table><p style="margin-top:8px;font-size:.9rem">Lo que no pasa no desaparece: casi todo es calor de la respiración y el resto son heces, restos y cadáveres que van a los descomponedores. ';
+  if(en[3]===0)h+='Como el último nivel no recibe nada, los 100 kJ del nivel secundario se quedan en ese nivel y terminan como calor o en los descomponedores. ';
+  else h+='Los 10 kJ del último nivel también terminan como calor o en los descomponedores. ';
+  return h+'Suma de lo que se pierde: <b>'+fmt(tot)+' kJ</b> = los '+fmt(en[0])+' kJ que entraron.</p>';}
 function t3Info(k,e,en){
-  document.getElementById('t3-info').innerHTML=T3TXT[k]+(k===2?'<p style="font-size:.92rem">Sin productores no entran los 10 000 kJ: todos los niveles quedan en 0 kJ.</p>':t3Tabla(en));
+  t3k=k;en=en||T3EN[k];
+  document.getElementById('t3-info').innerHTML=T3TXT[k]+(k===2?'<p style="font-size:.92rem">Sin productores no entran los 10 000 kJ: todos los niveles quedan en 0 kJ.</p>':'<p style="font-size:.92rem"><b>Se pierde: 90 %</b> (casi todo calor de la respiración; el resto, restos que van a los descomponedores).</p>'+t3Tabla(en));
   var bs=document.querySelectorAll('#t3-btns [data-p]');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',+bs[i].dataset.p===k?'true':'false');}
+function t3Elegir(k){if(t3)t3.perturbar(k);else t3Info(k,null,T3EN[k]);BIO.marcarSeccion('energia');}
 function activarT3(){
   if(t3||t3carga)return;
   var cvt=document.createElement('canvas'),gl=false;try{gl=!!(window.WebGLRenderingContext&&(cvt.getContext('webgl2')||cvt.getContext('webgl')));}catch(e){}
-  if(!gl)return;
-  t3carga=true;
+  if(!gl){document.getElementById('t3-ver3d').hidden=true;return;}      // sin WebGL: la actividad sigue con los botones y la tabla
+  t3carga=true;document.getElementById('t3-ver3d').hidden=true;
   var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
-  pre.then(function(){return cargarJS('trofica3d-datos.js?v=1');}).then(function(){return cargarJS('trofica3d.js?v=1');}).then(function(){
+  pre.then(function(){return cargarJS('trofica3d-datos.js?v=2');}).then(function(){return cargarJS('trofica3d.js?v=2');}).then(function(){
     if(!window.TROFICA3D){t3carga=false;return;}
-    document.getElementById('t3-wrap').hidden=false;
-    t3=TROFICA3D.montar(document.getElementById('t3-box'),{alCambiar:t3Info});
-    document.getElementById('t3-btns').addEventListener('click',function(ev){var b=ev.target.closest('[data-p]');if(b){t3.perturbar(+b.dataset.p);BIO.marcarSeccion('energia');}});
+    document.getElementById('t3-box').hidden=false;
+    t3=TROFICA3D.montar(document.getElementById('t3-box'),{alCambiar:t3Info,perturbacion:t3k});
   }).catch(function(){t3carga=false;});
 }
+t3Info(0,null,T3EN[0]);
+document.getElementById('t3-btns').addEventListener('click',function(ev){var b=ev.target.closest('[data-p]');if(b)t3Elegir(+b.dataset.p);});
+document.getElementById('t3-ver3d').addEventListener('click',activarT3);
 function cargarJS(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal(new Error(src));};document.head.appendChild(s);});}
 (function(){var sec=document.getElementById('energia');if(!sec)return;
-  var ahorro=navigator.connection&&navigator.connection.saveData;if(ahorro)return;
+  var ahorro=navigator.connection&&navigator.connection.saveData;
+  if(ahorro){document.getElementById('t3-ver3d').hidden=false;return;}     // con ahorro de datos: solo botones y tabla; «Ver en 3D» descarga el modelo
   if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activarT3();}},{rootMargin:'400px'});io.observe(sec);}
 })();
 

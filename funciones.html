@@ -87,11 +87,11 @@
     </div>
     <div id="c3-wrap" hidden>
       <h3>El corazón de mamífero en acción</h3>
-      <p class="ayuda" style="margin:4px 0 8px">Escoge una actividad y mira cómo cambia el latido. La sangre <b>pobre en O₂</b> (azul) entra por el lado derecho y va a los pulmones; la <b>rica en O₂</b> (roja) vuelve al lado izquierdo y sale por la aorta. Gira el corazón con el dedo.</p>
+      <p class="ayuda" style="margin:4px 0 8px">Escoge una actividad y mira cómo cambia el latido. La sangre <b>pobre en O₂</b> (azul) entra por el lado derecho y va a los pulmones; la <b>rica en O₂</b> (roja) vuelve al lado izquierdo y sale por la aorta. Gira el corazón con el dedo. <b>Los colores son un código: la sangre real siempre es roja</b> (la pobre en O₂ es rojo oscuro). El cambio de color en el cuerpo y en los pulmones representa los capilares, que no se dibujan.</p>
       <div class="chips" id="c3-b" role="group" aria-label="Nivel de actividad física"></div>
       <div id="c3-box" data-pantalla="Corazón en 3D" style="margin-top:10px"></div>
       <p class="ayuda" id="c3-t" aria-live="polite" style="margin:8px 0 12px"></p>
-      <p class="ayuda" style="margin:0 0 12px">Ficha viva en 3D hecha en Blender. Los valores son aproximados (adulto joven) y las formas son didácticas, no a escala clínica. Teclas 1 a 4: actividad.</p>
+      <p class="ayuda" style="margin:0 0 12px">Ficha viva en 3D hecha en Blender. Los valores son aproximados (adulto joven) y las formas son didácticas, no a escala clínica. Teclas 1 a 4: actividad; P: pausar. La velocidad de la sangre está acelerada para poder verla (una vuelta real dura cerca de un minuto).</p>
     </div>
     <div class="dato">En las plantas no hay corazón: el <b>xilema</b> sube el agua y los minerales desde la raíz, y el <b>floema</b> reparte los azúcares que fabrican las hojas. Lo verás en la sección de fluidos.</div>
     <div class="chequeo" data-ok="1" data-exp="Con cuatro cavidades, la sangre con oxígeno y la sangre sin oxígeno nunca se mezclan: llega más oxígeno a los tejidos, algo clave para animales de sangre caliente.">
@@ -218,7 +218,7 @@ cb.querySelectorAll('button').forEach(function(b){b.onclick=function(){verCor(b.
       b.innerHTML=NOM.map(function(n,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-k="'+i+'">'+n+' · '+LPM[i]+' lpm</button>';}).join('');
       document.getElementById('c3-wrap').hidden=false;
       c3=CORAZON3D.montar(document.getElementById('c3-box'),{nivel:0,alCambiar:function(k,n){
-        b.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',+x.dataset.k===k);});
+        b.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',+x.dataset.k===k);x.setAttribute('aria-pressed',+x.dataset.k===k?'true':'false');});
         document.getElementById('c3-t').textContent=n.t;}});
       b.querySelectorAll('button').forEach(function(x){x.onclick=function(){c3.nivel(+x.dataset.k);};});
     }).catch(function(){cargando=false;});

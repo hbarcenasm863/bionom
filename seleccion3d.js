@@ -43,15 +43,15 @@ var COLOR_CHIP={dis:'#c9b6ff',her:'#ffd45c',pre:'#ff9aa2',cam:'#5bd1a8'};
 
 function montar(cont,op){
   op=op||{};
-  cont.classList.add('g3');
+  cont.classList.add('g3','sel3');
   var cv=document.createElement('canvas');cv.className='g3-cv';cv.tabIndex=0;
-  cv.setAttribute('role','img');cv.setAttribute('aria-label','Tronco de abedul en 3D con polillas claras y oscuras y un ave que las caza. Arrastra para girarlo; cambia el tronco y las generaciones para ver cómo cambia la población.');
+  cv.setAttribute('role','group');cv.setAttribute('aria-roledescription','modelo 3D interactivo');cv.setAttribute('aria-label','Tronco de abedul en 3D con polillas claras y oscuras y un ave que las caza. Arrastra o usa las flechas del teclado para girarlo; cambia el tronco y las generaciones para ver cómo cambia la población.');
   cont.appendChild(cv);
   function chip(cl,txt){var e=document.createElement('div');e.className='g3-chip '+cl;if(txt)e.textContent=txt;cont.appendChild(e);return e;}
   var cCont=chip('g3-a'),cTasa=chip('g3-c'),cAyu=chip('g3-y','arrastra para girar'),cHer=chip('sl-her');
   cTasa.innerHTML='sobrevive: <b>visible 40 %</b> · <b>camuflada 80 %</b><br>los sobrevivientes se reproducen: la población vuelve a 40';
-  cHer.innerHTML='<b>Herencia:</b> las crías salen del color de sus padres';
-  if(window.matchMedia&&matchMedia('(max-width:520px)').matches)cAyu.style.display='none';
+  cHer.innerHTML='<b>Herencia:</b> las crías heredan el color de sus padres (modelo simplificado: un solo gen)';
+  var bP=document.createElement('button');bP.type='button';bP.className='sel3-pausa';bP.setAttribute('aria-pressed','false');bP.textContent='\u23F8 Pausar';cont.appendChild(bP);
   var ch={dis:chip('sl-ch sl-dis','Variación'),cam:chip('sl-ch sl-cam','Se camufla'),pre:chip('sl-ch sl-pre','Presión de selección'),caz:chip('sl-ch sl-caz','Es cazada')};
   var pie=document.createElement('div');pie.className='g3-leyenda';
   pie.innerHTML='<span><i style="background:#eeeade"></i>clara</span><span><i style="background:#2a2623;border:1px solid #9aa"></i>oscura</span>';cont.appendChild(pie);
@@ -78,19 +78,21 @@ function montar(cont,op){
   var mAl=new T.MeshStandardMaterial({vertexColors:true,roughness:0.85,side:T.DoubleSide});
   var mCu=[new T.MeshStandardMaterial({color:0x7d756a,roughness:0.9}),new T.MeshStandardMaterial({color:0x14110f,roughness:0.9})];
   var mAn=new T.MeshStandardMaterial({color:0x5a4a3a,roughness:0.8});
-  var polillas=[],R=1.0;
+  var polillas=[],R=1.0,POOL=[],LIBRES=[];
+  for(var k=0;k<2*N;k++)POOL.push({th:k*2.39996,y:-1.7+3.4*(((k*13+5)%(2*N))/(2*N-1))});
+  for(k=N;k<2*N;k++)LIBRES.push(k);
   var orden=[];for(var i=0;i<N;i++)orden.push(i);
   var sd=7;function aleat(){sd=(sd*16807)%2147483647;return sd/2147483647;}
   for(i=N-1;i>0;i--){var j=Math.floor(aleat()*(i+1)),t=orden[i];orden[i]=orden[j];orden[j]=t;}
   for(i=0;i<N;i++){
     var gr=new T.Group(),al=new T.Mesh(gAl[0],mAl),cu=new T.Mesh(gCuerpo,mCu[0]),an=new T.Mesh(gAnt,mAn);
     gr.add(al,cu,an);
-    var th=i*2.39996,yy=-1.7+3.4*(((i*13+5)%N)/(N-1));
+    var th=POOL[i].th,yy=POOL[i].y;
     gr.position.set(Math.sin(th)*(R+0.015),yy,Math.cos(th)*(R+0.015));
     gr.rotation.set(0,th,0,'YXZ');gr.rotateZ((aleat()-.5)*0.9);               // la polilla apoya su espalda hacia afuera (+Z local)
     gr.scale.setScalar(0.34);
     scene.add(gr);
-    polillas.push({g:gr,al:al,cu:cu,rango:orden[i],oscura:false,nac:-9,th:th,y:yy,nx:Math.sin(th),nz:Math.cos(th)});
+    polillas.push({g:gr,al:al,cu:cu,pos:i,rango:orden[i],oscura:false,nac:-9,th:th,y:yy,nx:Math.sin(th),nz:Math.cos(th)});
   }
 
   /* ── el ave (formas sencillas) ── */
@@ -106,19 +108,24 @@ function montar(cont,op){
 
   /* ── estado ── */
   var amb=op.ambiente===undefined?0:op.ambiente,gen=op.gen||0,env=amb,tab=null,est=null;
-  var vista={th:0.7,ph:1.38,R:7.4},auto=true,visible=true,t0=0,ultimo=0;
-  var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reducir)auto=false;
-  var objetivo=-1,ciclo=-1,cicloT=0;
+  var vista={th:0.7,ph:1.38,R:7.4},auto=true,visible=true,t0=0,treal=0,ultimo=0,pausa=false;
+  var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reducir){auto=false;pausa=true;bP.textContent='\u25B6 Seguir';bP.setAttribute('aria-pressed','true');}
+  bP.addEventListener('click',function(){pausa=!pausa;bP.textContent=pausa?'\u25B6 Seguir':'\u23F8 Pausar';bP.setAttribute('aria-pressed',pausa?'true':'false');});
+  var objetivo=-1,ciclo=-1,PESO=new Array(N);
   function posCam(){var s=Math.sin(vista.ph);cam.position.set(vista.R*s*Math.sin(vista.th),vista.R*Math.cos(vista.ph),vista.R*s*Math.cos(vista.th));cam.lookAt(0,0,0);}
-  function actualizar(nuevo){
+  function actualizar(){
     tab=simular(amb,gen);var f=tab[gen];
     for(var i=0;i<N;i++){var p=polillas[i],osc=p.rango<f.oscuras;
-      if(osc!==p.oscura||nuevo){p.oscura=osc;p.al.geometry=gAl[osc?1:0];p.cu.material=mCu[osc?1:0];p.nac=t0;}}
+      if(osc!==p.oscura){                       // es otra polilla (una cría): aparece en otro sitio del tronco, no cambia de color en el mismo lugar
+        LIBRES.push(p.pos);p.pos=LIBRES.shift();var q=POOL[p.pos];
+        p.th=q.th;p.y=q.y;p.nx=Math.sin(q.th);p.nz=Math.cos(q.th);
+        p.g.position.set(p.nx*(R+0.015),q.y,p.nz*(R+0.015));p.g.rotation.set(0,q.th,0,'YXZ');p.g.rotateZ(((p.pos*37)%11/11-.5)*0.9);
+        p.oscura=osc;p.al.geometry=gAl[osc?1:0];p.cu.material=mCu[osc?1:0];p.nac=treal;p.g.scale.setScalar(0.001);}}
     est={ambiente:amb,gen:gen,claras:f.claras,oscuras:f.oscuras,total:N,tabla:tab,sv:S_VIS,sc:S_CAM};
     cCont.innerHTML='<b>Generación '+gen+'</b> · claras <b>'+f.claras+'</b> · oscuras <b>'+f.oscuras+'</b> (de '+N+')';
     if(op.alCambiar)op.alCambiar(est);
   }
-  function ambiente(a){a=a?1:0;if(a===amb)return;amb=a;actualizar(true);}
+  function ambiente(a){a=a?1:0;if(a===amb)return;amb=a;actualizar();}
   function generacion(g){g=Math.max(0,Math.min(GMAX,Math.round(+g||0)));if(g===gen&&tab)return;gen=g;actualizar(false);}
   function camuflada(p){return amb===0?!p.oscura:p.oscura;}
 
@@ -147,17 +154,17 @@ function montar(cont,op){
     if(!cont.isConnected)return;
     requestAnimationFrame(marco);
     if(!visible||document.hidden||!tamano())return;
-    var dt=Math.min(0.05,(t-ultimo)/1000||0.016);ultimo=t;t0=t/1000;
-    if(auto&&!reducir)vista.th+=dt*0.16;
+    var dt=Math.min(0.05,(t-ultimo)/1000||0.016);ultimo=t;treal=t/1000;if(!pausa)t0+=dt;
+    if(auto&&!pausa)vista.th+=dt*0.16;
     posCam();
     env+=(amb-env)*(1-Math.pow(0.01,dt));
     if(Math.abs(env-amb)<0.002)env=amb;
     if(Math.abs(env-(marco.ult===undefined?-9:marco.ult))>0.004){colorTronco(env);marco.ult=env;}
-    for(var i=0;i<N;i++){var p=polillas[i],k=suave((t0-p.nac)/0.6);var e=k<1?0.34*(0.3+0.7*(1-Math.pow(1-k,3))+0.15*Math.sin(k*3.14)):0.34;p.g.scale.setScalar(e);}
+    for(var i=0;i<N;i++){var p=polillas[i],k=suave((treal-p.nac)/(reducir?0.01:0.6));var e=k<1?0.34*(0.3+0.7*(1-Math.pow(1-k,3))+0.15*Math.sin(k*3.14)):0.34;p.g.scale.setScalar(e);}
     /* ── ave: cada ciclo escoge una polilla (las visibles tres veces más que las camufladas) y la picotea ── */
     var c=Math.floor(t0/cic),u=(t0/cic)%1;
-    if(c!==ciclo){ciclo=c;var tot=0,w=[];for(i=0;i<N;i++){w.push(camuflada(polillas[i])?1:3);tot+=w[i];}
-      var r=((c*7919+13)%1000)/1000*tot,acc=0;objetivo=0;for(i=0;i<N;i++){acc+=w[i];if(r<=acc){objetivo=i;break;}}}
+    if(c!==ciclo||objetivo<0){ciclo=c;var tot=0;for(i=0;i<N;i++){PESO[i]=camuflada(polillas[i])?1:3;tot+=PESO[i];}
+      var r=((c*7919+13)%1000)/1000*tot,acc=0;objetivo=0;for(i=0;i<N;i++){acc+=PESO[i];if(r<=acc){objetivo=i;break;}}}
     var ob=polillas[objetivo],ang=ob.th+(u-0.72)*2.6,rad=2.5,yo=ob.y+0.7+0.25*Math.sin(u*6.28);
     var ox=Math.sin(ang)*rad,oz=Math.cos(ang)*rad;
     var px_=Math.sin(ob.th)*(R+0.5),pz_=Math.cos(ob.th)*(R+0.5),py_=ob.y;
@@ -170,51 +177,46 @@ function montar(cont,op){
     anillo.position.set(Math.sin(ob.th)*(R+0.03),ob.y,Math.cos(ob.th)*(R+0.03));anillo.rotation.set(0,ob.th,0);
     anillo.scale.setScalar(0.3+0.05*Math.sin(t0*12));anillo.material.opacity=golpe?(camuflada(ob)?0.0:0.95):0;
     /* ── chips ancladas ── */
-    var mejorC=-1,mejorD=-1,mejorH=-1,sc=-9,sd_=-9,sh=-9,minoria=est&&est.claras<est.oscuras?0:1;   // minoría: 0 = claras, 1 = oscuras
+    var mejorC=-1,mejorD=-1,sc=-9,sd_=-9,minoria=est&&est.claras<est.oscuras?0:1;   // minoría: 0 = claras, 1 = oscuras
     for(i=0;i<N;i++){p=polillas[i];if(i===objetivo)continue;var fr=(p.nx*cam.position.x+p.nz*cam.position.z)/Math.hypot(cam.position.x,cam.position.z);
       if(camuflada(p)&&fr>sc&&p.oscura===(est.oscuras>est.claras)){sc=fr;mejorC=i;}
     }
     for(i=0;i<N;i++){p=polillas[i];if(i===objetivo||i===mejorC)continue;fr=(p.nx*cam.position.x+p.nz*cam.position.z)/Math.hypot(cam.position.x,cam.position.z);
       if((minoria===1?p.oscura:!p.oscura)&&fr>sd_){sd_=fr;mejorD=i;}}
     if(mejorC<0){for(i=0;i<N;i++){p=polillas[i];fr=(p.nx*cam.position.x+p.nz*cam.position.z)/Math.hypot(cam.position.x,cam.position.z);if(i!==objetivo&&camuflada(p)&&fr>sc){sc=fr;mejorC=i;}}}
-    function pp(k){return polillas[k];}
-    if(mejorC>=0)ancla(ch.cam,pp(mejorC).g.position.x,pp(mejorC).g.position.y,pp(mejorC).g.position.z,sc>0.5);else ancla(ch.cam,0,0,0,false);
-    if(mejorD>=0&&((minoria===1?est.oscuras:est.claras)>0))ancla(ch.dis,pp(mejorD).g.position.x,pp(mejorD).g.position.y,pp(mejorD).g.position.z,sd_>0.5,8,-6);else ancla(ch.dis,0,0,0,false);
+    if(mejorC>=0)ancla(ch.cam,polillas[mejorC].g.position.x,polillas[mejorC].g.position.y,polillas[mejorC].g.position.z,sc>0.5);else ancla(ch.cam,0,0,0,false);
+    if(mejorD>=0&&((minoria===1?est.oscuras:est.claras)>0))ancla(ch.dis,polillas[mejorD].g.position.x,polillas[mejorD].g.position.y,polillas[mejorD].g.position.z,sd_>0.5,8,-6);else ancla(ch.dis,0,0,0,false);
+    if(auto&&!pausa&&mejorD>=0&&sd_<0.5){var df=Math.atan2(Math.sin(polillas[mejorD].th-vista.th),Math.cos(polillas[mejorD].th-vista.th));vista.th+=df*dt*0.9;}
     ancla(ch.pre,ave.position.x,ave.position.y,ave.position.z,true,10,-14);
     ancla(ch.caz,ob.g.position.x,ob.g.position.y,ob.g.position.z,golpe&&!camuflada(ob)&&frente(ob),8,-10);
     rend.render(scene,cam);
   }
   if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cont);
-  colorTronco(env);actualizar(true);posCam();requestAnimationFrame(marco);
+  colorTronco(env);actualizar();posCam();requestAnimationFrame(marco);
   return {ambiente:ambiente,gen:generacion,el:cont,estado:function(){return est;}};
 }
 
-if(!document.getElementById('g3-css')){
-  var st=document.createElement('style');st.id='g3-css';
+if(!document.getElementById('sel3-css')){
+  var st=document.createElement('style');st.id='sel3-css';
   st.textContent=
-  '.g3{position:relative;width:100%;height:min(62vh,500px);min-height:340px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;box-shadow:5px 5px 0 #0f172a;'+
+  '.sel3{position:relative;width:100%;height:min(62vh,500px);min-height:340px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;box-shadow:5px 5px 0 #0f172a;scroll-margin-top:150px;'+
   'background:radial-gradient(circle at 50% 42%,#1f6b52 0,#124434 48%,#0a2a22 100%)}'+
-  '.g3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.g3-cv:active{cursor:grabbing}.g3-cv:focus-visible{outline:3px solid #fff;outline-offset:-4px}'+
-  '.g3-chip{position:absolute;font:700 clamp(11px,1.9vw,14px) Outfit,system-ui,sans-serif;padding:5px 11px;border-radius:9px;pointer-events:none;max-width:70%;line-height:1.25}'+
-  '.g3 .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
-  '.g3-a{left:10px;top:12px;max-width:calc(100% - 190px);background:#0f2f27;color:#e8fff6;border:1.5px solid #5bd1a8}'+
-  '.g3-c{left:10px;bottom:44px;background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
-  '.g3-t{right:10px;top:64px;color:#0f172a;border:2px solid #0f172a;box-shadow:3px 3px 0 #0f172a;text-transform:uppercase;letter-spacing:.04em}'+
-  '.g3-y{right:10px;bottom:10px;background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
-  '.g3-leyenda{position:absolute;left:10px;bottom:10px;display:flex;gap:12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
-  '.g3-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
-  '@media(max-width:520px){.g3{height:min(58vh,420px);min-height:300px}}';
+  '.sel3 .g3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.sel3 .g3-cv:active{cursor:grabbing}.sel3 .g3-cv:focus-visible{outline:3px solid #fff;outline-offset:-4px}'+
+  '.sel3 .g3-chip{position:absolute;font:700 clamp(11px,1.9vw,14px) Outfit,system-ui,sans-serif;padding:5px 11px;border-radius:9px;pointer-events:none;max-width:70%;line-height:1.25}'+
+  '.sel3 .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
+  '.sel3 .g3-a{left:10px;top:12px;max-width:calc(100% - 190px);background:#0f2f27;color:#e8fff6;border:1.5px solid #5bd1a8}'+
+  '.sel3 .g3-c{left:10px;bottom:44px;background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
+  '.sel3 .g3-y{right:10px;bottom:52px;background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
+  '.sel3 .g3-leyenda{position:absolute;left:10px;bottom:10px;display:flex;gap:12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
+  '.sel3 .g3-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
+  '.sel3 .sl-ch{left:0;top:0;white-space:nowrap;transition:opacity .2s;opacity:0;font-size:clamp(11px,1.7vw,13px);padding:3px 9px;border-width:1.5px;border-style:solid;background:#0f2f27}'+
+  '.sel3 .sl-dis{color:#e6dcff;border-color:#c9b6ff}.sel3 .sl-cam{color:#d4fff0;border-color:#5bd1a8}.sel3 .sl-pre{color:#ffe0e3;border-color:#ff9aa2}'+
+  '.sel3 .sl-caz{background:#ff4d55;color:#fff;border-color:#fff}'+
+  '.sel3 .sl-her{left:10px;bottom:98px;max-width:calc(100% - 20px);background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
+  '.sel3 .sel3-pausa{position:absolute;right:10px;bottom:10px;z-index:3;min-height:40px;padding:4px 12px;border-radius:9px;border:1.5px solid #5bd1a8;background:#0f2f27;color:#e8fff6;font:700 12px Outfit,system-ui,sans-serif;cursor:pointer}'+
+  '.sel3 .sel3-pausa:focus-visible{outline:3px solid #fff}'+
+  '@media(max-width:520px){.sel3{height:min(52vh,360px);min-height:300px}.sel3 .sl-her,.sel3 .g3-c,.sel3 .g3-y{display:none}.sel3 .g3-a{max-width:calc(100% - 175px);font-size:11px}}';
   document.head.appendChild(st);
-}
-if(!document.getElementById('sl-css')){
-  var s2=document.createElement('style');s2.id='sl-css';
-  s2.textContent=
-  '.sl-ch{left:0;top:0;white-space:nowrap;transition:opacity .2s;opacity:0;font-size:clamp(10px,1.7vw,13px);padding:3px 9px;border-width:1.5px;border-style:solid;background:#0f2f27}'+
-  '.sl-dis{color:#e6dcff;border-color:#c9b6ff}.sl-cam{color:#d4fff0;border-color:#5bd1a8}.sl-pre{color:#ffe0e3;border-color:#ff9aa2}'+
-  '.sl-caz{background:#ff4d55;color:#fff;border-color:#fff}'+
-  '.sl-her{left:10px;bottom:98px;max-width:calc(100% - 20px);background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
-  '@media(max-width:520px){.sl-her{bottom:112px;max-width:78%}}';
-  document.head.appendChild(s2);
 }
 window.SELECCION3D.montar=montar;
 })();

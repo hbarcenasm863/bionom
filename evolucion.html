@@ -226,10 +226,10 @@
     </div>
     <div class="clave">No sobreviven «los más fuertes», sino los que <b>dejan más descendencia</b> en ese ambiente. Y si el ambiente cambia, cambia quién tiene ventaja.</div>
     <div class="clave">Ninguna polilla «decidió» volverse oscura. Las dos formas ya existían; el ambiente cambió y los pájaros se comieron más a las que se veían. Así, <b>generación tras generación cambia la frecuencia de los alelos en la población</b>: eso es la evolución por selección natural.</div>
-    <div id="sl-wrap" class="card" style="margin-top:14px">
+    <div id="sl-wrap" class="card" style="margin-top:14px;scroll-margin-top:150px">
       <h3 style="margin:0 0 6px">Mira la población en 3D: ¿por qué cambian las cantidades?</h3>
-      <p>Aquí no picoteas tú: un ave caza y los números salen de una regla sencilla. Empiezan <b>36 claras y 4 oscuras</b> (la <b>variación</b> ya existía). Cada generación sobrevive el <b>40 %</b> de las polillas que se ven y el <b>80 %</b> de las camufladas. Los sobrevivientes se reproducen y la población vuelve a 40.</p>
-      <div class="sim-bar"><div class="chips" role="group" aria-label="Tronco de la escena 3D"><button type="button" class="chip on" data-sl="0">Tronco claro y limpio</button><button type="button" class="chip" data-sl="1">Tronco oscuro por hollín</button></div>
+      <p>Aquí no picoteas tú: un ave caza y los números salen de una regla sencilla. Empiezan <b>36 claras y 4 oscuras</b> (la <b>variación</b> ya existía). Cada generación sobrevive el <b>40 %</b> de las polillas que se ven y el <b>80 %</b> de las camufladas. Los sobrevivientes se reproducen y la población vuelve a 40. Las crías heredan el color de sus padres (modelo simplificado: un solo gen). Las cifras 40 % y 80 % son didácticas, no datos del estudio de Kettlewell.</p>
+      <div class="sim-bar"><div class="chips" role="group" aria-label="Tronco de la escena 3D"><button type="button" class="chip on" data-sl="0" aria-pressed="true">Tronco claro y limpio</button><button type="button" class="chip" data-sl="1" aria-pressed="false">Tronco oscuro por hollín</button></div>
         <label style="font-weight:700">Generación: <b id="sl-gn">0</b> <input type="range" id="sl-gen" min="0" max="10" value="0" step="1" aria-label="Generación de 0 a 10" style="vertical-align:middle;width:min(220px,50vw)"></label></div>
       <div id="sl-box" data-pantalla="Selección natural en 3D"></div>
       <div id="sl-msg" class="ayuda" style="margin:8px 0">Arrastra para girar el tronco. El modelo se hizo en Blender; el ave y las cifras son didácticos.</div>
@@ -723,14 +723,14 @@ function cargarJS(src){return new Promise(function(ok,mal){var s=document.create
 function texto(e){
   var claras=e.claras,osc=e.oscuras,vis=amb===0?osc:claras,cam=amb===0?claras:osc;
   var c=amb===0?'Tronco claro: la polilla clara se camufla y la oscura se ve.':'Tronco oscuro: la polilla oscura se camufla y la clara se ve.';
-  inf.innerHTML='<b>Generación '+e.gen+':</b> '+claras+' claras y '+osc+' oscuras. '+c+' Sobreviven el 40 % de las visibles y el 80 % de las camufladas, y las crías heredan el color de sus padres.'+(e.gen===0?' Aún no ha actuado la selección: solo se ve la variación.':'');
+  inf.innerHTML='<b>Generación '+e.gen+':</b> '+claras+' claras y '+osc+' oscuras. '+c+' Sobreviven el 40 % de las visibles y el 80 % de las camufladas, y las crías heredan el color de sus padres.'+(e.gen===0?' Aún no ha actuado la selección: solo se ve la variación.':' Al pasar de generación son individuos nuevos: las polillas que ves aparecer son crías, no polillas que cambiaron de color.');
 }
 function resumenTexto(){
   var t=SELECCION3D.simular(amb,+gen.value),f=t[t.length-1];texto({gen:f.g,claras:f.claras,oscuras:f.oscuras});
 }
 function ver(){gn.textContent=gen.value;if(v3)v3.gen(+gen.value);else if(window.SELECCION3D)resumenTexto();}
 wrap.querySelectorAll('[data-sl]').forEach(function(b){b.addEventListener('click',function(){
-  amb=+b.getAttribute('data-sl');wrap.querySelectorAll('[data-sl]').forEach(function(x){x.classList.toggle('on',x===b);});
+  amb=+b.getAttribute('data-sl');wrap.querySelectorAll('[data-sl]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
   if(v3)v3.ambiente(amb);else if(window.SELECCION3D)resumenTexto();});});
 gen.addEventListener('input',ver);
 function activar(){

@@ -105,7 +105,7 @@ function montar(cont,op){
   /* ── rótulos HTML anclados a puntos 3D ── */
   var rots=ROT.map(function(r){
     var e=document.createElement('div');e.className='c3-rot c3-'+r[3]+(r[4]?' c3-m':'');
-    e.innerHTML='<b>'+r[1]+'</b><small>'+r[2]+'</small>';cont.appendChild(e);return {e:e,k:r[0]};});
+    e.innerHTML='<b>'+r[1]+'</b><small>'+r[2]+'</small>';cont.appendChild(e);return {e:e,k:r[0],fijo:r[5]?new T.Vector3(r[5][0],r[5][1],r[5][2]):null};});
 
   function textos_(){
     var n=NIV[niv];
@@ -134,7 +134,7 @@ function montar(cont,op){
       vista.R=Math.max(8.4,2.5/(0.325*(W/H)));}return true;}
 
   function bump(u){return u<=0||u>=1?0:Math.sin(Math.PI*u);}
-  var vp=new T.Vector3(),cp=new T.Vector3(),W2=0,H2=0;
+  var vp=new T.Vector3(),cp=new T.Vector3(),estMostrado=-1,tEst=0,ARTS=['aorta','pulmTronco','pulmIzq','pulmDer'].map(function(c){return M[c];}).filter(Boolean);
   function marco(t){
     if(!cont.isConnected)return;
     requestAnimationFrame(marco);
@@ -142,28 +142,30 @@ function montar(cont,op){
     var dt=Math.min(0.05,(t-ultimo)/1000||0.016);ultimo=t;t0=t/1000;
     var n=NIV[niv],k=1-Math.pow(0.01,dt);
     act.amp+=(n.amp-act.amp)*k;act.sis+=(n.sis-act.sis)*k;act.lpm+=(n.lpm-act.lpm)*k;
-    var ritmo=reducir?0.5:1;
-    fase=(fase+dt*ritmo*act.lpm/60)%1;
+    var ritmo=1;
+    if(!pausa)fase=(fase+dt*act.lpm/60)%1;
     /* ciclo: aurículas 0–0.12; ventrículos desde 0.14 durante «sis» del ciclo; el resto es diástole */
-    var ua=bump(fase/0.12),uv=bump((fase-0.14)/act.sis),aA=0.07*ritmo;
+    var ua=bump(fase/0.12),uv=bump((fase-0.14)/act.sis),aA=0.07;
     late('AD',1-aA*ua);late('AI',1-aA*ua);
-    var sv=1-act.amp*uv*(reducir?0.5:1);
-    late('VD',sv);late('VI',sv);late('PD',1-act.amp*0.9*uv*(reducir?0.5:1));late('PI',1-act.amp*0.7*uv*(reducir?0.5:1));
+    var sv=1-act.amp*uv;
+    late('VD',sv);late('VI',sv);late('PD',1-act.amp*0.9*uv);late('PI',1-act.amp*0.7*uv);
     /* las arterias brillan un poco cuando sale la sangre */
-    ['aorta','pulmTronco','pulmIzq','pulmDer'].forEach(function(c){var o=M[c];if(o)o.mat.emissiveIntensity=0.5+0.9*uv;});
-    var sist=uv>0.02,dia=!sist&&ua<=0.02;
-    cFase.textContent=ua>0.02?'Las aurículas se contraen':sist?'Sístole: los ventrículos se contraen':'Diástole: el corazón se relaja y se llena';
-    cFase.className='c3-chip c3-s '+(sist?'c3-sis':'c3-dia');
+    for(var j=0;j<ARTS.length;j++)ARTS[j].mat.emissiveIntensity=0.5+0.9*uv;
+    /* chip de fase: el texto se mantiene al menos 0,6 s para poder leerlo */
+    var est=uv>0.02?2:ua>0.02?1:0;
+    if(est!==estMostrado&&(t0-tEst>=0.6||estMostrado<0)){estMostrado=est;tEst=t0;
+      var corto=act.lpm>=140;
+      cFase.textContent=est===2?(corto?'Sístole':'Sístole: los ventrículos expulsan la sangre'):est===1?(corto?'Diástole tardía':'Diástole tardía: las aurículas se contraen y terminan de llenar los ventrículos'):(corto?'Diástole':'Diástole: el corazón se relaja y se llena');
+      cFase.className='c3-chip c3-s '+(est===2?'c3-sis':'c3-dia');}
 
-    if(auto&&!reducir)vista.th=0.55*Math.sin(t0*0.35);
+    if(auto&&!reducir&&!pausa)vista.th=0.55*Math.sin(t0*0.35);
     posCam();
 
     /* sangre: la vuelta completa tarda más en reposo; con el gasto cardiaco sube la velocidad */
-    var go=act.lpm*(act.lpm>0?1:0);
-    var gC=(act.lpm*(n.vs))/1000,vuelta=6*(4.9/gC)/ritmo;
+        var gC=(act.lpm*(n.vs))/1000,vuelta=6*(4.9/gC);
     var pos=gp.getAttribute('position'),col=gp.getAttribute('color'),mod=0.8+0.5*uv;
     for(var i=0;i<NP;i++){var q=part[i],r=rutas[q.r];
-      q.s=(q.s+dt*mod*q.v/vuelta)%1;
+      if(!pausa)q.s=(q.s+dt*mod*q.v/vuelta)%1;
       var u=enRuta(r,q.s,vp),o=sobre(r,u);
       pos.setXYZ(i,vp.x+q.dx,vp.y+q.dy,vp.z+q.dz);
       cTmp.copy(AZ).lerp(RO,o);col.setXYZ(i,cTmp.r,cTmp.g,cTmp.b);}
@@ -171,9 +173,9 @@ function montar(cont,op){
 
     /* rótulos: se proyectan; los que quedan detrás del corazón se atenúan */
     var Wc=cont.clientWidth,Hc=cont.clientHeight,dc=cam.position.distanceTo(mira);
-    for(i=0;i<rots.length;i++){var ro=rots[i],o2=M[ro.k];if(!o2){ro.e.style.display='none';continue;}
-      cp.copy(o2.anc).project(cam);
-      var d=cam.position.distanceTo(o2.anc);
+    for(i=0;i<rots.length;i++){var ro=rots[i],an=ro.fijo||(M[ro.k]&&M[ro.k].anc);if(!an){ro.e.style.display='none';continue;}
+      cp.copy(an).project(cam);
+      var d=cam.position.distanceTo(an);
       ro.e.style.left=((cp.x*0.5+0.5)*Wc)+'px';ro.e.style.top=((-cp.y*0.5+0.5)*Hc)+'px';
       ro.e.style.opacity=d>dc+0.9?0.12:1;}
     rend.render(scene,cam);
@@ -192,16 +194,20 @@ if(!document.getElementById('c3-css')){
   '.c3-chip{position:absolute;font:700 clamp(11px,1.9vw,14px) Outfit,system-ui,sans-serif;padding:5px 11px;border-radius:9px;pointer-events:none;max-width:70%;line-height:1.25;z-index:2}'+
   '.c3 .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
   '.c3-f{left:10px;top:12px;max-width:calc(100% - 190px);background:#0f2f27;color:#e8fff6;border:1.5px solid #5bd1a8}'+
-  '.c3-s{right:10px;top:64px;color:#0f172a;border:2px solid #0f172a;box-shadow:3px 3px 0 #0f172a;transition:background .1s}'+
+  '.c3-base{position:absolute;left:10px;right:10px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:2}'+
+  '.c3-fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}'+
+  '.c3-base .c3-chip{position:static;max-width:100%}'+
+  '.c3-s{color:#0f172a;border:2px solid #0f172a;box-shadow:3px 3px 0 #0f172a;transition:background .1s}'+
   '.c3-sis{background:#ffb3a8}.c3-dia{background:#bfe3ff}'+
-  '.c3-g{left:10px;bottom:38px;background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
-  '.c3-y{right:10px;bottom:10px;background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
-  '.c3-leyenda{position:absolute;left:10px;bottom:10px;display:flex;gap:12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none;z-index:2}'+
+  '.c3-g{background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
+  '.c3-pausa{pointer-events:auto;font:700 12px Outfit,system-ui,sans-serif;min-height:32px;padding:3px 12px;border-radius:9px;border:1.5px solid #5bd1a8;background:#0f2f27;color:#e8fff6;cursor:pointer}.c3-pausa:focus-visible{outline:3px solid #fff}'+
+  '.c3-y{background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
+  '.c3-leyenda{display:flex;flex-wrap:wrap;gap:2px 12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
   '.c3-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
   '.c3-rot{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font:700 11px Outfit,system-ui,sans-serif;padding:2px 7px;border-radius:7px;background:rgba(10,32,26,.82);color:#fff;border:1.5px solid #fff;line-height:1.2;max-width:150px;text-align:center;transition:opacity .15s;z-index:1}'+
-  '.c3-rot small{display:block;font-weight:500;font-size:10px;color:#d5efe5}'+
+  '.c3-rot small{display:block;font-weight:500;font-size:11px;color:#d5efe5}'+
   '.c3-p{border-color:#8fb2ff}.c3-r{border-color:#ff8f86}.c3-n{border-color:#ffc4cf}'+
-  '@media(max-width:520px){.c3{height:min(66vh,480px);min-height:360px}.c3-m{display:none}.c3-rot small{display:none}.c3-rot{font-size:10.5px;padding:2px 5px}}';
+  '@media(max-width:520px){.c3{height:min(52vh,360px);min-height:0}.c3-m{display:none}.c3-rot small{display:none}.c3-rot{font-size:11px;padding:2px 5px}.c3-f{max-width:calc(100% - 175px)}}';
   document.head.appendChild(st);
 }
 

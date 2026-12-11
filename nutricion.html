@@ -78,9 +78,9 @@
       <div class="chips" id="e3-modo" role="group" aria-label="Condición que cambias"><button type="button" class="chip on" data-m="ph">pH</button><button type="button" class="chip" data-m="temp">Temperatura</button></div>
       <div class="chips" id="e3-enz" role="group" aria-label="Enzima" style="margin-top:8px"><button type="button" class="chip on" data-e="pepsina">Pepsina (estómago)</button><button type="button" class="chip" data-e="amilasa">Amilasa (boca)</button><button type="button" class="chip" data-e="tripsina">Tripsina (intestino)</button></div>
       <div class="ctrl" style="margin-top:10px"><label for="e3-val" id="e3-lab">pH</label><input type="range" id="e3-val" min="1" max="9" step="0.1" value="2"><b id="e3-txt"></b></div>
-      <p id="e3-exp" aria-live="polite" style="margin-top:8px"></p>
     </div>
     <div id="e3-wrap" hidden><div id="e3-box" data-pantalla="Enzima en 3D"></div><p class="ayuda" style="margin:8px 0 12px">Gira la enzima con el dedo. La enzima no se consume: queda lista para otra molécula. Es un modelo hecho en Blender: las formas son didácticas, no a escala real.</p></div>
+    <div class="card" style="margin-bottom:12px"><p id="e3-exp" aria-live="polite"></p></div>
     <div id="e3-msg" class="ayuda" hidden></div>
     <div class="chequeo" data-ok="1" data-exp="El lugol (yodo) se pone azul oscuro con el almidón, la reserva de energía de las plantas como el maíz de la arepa.">
       <div class="q">A una arepa le pones lugol y se pone azul oscuro. ¿Qué biomolécula tiene?</div>
@@ -269,22 +269,29 @@ verLab();
 /* ═══ Ficha viva 3D: enzima, pH y temperatura (carga perezosa) ═══ */
 (function(){
 var modo='ph',enz='pepsina',e3=null,carga=false;
-var OPT={pepsina:2,amilasa:6.9,tripsina:8},NOM={pepsina:'la pepsina',amilasa:'la amilasa salival',tripsina:'la tripsina'};
-var SUS={pepsina:['proteína','péptidos'],amilasa:['almidón','maltosa'],tripsina:['proteína','péptidos']};
+var OPT={pepsina:2,amilasa:6.9,tripsina:8},W={pepsina:1.2,amilasa:1.3,tripsina:1.2},NOM={pepsina:'la pepsina',amilasa:'la amilasa salival',tripsina:'la tripsina'};
+var SUS={pepsina:['proteína','péptidos'],amilasa:['almidón','cadenas más cortas (y al final maltosa)'],tripsina:['proteína','péptidos']};
 var val=document.getElementById('e3-val'),txt=document.getElementById('e3-txt'),exp=document.getElementById('e3-exp'),lab=document.getElementById('e3-lab');
 function fmt(v){return String(v).replace('.',',');}
+/* misma cuenta que enzima3d.js: d = cuánto se deforma (0 nativa, 1 desnaturalizada), a = velocidad relativa */
+function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+function calcula(v){var a,d;
+  if(modo==='temp'){var rate=Math.min(1,Math.pow(2,(v-37)/10));d=sm((v-45)/10);a=rate*(1-d);}
+  else{a=Math.exp(-Math.pow((v-OPT[enz])/W[enz],2));d=Math.max(0,Math.min(1,(1-a)*1.25));}
+  return {a:a,d:d};}
 function texto(){
-  var v=+val.value,s=SUS[enz],pre,est;
+  var v=+val.value,s=SUS[enz],c=calcula(v),d=c.d,pct=Math.round(c.a*100),est,fin;
+  var forma=d>0.6?'desnaturalizada':(d>0.15?'forma deformada':'forma nativa');
   if(modo==='temp'){
-    txt.textContent=v+' °C';
-    est=v>=50?'Por encima de unos 50 °C la proteína se <b>desnaturaliza</b>: pierde su forma, el sitio activo se deforma y el cambio no se revierte.':(v<30?'Con frío las moléculas se mueven poco y chocan menos: la reacción va lenta, pero la enzima <b>conserva su forma</b>.':'Cerca de 37 °C, la temperatura del cuerpo, la enzima trabaja mejor.');
-    exp.innerHTML=est+' El sustrato ('+s[0]+') + agua → 2 productos ('+s[1]+'): no se pierde ningún átomo.';
+    txt.textContent=v+' °C';val.setAttribute('aria-valuetext',v+' grados Celsius');
+    est=d<=0.15?(v<30?'Con frío las moléculas se mueven poco y chocan menos: la reacción va lenta, pero la enzima <b>conserva su forma nativa</b>.':(v>=37&&v<=40?'Está en su temperatura óptima (unos 37–40 °C): forma nativa y sitio activo justo.':'Forma nativa: la velocidad sube con la temperatura.')):(d<=0.6?'La enzima se está <b>deformando</b>: el sitio activo cambia y el sustrato encaja peor.':'La enzima está <b>desnaturalizada</b>: perdió su forma y el sustrato ya no encaja.');
+    fin=' A partir de unos 45 °C la enzima empieza a deformarse y por encima de unos 55 °C se desnaturaliza; el daño por calor no se revierte. El frío solo la hace lenta.';
   }else{
-    txt.textContent='pH '+fmt(v);
-    var dif=Math.abs(v-OPT[enz]);
-    est=dif<=0.6?'Está en su pH óptimo ('+fmt(OPT[enz])+'): el sitio activo tiene la forma justa y el sustrato encaja.':(dif<=1.6?'Se aleja del óptimo: el sitio activo se deforma un poco y la reacción se hace más lenta.':'Muy lejos del óptimo: la enzima pierde su forma, el sustrato ya no encaja y casi no hay reacción.');
-    exp.innerHTML='<b>'+NOM[enz].charAt(0).toUpperCase()+NOM[enz].slice(1)+'</b> trabaja mejor a pH cerca de '+fmt(OPT[enz])+'. '+est;
+    txt.textContent='pH '+fmt(v);val.setAttribute('aria-valuetext','pH '+fmt(v));
+    est=d<=0.15?'Está cerca de su pH óptimo ('+fmt(OPT[enz])+'): <b>forma nativa</b>, el sitio activo tiene la forma justa y el sustrato encaja.':(d<=0.6?'Se aleja del óptimo ('+fmt(OPT[enz])+'): la enzima está <b>deformada</b>, el sitio activo cambia y la reacción se hace más lenta.':'Muy lejos del óptimo ('+fmt(OPT[enz])+'): la enzima está <b>desnaturalizada</b>, perdió su forma y el sustrato ya no encaja.');
+    fin='';
   }
+  exp.innerHTML='<b>'+(modo==='ph'?NOM[enz].charAt(0).toUpperCase()+NOM[enz].slice(1):'La enzima')+'</b>: '+forma+', velocidad '+pct+' %. '+est+fin+'<br><small>La enzima no se consume. Sustrato ('+s[0]+') + agua → 2 productos: '+s[1]+'. No se pierde ningún átomo.</small>';
   if(e3)e3.poner(modo,enz,v);
 }
 function cfg(){

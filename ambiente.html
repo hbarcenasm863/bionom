@@ -14,6 +14,7 @@
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
 <link rel="stylesheet" href="bio.css?v=29">
 <style>
+#g3-wrap .card .btn-pantalla{display:none}
 .inv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
 @media(max-width:780px){.inv{grid-template-columns:1fr}}
 #tierra{width:100%;height:auto}
@@ -70,10 +71,11 @@
       <div id="g3-box" data-pantalla="Efecto invernadero en 3D"></div>
       <div class="card" style="margin-top:12px">
         <label for="g3-nivel" style="font-weight:800">Gases de efecto invernadero (CO₂ en ppm)</label>
-        <input type="range" id="g3-nivel" min="0" max="4" step="1" value="2" style="width:100%" aria-describedby="g3-txt">
+        <input type="range" id="g3-nivel" min="0" max="4" step="1" value="2" style="width:100%" aria-describedby="g3-txt g3-tec" aria-valuetext="420 ppm, actual">
         <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--cn-dim)"><span>280</span><span>350</span><span>420</span><span>550</span><span>700</span></div>
         <p id="g3-txt" aria-live="polite" style="margin:8px 0 0"></p>
-        <p style="font-size:.84rem;color:var(--cn-dim);margin:6px 0 0"><b>Ficha viva en 3D:</b> gira la Tierra con el dedo. La luz amarilla del Sol entra; la Tierra devuelve calor como infrarrojo (naranja) y los gases devuelven una parte hacia el suelo (rojo). El efecto natural es necesario: sin él habría unos −18 °C y con él hay cerca de 15 °C. El problema es aumentarlo. Cifras aproximadas, valores didácticos.</p>
+        <p class="ayuda" id="g3-tec" style="font-size:.84rem;color:var(--cn-dim);margin:6px 0 0"><b>Ficha viva en 3D:</b> gira la Tierra con el dedo. La luz amarilla del Sol entra y la Tierra la devuelve como infrarrojo (naranja). Los gases no reflejan el calor: lo absorben y lo vuelven a emitir en todas direcciones, y parte vuelve hacia el suelo (violeta). Parte de la luz del Sol se refleja y no se dibuja. La Tierra se calienta hasta que sale tanta energía como entra. El efecto natural es necesario: sin él habría unos −18 °C y con él hay cerca de 15 °C; el problema es aumentarlo.</p>
+        <p class="ayuda" style="font-size:.84rem;color:var(--cn-dim);margin:6px 0 0"><b>Con el teclado:</b> flechas giran; 1 a 5 cambian el nivel. Las cifras de temperatura son el calentamiento a largo plazo (equilibrio) con ese CO₂; aprox., valores didácticos.</p>
       </div>
     </div>
     <div class="card inv">
@@ -265,7 +267,7 @@ function activar(){
   (window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1')).then(function(){return cargarJS('invernadero3d-datos.js?v=1');}).then(function(){return cargarJS('invernadero3d.js?v=1');}).then(function(){
     if(!window.INVERNADERO3D){cargando=false;return;}
     document.getElementById('g3-wrap').hidden=false;
-    g3=INVERNADERO3D.montar(document.getElementById('g3-box'),{nivel:+sl.value,alCambiar:function(k,n){sl.value=k;tx.textContent='CO₂ cerca de '+n.ppm+' ppm ('+n.nom+'): '+n.txt;
+    g3=INVERNADERO3D.montar(document.getElementById('g3-box'),{nivel:+sl.value,alCambiar:function(k,n){sl.value=k;sl.setAttribute('aria-valuetext',n.ppm+' ppm, '+n.nom);tx.textContent='CO₂ cerca de '+n.ppm+' ppm ('+n.nom+'), calentamiento '+n.dts+' °C a largo plazo: '+n.txt;
       if(+co2.value!==n.ppm){co2.value=n.ppm;verCO2();}}});
     sl.addEventListener('input',function(){g3.nivel(+sl.value);});
     co2.addEventListener('input',function(){var v=+co2.value,b=0;PPM.forEach(function(p,i){if(Math.abs(p-v)<Math.abs(PPM[b]-v))b=i;});g3.nivel(b);});
