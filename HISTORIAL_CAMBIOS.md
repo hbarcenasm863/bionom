@@ -6,6 +6,26 @@
 
 ---
 
+## Versión 2.120 — 11 de diciembre de 2026 · Ficha viva 3D: el glóbulo rojo y la ósmosis (piloto)
+
+**Contexto.** El docente mostró las «fichas vivas» de otro sitio (escenas 3D que se giran con el dedo y reaccionan cuando se cambia una condición) y pidió probar ese estilo primero en BioNom, manteniendo lo 2D y haciendo lo 3D con Blender. Piloto: la sección «La ósmosis» de `celula.html`. Solo se tomó la idea; no se copió ningún código ni imagen de ese sitio.
+
+**Cambios.**
+- `herramientas/blender/globulo.py` (nuevo): con Blender 4 (sin interfaz) construye una sola malla y le da tres formas con los mismos vértices: disco bicóncavo (ecuación de Evans y Fung), hinchado (medio hipotónico) y crenado (hipertónico). Se corre con `blender -b -P herramientas/blender/globulo.py -- globulo3d-datos.js`.
+- `globulo3d-datos.js` (generado) y `globulo3d.js` (nuevo): visor three.js con formas «morph», sal de afuera (más o menos puntos según la concentración), agua que entra o sale por la membrana, rótulos flotantes (afuera, estado de la célula, hipo/iso/hipertónico), giro con el dedo (en el celular solo de lado) y botón de pantalla completa.
+- `celula.html`: la ficha 3D se carga sola al llegar a la sección y usa el mismo control de sal de los dibujos 2D (que se conservan). Sin WebGL o con ahorro de datos, queda solo el 2D.
+- `sw.js` CACHE v133.
+- Probado en Chromium en computador y en celular (390 px): se monta sin errores y los tres estados (agua destilada, suero, agua de mar) se ven bien.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.**
+1. Falta que el docente decida si el estilo le sirve antes de llevarlo a más temas de BioNom o a los videos de ChromaNom.
+2. La forma «hinchado» es una elipsoide; no dibuja la lisis (reventón) como tal.
+3. No hay narración de voz ni mascota.
+
+---
+
 ## Versión 2.119 — 9 de diciembre de 2026 · Aldebaran_AI: fórmulas, planeación y presentaciones
 
 **Contexto.** El docente pidió que Aldebaran_AI (el paquete portable que corre sin internet) dibuje fórmulas y estructuras, arme planeaciones y presentaciones .pptx sin depender del modelo local, con un diseño futurista, y que quede constancia en los tres repositorios.

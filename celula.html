@@ -292,6 +292,8 @@
     <div class="fotos" style="margin:12px 0"><div data-foto="k_eritro" data-pie="Glóbulos rojos en agua muy salada (se arrugan), normal y sin sal (se hinchan)"></div><div data-foto="k_plasmo" data-pie="Plasmólisis: en agua salada la célula de cebolla pierde agua y se separa de la pared"></div></div>
     <div class="card">
       <div class="ctrl"><label for="sal">Sal en el agua de afuera</label><input type="range" id="sal" min="0" max="4" step="1" value="2"><b id="sal-txt"></b></div>
+      <div id="g3-wrap" hidden><div id="g3-box" data-pantalla="Glóbulo rojo en 3D"></div><p class="ayuda" style="margin:8px 0 12px">🔴 <b>Ficha viva en 3D:</b> gira la célula con el dedo y mueve el control de la sal. El modelo se hizo en Blender; las formas son didácticas, no a escala real.</p></div>
+      <div id="g3-msg" class="ayuda" hidden></div>
       <div class="osmo">
         <div class="vaso"><b>🔴 Glóbulo rojo</b><svg id="os-gr" viewBox="0 0 260 180"></svg><div class="est" id="os-gr-t"></div></div>
         <div class="vaso"><b>🌿 Célula vegetal</b><svg id="os-ve" viewBox="0 0 260 180"></svg><div class="est" id="os-ve-t"></div></div>
@@ -642,6 +644,25 @@ function verSal(){
   document.getElementById('os-exp').innerHTML=s.e;
 }
 sal.addEventListener('input',verSal);verSal();
+/* ═══ Ficha viva 3D del glóbulo rojo (carga perezosa; se usa el mismo control de sal) ═══ */
+var g3=null,g3carga=false;
+function activarG3(){
+  if(g3||g3carga)return;
+  var cvt=document.createElement('canvas'),gl=false;try{gl=!!(window.WebGLRenderingContext&&(cvt.getContext('webgl2')||cvt.getContext('webgl')));}catch(e){}
+  if(!gl)return;                         // sin WebGL se quedan los dibujos 2D
+  g3carga=true;
+  var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
+  pre.then(function(){return cargarJS('globulo3d-datos.js?v=1');}).then(function(){return cargarJS('globulo3d.js?v=1');}).then(function(){
+    if(!window.GLOBULO3D){g3carga=false;return;}
+    document.getElementById('g3-wrap').hidden=false;
+    g3=GLOBULO3D.montar(document.getElementById('g3-box'),{textos:SAL,nivel:+sal.value});
+    sal.addEventListener('input',function(){g3.nivel(+sal.value);});
+  }).catch(function(){g3carga=false;});
+}
+(function(){var sec=document.getElementById('osmosis')||sal.closest('section');if(!sec)return;
+  var ahorro=navigator.connection&&navigator.connection.saveData;if(ahorro)return;
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activarG3();}},{rootMargin:'400px'});io.observe(sec);}
+})();
 
 /* ═══ Transporte: simulación de partículas ═══ */
 var cv=document.getElementById('dif'),cx=cv.getContext('2d'),modo='simple',P=[],atp=0,animD=null,vistoTr={};
