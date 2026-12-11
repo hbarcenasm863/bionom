@@ -163,7 +163,7 @@ function montar(cont,op){
 
     /* chips flotantes */
     var des=dAct>0.6;
-    ancla(an.enz,-0.7,0.1,0.5,!des);
+    ancla(an.enz,-0.8,-0.45,0.5,!des);
     ancla(an.des,-0.7,0.1,0.5,des);
     ancla(an.sit,0.75,-0.55,0.0,!des);
     ancla(an.sus,pos.x+0.05,pos.y+0.5,pos.z,ajusta?u<0.55:true);
