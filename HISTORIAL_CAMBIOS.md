@@ -6,6 +6,26 @@
 
 ---
 
+## Versión 2.124 — 14 de diciembre de 2026 · Seis fichas vivas 3D más (fotosíntesis, corazón, selección natural, efecto invernadero, enzimas y pirámide trófica)
+
+**Contexto.** Tras el piloto del glóbulo rojo (2.123), el docente pidió extender ese estilo «a los demás temas con animación o donde faltara». Se eligieron seis temas en los que una escena 3D que reacciona a una condición enseña mejor que el dibujo plano. Cada ficha se modeló en Blender (`herramientas/blender/<tema>.py`), se exportó a `<tema>3d-datos.js` y se animó con three.js en `<tema>3d.js`; el 2D de cada página se conserva de respaldo.
+
+**Fichas.**
+- **Fotosíntesis** (`celula.html` §10): control de luz y de CO₂; cada lote respeta 6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂.
+- **Corazón** (`funciones.html` §03): reposo, caminar, correr y sprint (70, 100, 140 y 180 lpm) con el recorrido correcto de la sangre.
+- **Selección natural** (`evolucion.html` #seleccion): polillas claras y oscuras sobre tronco limpio u hollinado, por generaciones; los individuos nunca cambian de color (las «crías» aparecen en otro sitio).
+- **Efecto invernadero** (`ambiente.html` §01): 280 a 700 ppm; cifras iguales a las del control SVG antiguo (0, 1,0, 1,8, 2,9 y 4,0 °C de equilibrio).
+- **Enzimas** (`nutricion.html` §01): pH o temperatura; fuera del óptimo se deforma el sitio activo; en la hidrólisis el agua se parte en H y OH que van a los productos.
+- **Pirámide trófica** (`ecosistemas.html` #energia): 10 000, 1 000, 100 y 10 kJ; quitar la serpiente, quitar el pasto o añadir un contaminante (biomagnificación); la tabla suma siempre la energía que entró.
+
+**Auditoría con agentes expertos (3 agentes: biología, didáctica y accesibilidad, currículo MEN).** Biología halló 26 puntos: los más graves, el invernadero 3D contradecía al control SVG de la misma página (corregido), la tabla trófica no cuadraba la energía sin depredador (corregida), el agua de la hidrólisis desaparecía (ahora se reparte), la sangre «azul» se aclara como código, los gases no «reflejan» sino absorben y reemiten, el jaguar no come ranas (ahora una serpiente), biomagnificación frente a bioacumulación, y las polillas parecían cambiar de color (ahora son crías nuevas en otro lugar). Accesibilidad halló que la pantalla completa dejaba fondo blanco y leyendas invisibles (arreglado en `bio.css`), choques entre ids de CSS (cada ficha tiene el suyo), chips solapadas en 390 px, falta de `role`/`aria-valuetext` y de botón Pausar (agregados). Currículo MEN: las seis encajan en 7.° (fotosíntesis, pirámide), 8.° (corazón), 9.° (polillas), 11.° (invernadero) y enzimas sin DBA propio; ninguna lleva etiqueta de profundización. Se actualizó `MATRIZ_DBA.md`.
+
+**Otros cambios.** `bio.css` (`?v=30`): fondo oscuro de las fichas en pantalla completa. `sw.js` `CACHE` `bionom-v137`. Se cambió la unidad de la pirámide 2D de Ecosistemas de kcal a kJ (solo el rótulo, para que coincida con la ficha). `CLAUDE.md`: nueva fila de arquitectura.
+
+**Pendientes.** Los datos 3D no están en el precaché de `sw.js` (sin conexión no cargan). La velocidad de la sangre y de las partículas están aceleradas a propósito (se dice en pantalla). Los textos de la ficha de enzimas y su fórmula en `nutricion.html` duplican las del modelo: si se cambia una, cambiar la otra. No se revisó la lectura con un lector de pantalla real.
+
+---
+
 ## Versión 2.123 — 11 de diciembre de 2026 · Ficha viva 3D: el glóbulo rojo y la ósmosis (piloto)
 
 **Contexto.** El docente mostró las «fichas vivas» de otro sitio (escenas 3D que se giran con el dedo y reaccionan cuando se cambia una condición) y pidió probar ese estilo primero en BioNom, manteniendo lo 2D y haciendo lo 3D con Blender. Piloto: la sección «La ósmosis» de `celula.html`. Solo se tomó la idea; no se copió ningún código ni imagen de ese sitio.

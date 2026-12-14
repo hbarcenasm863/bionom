@@ -49,16 +49,16 @@ function montar(cont,op){
   cv.setAttribute('role','group');cv.setAttribute('aria-roledescription','modelo 3D interactivo');cv.setAttribute('aria-label','Corazón de mamífero en 3D con su latido y el recorrido de la sangre. Arrastra para girarlo; las teclas 1 a 4 cambian la actividad física; la tecla P pausa o reanuda la animación; las flechas giran el modelo.');
   cont.appendChild(cv);
   function chip(cl){var e=document.createElement('div');e.className='c3-chip '+cl;cont.appendChild(e);return e;}
-  var cFr=chip('c3-f');
+  var cFr=chip('c3-f'),cGa=chip('c3-g');
   var base=document.createElement('div');base.className='c3-base';cont.appendChild(base);
   var fila1=document.createElement('div');fila1.className='c3-fila';base.appendChild(fila1);
   function chip2(cl){var e=document.createElement('div');e.className='c3-chip '+cl;fila1.appendChild(e);return e;}
-  var cGa=chip2('c3-g'),cFase=chip2('c3-s c3-dia');cFase.setAttribute('aria-hidden','true');
+  var cFase=chip2('c3-s c3-dia');cFase.setAttribute('aria-hidden','true');
   var cAyu=document.createElement('span');cAyu.className='c3-y';cAyu.textContent='arrastra para girar';
+  fila1.setAttribute('data-f','1');
   var pie=document.createElement('div');pie.className='c3-leyenda';
   pie.innerHTML='<span><i style="background:#ff5a52"></i>rica en O₂ (roja)</span><span><i style="background:#5b8cff"></i>pobre en O₂ (se dibuja azul; en realidad es rojo oscuro)</span>';base.appendChild(pie);
-  var fila3=document.createElement('div');fila3.className='c3-fila';base.appendChild(fila3);
-  var bPausa=document.createElement('button');bPausa.type='button';bPausa.className='c3-pausa';bPausa.setAttribute('aria-pressed','false');fila3.appendChild(bPausa);fila3.appendChild(cAyu);
+  var bPausa=document.createElement('button');bPausa.type='button';bPausa.className='c3-pausa';bPausa.setAttribute('aria-pressed','false');fila1.insertBefore(bPausa,fila1.firstChild);fila1.appendChild(cAyu);
 
   var rend=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rend.setClearColor(0x000000,0);
   var scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,0.1,60);
@@ -114,7 +114,7 @@ function montar(cont,op){
     if(op.alCambiar)op.alCambiar(niv,n,gasto(n));
   }
   var pausa=!!reducir;
-  function pintaPausa(){bPausa.textContent=pausa?'▶ Animar':'⏸ Pausar';bPausa.setAttribute('aria-pressed',pausa?'true':'false');bPausa.setAttribute('aria-label',pausa?'Reanudar la animación':'Pausar la animación');}
+  function pintaPausa(){bPausa.textContent=pausa?'Animar':'Pausar';bPausa.setAttribute('aria-pressed',pausa?'true':'false');bPausa.setAttribute('aria-label',pausa?'Reanudar la animación':'Pausar la animación');}
   bPausa.addEventListener('click',function(){pausa=!pausa;pintaPausa();});pintaPausa();
   function nivel(k){k=Math.max(0,Math.min(3,+k||0));if(k===niv&&t0)return;niv=k;textos_();}
 
@@ -195,11 +195,11 @@ if(!document.getElementById('c3-css')){
   '.c3 .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
   '.c3-f{left:10px;top:12px;max-width:calc(100% - 190px);background:#0f2f27;color:#e8fff6;border:1.5px solid #5bd1a8}'+
   '.c3-base{position:absolute;left:10px;right:10px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:2}'+
-  '.c3-fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}'+
+  '.c3-fila{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px}'+
   '.c3-base .c3-chip{position:static;max-width:100%}'+
   '.c3-s{color:#0f172a;border:2px solid #0f172a;box-shadow:3px 3px 0 #0f172a;transition:background .1s}'+
   '.c3-sis{background:#ffb3a8}.c3-dia{background:#bfe3ff}'+
-  '.c3-g{background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
+  '.c3-g{left:10px;top:50px;max-width:calc(100% - 20px);background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
   '.c3-pausa{pointer-events:auto;font:700 12px Outfit,system-ui,sans-serif;min-height:32px;padding:3px 12px;border-radius:9px;border:1.5px solid #5bd1a8;background:#0f2f27;color:#e8fff6;cursor:pointer}.c3-pausa:focus-visible{outline:3px solid #fff}'+
   '.c3-y{background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
   '.c3-leyenda{display:flex;flex-wrap:wrap;gap:2px 12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
@@ -207,7 +207,7 @@ if(!document.getElementById('c3-css')){
   '.c3-rot{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font:700 11px Outfit,system-ui,sans-serif;padding:2px 7px;border-radius:7px;background:rgba(10,32,26,.82);color:#fff;border:1.5px solid #fff;line-height:1.2;max-width:150px;text-align:center;transition:opacity .15s;z-index:1}'+
   '.c3-rot small{display:block;font-weight:500;font-size:11px;color:#d5efe5}'+
   '.c3-p{border-color:#8fb2ff}.c3-r{border-color:#ff8f86}.c3-n{border-color:#ffc4cf}'+
-  '@media(max-width:520px){.c3{height:min(52vh,360px);min-height:0}.c3-m{display:none}.c3-rot small{display:none}.c3-rot{font-size:11px;padding:2px 5px}.c3-f{max-width:calc(100% - 175px)}}';
+  '@media(max-width:520px){.c3{height:min(52vh,360px);min-height:0}.c3-m{display:none}.c3-rot small{display:none}.c3-rot{font-size:11px;padding:2px 5px}.c3-f{max-width:calc(100% - 175px)}.c3-y{display:none}}';
   document.head.appendChild(st);
 }
 

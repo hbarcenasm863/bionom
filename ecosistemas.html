@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=29">
+<link rel="stylesheet" href="bio.css?v=30">
 <style>
 #red{width:100%;height:auto;background:linear-gradient(180deg,#eef7fb,#f3faf1);border-radius:14px}
 #red .nd{cursor:pointer}
@@ -415,13 +415,14 @@ function activarT3(){
   }).catch(function(){t3carga=false;});
 }
 t3Info(0,null,T3EN[0]);
-document.getElementById('t3-btns').addEventListener('click',function(ev){var b=ev.target.closest('[data-p]');if(b)t3Elegir(+b.dataset.p);});
+document.getElementById('t3-btns').addEventListener('click',function(ev){var b=ev.target.closest('[data-p]');if(b){if(!t3&&!t3carga&&!(navigator.connection&&navigator.connection.saveData))activarT3();t3Elegir(+b.dataset.p);}});
 document.getElementById('t3-ver3d').addEventListener('click',activarT3);
 function cargarJS(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal(new Error(src));};document.head.appendChild(s);});}
 (function(){var sec=document.getElementById('energia');if(!sec)return;
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(ahorro){document.getElementById('t3-ver3d').hidden=false;return;}     // con ahorro de datos: solo botones y tabla; «Ver en 3D» descarga el modelo
-  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activarT3();}},{rootMargin:'400px'});io.observe(sec);}
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activarT3();}},{rootMargin:'400px'});io.observe(document.getElementById('t3-wrap'));}
+  else activarT3();
 })();
 
 /* ═══ 5. Ciclos ═══ */
