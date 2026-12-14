@@ -406,6 +406,8 @@ agrega('nervios', 'nervios', une(braquial(-1), braquial(1)))
 
 # ───────────────────────── endocrino ─────────────────────────
 agrega('hipofisis', 'hipofisis', elip((0, 34.4, 1.8), (0.55, 0.55, 0.55), 8, 6))
+agrega('pineal', 'pineal', elip((0, 36.8, -3.4), (0.6, 0.7, 0.6), 8, 6))          # sobre el techo del mesencéfalo, detrás del tálamo
+agrega('paratiroides', 'paratiroides', une(*[elip((s * 2.7, y, 1.1), (0.4, 0.3, 0.28), 6, 4) for s in (-1, 1) for y in (20.4, 17.9)]))   # dos pares detrás de la tiroides
 agrega('tiroides', 'tiroides', une(elip((-1.9, 19.0, 2.4), (1.1, 2.1, 1.0), 10, 8), elip((1.9, 19.0, 2.4), (1.1, 2.1, 1.0), 10, 8), elip((0, 18.2, 2.8), (1.3, 0.5, 0.7), 8, 6)))
 agrega('suprarrenales', 'suprarrenales', une(
     elip((-4.4, -6.2, -5.4), (1.4, 1.1, 0.55), 10, 7, post=lambda w: rotz(w, 28, V(-4.4, -6.2, 0))),

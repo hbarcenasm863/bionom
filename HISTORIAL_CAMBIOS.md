@@ -6,6 +6,20 @@
 
 ---
 
+## Versión 2.126 — 14 de diciembre de 2026 · Torso 3D: zoom y desplazamiento libres, pineal, y sin «DBA» en los textos
+
+**Contexto.** El docente probó el torso 3D en su celular y pidió dos cosas: (1) no nombrar los DBA en ningún texto de las páginas (el docente decide cuál usar y cuándo); (2) poder elegir el sistema, acercar y alejar a voluntad, moverse por cada parte sin que la vista «vuelva a algo más grande», y poder escoger la glándula pineal, que no existía.
+
+**Cambios.**
+- Textos sin DBA: se quitaron de `celula.html`, `reproduccion.html` y `sistemas.html`. Los filtros por DBA del panel docente (herramienta del docente) se conservan.
+- `torso3d.js` (`?v=3`): zoom con rueda, pellizco y botones «Acercar»/«Alejar» (de 9 a 320 cm de distancia) que ya no se reinicia al cambiar de sistema u órgano; desplazar con botón derecho, Mayús+arrastre, dos dedos o Mayús+flechas; «Encuadrar» (E) opcional y «Vista inicial» (R); se puede tocar cualquier órgano no oculto (incluidos los atenuados) y el sistema cambia al del órgano tocado; selector «Elegir un órgano» agrupado por sistema; transparencia automática de piel y órganos que tapan al elegido (con pineal o hipófisis, cerebro y cráneo casi transparentes); «Ver por dentro»; barra de controles bajo el escenario.
+- `torso.py` / `torso3d-datos.js` (426 KB): glándula pineal («produce melatonina, que regula el sueño y los ciclos de luz y oscuridad»), paratiroides y timo también como endocrino.
+- `sw.js` `CACHE` `bionom-v139`.
+
+**Pendientes.** El gesto de dos dedos se probó simulado, no con un dedo real: conviene que el docente lo confirme en su celular. Esta versión no pasó una auditoría de expertos aparte (los textos nuevos son pocos: pineal, paratiroides).
+
+---
+
 ## Versión 2.125 — 14 de diciembre de 2026 · Los sistemas del cuerpo: torso 3D por sistemas y dibujo 2D remodelado
 
 **Contexto.** El docente preguntó si los sistemas del cuerpo podían remodelarse para verse mejor y escogió hacer ambas cosas: mejorar el dibujo plano y sumar un modelo 3D.
