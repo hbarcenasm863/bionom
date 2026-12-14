@@ -102,6 +102,12 @@
   <section class="sec" id="cuerpo-sec">
     <h2><span class="n">03</span> El cuerpo por dentro</h2>
     <p class="lead">Escoge un sistema y luego <b>toca sus órganos</b> en la figura.</p>
+    <div id="tor3-wrap" hidden>
+      <h3>El torso en 3D, sistema por sistema</h3>
+      <p class="ayuda" style="margin:4px 0 8px">Escoge un sistema: se muestra opaco y los demás se atenúan (o desaparecen con <b>Solo este</b>). Toca un órgano para acercarlo y leer su función, o escógelo en la lista. Gira el cuerpo con el dedo. La figura se ve de frente: el <b>hígado</b> queda a la derecha del paciente (a tu izquierda) y el <b>estómago</b>, el <b>bazo</b> y la punta del <b>corazón</b>, a su izquierda.</p>
+      <div id="tor3-box" data-pantalla="El torso humano en 3D"></div>
+      <p class="ayuda" style="margin:8px 0 12px">Ficha viva en 3D hecha en Blender; las formas y los tamaños son didácticos, no a escala clínica. Los órganos reproductores son un esquema: se muestran juntos los femeninos y los masculinos, y los testículos en realidad cuelgan fuera del abdomen, en el escroto. Teclado: flechas para girar, + y − para acercar, 0 a 9 para elegir el sistema, [ y ] para cambiar de órgano, S para «Solo este», P para pausar, Esc para quitar la selección.</p>
+    </div>
     <div class="sist-btns" id="sist-btns" role="group" aria-label="Sistemas"></div>
     <label style="font-weight:700;font-size:.9rem;display:inline-flex;gap:6px;margin-bottom:10px"><input type="checkbox" id="ver-nombres"> Mostrar todos los nombres</label>
     <div class="cuerpo-wrap" data-pantalla="El cuerpo por dentro">
@@ -481,6 +487,27 @@ document.getElementById('h-comer').onclick=function(){pasoG(true,false);};docume
 grafG();document.getElementById('h-t').textContent='Empieza en 90 mg/dL, en ayunas. Come, haz ejercicio o espera y mira cómo responde tu cuerpo.';
 
 
+})();
+</script>
+<script>
+/* ═══ Ficha viva 3D del torso (carga perezosa; sin WebGL o con ahorro de datos se queda el esquema 2D) ═══ */
+(function(){
+  var sec=document.getElementById('cuerpo-sec'),t3=null,cargando=false;if(!sec)return;
+  function cargarJS(src){return new Promise(function(ok,mal){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=function(){mal(new Error(src));};document.head.appendChild(s);});}
+  function activar(){
+    if(t3||cargando)return;
+    var cvt=document.createElement('canvas'),gl=false;try{gl=!!(window.WebGLRenderingContext&&(cvt.getContext('webgl2')||cvt.getContext('webgl')));}catch(e){}
+    if(!gl)return;
+    cargando=true;
+    var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
+    pre.then(function(){return cargarJS('torso3d-datos.js?v=1');}).then(function(){return cargarJS('torso3d.js?v=1');}).then(function(){
+      if(!window.TORSO3D){cargando=false;return;}
+      t3=window.TORSO3D.montar(document.getElementById('tor3-box'),{sistema:'todos'});
+      document.getElementById('tor3-wrap').hidden=false;
+    }).catch(function(){cargando=false;});
+  }
+  var ahorro=navigator.connection&&navigator.connection.saveData;if(ahorro)return;
+  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(sec);}
 })();
 </script>
 <script src="tarjetas.js?v=2"></script>
