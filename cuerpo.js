@@ -35,6 +35,7 @@ var DEFS='<defs>'+
  rg('g-pulmon','#fbd0d8','#d97c91')+rg('g-corazon','#f0625f','#9e1b1f')+rg('g-higado','#b9614a','#6e2d20')+rg('g-estomago','#f7c0a6','#d4785c')+
  rg('g-rinon','#c4504a','#6f1f1c')+rg('g-vejiga','#fbe6a2','#d9ad3c')+rg('g-cerebro','#fbd3dc','#d98aa0')+rg('g-glandula','#d7b8ee','#8a4fbf')+
  rg('g-pancreas','#fbe0a8','#e0a84a')+rg('g-linfa','#c8efb0','#3f9e3a')+rg('g-bazo','#c06a8a','#6e2a45')+rg('g-vesicula','#a8d48c','#4f8f2e')+rg('g-musculo','#ea8b84','#a8423c')+rg('g-intestino','#fde1d3','#f2b59c')+
+ '<linearGradient id="g-vol" x1="0" x2="1"><stop offset="0" stop-color="#a8704f" stop-opacity=".28"/><stop offset=".22" stop-color="#a8704f" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#a8704f" stop-opacity="0"/><stop offset="1" stop-color="#a8704f" stop-opacity=".28"/></linearGradient>'+
  '<linearGradient id="g-hueso" x1="0" x2="1"><stop offset="0" stop-color="#e7dcc4"/><stop offset=".5" stop-color="#fbf6ea"/><stop offset="1" stop-color="#dfd2b6"/></linearGradient>'+
  '<filter id="f-sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#5b3a26" flood-opacity=".22"/></filter>'+
  '<filter id="f-suave"><feGaussianBlur stdDeviation="1.2"/></filter>'+
@@ -48,8 +49,8 @@ function silueta(){
   var izq=MITAD.slice().reverse().map(function(q){return [CX-q[0],q[1]];});
   var pts=izq.concat(der.slice(1,-1));
   var cuerpo=sp(pts,true,0.55);
-  return '<g class="sil-g" filter="url(#f-sombra)">'+pf(cuerpo,'url(#g-piel)','#c9a48b',1.4)+
-   '<ellipse cx="150" cy="52" rx="30" ry="37" fill="url(#g-piel)" stroke="#c9a48b" stroke-width="1.4"/>'+
+  return '<g class="sil-g" filter="url(#f-sombra)">'+pf(cuerpo,'url(#g-piel)','#c9a48b',1.4)+pf(cuerpo,'url(#g-vol)')+
+   '<ellipse cx="150" cy="52" rx="30" ry="37" fill="url(#g-piel)" stroke="#c9a48b" stroke-width="1.4"/><ellipse cx="150" cy="52" rx="30" ry="37" fill="url(#g-vol)"/>'+
    '<ellipse cx="119" cy="56" rx="4" ry="8" fill="#ecd2bf" stroke="#c9a48b" stroke-width="1"/><ellipse cx="181" cy="56" rx="4" ry="8" fill="#ecd2bf" stroke="#c9a48b" stroke-width="1"/></g>'+
    // líneas suaves de referencia (clavículas, ombligo)
    '<g opacity=".35" fill="none" stroke="#b98d72" stroke-width="1"><path d="M112 121 Q131 117 146 120 M188 121 Q169 117 154 120"/><circle cx="150" cy="276" r="2"/></g>';
@@ -57,7 +58,21 @@ function silueta(){
 
 /* ── órganos ── */
 var O={};
-function org(id,s,ancla,dib){O[id]={s:s,a:ancla,d:dib};}
+/* ampliación suave de cada órgano alrededor de su centro [cx, cy, factor]: más grandes y fáciles de tocar */
+var ESC={higado:[132,226,1.12],estomago:[172,232,1.12],pancreas:[165,258,1.1],insulina:[165,258,1.1],vesicula:[132,247,1.2],rinones:[150,254,1.22],ureteres:[150,300,1.1],vejiga:[150,340,1.2],
+ cerebro:[150,33,1.1],intgrueso:[150,300,1.04],intdelgado:[152,300,1.04],tiroides:[150,98,1.2],suprarrenales:[150,236,1.25],hipofisis:[150,50,1.3],timo:[150,132,1.2],bazo:[196,240,1.2]};
+function org(id,s,ancla,dib){var e=ESC[id];
+  if(e)dib='<g transform="translate('+e[0]+' '+e[1]+') scale('+e[2]+') translate('+(-e[0])+' '+(-e[1])+')">'+dib+'</g>';
+  O[id]={s:s,a:ancla,d:dib};}
+/* estilo del resaltado al tocar (id propio; no depende de sistemas.html) */
+(function(){if(typeof document==='undefined'||document.getElementById('cuerpo2d-css'))return;
+  var st=document.createElement('style');st.id='cuerpo2d-css';
+  st.textContent='#cuerpo .org{transition:opacity .35s,filter .25s}'+
+   '#cuerpo .org.vis:hover{filter:drop-shadow(0 0 3px rgba(240,140,30,.75))}'+
+   '#cuerpo:has(.org.on) .org.vis:not(.on){opacity:.55}'+
+   '#cuerpo .org.on{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 5px rgba(240,140,30,.95))}'+
+   '#cuerpo .org:focus-visible{outline:none;filter:drop-shadow(0 0 4px #b45309)}';
+  document.head.appendChild(st);})();
 /* DIGESTIVO */
 org('boca','digestivo',[150,76],pf('M140 75 Q150 82 160 75 Q150 79 140 75Z','#b9473f','#7d2620',1)+pf('M142 75.5 Q150 77 158 75.5','none','#e9a39a',0.8));
 org('esofago','digestivo',[153,150],tubo(sp([[150,84],[151,110],[153,140],[155,180],[159,205],[164,214]],false),5,'#b46552','#e3998a','#f5c9be'));
@@ -88,11 +103,17 @@ org('nariz','respiratorio',[150,66],pf(sp([[150,56],[155,66],[156,72],[150,74],[
 (function(){
   var L=[[141,122],[130,125],[118,137],[109,156],[104,182],[103,204],[114,212],[130,209],[140,200],[143,172],[144,140]];
   var R=[[159,122],[170,125],[182,137],[191,156],[196,182],[197,204],[186,212],[171,210],[165,201],[159,195],[157,180],[159,160],[157,140]];
-  function arbol(sx){var s='';[[0,0],[1,1]].forEach(function(){});
-    var b=[[[150,150],[134,165],[122,182],[114,200]],[[134,165],[126,160],[116,152]],[[134,165],[132,184],[130,202]],[[122,182],[112,184]]];
-    b.forEach(function(r){s+=linea(sp(r.map(function(q){return [sx<0?q[0]:2*CX-q[0],q[1]];}),false),'#e9a3b3',1.4,' opacity=".9"');});return s;}
+  var fis='#a8445d';
+  /* pulmón derecho del paciente (a la izquierda del dibujo): 3 lóbulos; izquierdo: 2 */
+  var lobulos=linea('M103 168 Q124 172 143 160',fis,1.1,' opacity=".75"')+linea('M107 170 Q124 192 140 204',fis,1.1,' opacity=".75"')+
+    linea('M190 150 Q172 178 160 197',fis,1.1,' opacity=".75"');
+  function ram(r,sx){return r.map(function(q){return [sx<0?q[0]:2*CX-q[0],q[1]];});}
+  var B1=[[[150,148],[137,158],[126,150],[116,140]],[[137,158],[126,168],[114,167]],[[137,158],[132,182],[124,204]],[[126,150],[116,152]],[[132,182],[118,190]]];
+  var B2=[[[150,148],[163,158],[175,150],[185,142]],[[163,158],[168,184],[176,204]],[[175,150],[186,156]],[[168,184],[182,192]]];
+  function arbol(B){return B.map(function(r){return linea(sp(r,false),'#7fb0d4',2.2)+linea(sp(r,false),'#d7ebf7',0.8);}).join('');}
   org('pulmones','respiratorio',[112,170],'<g filter="url(#f-sombra)">'+pf(sp(L,true),'url(#g-pulmon)','#b9566e',1.3)+pf(sp(R,true),'url(#g-pulmon)','#b9566e',1.3)+
-   linea('M108 170 Q124 168 140 160 M110 190 Q126 186 140 184','#c66b82',0.9,' opacity=".55"')+linea('M192 176 Q178 174 160 168','#c66b82',0.9,' opacity=".55"')+arbol(-1)+arbol(1)+'</g>');
+   '<ellipse cx="116" cy="150" rx="7" ry="22" fill="#fff" opacity=".22" transform="rotate(12 116 150)"/><ellipse cx="184" cy="150" rx="6" ry="20" fill="#fff" opacity=".2" transform="rotate(-12 184 150)"/>'+
+   lobulos+arbol(B1)+arbol(B2)+'</g>');
 })();
 org('diafragma','respiratorio',[198,212],linea('M102 214 C118 196 140 202 150 205 C160 202 182 196 198 214','#a8423c',4.5)+linea('M102 214 C118 196 140 202 150 205 C160 202 182 196 198 214','#e2827a',2.4));
 
@@ -117,10 +138,13 @@ function vasos(lst,col,brillo,ws){return lst.map(function(d,i){var w=ws[i]||2;re
 org('arterias','circulatorio',[92,230],vasos(ART,'#c62a2f','#f26b6b',[4.6,3,3,2.6,2.6,2.4,2.4]));
 org('venas','circulatorio',[214,250],vasos(VEN,'#2e5f9e','#6d9ad6',[4.2,3,3,2.6,2.6,2.4,2.4]));
 org('corazon','circulatorio',[176,184],'<g filter="url(#f-sombra)">'+
-  tubo('M152 172 C149 152 160 142 168 150 C171 156 169 166 167 176',6,'#7e1418','#d4373a','#f39a8f')+
-  tubo('M159 172 C161 160 153 154 145 157',5,'#264a7c','#4b7cc4','#9fbde6')+
-  pf(sp([[146,172],[158,166],[171,169],[178,181],[174,196],[162,207],[152,212],[145,203],[139,190],[139,178]],true),'url(#g-corazon)','#7e1418',1.3)+
-  linea('M160 170 Q156 190 152 210','#7e1418',0.9,' opacity=".55"')+linea('M171 172 Q166 186 168 200','#f6a19a',0.8,' opacity=".6"')+'</g>');
+  tubo('M145 178 C143 164 144 152 146 140',6.5,'#264a7c','#4b7cc4','#9fbde6')+                               /* vena cava superior */
+  tubo('M165 172 C166 160 172 154 184 158',6,'#264a7c','#5b87c9','#a9c4ea')+                                /* arteria pulmonar */
+  tubo('M157 172 C153 154 162 142 171 148 C177 153 178 164 177 178',7,'#7e1418','#d4373a','#f39a8f')+       /* aorta y su arco */
+  pf(sp([[140,184],[146,171],[157,167],[169,168],[178,175],[182,188],[180,202],[174,212],[171,217],[164,211],[154,204],[146,197]],true),'url(#g-corazon)','#7e1418',1.4)+
+  pf(sp([[140,184],[146,171],[154,171],[156,184],[153,198],[146,197]],true),'#5a7fbf','#264a7c',1,' opacity=".28"')+       /* lado derecho: sangre sin oxígeno */
+  linea('M157 170 Q161 192 171 216','#7e1418',1,' opacity=".6"')+linea('M147 186 Q158 180 170 178','#7e1418',0.8,' opacity=".45"')+
+  '<ellipse cx="170" cy="186" rx="5" ry="11" fill="#fff" opacity=".28" transform="rotate(18 170 186)"/></g>');
 
 /* EXCRETOR */
 var RIN=[[129,236],[118,238],[113,250],[115,264],[123,273],[132,271],[129,262],[129,250],[134,243]];
@@ -132,7 +156,8 @@ org('piel','excretor',[78,250],'<g fill="#7fc4ea" stroke="#2f80b8" stroke-width=
 
 /* NERVIOSO */
 org('cerebro','nervioso',[150,22],'<g filter="url(#f-sombra)">'+pf(sp([[122,40],[124,27],[135,18],[150,16],[165,18],[176,27],[178,40],[172,49],[158,50],[150,47],[142,50],[128,49]],true),'url(#g-cerebro)','#a9516b',1.3)+
-  linea('M150 18 L150 47','#a9516b',1)+linea('M128 30 q5 -4 9 0 t9 0 M126 40 q5 -4 9 0 t9 0 M156 30 q5 -4 9 0 t9 0 M158 40 q5 -4 9 0 t9 0 M134 24 q4 4 8 0 M160 24 q4 4 8 0','#c46d86',1.1)+'</g>');
+  pf(sp([[134,47],[142,52],[158,52],[166,47],[158,44],[142,44]],true),'#e6a2b4','#a9516b',1)+linea('M138 48 L162 48 M140 50 L160 50','#c46d86',0.7)+
+  linea('M150 18 L150 44','#a9516b',1)+linea('M128 30 q5 -4 9 0 t9 0 M126 40 q5 -4 9 0 t9 0 M156 30 q5 -4 9 0 t9 0 M158 40 q5 -4 9 0 t9 0 M134 24 q4 4 8 0 M160 24 q4 4 8 0','#c46d86',1.1)+'</g>');
 org('medula','nervioso',[166,300],tubo('M150 50 L150 338',3.6,'#b8860b','#f3c63c','#fff1b0'));
 (function(){var ram=[
   [[150,124],[124,128],[104,138],[94,176],[90,232],[82,292],[76,340]],[[150,124],[176,128],[196,138],[206,176],[210,232],[218,292],[224,340]],
@@ -165,6 +190,7 @@ org('craneo','oseo',[150,10],'<g filter="url(#f-sombra)">'+pf(sp([[124,52],[121,
   c+=hueso(d1,3.2)+hueso(d2,3.2);}
   c+='<rect x="146.5" y="122" width="7" height="58" rx="3" fill="url(#g-hueso)" stroke="#a8956c" stroke-width="1"/>';
   c+=hueso('M148 118 C134 113 118 115 102 124',4)+hueso('M152 118 C166 113 182 115 198 124',4);
+  c+=pf('M146 120 L154 120 L153 128 L150 132 L147 128Z','url(#g-hueso)','#a8956c',1)+pf('M147.5 132 L152.5 132 L152 172 L150 180 L148 172Z','url(#g-hueso)','#a8956c',1);
   org('costillas','oseo',[114,170],c);})();
 org('pelvis','oseo',[116,312],'<g filter="url(#f-sombra)">'+pf(sp([[150,300],[166,296],[186,300],[192,316],[180,340],[164,352],[150,348],[136,352],[120,340],[108,316],[114,300],[134,296]],true),'url(#g-hueso)','#a8956c',1.3)+
   '<ellipse cx="150" cy="328" rx="14" ry="12" fill="#f7e6d8" stroke="#a8956c" stroke-width="1"/><ellipse cx="128" cy="336" rx="5" ry="6" fill="#d9c9a4"/><ellipse cx="172" cy="336" rx="5" ry="6" fill="#d9c9a4"/></g>');
