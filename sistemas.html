@@ -102,18 +102,23 @@
   <section class="sec" id="cuerpo-sec">
     <h2><span class="n">03</span> El cuerpo por dentro</h2>
     <p class="lead">Escoge un sistema y luego <b>toca sus órganos</b> en la figura.</p>
+    <p class="ayuda" style="margin:4px 0 10px">El DBA 8.4 pide analizar las relaciones entre seis sistemas: excretor, inmune, nervioso, endocrino, óseo y muscular. Los sistemas digestivo, respiratorio y circulatorio acompañan como contexto.</p>
+    <p class="ayuda" id="tor3-carga" role="status" hidden>Cargando 3D…</p>
     <div id="tor3-wrap" hidden>
       <h3>El torso en 3D, sistema por sistema</h3>
       <p class="ayuda" style="margin:4px 0 8px">Escoge un sistema: se muestra opaco y los demás se atenúan (o desaparecen con <b>Solo este</b>). Toca un órgano para acercarlo y leer su función, o escógelo en la lista. Gira el cuerpo con el dedo. La figura se ve de frente: el <b>hígado</b> queda a la derecha del paciente (a tu izquierda) y el <b>estómago</b>, el <b>bazo</b> y la punta del <b>corazón</b>, a su izquierda.</p>
       <div id="tor3-box" data-pantalla="El torso humano en 3D"></div>
-      <p class="ayuda" style="margin:8px 0 12px">Ficha viva en 3D hecha en Blender; las formas y los tamaños son didácticos, no a escala clínica. Los órganos reproductores son un esquema: se muestran juntos los femeninos y los masculinos, y los testículos en realidad cuelgan fuera del abdomen, en el escroto. Teclado: flechas para girar, + y − para acercar, 0 a 9 para elegir el sistema, [ y ] para cambiar de órgano, S para «Solo este», P para pausar, Esc para quitar la selección.</p>
+      <p class="ayuda" style="margin:8px 0 12px">Ficha viva en 3D hecha en Blender; las formas y los tamaños son didácticos, no a escala clínica. Los órganos reproductores son un esquema: se muestran juntos los femeninos y los masculinos, y los testículos en realidad cuelgan fuera del abdomen, en el escroto. El dibujo 2D solo muestra las gónadas (sistema endocrino); la reproducción, el ciclo menstrual y la prevención se estudian en el módulo de Reproducción. En el 3D, «Esquelético» muestra solo los huesos (en el dibujo 2D, Locomotor, se agregan los músculos). Haz clic en la figura o pulsa Tab para activar el teclado: flechas para girar, + y − para acercar, 0 a 9 para elegir el sistema, [ y ] para cambiar de órgano, S para «Solo este», P para pausar, R para la vista inicial, Esc para quitar la selección.</p>
+      <p class="ayuda" style="margin:0 0 12px"><b>Código de color:</b> las arterias se pintan de rojo y las venas de azul por convención; no es el color real de la sangre. La arteria pulmonar (azul) lleva sangre pobre en O₂ y las venas pulmonares (rojas) la llevan rica en O₂.</p>
     </div>
+    <h3 id="esq2d">Esquema plano (2D)</h3>
     <div class="sist-btns" id="sist-btns" role="group" aria-label="Sistemas"></div>
     <label style="font-weight:700;font-size:.9rem;display:inline-flex;gap:6px;margin-bottom:10px"><input type="checkbox" id="ver-nombres"> Mostrar todos los nombres</label>
     <div class="cuerpo-wrap" data-pantalla="El cuerpo por dentro">
       <div class="fig"><svg id="cuerpo" viewBox="-125 0 550 640" role="group" aria-label="Cuerpo humano"></svg><div class="ayuda">Toca un órgano</div></div>
       <div class="det" id="org-det" aria-live="polite"></div>
     </div>
+    <p class="ayuda" style="margin:8px 0 0"><b>Código de color:</b> las arterias se pintan de rojo y las venas de azul por convención; no es el color real de la sangre. La arteria pulmonar lleva sangre pobre en O₂ y las venas pulmonares la llevan rica en O₂.</p>
   </section>
 
   <section class="sec" id="recorridos">
@@ -301,7 +306,7 @@ var ORG={
  vejiga:['excretor','Vejiga','💧','Bolsa muscular que <b>guarda la orina</b> (hasta medio litro) hasta que la eliminas por la uretra.'],
  piel:['excretor','Glándulas del sudor (piel)','💦','La piel también excreta: el <b>sudor</b> elimina agua, sales y un poco de urea, y además enfría el cuerpo.'],
  cerebro:['nervioso','Encéfalo (cerebro)','🧠','Centro de control: recibe la información de los sentidos, la interpreta y <b>decide qué hacer</b>. También guarda memorias y emociones. El cerebelo coordina el equilibrio, y el <b>bulbo raquídeo</b> controla la respiración y los latidos sin que lo pienses.'],
- medula:['nervioso','Médula espinal','🔗','Cordón de nervios protegido por la columna. Lleva mensajes entre el cerebro y el cuerpo y controla los <b>actos reflejos</b> (como quitar la mano del fuego).'],
+ medula:['nervioso','Médula espinal','🔗','Cordón de nervios protegido por la columna; termina a la altura de L1–L2 y de ahí salen los nervios de la «cola de caballo». Lleva mensajes entre el cerebro y el cuerpo y controla los <b>actos reflejos</b> (como quitar la mano del fuego).'],
  nervios:['nervioso','Nervios','⚡','Cables formados por prolongaciones de neuronas que llegan a cada rincón: llevan órdenes a los músculos y traen información de los sentidos.'],
  ojos:['nervioso','Órganos de los sentidos','👁️','Ojos, oídos, nariz, lengua y piel tienen <b>receptores</b> que captan luz, sonido, olores, sabores, presión y temperatura, y avisan al cerebro.'],
  hipofisis:['endocrino','Hipófisis','🎛️','Pequeña glándula bajo el cerebro, del tamaño de un garbanzo: es la «directora de orquesta» que controla a casi todas las demás glándulas. Produce la hormona del <b>crecimiento</b>.'],
@@ -330,7 +335,7 @@ var SIS={
  nervioso:['⚡ Nervioso','#d4a017','Recibe información, la procesa y coordina las respuestas del cuerpo con mensajes eléctricos muy rápidos.'],
  endocrino:['🧪 Endocrino','#8e44ad','Coordina el cuerpo con <b>hormonas</b>, mensajeros químicos que viajan por la sangre. Más lento que el nervioso, pero de efecto duradero.'],
  oseo:['🦴 Locomotor','#7a6a4f','Huesos y músculos: sostienen el cuerpo, protegen los órganos y permiten el movimiento.'],
- inmune:['🛡️ Inmune','#2e9a5a','Defiende al cuerpo de microbios y células dañadas. Sus soldados son los <b>glóbulos blancos</b>, que nacen en la médula ósea y patrullan la sangre y la linfa.']
+ inmune:['🛡️ Inmune y linfático','#2e9a5a','Defiende al cuerpo de microbios y células dañadas. Sus soldados son los <b>glóbulos blancos</b>, que nacen en la médula ósea y patrullan la sangre y la linfa.']
 };
 var sis='digestivo',vistos={},verNombres=false,orgSel=null;
 var K=CUERPO.ORG;
@@ -361,7 +366,7 @@ function guias(){
 var det=document.getElementById('org-det');
 function verSis(s){
   sis=s;orgSel=null;var S=SIS[s];
-  document.querySelectorAll('#sist-btns .chip').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===s);});
+  document.querySelectorAll('#sist-btns .chip').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-s')===s);b.setAttribute('aria-pressed',b.getAttribute('data-s')===s?'true':'false');});
   C.querySelectorAll('.org').forEach(function(g){var v=g.getAttribute('data-s')===s;g.classList.toggle('vis',v);g.classList.remove('on');g.setAttribute('tabindex',v?'0':'-1');});
   var lista=Object.keys(ORG).filter(function(id){return ORG[id][0]===s;});
   det.innerHTML='<div class="sist-info" style="border-color:'+S[1]+'"><h3 style="color:'+S[1]+';color:color-mix(in srgb,'+S[1]+' 70%,#000)">Sistema '+S[0].split(' ').slice(1).join(' ').toLowerCase()+'</h3><p>'+S[2]+'</p></div><p style="font-size:.9rem;color:var(--cn-dim)">Órganos: '+lista.map(function(id){return '<button type="button" class="chip" style="min-height:36px;padding:3px 11px;margin:2px" data-ver="'+id+'">'+ORG[id][2]+' '+ORG[id][1]+'</button>';}).join('')+'</p><div id="org-txt" style="margin-top:12px"><p class="vacio" style="padding:14px">👆 Toca un órgano en la figura o en la lista.</p></div>';
@@ -384,7 +389,7 @@ document.getElementById('ver-nombres').addEventListener('change',function(){verN
 var sb=document.getElementById('sist-btns');
 sb.innerHTML=Object.keys(SIS).map(function(s){return '<button class="chip" data-s="'+s+'">'+SIS[s][0]+'</button>';}).join('');
 sb.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){verSis(b.getAttribute('data-s'));};});
-verSis('digestivo');
+verSis('digestivo');window.__verSis=verSis;
 
 /* ═══ Recorridos ═══ */
 var REC={
@@ -500,11 +505,13 @@ grafG();document.getElementById('h-t').textContent='Empieza en 90 mg/dL, en ayun
     if(!gl)return;
     cargando=true;
     var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
-    pre.then(function(){return cargarJS('torso3d-datos.js?v=1');}).then(function(){return cargarJS('torso3d.js?v=1');}).then(function(){
+    var car=document.getElementById('tor3-carga');if(car)car.hidden=false;
+    pre.then(function(){return cargarJS('torso3d-datos.js?v=2');}).then(function(){return cargarJS('torso3d.js?v=2');}).then(function(){
       if(!window.TORSO3D){cargando=false;return;}
-      t3=window.TORSO3D.montar(document.getElementById('tor3-box'),{sistema:'todos'});
-      document.getElementById('tor3-wrap').hidden=false;
-    }).catch(function(){cargando=false;});
+      var wrap=document.getElementById('tor3-wrap');
+      t3=window.TORSO3D.montar(document.getElementById('tor3-box'),{sistema:'todos',alCambiar:function(s){if(s!=='todos'&&window.__verSis)window.__verSis(s);},alFallar:function(){wrap.hidden=true;}});
+      wrap.hidden=false;if(car)car.hidden=true;
+    }).catch(function(){cargando=false;if(car)car.hidden=true;});
   }
   var ahorro=navigator.connection&&navigator.connection.saveData;if(ahorro)return;
   if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(sec);}

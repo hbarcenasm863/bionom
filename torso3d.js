@@ -26,10 +26,10 @@ var SIS=[
  ['circulatorio','Circulatorio','#d62828','Transporta oxígeno, nutrientes y desechos a todas las células.'],
  ['excretor','Excretor','#b9922a','Elimina los desechos de la sangre y mantiene el equilibrio de agua y sales.'],
  ['nervioso','Nervioso','#d4a017','Recibe información, la procesa y coordina las respuestas con mensajes eléctricos.'],
- ['oseo','Esquelético','#7a6a4f','Sostiene el cuerpo, protege los órganos y permite el movimiento.'],
+ ['oseo','Esquelético','#7a6a4f','Huesos del esqueleto (en el dibujo 2D, Locomotor, se agregan los músculos).'],
  ['endocrino','Endocrino','#8e44ad','Coordina el cuerpo con hormonas que viajan por la sangre.'],
- ['reproductor','Reproductor','#d1558c','Esquema escolar: se muestran juntos los órganos femeninos y los masculinos.'],
- ['inmune','Inmune','#2e9a5a','Defiende al cuerpo de microbios y células dañadas.']];
+ ['reproductor','Reproductor','#d1558c','Esquema escolar: se muestran juntos los órganos femeninos y los masculinos. El dibujo 2D solo muestra las gónadas (sistema endocrino); la reproducción, el ciclo menstrual y la prevención se estudian en el módulo de Reproducción.'],
+ ['inmune','Inmune y linfático','#2e9a5a','Defiende al cuerpo de microbios y células dañadas; incluye el bazo y el timo (órganos linfáticos).']];
 var NSIS={};SIS.forEach(function(s){NSIS[s[0]]=s;});
 
 /* órganos: id → [sistemas, nombre, función en una línea, color (de cuerpo.js), opacidad en «Todos» (si no, .94)] */
@@ -52,19 +52,19 @@ var ORG={
  ureteres:[['excretor'],'Uréteres','Llevan la orina de cada riñón a la vejiga.','#d9b44a'],
  vejiga:[['excretor'],'Vejiga','Guarda la orina hasta eliminarla por la uretra.','#e8c460'],
  cerebro:[['nervioso'],'Cerebro','Centro de control: interpreta, decide y guarda la memoria.','#e8a4b6'],
- cerebelo:[['nervioso'],'Cerebelo y tronco encefálico','Coordinan el equilibrio, la respiración y los latidos.','#d68aa0'],
+ cerebelo:[['nervioso'],'Cerebelo y bulbo raquídeo','El cerebelo coordina el equilibrio y el bulbo raquídeo controla la respiración y los latidos.','#d68aa0'],
  medula:[['nervioso'],'Médula espinal','Lleva mensajes entre el cerebro y el cuerpo; controla reflejos.','#e8c240'],
- nervios:[['nervioso'],'Nervios (plexo braquial)','Cables que llevan órdenes a los músculos y traen información.','#f0c43c'],
+ nervios:[['nervioso'],'Nervios del brazo','Cables que llevan órdenes a los músculos y traen información.','#f0c43c'],
  craneo:[['oseo'],'Cráneo y mandíbula','Protegen el encéfalo y forman la cara.','#e7dcc4',0.28],
  columna:[['oseo'],'Columna vertebral','Sostiene el cuerpo y protege la médula espinal.','#e3d6b8',0.5],
  costillas:[['oseo'],'Costillas y esternón','Forman la jaula que protege el corazón y los pulmones.','#eadfc6',0.34],
  pelvis:[['oseo'],'Pelvis','Sostiene los órganos del abdomen y une la columna con las piernas.','#e3d6b8',0.4],
- extremidades:[['oseo'],'Hombro y brazo (clavícula, escápula, húmero)','Sostienen el brazo y funcionan como palancas.','#ddd0b0',0.4],
+ extremidades:[['oseo'],'Hombro y brazo (clavícula, escápula, húmero)','Unen el brazo al tronco y funcionan como palancas.','#ddd0b0',0.4],
  hipofisis:[['endocrino'],'Hipófisis','Dirige a las demás glándulas; produce la hormona del crecimiento.','#a65fd6'],
  tiroides:[['endocrino'],'Tiroides','Regula la velocidad del metabolismo (necesita yodo).','#a65fd6'],
  suprarrenales:[['endocrino'],'Glándulas suprarrenales','Producen adrenalina para responder al peligro.','#a65fd6'],
  utero:[['reproductor'],'Útero y trompas (esquema)','Allí se desarrolla el embrión; las trompas llevan el óvulo.','#e690b4'],
- ovarios:[['reproductor','endocrino'],'Ovarios (esquema)','Producen óvulos y hormonas sexuales (estrógenos).','#d1558c'],
+ ovarios:[['reproductor','endocrino'],'Ovarios (esquema)','Producen óvulos y hormonas sexuales (estrógenos y progesterona).','#d1558c'],
  prostata:[['reproductor'],'Próstata (esquema)','Produce parte del líquido del semen.','#c8689a'],
  testiculos:[['reproductor','endocrino'],'Testículos y conductos (esquema)','Producen espermatozoides y testosterona.','#d1558c'],
  bazo:[['inmune'],'Bazo','Filtra la sangre y recicla los glóbulos rojos viejos.','#b05a7c'],
@@ -83,7 +83,7 @@ function montar(cont,op){
   var stage=document.createElement('div');stage.className='tor3-stage';cont.appendChild(stage);
   var cv=document.createElement('canvas');cv.className='tor3-cv';cv.tabIndex=0;
   cv.setAttribute('role','group');cv.setAttribute('aria-roledescription','modelo 3D interactivo');
-  cv.setAttribute('aria-label','Torso humano en 3D con los órganos de cada sistema. Arrastra para girarlo. Teclas: las flechas giran el modelo, más y menos acercan o alejan, de 0 a 9 eligen el sistema, corchetes cambian de órgano, la tecla S muestra solo el sistema elegido, la tecla P pausa o reanuda la animación y Escape quita la selección.');
+  cv.setAttribute('aria-label','Torso humano en 3D con los órganos de cada sistema. Arrastra para girarlo. Teclas: las flechas giran el modelo, más y menos acercan o alejan, de 0 a 9 eligen el sistema, corchetes cambian de órgano, la tecla S muestra solo el sistema elegido, la tecla P pausa o reanuda la animación, la tecla R vuelve a la vista inicial y Escape quita la selección. Haz clic en la figura o pulsa Tab para activar el teclado.');
   stage.appendChild(cv);
   var cEst=document.createElement('div');cEst.className='tor3-chip tor3-est';cEst.setAttribute('aria-hidden','true');stage.appendChild(cEst);
   var dot=document.createElement('div');dot.className='tor3-dot';dot.hidden=true;stage.appendChild(dot);
@@ -133,12 +133,12 @@ function montar(cont,op){
 
   /* animación suave: la respiración mueve los pulmones y el diafragma; el corazón late */
   var AN={pul:[],dia:[],cor:[]};
-  M.forEach(function(e){if(e.o==='pulmon_der'||e.o==='pulmon_izq')AN.pul.push(e);else if(e.o==='diafragma')AN.dia.push(e);else if(e.o==='corazon'&&e.k.indexOf('ventriculo')===0||e.k.indexOf('auricula')===0)AN.cor.push(e);});
+  M.forEach(function(e){if(e.o==='pulmon_der'||e.o==='pulmon_izq')AN.pul.push(e);else if(e.o==='diafragma')AN.dia.push(e);else if(e.o==='corazon'&&(e.k.indexOf('ventriculo')===0||e.k.indexOf('auricula')===0))AN.cor.push(e);});
 
   /* ── estado ── */
   var sis=op.sistema||'todos',soloOn=false,sel=null,pausa=false,auto=true,visible=true,ultimo=0,tseg=0;
   var reducir=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(reducir){auto=false;pausa=true;}
-  var vista={th:0,ph:1.46,R:170},mira=new T.Vector3(0,0,0),mT=new T.Vector3(0,0,0),RT=170,zoom=1,marcoR=170;
+  var sucio=150,vista={th:0,ph:1.46,R:170},mira=new T.Vector3(0,0,0),mT=new T.Vector3(0,0,0),RT=170,zoom=1,marcoR=170;
   var tmp=new T.Vector3(),tmp2=new T.Vector3(),cp=new T.Vector3(),tamC=new T.Vector3(),ctrC=new T.Vector3();
 
   function encuadre(caja,margen,minR){
@@ -163,6 +163,7 @@ function montar(cont,op){
       if(sis==='todos')t=o[4]||0.94;else t=act?0.95:(soloOn?0:(e.o==='craneo'||e.o==='columna'||e.o==='costillas'||e.o==='pelvis'||e.o==='extremidades'?0.05:0.08));
       if(sel){if(e.o===sel)t=1;else if(act)t=Math.min(t,sis==='todos'?0.3:0.42);}
       if(e.o==='diafragma'&&act&&sis!=='todos'&&!sel)t=0.55;
+      if(sel==='pancreas'&&e.o==='estomago')t=0.15;
       e.tg=t;
       if(t>=0.28)pick.push(e.m);
     });}
@@ -194,7 +195,7 @@ function montar(cont,op){
     chW=chip.offsetWidth;chH=chip.offsetHeight;baseH=base.offsetHeight+10;chip.style.visibility='';
     cajaOrg[sel].getCenter(anc);ubica();
   }
-  function aplica(){objetivos();pintaBotones();textoVivo();pintaChip();objetivoCamara();
+  function aplica(){sucio=150;objetivos();pintaBotones();textoVivo();pintaChip();objetivoCamara();
     if(op.alCambiar)op.alCambiar(sis,sel,soloOn);}
   function sistema(s){
     if(!NSIS[s])return;sis=s;if(s==='todos')soloOn=false;
@@ -207,14 +208,15 @@ function montar(cont,op){
     if(sel&&sis!=='todos'&&ORG[sel][0].indexOf(sis)<0)sis=ORG[sel][0][0];
     zoom=1;aplica();}
 
+  if(reducir)bPausa.hidden=true;
   function pintaPausa(){bPausa.textContent=pausa?'Animar':'Pausar';bPausa.setAttribute('aria-pressed',pausa?'true':'false');bPausa.setAttribute('aria-label',pausa?'Reanudar la animación':'Pausar la animación');}
-  bPausa.addEventListener('click',function(){pausa=!pausa;if(!pausa&&!reducir)auto=true;pintaPausa();});pintaPausa();
+  bPausa.addEventListener('click',function(){sucio=150;pausa=!pausa;if(!pausa&&!reducir)auto=true;pintaPausa();});pintaPausa();
   bVista.addEventListener('click',function(){sel=null;zoom=1;vista.th=0;aplica();});
 
   /* ── entrada: arrastrar para girar, tocar para elegir ── */
   var arr=null,tactil=false,movido=0,ray=new T.Raycaster(),pt=new T.Vector2();
-  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);arr={x:e.clientX,y:e.clientY,th:vista.th,ph:vista.ph};tactil=e.pointerType==='touch';movido=0;auto=false;cAyu.hidden=true;});
-  cv.addEventListener('pointermove',function(e){if(!arr)return;
+  cv.addEventListener('pointerdown',function(e){sucio=150;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);arr={x:e.clientX,y:e.clientY,th:vista.th,ph:vista.ph};tactil=e.pointerType==='touch';movido=0;auto=false;cAyu.hidden=true;});
+  cv.addEventListener('pointermove',function(e){if(!arr)return;sucio=150;
     var dx=e.clientX-arr.x,dy=e.clientY-arr.y;movido=Math.max(movido,Math.abs(dx)+Math.abs(dy));
     vista.th=arr.th-dx*0.011;if(!tactil)vista.ph=Math.max(0.55,Math.min(2.5,arr.ph-dy*0.011));});
   cv.addEventListener('pointerup',function(e){
@@ -225,9 +227,10 @@ function montar(cont,op){
     for(i=0;i<h.length;i++){var org=M[mallaIdx(h[i].object)].o;if(!BAJA[org]||sis!=='todos'){el=org;break;}}
     if(!el&&h.length)el=M[mallaIdx(h[0].object)].o;
     organo(el&&el===sel?null:el);});
+  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();cont.hidden=true;if(op.alFallar)op.alFallar();});
   cv.addEventListener('pointercancel',function(){arr=null;});
   function mallaIdx(m){for(var i=0;i<M.length;i++)if(M[i].m===m)return i;return 0;}
-  cv.addEventListener('keydown',function(e){var k=e.key;
+  cv.addEventListener('keydown',function(e){var k=e.key;sucio=150;
     if(k==='ArrowLeft')vista.th-=0.2;else if(k==='ArrowRight')vista.th+=0.2;else if(k==='ArrowUp')vista.ph=Math.max(0.55,vista.ph-0.15);else if(k==='ArrowDown')vista.ph=Math.min(2.5,vista.ph+0.15);
     else if(k==='+'||k==='='){zoom=Math.max(0.35,zoom*0.85);RT=Math.min(260,marcoR*zoom);}
     else if(k==='-'||k==='_'){zoom=Math.min(1.5,zoom/0.85);RT=Math.min(260,marcoR*zoom);}
@@ -240,8 +243,8 @@ function montar(cont,op){
     else return;
     e.preventDefault();auto=false;});
 
-  function tamano(){var W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return false;var dpr=Math.min(2,window.devicePixelRatio||1);
-    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){rend.setPixelRatio(dpr);rend.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();objetivoCamara();if(sel){baseH=base.offsetHeight+10;}}
+  function tamano(){var W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return false;var dpr=Math.min(window.matchMedia&&matchMedia('(pointer:coarse)').matches?1.5:2,window.devicePixelRatio||1);
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){rend.setPixelRatio(dpr);rend.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();sucio=150;objetivoCamara();if(sel){baseH=base.offsetHeight+10;}}
     return true;}
   function posCam(){var s=Math.sin(vista.ph);cam.position.set(mira.x+vista.R*s*Math.sin(vista.th),mira.y+vista.R*Math.cos(vista.ph),mira.z+vista.R*s*Math.cos(vista.th));cam.lookAt(mira);}
 
@@ -262,13 +265,15 @@ function montar(cont,op){
     requestAnimationFrame(marco);
     if(!visible||document.hidden||!tamano())return;
     var dt=Math.min(0.05,(t-ultimo)/1000||0.016);ultimo=t;
+    if(pausa&&sucio<=0)return;
+    if(sucio>0)sucio--;
     if(!pausa)tseg+=dt;
     var k=1-Math.pow(0.002,dt);
     /* opacidad y brillo */
     var pul=0.5+0.5*Math.sin(tseg*2.4),sub=0.45+0.2*Math.sin(tseg*5);
     for(i0=0;i0<M.length;i0++){e0=M[i0];
       if(Math.abs(e0.tg-e0.op)>0.004){e0.op+=(e0.tg-e0.op)*k;e0.mat.opacity=e0.op;e0.m.visible=e0.op>0.012;e0.mat.depthWrite=!e0.piel&&e0.op>0.6;}
-      if(sel){if(e0.o===sel){e0.mat.emissive.copy(e0.mat.color);e0.mat.emissiveIntensity=sub*(pausa?0.8:1);}else if(e0.mat.emissiveIntensity!==0)e0.mat.emissiveIntensity=0;}
+      if(sel){if(e0.o===sel){e0.mat.emissive.copy(e0.mat.color);e0.mat.emissiveIntensity=reducir?0.5:sub*(pausa?0.8:1);}else if(e0.mat.emissiveIntensity!==0)e0.mat.emissiveIntensity=0;}
       else if(e0.mat.emissiveIntensity!==0)e0.mat.emissiveIntensity=0;}
     /* respiración y latido */
     if(!reducir){
@@ -302,7 +307,7 @@ if(!document.getElementById('tor3-css')){
   '.tor3-s{display:inline-flex;align-items:center;gap:6px;font:700 12px Outfit,system-ui,sans-serif;min-height:36px;padding:3px 11px;border-radius:999px;border:1.5px solid #5bd1a8;background:#0f2f27;color:#e8fff6;cursor:pointer}'+
   '.tor3-s i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;flex:none}'+
   '.tor3-s[aria-pressed=true]{background:#e8fff6;color:#0f2f27;border-color:#fff;box-shadow:0 0 0 2px #5bd1a8}'+
-  '.tor3-s:disabled{opacity:.45;cursor:default}.tor3-solo{border-style:dashed}'+
+  '.tor3-s:disabled{opacity:.6;cursor:default}.tor3-s[aria-pressed=true] i{border-color:#0f2f27}.tor3 .btn-pantalla .gira-aviso{display:none}.tor3.en-pantalla .tor3-est{top:56px}.tor3.en-pantalla .tor3-bar{flex-wrap:nowrap;overflow-x:auto}.tor3-s{flex:none}.tor3-solo{border-style:dashed}'+
   '.tor3-s:focus-visible,.tor3-btn:focus-visible,.tor3-o:focus-visible,.tor3 .btn-pantalla:focus-visible{outline:3px solid #fff;outline-offset:2px}'+
   '.tor3-stage{position:relative;width:100%;height:min(66vh,540px);min-height:340px;touch-action:pan-y}'+
   '.tor3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.tor3-cv:active{cursor:grabbing}.tor3-cv:focus-visible{outline:3px solid #fff;outline-offset:-4px}'+
@@ -323,6 +328,7 @@ if(!document.getElementById('tor3-css')){
   '.tor3.con-pantalla.en-pantalla{height:100%;border-radius:0;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;overflow:auto;background:radial-gradient(circle at 50% 42%,#1f6b52 0,#124434 48%,#0a2a22 100%)}'+
   '.tor3.en-pantalla .tor3-stage{flex:1;height:auto;min-height:0}'+
   '@media(max-width:520px){.tor3-stage{height:min(52vh,360px);min-height:0}.tor3-y{display:none}.tor3-est{max-width:calc(100% - 175px)}}'+
+  '@media (orientation:landscape) and (max-height:500px){.tor3-y{display:none}.tor3-bar{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px}.tor3-s{min-height:32px}.tor3-lista{display:none}.tor3-stage{min-height:0;height:min(66vh,540px)}.tor3-vivo{min-height:0;padding:4px 10px 6px}}'+
   '@media (prefers-reduced-motion:reduce){.tor3-s,.tor3-o{transition:none}}';
   document.head.appendChild(st);
 }
