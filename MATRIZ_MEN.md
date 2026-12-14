@@ -22,7 +22,7 @@ parte y se completó.
 | Clasifico membranas de los seres vivos de acuerdo con su permeabilidad frente a diversas sustancias. | ➕ | Célula · Transporte: nuevo clasificador permeable / semipermeable / impermeable |
 | Clasifico organismos en grupos taxonómicos de acuerdo con las características de sus células. | ✅ | Reinos · Clave dicotómica, Reto |
 | Comparo sistemas de división celular y argumento su importancia en la generación de nuevos organismos y tejidos. | ✅ | División celular |
-| Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos. | ✅ | Sistemas · Trabajo en equipo, Homeostasis |
+| Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos. | ✅ | Sistemas · Trabajo en equipo, Homeostasis; §03 torso 3D por sistemas |
 | Comparo mecanismos de obtención de energía en los seres vivos. | ➕ | Célula · Fotosíntesis y respiración + nueva tabla con quimiosíntesis y fermentación |
 | Reconozco en diversos grupos taxonómicos la presencia de las mismas moléculas orgánicas. | 🆕 | **Nutrición y salud** · Las moléculas de la vida (tabla por grupos y laboratorio de reactivos) |
 | Explico el origen del universo y de la vida a partir de varias teorías. | 🆕 | Evolución · **El origen del universo y de la vida** (Big Bang, generación espontánea, panspermia, Oparin-Haldane, Miller-Urey, mundo de ARN) |
@@ -68,7 +68,7 @@ parte y se completó.
 | Propongo alternativas de clasificación de algunos organismos de difícil ubicación taxonómica. | ✅ | Reinos · Modelos de 5, 6 y 7 reinos, Clave |
 | Identifico criterios para clasificar individuos dentro de una misma especie. | 🆕 | Reinos · **Una especie, muchas variedades** |
 | Comparo sistemas de órganos de diferentes grupos taxonómicos. | 🆕 | **Funciones vitales comparadas** (página nueva) |
-| Explico la importancia de las hormonas en la regulación de las funciones en el ser humano. | ✅ | Sistemas · Homeostasis, Endocrino; Funciones · Regulación |
+| Explico la importancia de las hormonas en la regulación de las funciones en el ser humano. | ✅ | Sistemas · Homeostasis, Endocrino (torso 3D: hipófisis, tiroides, suprarrenales, páncreas, gónadas); Funciones · Regulación |
 | Comparo y explico los sistemas de defensa y ataque de algunos animales y plantas en el aspecto morfológico y fisiológico. | 🆕 | **Funciones vitales comparadas** · Defensa y ataque |
 | Formulo hipótesis acerca del origen y evolución de un grupo de organismos. | ✅ | Evolución · Pinzones, Evidencias |
 | Establezco relaciones entre el clima en las diferentes eras geológicas y las adaptaciones de los seres vivos. | ✅ | Evolución · Eras geológicas; Extinciones |

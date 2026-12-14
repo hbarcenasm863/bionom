@@ -12,7 +12,7 @@ pertenece cada pregunta: ese mapeo es criterio de BioNom.
 | 6.° | 5. Clasificación en grupos taxonómicos y dominios según el tipo de células | Reinos | ✅ | 69 / 55 / 35 |
 | 7.° | 3. Cadenas y redes tróficas; nutrición, fotosíntesis y **respiración celular** (comparar reactivos y productos) | Ecosistemas, La célula, Funciones, Nutrición | ✅ | 27 / 82 / 20 |
 | 7.° | 4. Ciclos del carbono, el nitrógeno y el agua; intervención humana; uso responsable del agua | Ecosistemas, Ambiente | ✅ (se completaron preguntas en la 2.58) | 24 / 63 / 22 |
-| 8.° | 4. Sistemas de órganos (excretor, inmune, nervioso, endocrino, óseo, muscular) y homeostasis; hábitos no saludables | Sistemas, Funciones, Nutrición | ✅ | 82 / 116 / 71 |
+| 8.° | 4. Sistemas de órganos (excretor, inmune, nervioso, endocrino, óseo, muscular) y homeostasis; hábitos no saludables | Sistemas, Funciones, Nutrición | ✅ desde la 2.125: torso 3D por sistemas y cuerpo 2D remodelado (Sistemas §03) | 82 / 116 / 71 |
 | 8.° | 5. Reproducción asexual y sexual; embarazo en la adolescencia; prevención | Reproducción | ✅ | 56 / 66 / 41 |
 | 9.° | 4. Genética mendeliana y post-mendeliana; meiosis y leyes de Mendel | Genética, División celular | ✅ | 40 / 65 / 39 |
 | 9.° | 5. Expresión del ADN (traducción), fenotipo, mutaciones | Genética | ✅ | 30 / 36 / 20 |
@@ -36,6 +36,7 @@ ajustes pregunta por pregunta de la auditoría están en `dba-ajustes.js`. **El 
 - 8.° DBA 4 (ficha viva 3D): el corazón de mamífero con su ritmo según la actividad y el gasto cardiaco (Funciones §03).
 - 9.° DBA 6 (ficha viva 3D): selección natural con polillas, generación por generación (Evolución §06).
 - 11.° DBA 5 (ficha viva 3D): efecto invernadero con el CO₂ y la temperatura de equilibrio (Ambiente §01).
+- 8.° DBA 4 (ficha viva 3D): torso humano por sistemas (Sistemas §03); el reproductor solo ubica órganos, el detalle (8.° DBA 5) está en Reproducción.
 - 8.° DBA 4: «Mis hábitos y mis sistemas» (los seis sistemas, Sistemas §13), la sangre y la coagulación (§11), cómo se forma la orina (§12), bocio, amilasa, alergias y enfermedades autoinmunes, y «Inmune» en el clasificador.
 - 9.° DBA 4: probabilidades (producto y suma), trihíbrido, cruce de prueba y factor Rh (Genética §05b); la 2.ª y 3.ª ley nombradas con la meiosis. 9.° DBA 5: mutaciones cromosómicas, síndrome de Down, cariotipo y mutaciones somáticas.
 - 9.° DBA 6: definición de teoría e hipótesis, «no sobreviven los más fuertes», formación de un fósil y convergencia (Evolución).

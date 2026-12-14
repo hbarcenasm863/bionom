@@ -6,6 +6,22 @@
 
 ---
 
+## Versión 2.125 — 14 de diciembre de 2026 · Los sistemas del cuerpo: torso 3D por sistemas y dibujo 2D remodelado
+
+**Contexto.** El docente preguntó si los sistemas del cuerpo podían remodelarse para verse mejor y escogió hacer ambas cosas: mejorar el dibujo plano y sumar un modelo 3D.
+
+**Cambios.**
+- `cuerpo.js` (2D, `?v=14`): órganos más grandes y reconocibles; pulmones con lóbulos (3 el derecho, 2 el izquierdo) y árbol bronquial; corazón con ápice a la izquierda, vena cava, arteria pulmonar y aorta; cerebelo; esternón y clavículas; volumen con degradados; resaltado al tocar que atenúa el resto del sistema; diafragma con la cúpula derecha más alta, riñón derecho más bajo, médula que termina en L1–L2 con cola de caballo. No cambió la API ni los ids.
+- Torso 3D nuevo (`torso3d.js`, `torso3d-datos.js` de 423 KB, `herramientas/blender/torso.py`): piel semitransparente y órganos de diez sistemas, selector con «Solo este», chip con nombre y función de cada órgano, respiración, latido, teclado y pantalla completa; el 2D lo sigue; sin WebGL o con ahorro de datos queda solo el 2D.
+- `sistemas.html`: bloque `#tor3-wrap`, nota «código de color» (arterias rojas y venas azules por convención), aviso sobre los seis sistemas del DBA 8.4, aviso del esquema reproductor (el detalle está en Reproducción) y «Inmune y linfático».
+- `sw.js` `CACHE` `bionom-v138`; `MATRIZ_DBA.md`, `MATRIZ_MEN.md` y `CLAUDE.md` actualizados.
+
+**Auditoría con agentes expertos (3: anatomía, didáctica y accesibilidad, currículo MEN).** Anatomía confirmó lateralidad y lóbulos y halló: falta de nota de color, nombres distintos entre 3D y 2D, diafragma y riñones simétricos, médula demasiado larga, bronquio derecho no más vertical, ángulo esplénico bajo, textos de cerebelo, ovario y huesos del brazo. Accesibilidad halló: botón de pantalla completa que tapaba el chip en celular vertical, escenario diminuto en horizontal, botón Animar sin efecto con movimiento reducido, dos selectores sin sincronizar, atajo R sin anunciar, contraste, pérdida de contexto WebGL y renders innecesarios. Currículo: 8.° DBA 4 (y 8.5 solo para el reproductor), sin etiqueta de profundización salvo «plexo braquial» y «tronco encefálico», que se reemplazaron. Todo se aplicó.
+
+**Pendientes.** Los datos 3D no están en el precaché. Los testículos son un esquema dentro de la silueta (se dice). El 2D usa `:has()` y en navegadores viejos simplemente no atenúa. Lo reproductor 3D junta ambos sexos como esquema escolar.
+
+---
+
 ## Versión 2.124 — 14 de diciembre de 2026 · Seis fichas vivas 3D más (fotosíntesis, corazón, selección natural, efecto invernadero, enzimas y pirámide trófica)
 
 **Contexto.** Tras el piloto del glóbulo rojo (2.123), el docente pidió extender ese estilo «a los demás temas con animación o donde faltara». Se eligieron seis temas en los que una escena 3D que reacciona a una condición enseña mejor que el dibujo plano. Cada ficha se modeló en Blender (`herramientas/blender/<tema>.py`), se exportó a `<tema>3d-datos.js` y se animó con three.js en `<tema>3d.js`; el 2D de cada página se conserva de respaldo.

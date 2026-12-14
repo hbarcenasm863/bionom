@@ -280,7 +280,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=30"></script>
-<script src="cuerpo.js?v=13"></script>
+<script src="cuerpo.js?v=14"></script>
 <script>
 window.pasoEsc=function(k){document.querySelectorAll('#esc .e').forEach(function(e,i){e.classList.toggle('on',i===k);});};
 (function(){
@@ -509,7 +509,7 @@ grafG();document.getElementById('h-t').textContent='Empieza en 90 mg/dL, en ayun
     pre.then(function(){return cargarJS('torso3d-datos.js?v=2');}).then(function(){return cargarJS('torso3d.js?v=2');}).then(function(){
       if(!window.TORSO3D){cargando=false;return;}
       var wrap=document.getElementById('tor3-wrap');
-      t3=window.TORSO3D.montar(document.getElementById('tor3-box'),{sistema:'todos',alCambiar:function(s){if(s!=='todos'&&window.__verSis)window.__verSis(s);},alFallar:function(){wrap.hidden=true;}});
+      t3=window.TORSO3D.montar(document.getElementById('tor3-box'),{sistema:'todos',alCambiar:function(s){if(s!=='todos'&&window.__verSis&&document.querySelector('#sist-btns [data-s="'+s+'"]'))window.__verSis(s);},alFallar:function(){wrap.hidden=true;}});
       wrap.hidden=false;if(car)car.hidden=true;
     }).catch(function(){cargando=false;if(car)car.hidden=true;});
   }
