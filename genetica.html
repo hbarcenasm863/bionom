@@ -69,10 +69,7 @@
 .dg-caps small{font-weight:600;opacity:.75}
 #dg-anim svg{background:#f8fbff;box-shadow:0 0 0 1px var(--cn-brd)}
 .dg-puntos{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 4px}
-.dg-pt{width:14px;height:14px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;padding:0;cursor:pointer}
-.dg-pt.c0{border-color:#7c3aed}.dg-pt.c1{border-color:#f97316}.dg-pt.c2{border-color:#0ea5e9}
-.dg-pt.c0.visto,.dg-pt.c0.on{background:#7c3aed}.dg-pt.c1.visto,.dg-pt.c1.on{background:#f97316}.dg-pt.c2.visto,.dg-pt.c2.on{background:#0ea5e9}
-.dg-pt.on{transform:scale(1.35);box-shadow:0 0 0 3px #fde68a}
+.dg-pt{padding:0;cursor:pointer}.dg-pt.c0{--pc:#7c3aed}.dg-pt.c1{--pc:#f97316}.dg-pt.c2{--pc:#0ea5e9}
 .dg-info{min-height:7.5em;margin:6px 0 8px}
 .dg-num{font-size:.78rem;font-weight:700;color:var(--cn-dim);text-transform:uppercase;letter-spacing:.03em}
 .dg-info h4{margin:2px 0 4px;font-size:1.08rem;color:var(--cn-brand-d)}
@@ -81,18 +78,24 @@
 .en-pantalla .dg-intro,.en-pantalla .dg-cred,[data-pantalla^="Del gen"].en-pantalla>h3{display:none}
 .en-pantalla .dg-info{min-height:5.5em}
 .en-pantalla #dg-anim svg{max-height:calc(100dvh - 330px);width:100%}
+@media(max-width:560px){#dg-anim{display:flex;flex-direction:column}.dg-caps small{display:none}}
+#dg3-box.l3{height:min(60vh,460px);min-height:320px}.en-pantalla #dg3-box.l3{height:calc(100dvh - 330px);min-height:260px;flex-shrink:0}
+/* controles, puntos y textos (versión 2.130) */
+.dg-pt{width:24px;height:24px;border:0;background:none;position:relative}.dg-pt::before{content:'';position:absolute;inset:5px;border-radius:50%;border:2px solid var(--pc);background:#fff}.dg-pt.visto::before,.dg-pt.on::before{background:var(--pc)}.dg-pt.on{transform:none;box-shadow:none}.dg-pt.on::before{inset:3px;box-shadow:0 0 0 3px #fde68a}.dg-puntos{gap:0}
+.dg-ctrl [aria-disabled=true]{opacity:.5;cursor:default}.dg-num{text-transform:none;letter-spacing:0}
+@media(max-width:560px){#dg-anim .dg-ctrl{display:grid;grid-template-columns:52px 1fr 52px 52px;gap:6px;margin:8px 0 2px}#dg-anim .dg-ctrl .cn-btn{min-height:44px;padding:4px 6px;justify-content:center;text-align:center}#dg-anim .dg-ctrl .t{display:none}#dg-anim .dg-info{order:1;min-height:15em}#dg-anim .dg-puntos{order:2}#dg3-box.l3{height:280px;min-height:0}}
 @media (max-height:500px){
   .en-pantalla>h3{display:none}
-  .en-pantalla #dg-anim{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:'caps caps' 'svg ctrl' 'svg info' 'pts pts';gap:4px 10px;align-items:start}
-  .en-pantalla #dg-anim .dg-caps{grid-area:caps}.en-pantalla #dg-anim svg{grid-area:svg}.en-pantalla #dg-anim .dg-info{grid-area:info}.en-pantalla #dg-anim .dg-ctrl{grid-area:ctrl}.en-pantalla #dg-anim .dg-puntos{grid-area:pts}
+  .en-pantalla #dg-anim{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:'caps caps' 'svg ctrl' 'svg pts' 'svg info';gap:4px 10px;align-items:start}
+  .en-pantalla #dg-anim .dg-caps{grid-area:caps}.en-pantalla #dg-anim svg{grid-area:svg}.en-pantalla #dg-anim #dg3-box{grid-area:svg;height:calc(100dvh - 100px);min-height:0}.en-pantalla #dg-anim .dg-info{grid-area:info}.en-pantalla #dg-anim .dg-ctrl{grid-area:ctrl}.en-pantalla #dg-anim .dg-puntos{grid-area:pts;justify-content:flex-start}
   .en-pantalla #dg-anim .dg-caps,.en-pantalla #dg-anim .dg-puntos{margin:0}
   .en-pantalla #dg-anim svg{max-height:calc(100dvh - 100px)}
-  .en-pantalla #dg-anim .dg-caps .chip{font-size:.72rem;padding:3px 8px}
+  .en-pantalla #dg-anim .dg-caps small{display:none}.en-pantalla #dg-anim .dg-caps .chip{font-size:.72rem;padding:3px 8px}
   .en-pantalla #dg-anim .dg-info{min-height:0;margin:0;font-size:.78rem;line-height:1.35}
   .en-pantalla #dg-anim .dg-info h4{font-size:.9rem}
   .en-pantalla #dg-anim .dg-ctrl{flex-wrap:wrap;gap:4px;margin:0}
-  .en-pantalla #dg-anim .dg-num{display:none}
-  .en-pantalla #dg-anim .dg-ctrl .cn-btn{font-size:.72rem;padding:4px 8px;min-height:0}
+  .en-pantalla #dg-anim .dg-num{font-size:.68rem}.en-pantalla #dg-anim .dg-ctrl .t{display:none}.en-pantalla #dg-anim .dg-info{max-height:calc(100dvh - 190px);overflow:auto}.en-pantalla .rc-prof{display:inline-block}
+  .en-pantalla #dg-anim .dg-ctrl .cn-btn{font-size:.8rem;padding:4px 10px;min-height:38px}
 }
 /* tabla del código genético */
 .tcod{border-collapse:separate;border-spacing:4px;width:100%;min-width:660px;font-size:.86rem}
@@ -369,7 +372,7 @@
       <h3>🎬 Del gen a la proteína, paso a paso</h3>
       <p class="dg-intro">Mira todo el camino de la información: el ADN se <b>copia</b> (replicación), un gen se <b>transcribe</b> a ARN mensajero, el ARNm sale del núcleo y el ribosoma lo <b>traduce</b> a proteína. Toca «Reproducir todo» o avanza con «Siguiente paso» a tu ritmo.</p>
       <div id="dg-anim"></div>
-      <p class="dg-cred">Dibujo propio basado en los esquemas de transcripción y traducción del National Human Genome Research Institute (NHGRI, s. f.), Talking Glossary of Genomic and Genetic Terms. https://www.genome.gov/genetics-glossary. La secuencia empieza como el gen de la beta-globina, pero lleva un intrón corto y un codón de parada añadidos para poder dibujarla; el gen real es más largo y su intrón mide unas 130 bases.</p>
+      <p class="dg-cred">Dibujo propio basado en los esquemas de transcripción y traducción del National Human Genome Research Institute (NHGRI, s. f.), Talking Glossary of Genomic and Genetic Terms. https://www.genome.gov/genetics-glossary. La secuencia empieza como el gen de la beta-globina, pero lleva un intrón corto y un codón de parada añadidos para poder dibujarla; el gen real es más largo y tiene dos intrones, de unas 130 y 850 bases. No se dibujan el promotor ni las partes del ARNm que no se traducen.</p>
     </div>
     <div class="chequeo" data-ok="1" data-exp="El ADN no sale del núcleo y los ribosomas están en el citoplasma: el ARN mensajero lleva una copia de la receta de un gen hasta ellos.">
       <div class="q">¿Por qué la célula necesita el ARN mensajero para fabricar una proteína?</div>
@@ -378,6 +381,10 @@
     <div class="chequeo" data-ok="0" data-exp="La primasa pone un cebador de ARN para que la ADN polimerasa pueda empezar a copiar. El ARN mensajero y el de transferencia trabajan después, en la síntesis de proteínas.">
       <div class="q">¿Qué ARN participa en la replicación del ADN? (profundización 10.°–11.°)</div>
       <div class="ops"><button class="op">El cebador de ARN que pone la primasa.</button><button class="op" data-por="El ARN mensajero lleva la receta de un gen al ribosoma: actúa en la síntesis de proteínas, no en la copia del ADN.">El ARN mensajero.</button><button class="op" data-por="El ARN de transferencia lleva aminoácidos al ribosoma durante la traducción.">El ARN de transferencia.</button></div>
+    </div>
+    <div class="chequeo" data-ok="1" data-exp="Frente a T va A, frente a A va U (en el ARN no hay T) y frente a C va G: TAC da AUG, el codón de inicio.">
+      <div class="q">Si la cadena molde del ADN dice TAC, ¿qué codón queda en el ARNm?</div>
+      <div class="ops"><button class="op" data-por="Emparejaste bien, pero el ARN no lleva T: en su lugar va U.">ATG</button><button class="op">AUG</button><button class="op" data-por="Copiaste la cadena molde cambiando T por U. Hay que poner la base que se empareja con cada una.">UAC</button></div>
     </div>
     <div class="grid g2" style="margin-top:12px">
       <div class="card"><h3>📝 Transcripción</h3><p>En el núcleo, una enzima (la ARN polimerasa) abre el ADN y copia una de sus cadenas en ARN, siguiendo la complementariedad. En el ARN no hay T: en su lugar va <b>U (uracilo)</b>. Frente a una A del ADN se pone una U.</p></div>
@@ -440,7 +447,7 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=31"></script>
+<script src="bio.js?v=32"></script>
 <script>
 (function(){
 var esc=BIO.esc;
@@ -743,6 +750,7 @@ document.querySelectorAll('#biotec [data-v]').forEach(function(b){b.onclick=func
 <script src="text-zoom.js?v=13"></script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>
-<script src="dogma-anim.js?v=3"></script>
+<script src="lab3d-carga.js?v=4"></script>
+<script src="dogma-anim.js?v=4"></script>
 </body>
 </html>

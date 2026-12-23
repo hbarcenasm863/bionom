@@ -48,10 +48,7 @@
 .rc-caps small{font-weight:600;opacity:.75}
 #rc-anim svg{background:#fff;box-shadow:0 0 0 1px var(--cn-brd)}
 .rc-puntos{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 4px}
-.rc-pt{width:14px;height:14px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;padding:0;cursor:pointer}
-.rc-pt.c0{border-color:#c2410c}.rc-pt.c1{border-color:#7c3aed}.rc-pt.c2{border-color:#0ea5e9}.rc-pt.c3{border-color:#dc2626}
-.rc-pt.c0.visto,.rc-pt.c0.on{background:#c2410c}.rc-pt.c1.visto,.rc-pt.c1.on{background:#7c3aed}.rc-pt.c2.visto,.rc-pt.c2.on{background:#0ea5e9}.rc-pt.c3.visto,.rc-pt.c3.on{background:#dc2626}
-.rc-pt.on{transform:scale(1.35);box-shadow:0 0 0 3px #fde68a}
+.rc-pt{padding:0;cursor:pointer}.rc-pt.c0{--pc:#c2410c}.rc-pt.c1{--pc:#7c3aed}.rc-pt.c2{--pc:#0ea5e9}.rc-pt.c3{--pc:#dc2626}
 .rc-info{min-height:7.5em;margin:6px 0 8px}
 .rc-num{font-size:.78rem;font-weight:700;color:var(--cn-dim);text-transform:uppercase;letter-spacing:.03em}
 .rc-info h4{margin:2px 0 4px;font-size:1.08rem;color:var(--cn-brand-d)}
@@ -59,18 +56,26 @@
 .en-pantalla .rc-intro{display:none}
 .en-pantalla .rc-info{min-height:5.5em}
 .en-pantalla #rc-anim svg{max-height:calc(100dvh - 330px);width:100%}
+@media(max-width:560px){#rc-anim{display:flex;flex-direction:column}.rc-caps small{display:none}}
+#rc3-box.l3{height:min(60vh,460px);min-height:320px}.en-pantalla #rc3-box.l3{height:calc(100dvh - 330px);min-height:260px;flex-shrink:0}
+/* controles, puntos y textos (versión 2.130) */
+.rc-pt{width:24px;height:24px;border:0;background:none;position:relative}.rc-pt::before{content:'';position:absolute;inset:5px;border-radius:50%;border:2px solid var(--pc);background:#fff}.rc-pt.visto::before,.rc-pt.on::before{background:var(--pc)}.rc-pt.on{transform:none;box-shadow:none}.rc-pt.on::before{inset:3px;box-shadow:0 0 0 3px #fde68a}.rc-puntos{gap:0}
+.rc-ctrl [aria-disabled=true]{opacity:.5;cursor:default}.rc-num{text-transform:none;letter-spacing:0}
+@media(max-width:560px){#rc-anim .rc-ctrl{display:grid;grid-template-columns:52px 1fr 52px 52px;gap:6px;margin:8px 0 2px}#rc-anim .rc-ctrl .cn-btn{min-height:44px;padding:4px 6px;justify-content:center;text-align:center}#rc-anim .rc-ctrl .t{display:none}#rc-anim .rc-info{order:1;min-height:15em}#rc-anim .rc-puntos{order:2}#rc3-box.l3{height:280px;min-height:0}}
+.rc-prof{display:none}
+.rc-hud{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-weight:700}.rc-hud[hidden]{display:none}.rc-hud b{color:#15803d;font-size:1.15rem}.rc-hud i{flex:1;height:14px;border-radius:7px;background:#e2e8f0;overflow:hidden}.rc-hud em{display:block;height:100%;background:#16a34a}
 @media (max-height:500px){
   .en-pantalla>h3{display:none}
-  .en-pantalla #rc-anim{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:'caps caps' 'svg ctrl' 'svg info' 'pts pts';gap:4px 10px;align-items:start}
-  .en-pantalla #rc-anim .rc-caps{grid-area:caps}.en-pantalla #rc-anim svg{grid-area:svg}.en-pantalla #rc-anim .rc-info{grid-area:info}.en-pantalla #rc-anim .rc-ctrl{grid-area:ctrl}.en-pantalla #rc-anim .rc-puntos{grid-area:pts}
+  .en-pantalla #rc-anim{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);grid-template-areas:'caps caps' 'svg ctrl' 'svg pts' 'svg info';gap:4px 10px;align-items:start}
+  .en-pantalla #rc-anim .rc-caps{grid-area:caps}.en-pantalla #rc-anim svg{grid-area:svg}.en-pantalla #rc-anim #rc3-box{grid-area:svg;height:calc(100dvh - 100px);min-height:0}.en-pantalla #rc-anim .rc-hud{grid-area:caps;align-self:center;justify-self:end;margin:0;background:#fff;color:#0f172a;border-radius:8px;padding:2px 9px;font-size:.8rem;z-index:1}.en-pantalla #rc-anim .rc-hud i{display:none}.en-pantalla #rc-anim .rc-info{grid-area:info}.en-pantalla #rc-anim .rc-ctrl{grid-area:ctrl}.en-pantalla #rc-anim .rc-puntos{grid-area:pts;justify-content:flex-start}
   .en-pantalla #rc-anim .rc-caps,.en-pantalla #rc-anim .rc-puntos{margin:0}
   .en-pantalla #rc-anim svg{max-height:calc(100dvh - 100px)}
-  .en-pantalla #rc-anim .rc-caps .chip{font-size:.72rem;padding:3px 8px}
+  .en-pantalla #rc-anim .rc-caps small{display:none}.en-pantalla #rc-anim .rc-caps .chip{font-size:.72rem;padding:3px 8px}
   .en-pantalla #rc-anim .rc-info{min-height:0;margin:0;font-size:.78rem;line-height:1.35}
   .en-pantalla #rc-anim .rc-info h4{font-size:.9rem}
   .en-pantalla #rc-anim .rc-ctrl{flex-wrap:wrap;gap:4px;margin:0}
-  .en-pantalla #rc-anim .rc-num{display:none}
-  .en-pantalla #rc-anim .rc-ctrl .cn-btn{font-size:.72rem;padding:4px 8px;min-height:0}
+  .en-pantalla #rc-anim .rc-num{font-size:.68rem}.en-pantalla #rc-anim .rc-ctrl .t{display:none}.en-pantalla #rc-anim .rc-info{max-height:calc(100dvh - 190px);overflow:auto}.en-pantalla .rc-prof{display:inline-block}
+  .en-pantalla #rc-anim .rc-ctrl .cn-btn{font-size:.8rem;padding:4px 10px;min-height:38px}
 }
 #pap3-box.l3{height:300px;min-height:0}.en-pantalla #pap3-box.l3{height:48dvh}
 </style>
@@ -344,22 +349,32 @@
       <div class="ops"><button class="op" data-por="El agua es reactivo de la fotosíntesis y producto de la respiración: es al revés.">El agua.</button><button class="op">El oxígeno y la glucosa.</button><button class="op" data-por="El CO₂ es reactivo de la fotosíntesis y producto de la respiración: es al revés.">El dióxido de carbono.</button></div>
     </div>
     <h3 style="margin-top:18px">Las etapas, paso a paso <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h3>
-    <div class="tabs"><button class="chip on" data-tab="et-foto">🌞 Fotosíntesis</button><button class="chip" data-tab="et-resp">🔋 Respiración</button></div>
-    <div class="tab-p" id="et-foto"><div class="pasos" data-titulo="Fotosíntesis">
+    <div class="pasos" data-titulo="Fotosíntesis">
       <div class="paso" data-t="Luz"><h3>1. Fase luminosa (en los tilacoides)</h3><p>La clorofila absorbe la luz. Con esa energía se rompe el agua (H₂O): se libera <b>oxígeno</b> al aire y se fabrican moléculas cargadas de energía (ATP y NADPH). Solo ocurre con luz.</p></div>
       <div class="paso" data-t="Calvin"><h3>2. Fase oscura o ciclo de Calvin (en el estroma)</h3><p>Con el ATP y el NADPH de la fase anterior, el cloroplasto toma el <b>CO₂</b> del aire y lo fija, una molécula de CO₂ a la vez, y con esos carbonos forma azúcares como la <b>glucosa</b>. Se llama «oscura» porque no usa luz directamente, aunque ocurre de día.</p></div>
       <div class="paso" data-t="Uso"><h3>3. ¿Qué hace la planta con la glucosa?</h3><p>La usa en su respiración, la guarda como <b>almidón</b> (en la papa, el maíz, la yuca) o la convierte en <b>celulosa</b> para construir sus paredes. Todo lo que comemos viene, al final, de la fotosíntesis.</p></div>
-    </div></div>
-    <div class="tab-p" id="et-resp"><div class="pasos" data-titulo="Respiración celular">
-      <div class="paso" data-t="Glucólisis"><h3>1. Glucólisis (en el citoplasma)</h3><p>La glucosa (6 carbonos) se parte en dos moléculas de 3 carbonos. Se obtienen 2 ATP. No necesita oxígeno.</p></div>
-      <div class="paso" data-t="Krebs"><h3>2. Ciclo de Krebs (en la matriz de la mitocondria)</h3><p>Los fragmentos se desarman por completo: su carbono sale como <b>CO₂</b> (el que exhalas), se obtienen 2 ATP y se cargan moléculas transportadoras de energía.</p></div>
-      <div class="paso" data-t="Cadena"><h3>3. Cadena respiratoria (en las crestas de la mitocondria)</h3><p>Aquí se usa el <b>oxígeno</b> que respiras: recibe los electrones y forma <b>agua</b>. Aquí se fabrica la mayor parte del ATP: en total se obtienen unos <b>30 a 32 ATP por cada glucosa</b> (algunos libros dicen 36 o 38, un cálculo antiguo).</p></div>
-      <div class="paso" data-t="Sin O₂"><h3>¿Y si no hay oxígeno? Fermentación</h3><p>Solo se hace la glucólisis y se obtienen 2 ATP. Las levaduras producen alcohol y CO₂ (pan, chicha, cerveza); tus músculos, cuando corres mucho, producen ácido láctico.</p></div>
-    </div></div>
+    </div>
     <div class="card" data-pantalla="La respiración celular, paso a paso">
       <h3>🎬 La respiración celular, paso a paso <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h3>
       <p class="rc-intro">Sigue a una molécula de glucosa: cada punto gris es un átomo de carbono. Verás dónde se gasta el oxígeno, de dónde sale el CO₂ y cómo se fabrica el ATP. Toca «Reproducir todo» o avanza con «Siguiente paso» a tu ritmo.</p>
       <div id="rc-anim"></div>
+    </div>
+    <p style="margin:14px 0 6px"><b>Resumen: las etapas de la respiración de una glucosa</b> <span class="nivel-prof">Profundización 10.°–11.°</span></p>
+    <div class="tbl-wrap"><table class="t">
+      <tr><th>Etapa</th><th>¿Dónde?</th><th>Entra</th><th>Sale</th><th>ATP</th></tr>
+      <tr><td><b>Glucólisis</b></td><td>Citoplasma</td><td>Glucosa (6 C)</td><td>2 piruvatos (3 C) y NADH</td><td>2</td></tr>
+      <tr><td><b>Paso previo y ciclo de Krebs</b></td><td>Matriz de la mitocondria</td><td>2 piruvatos</td><td>6 CO₂, NADH y FADH₂</td><td>2</td></tr>
+      <tr><td><b>Cadena respiratoria</b></td><td>Crestas de la mitocondria</td><td>NADH, FADH₂ y oxígeno</td><td>Agua</td><td>26 a 28</td></tr>
+      <tr><td><b>Sin oxígeno: fermentación</b></td><td>Citoplasma</td><td>2 piruvatos y NADH</td><td>Ácido láctico, o alcohol y CO₂</td><td>Ninguno más: solo los 2 de la glucólisis</td></tr>
+    </table></div>
+    <p class="ayuda" style="margin:6px 0 12px">Con oxígeno se obtienen en total 30 a 32 ATP por glucosa. Algunos libros dicen 36 o 38: es un cálculo antiguo.</p>
+    <div class="chequeo" data-ok="2" data-exp="Los 6 carbonos de la glucosa salen uno por uno como CO₂: 2 antes del ciclo de Krebs y 4 en el ciclo.">
+      <div class="q">¿De dónde sale el carbono del CO₂ que exhalas?</div>
+      <div class="ops"><button class="op" data-por="El oxígeno (O₂) no tiene carbono. Al final de la cadena respiratoria forma agua.">Del oxígeno que respiras.</button><button class="op" data-por="El ATP no se desarma para formar CO₂: entrega energía y queda como ADP y fosfato.">Del ATP que gasta la célula.</button><button class="op">De la glucosa que viene de los alimentos.</button></div>
+    </div>
+    <div class="chequeo" data-ok="0" data-exp="La glucólisis ocurre en el citoplasma y no usa oxígeno. Da 2 ATP por glucosa, y la fermentación le permite seguir porque descarga el NADH.">
+      <div class="q">Si a una célula muscular le falta oxígeno, ¿qué etapa sigue funcionando y cuánto ATP da por glucosa? (profundización 10.°–11.°)</div>
+      <div class="ops"><button class="op">La glucólisis: 2 ATP.</button><button class="op" data-por="Sin oxígeno, la cadena no tiene a quién entregarle los electrones y se detiene.">La cadena respiratoria: 26 a 28 ATP.</button><button class="op" data-por="El ciclo de Krebs necesita transportadores descargados, y sin oxígeno la cadena no los descarga.">El ciclo de Krebs: 2 ATP.</button></div>
     </div>
     <h3 style="margin-top:18px">🔬 La campana de Priestley</h3>
     <p>En 1771 Joseph Priestley puso una vela bajo una campana de vidrio cerrada: se apagó. Luego puso una planta junto a la vela… Escoge qué metes en la campana, si hay luz, y deja pasar el tiempo.</p>
@@ -377,7 +392,7 @@
       <tr><td><b>Fotosíntesis</b></td><td>Luz del Sol</td><td>Plantas, algas, cianobacterias</td></tr>
       <tr><td><b>Quimiosíntesis</b></td><td>Sustancias químicas como el azufre o el amoníaco</td><td>Algunas bacterias y arqueas de fuentes hidrotermales y del suelo</td></tr>
       <tr><td><b>Respiración aerobia</b></td><td>Glucosa + oxígeno (30 a 32 ATP)</td><td>Casi todos: animales, plantas, hongos, muchas bacterias</td></tr>
-      <tr><td><b>Fermentación</b></td><td>Glucosa sin oxígeno (2 ATP)</td><td>Levaduras, bacterias del yogur, tus músculos cansados</td></tr>
+      <tr><td><b>Fermentación</b></td><td>Glucosa sin oxígeno (2 ATP)</td><td>Levaduras, bacterias del yogur, tus músculos en un esfuerzo muy intenso</td></tr>
     </table></div>
       <div class="conclusion" data-lab="priestley" data-titulo="Experimento: la campana de Priestley"></div>
   </section>
@@ -407,8 +422,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=31"></script>
-<script src="lab3d-carga.js?v=3"></script>
+<script src="bio.js?v=32"></script>
+<script src="lab3d-carga.js?v=4"></script>
 <script>
 (function(){
 var esc=BIO.esc;
@@ -850,6 +865,6 @@ document.querySelectorAll('#mic-obj .chip').forEach(function(b){b.onclick=functi
 </script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>
-<script src="respiracion-anim.js?v=1"></script>
+<script src="respiracion-anim.js?v=2"></script>
 </body>
 </html>

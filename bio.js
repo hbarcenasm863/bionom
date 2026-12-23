@@ -443,7 +443,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
     for(var i=0;i<ms.length;i++){
       var t=ms[i].target;if(t.nodeType!==1)t=t.parentElement;if(!t||(panel&&panel.contains(t)))continue;
       var d=t.closest('.det,[aria-live]');
-      if(!d||d.closest('.chequeo,.pasos,.an-txt,.flota-exp,.marcador')||/(^| )(fb|fb-clas|marcador)( |$)/.test(d.className))continue;
+      if(!d||d.closest('.chequeo,.pasos,.an-txt,.rc-info,.dg-info,.flota-exp,.marcador')||/(^| )(fb|fb-clas|marcador)( |$)/.test(d.className))continue;
       if(fuente&&d===fuente){pend=d;break;}
       if(Date.now()-ult>1500)continue;
       pend=d;break;

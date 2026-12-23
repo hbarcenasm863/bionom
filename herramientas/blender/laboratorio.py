@@ -562,6 +562,147 @@ def e_inmune():
     d['globulo'] = pieza(torno([(0, -.022), (.05, -.03), (.1, -.05), (.14, -.045), (.16, 0), (.14, .045), (.1, .05), (.05, .03), (0, .022)], 16), partir=False)
     return d
 
+# ───────────── respiración celular ─────────────
+MIT = dict(x=1.2, a=2.6, b=1.35, c=1.0, ai=2.4, bi=1.15)          # centro y medidas de la mitocondria
+CRESTAS = [(1.35, 1, -.32), (2.0, -1, .32), (2.65, 1, -.32)]        # (x, 1 cuelga de arriba / -1 sube, altura de la punta)
+def supr(x, a, b, e=2.7): return b * max(0, 1 - abs(x / a) ** e) ** (1 / e)
+def medio_ovalo(a, b, c, n=64, m=14, e=2.7):
+    """Rejilla de la mitad de atrás (z ≤ 0) de una cápsula ovalada."""
+    F = []
+    for j in range(m + 1):
+        f = pi / 2 * j / m; r, z = math.cos(f), -c * math.sin(f)
+        F.append([V((a * r * math.copysign(abs(math.cos(t)) ** (2 / e), math.cos(t)), b * r * math.copysign(abs(math.sin(t)) ** (2 / e), math.sin(t)), z)) for t in [2 * pi * k / n for k in range(n)]])
+    return F
+def coser(bm, F, cierra=True):
+    G = [[bm.verts.new(p) for p in f] for f in F]
+    for a, b in zip(G, G[1:]):
+        for k in range(len(a) if cierra else len(a) - 1):
+            k2 = (k + 1) % len(a)
+            try: bm.faces.new((a[k], a[k2], b[k2], b[k]))
+            except ValueError: pass
+    return G
+def contorno_interno(w=.19):
+    """Línea de la membrana interna, plegada en crestas (en el plano del corte)."""
+    a, b = MIT['ai'], MIT['bi']; P = []
+    for lado in (1, -1):
+        cr = sorted([(x - MIT['x'], t) for x, d, t in CRESTAS if d == lado], reverse=lado < 0)
+        xs = [a * -math.cos(pi * k / 60) * lado for k in range(60)]; i = 0; L = []
+        for x in xs:
+            if i < len(cr) and (x - (cr[i][0] - lado * w)) * lado > -.03:
+                cx, t = cr[i]; y0 = lado * supr(cx - lado * w, a, b); yt = t + lado * w
+                for k in range(9): L.append((cx - lado * w, y0 + (yt - y0) * k / 8))
+                for k in range(1, 10): L.append((cx - lado * w * math.cos(pi * k / 10), yt - lado * w * math.sin(pi * k / 10)))
+                y1 = lado * supr(cx + lado * w, a, b)
+                for k in range(9): L.append((cx + lado * w, yt + (y1 - yt) * k / 8))
+                i += 1; salta = cx + lado * w
+            elif not (i and (x - (cr[i - 1][0] + lado * w)) * lado < .03): L.append((x, lado * supr(x, a, b)))
+        P += L
+    for _ in range(2): P = [q for i in range(len(P)) for q in ((P[i][0] * .75 + P[(i + 1) % len(P)][0] * .25, P[i][1] * .75 + P[(i + 1) % len(P)][1] * .25), (P[i][0] * .25 + P[(i + 1) % len(P)][0] * .75, P[i][1] * .25 + P[(i + 1) % len(P)][1] * .75))]
+    return P
+
+def e_respiracion():
+    d = {}; m = MIT
+    bm = bmesh.new(); A = medio_ovalo(m['a'], m['b'], m['c']); B = medio_ovalo(m['a'] - .07, m['b'] - .07, m['c'] - .07)
+    coser(bm, B[::-1] + A); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.002); d['externa'] = pieza(mover(bm, (m['x'], 0, 0)))
+    P = contorno_interno(); n = len(P); t = .032; F = []
+    N = []
+    for i in range(n):
+        dx, dy = P[(i + 1) % n][0] - P[i - 1][0], P[(i + 1) % n][1] - P[i - 1][1]; l = math.hypot(dx, dy) or 1; N.append((-dy / l, dx / l))
+    def anillo(s, k):
+        out = []
+        for (x, y), (nx, ny) in zip(P, N):
+            f = 1 - abs(x / m['ai']) ** 2.7 - abs(y / m['bi']) ** 2.7
+            out.append(V((x + nx * t * k, y + ny * t * k, -s * .86 * max(0, f) ** .5)))
+        return out
+    bm = bmesh.new(); coser(bm, [anillo(s, 1) for s in (1, .66, .33, 0)] + [anillo(s, -1) for s in (0, .33, .66, 1)]); d['interna'] = pieza(mover(bm, (m['x'], 0, 0)))
+    bm = bmesh.new(); coser(bm, medio_ovalo(m['ai'], m['bi'], .86)); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.002); d['matriz'] = pieza(mover(bm, (m['x'], 0, 0)), partir=False)
+    L = []
+    for x, s, y in CRESTAS:
+        w = .165; y0 = s * (supr(x - m['x'], m['ai'], m['bi']) + .06); bm = bmesh.new()
+        q = [(x - w, y0), (x + w, y0)] + [(x + w * math.cos(pi * k / 10), y + s * .19 - s * w * math.sin(pi * k / 10)) for k in range(11)]
+        bm.faces.new([bm.verts.new((a, b, -.24)) for a, b in q]); L.append(bm)
+    d['ranura'] = pieza(unir(*L), partir=False)
+    # complejos de la cadena (cuatro formas distintas, atravesados en la membrana; el lado de la matriz queda en −x)
+    R = random.Random(5)
+    def bulto(L, vox=.022): return organico([esfera(r, 14, 10, pos=p) for r, p in L], vox, 3, .5)
+    d['c1'] = pieza(bulto([(.085, (0, .04, 0)), (.085, (0, -.05, 0)), (.08, (.06, 0, 0)), (.075, (-.1, .06, .02)), (.08, (-.17, .09, 0)), (.06, (-.22, .13, .03))]))
+    d['c2'] = pieza(bulto([(.06, (0, 0, 0)), (.075, (-.07, .02, 0)), (.055, (-.12, -.03, .02))]))
+    d['c3'] = pieza(bulto([(.08, (0, .05, 0)), (.08, (0, -.05, 0)), (.07, (-.1, .06, 0)), (.07, (-.1, -.06, 0)), (.05, (.09, 0, .02))]))
+    d['c4'] = pieza(bulto([(.09, (0, .02, 0)), (.07, (.06, -.04, 0)), (.075, (-.08, -.03, .02)), (.06, (-.02, .09, 0))]))
+    # ATP sintasa: base en la membrana y tallo (giran) y cabeza de seis piezas (quieta), hacia −y
+    d['rotor'] = pieza(unir(*[mover(cilindro(.032, .15, 10, .012), (.075 * math.cos(a), -.075, .075 * math.sin(a))) for a in [2 * pi * k / 10 for k in range(10)]], tubo([(0, -.05, 0), (.012, -.2, 0), (-.008, -.42, 0)], .03, 10, True), mover(esfera(.045, 10, 8, (1.5, .7, 1)), (.03, -.1, 0))))
+    d['cabeza'] = pieza(organico([esfera(.1, 14, 10, (1, 1.25, 1), (.105 * math.cos(a), -.36, .105 * math.sin(a))) for a in [2 * pi * k / 6 for k in range(6)]], .02, 1, .5))
+    d['estator'] = pieza(tubo(suave([(.13, .04, 0), (.17, -.12, 0), (.23, -.3, 0), (.16, -.5, 0)], 5), .02, 8, True))
+    # rueda del ciclo de Krebs, con tres flechas
+    L = []
+    for k in range(3):
+        a = 2 * pi * k / 3; L.append(tubo([(.4 * math.cos(a - q), .4 * math.sin(a - q), 0) for q in [.25 + 1.5 * j / 16 for j in range(17)]], .035, 10, True))
+        L.append(mover(mover(torno([(0, .15), (.09, 0), (0, 0)], 16), rot=('Z', pi)), (.4 * math.cos(a - 1.72), .4 * math.sin(a - 1.72), 0), ('Z', a - 1.72)))
+    d['rueda'] = pieza(unir(*L))
+    # ATP: cuerpo y tres fosfatos; transportador de electrones
+    d['atp'] = pieza(unir(mover(torno([(0, -.03), (.075, -.03), (.09, 0), (.075, .03), (0, .03)], 6), (-.1, 0, 0), ('X', pi / 2)), mover(torno([(0, -.025), (.05, -.025), (.06, 0), (.05, .025), (0, .025)], 5), (0, .02, 0), ('X', pi / 2))))
+    d['fosfatos'] = pieza(unir(*[esfera(.04, 12, 8, pos=(.075 + .07 * k, .02 + .012 * (k % 2), 0)) for k in range(3)]))
+    d['carro'] = pieza(caja(.26, .13, .12, .05, 4))
+    # puerta (proteína de la membrana) por donde pasan la glucosa y el piruvato
+    puerta = lambda h, r: torno([(r * .55, -h), (r, -h * .9), (r * .85, 0), (r, h * .9), (r * .55, h), (r * .42, 0), (r * .55, -h)], 18, pi * .0, pi)
+    def acostada(b): b.transform(Matrix.Rotation(pi / 2, 4, 'Z')); return b
+    d['puerta'] = pieza(mover(acostada(puerta(.17, .2)), esc=(1, 1, -1)))
+    return d
+
+# ───────────── del gen a la proteína ─────────────
+def e_dogma():
+    d = {}; R = random.Random(11)
+    def nube_(n, e, r, z0=None, sem=3):
+        q = random.Random(sem); L = []
+        for k in range(n):
+            f = math.acos(1 - 2 * (k + .5) / n); a = k * 2.39996; j = 1 + q.uniform(-.06, .06)
+            L.append(esfera(r * q.uniform(.8, 1.2), 12, 8, pos=(e[0] * j * math.sin(f) * math.cos(a), e[1] * j * math.cos(f), e[2] * j * math.sin(f) * math.sin(a))))
+        return L
+    def plana(bm, z=0):
+        for v in bm.verts:
+            if v.co.z > z: v.co.z = z
+        return bm
+    d['base'] = pieza(caja(1, 1, 1, .14, 2))
+    # helicasa: anillo de seis piezas alrededor de la hebra (eje x)
+    d['helicasa'] = pieza(organico([esfera(.17, 16, 12, (1.3, 1, 1), (0, .27 * math.cos(a), .27 * math.sin(a))) for a in [2 * pi * k / 6 for k in range(6)]] + [esfera(.1, 12, 8, pos=(.17, .3 * math.cos(a + .3), .3 * math.sin(a + .3))) for a in [2 * pi * k / 6 for k in range(6)]], .03, 2, .4))
+    # ADN polimerasa: forma de mano (palma atrás, dedos y pulgar a los lados), abierta hacia el frente
+    d['polimerasa'] = pieza(organico([esfera(.26, 16, 12, (1.1, 1.15, .7), (0, 0, -.3)), esfera(.16, 14, 10, pos=(.24, .16, -.1)), esfera(.14, 14, 10, pos=(.27, .02, .02)), esfera(.12, 12, 8, pos=(.25, .24, .08)), esfera(.15, 14, 10, pos=(-.25, .1, -.1)), esfera(.13, 12, 8, pos=(-.27, .2, .05)), esfera(.15, 12, 8, pos=(0, -.27, -.16))], .032, 4, .45))
+    d['arnpol'] = pieza(organico([esfera(.55, 18, 14, (1, 1.05, .6), (0, 0, -.42))] + [mover(b, (0, 0, -.38)) for b in nube_(24, (.52, .58, .28), .16, sem=4)] + [esfera(.42, 14, 10, (1, 1.1, .6), (0, 0, -.42))], .045, 4, .4))
+    # envoltura nuclear: dos membranas unidas en el borde del poro, y el poro de ocho piezas; corte por la mitad (z ≤ 0)
+    pf = [(3.9, .1), (.62, .1), (.5, .07), (.45, 0), (.5, -.07), (.62, -.1), (3.9, -.1), (3.9, -.05), (.64, -.05), (.55, 0), (.64, .05), (3.9, .05), (3.9, .1)]
+    bm = torno(pf, 48, pi, 2 * pi)
+    for v in bm.verts: v.co.z = max(v.co.z, -1.3)
+    for i0 in (0, 1):
+        s = -1 if i0 == 0 else 1
+        for y in (.075, -.075):
+            bm.faces.new([bm.verts.new((s * a, y + b, .001)) for a, b in ((.6, -.026), (3.9, -.026), (3.9, .026), (.6, .026))])
+    d['envoltura'] = pieza(bm)
+    L = []
+    for k in range(5):
+        a = pi + pi * k / 4
+        for y in (.15, -.15): L.append(esfera(.1, 12, 8, (1, .8, 1), (.42 * math.cos(a), y, .42 * math.sin(a) - .02)))
+        L.append(esfera(.075, 12, 8, (1, 1.6, 1), (.35 * math.cos(a), 0, .35 * math.sin(a) - .02)))
+    d['poro'] = pieza(organico(L, .028, 2, .5))
+    # ribosoma: subunidades abiertas por el frente para ver los ARNt
+    g = nube_(70, (1.32, .98, .55), .22, sem=8) + [esfera(1, 24, 16, (1.3, .95, .5))] + [esfera(.24, 14, 10, pos=(-1.25, .75, -.25)), esfera(.2, 14, 10, pos=(1.35, .6, -.3)), esfera(.28, 14, 10, pos=(0, 1.08, -.25))]
+    d['grande'] = pieza(plana(organico(g, .065, 3, .4)))
+    p_ = nube_(46, (1.2, .24, .42), .17, sem=9) + [esfera(1, 24, 16, (1.2, .24, .4))] + [esfera(.22, 14, 10, pos=(-1.2, .1, -.1))]
+    d['pequena'] = pieza(plana(organico(p_, .05, 3, .4)))
+    # ARNt en forma de L: anticodón abajo (y = 0) y brazo aceptor arriba
+    def helice(a, b, r, vueltas, n=30, fase=0):
+        a, b = V(a), V(b); z = (b - a).normalized(); u = z.cross(V((0, 0, 1))).normalized(); w = z.cross(u)
+        return [a + (b - a) * k / n + (u * math.cos(fase + 2 * pi * vueltas * k / n) + w * math.sin(fase + 2 * pi * vueltas * k / n)) * r for k in range(n + 1)]
+    L = []
+    for f in (0, pi): L += [tubo(helice((0, .16, 0), (0, .78, 0), .085, 1.15, 26, f), .033, 8, True)]
+    for k in range(6): y = .22 + .1 * k; a = 2 * pi * 1.15 * (y - .16) / .62; L.append(tubo([(-.08 * math.sin(a), y, .08 * math.cos(a)), (.08 * math.sin(a), y, -.08 * math.cos(a))], .016, 6))
+    L.append(tubo(suave([(-.085, .17, 0), (-.17, .08, 0), (-.2, .02, 0), (0, .0, -.05), (.2, .02, 0), (.17, .08, 0), (.085, .17, 0)], 5), .032, 8, True))
+    for s in (-1, 1): L.append(tubo(suave([(s * .06, .76, 0), (s * .2, .74, .02), (s * .27, .82, .02), (s * .2, .9, .02), (s * .06, .86, 0)], 5), .032, 8, True))
+    L.append(tubo(suave([(.0, .76, 0), (.03, .9, .03), (.08, .99, .02), (.1, 1.08, 0)], 5), .033, 8, True)); L.append(tubo(suave([(0, .78, 0), (-.05, .88, -.03), (.04, .97, -.03)], 5), .033, 8, True))
+    d['arnt'] = pieza(unir(*L))
+    d['factor'] = pieza(organico([esfera(.17, 14, 10, pos=(0, .2, 0)), esfera(.19, 14, 10, pos=(0, .45, 0)), esfera(.15, 14, 10, pos=(-.08, .7, 0)), esfera(.09, 12, 8, pos=(.06, .08, 0))], .03, 3, .5))
+    d['capucha'] = pieza(torno([(0, .13), (.07, .11), (.11, .04), (.12, -.05), (.12, -.11), (.095, -.11), (.095, -.03), (0, .02)], 24))
+    return d
+
 ESCENAS = {k[2:]: f for k, f in list(globals().items()) if k.startswith('e_')}
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [a for a in sys.argv[1:] if a in ESCENAS]

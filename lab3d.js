@@ -32,6 +32,7 @@ function montar(cont,nombre,op){
   cv.setAttribute('aria-label',(op.etiqueta||'Experimento en 3D')+'. Arrastra o usa las flechas para girarlo; más o menos para acercar o alejar.');cont.appendChild(cv);
   var capa=document.createElement('div');capa.className='l3-capa';capa.setAttribute('aria-hidden','true');cont.appendChild(capa);
   var barra=document.createElement('div');barra.className='l3-barra';cont.appendChild(barra);
+  var chico=cont.clientWidth<520||cont.clientHeight<300;
   function boton(tx,fn,et){var b=document.createElement('button');b.type='button';b.textContent=tx;if(et)b.setAttribute('aria-label',et);b.onclick=fn;barra.appendChild(b);return b;}
 
   var rend=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rend.setClearColor(0,0);
@@ -59,6 +60,18 @@ function montar(cont,nombre,op){
       if(o.pos)m.position.set(o.pos[0],o.pos[1],o.pos[2]);(padre||scene).add(m);return m;},
     grupo:function(x,y,z,padre){var g=new T.Group();g.position.set(x||0,y||0,z||0);(padre||scene).add(g);return g;},
     geos:{},
+    /* piezas repetidas con posición, giro, tamaño y color propios: set(i,[x,y,z],giro,[sx,sy,sz],color) */
+    pieza:function(n){return C.geos[n]||(C.geos[n]=geo(D[n]));},
+    varios:function(n,g,mat){var m=new T.InstancedMesh(g,mat,n),M=new T.Matrix4(),P=new T.Vector3(),E=new T.Vector3(),Q0=new T.Quaternion(),b=new T.Color(1,1,1);m.frustumCulled=false;m.castShadow=true;for(var i=0;i<n;i++)m.setColorAt(i,b);scene.add(m);
+      return {m:m,set:function(i,p,q,s,c){if(i>=n)return;m.setMatrixAt(i,M.compose(P.set(p[0],p[1],p[2]),q||Q0,E.set(s[0],s[1],s[2])));if(c)m.setColorAt(i,c);},fin:function(k){m.count=Math.min(n,k);m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;}};},
+    /* barritas entre dos puntos: set(i,a,b,grosor,color) */
+    barras:function(n,r){var v=C.varios(n,new T.CylinderGeometry(r,r,1,10,1),C.mate('#ffffff',.45)),Y=new T.Vector3(0,1,0),d=new T.Vector3(),q=new T.Quaternion();
+      return {set:function(i,a,b,k,c){d.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);var l=d.length()||.0001;q.setFromUnitVectors(Y,d.multiplyScalar(1/l));v.set(i,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],q,[k,l,k],c);},fin:v.fin};},
+    /* textos cortos que siempre miran a la cámara: ini(); pon(texto,x,y,z,adelanto,tamaño)…; fin() */
+    letras:function(L,n,al){var O={},M=new T.Matrix4(),P=new T.Vector3(),E=new T.Vector3(),dc=new T.Vector3();L.forEach(function(tx){if(O[tx])return;var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.font='800 '+(tx.length>1?58:104)+'px Outfit,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=tx.length>1?8:12;x.lineJoin='round';x.strokeStyle='rgba(10,20,30,.85)';x.strokeText(tx,64,70);x.fillStyle='#fff';x.fillText(tx,64,70);
+        var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;var m=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}),n);m.frustumCulled=false;m.renderOrder=4;scene.add(m);O[tx]={m:m,k:0};});
+      return {ini:function(){for(var k in O)O[k].k=0;},pon:function(tx,x,y,z,ad,e){var o=O[tx];if(!o||o.k>=n)return;dc.copy(cam.position).sub(P.set(x,y,z)).normalize();P.addScaledVector(dc,ad);o.m.setMatrixAt(o.k++,M.compose(P,cam.quaternion,E.setScalar(al*e*(tx.length>1?1.35:1))));},fin:function(){for(var k in O){O[k].m.count=O[k].k;O[k].m.instanceMatrix.needsUpdate=true;}}};},
+    asp:function(){return W&&H?W/H:1.6;},
     /* nube de esferitas: at(i,x,y,z,tamaño) */
     nube:function(n,c,r,o){o=o||{};var m=new T.InstancedMesh(o.geo||new T.SphereGeometry(1,12,8),o.mat||new T.MeshStandardMaterial({color:col(c),roughness:.35,emissive:col(c),emissiveIntensity:o.luz===undefined?.35:o.luz,transparent:!!o.op,opacity:o.op||1,depthWrite:!o.op}),n);
       var M=new T.Matrix4(),P=new T.Vector3(),Q=new T.Quaternion(),E=new T.Vector3(),eu=new T.Euler();m.frustumCulled=false;m.renderOrder=o.orden||0;(o.padre||scene).add(m);
@@ -66,7 +79,7 @@ function montar(cont,nombre,op){
     llama:function(pos,padre,k){var g=C.grupo(pos[0],pos[1],pos[2],padre);k=k||1;g.scale.setScalar(k);var a=C.malla('llama',C.brillo('#ff8a1e',{opacity:.75}),g,{orden:6}),b=C.malla('llama',C.brillo('#5db7ff',{opacity:.7}),g,{orden:7});b.scale.set(.55,.42,.55);
       var L=new T.PointLight(0xffa24d,1.1,3.2,2);L.position.y=.35;g.add(L);var f=1;
       return {g:g,pon:function(v){f=v;},marco:function(t){g.visible=f>.03;var n=.5+.3*Math.sin(t*11)+.2*Math.sin(t*23+1);a.morphTargetInfluences[0]=n;a.scale.set(f,f*(1+.06*n),f);b.scale.set(.55*f,.42*f,.55*f);L.intensity=1.1*f*(.85+.2*n);}};},
-    chip:function(tx,donde,cl){var e=document.createElement('span');e.className='l3-chip '+(cl||'');e.innerHTML=tx;capa.appendChild(e);var c={e:e,donde:donde,tx:tx,texto:function(t){if(t!==c.tx){c.tx=t;e.innerHTML=t;c.w=0;}}};C.chips.push(c);return c;}
+    chip:function(tx,donde,cl){var e=document.createElement('span');e.className='l3-chip '+(cl||'');capa.appendChild(e);var c={e:e,donde:donde,tx:tx,pinta:function(){var q=c.tx.split('|');e.innerHTML=chico&&q[1]?q[1]:q[0];c.w=0;},texto:function(t){if(t!==c.tx){c.tx=t;c.pinta();}}};c.pinta();C.chips.push(c);return c;}
   };
   var S=ESC[nombre](C),V=S.vista,vista={th:V.th,ph:V.ph,z:1},auto=!V.fija,pausa=false,cambio=false,visible=true,tt=0,ult=0;
   var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;C.quieto=quieto;
@@ -90,18 +103,20 @@ function montar(cont,nombre,op){
   cv.addEventListener('wheel',function(e){if(e.ctrlKey||e.shiftKey){e.preventDefault();acerca((e.deltaY||e.deltaX)>0?1.08:.93);}},{passive:false});
   cv.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft')vista.th-=.15;else if(k==='ArrowRight')vista.th+=.15;else if(k==='ArrowUp')vista.ph=Math.max(.25,vista.ph-.1);else if(k==='ArrowDown')vista.ph=Math.min(1.62,vista.ph+.1);else if(k==='+'||k==='=')acerca(.9);else if(k==='-')acerca(1.1);else return;e.preventDefault();auto=false;});
 
-  var W=0,H=0,techo=26;
-  function tamano(){var w=cont.clientWidth,h=cont.clientHeight;if(!w||!h)return false;if(w!==W||h!==H){W=w;H=h;rend.setPixelRatio(Math.min(2,window.devicePixelRatio||1));rend.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();C.chips.forEach(function(c){c.w=0;});if(l)techo=l.offsetHeight+11;}return true;}
+  var W=0,H=0,techo=26,barraW=170;
+  function piso(c){return H-c.h/2-(c.x+c.w/2>W-barraW?56:6);}
+  C.ley=function(ver){if(!l)return;for(var i=0;i<l.children.length;i++)l.children[i].style.display=ver.indexOf(i)<0?'none':'';techo=l.offsetHeight+11;};
+  function tamano(){var w=cont.clientWidth,h=cont.clientHeight;if(!w||!h)return false;if(w!==W||h!==H){W=w;H=h;rend.setPixelRatio(Math.min(2,window.devicePixelRatio||1));rend.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();chico=w<520||h<300;barraW=barra.offsetWidth+14;C.chips.forEach(function(c){c.pinta();});if(l)techo=l.offsetHeight+11;}return true;}
   function camara(t){var f=Math.tan(cam.fov*Math.PI/360),R=Math.max(V.alto/2/f,V.ancho/2/f/cam.aspect)*vista.z+.6,th=vista.th+(auto&&!quieto&&!pausa?.16*Math.sin(tt*.35):0),s=Math.sin(vista.ph);
     var y=V.y;cam.position.set((V.x||0)+R*s*Math.sin(th),y+R*Math.cos(vista.ph),R*s*Math.cos(th));cam.lookAt(V.x||0,y,0);cam.updateMatrixWorld();}
   var p3=new T.Vector3();
   function rotulos(){var L=[];
     C.chips.forEach(function(c){var p=c.donde();if(!p){if(c.v!==0){c.e.style.display='none';c.v=0;}return;}
       if(c.v!==1){c.e.style.display='block';c.v=1;}if(!c.w){c.w=c.e.offsetWidth;c.h=c.e.offsetHeight;}
-      p3.set(p[0],p[1],p[2]).project(cam);c.x=lim((p3.x*.5+.5)*W,c.w/2+4,W-c.w/2-4);c.y=lim((.5-p3.y*.5)*H,c.h/2+(S.leyenda?techo:4),H-c.h/2-52);L.push(c);});
+      p3.set(p[0],p[1],p[2]).project(cam);c.x=lim((p3.x*.5+.5)*W,c.w/2+4,W-c.w/2-4);c.y=lim((.5-p3.y*.5)*H,c.h/2+(S.leyenda?techo:4),piso(c));L.push(c);});
     L.sort(function(a,b){return a.y-b.y;});
-    for(var v=0;v<3;v++)for(var i=0;i<L.length;i++)for(var j=i+1;j<L.length;j++){var a=L[i],b=L[j],sx=(a.w+b.w)/2+3-Math.abs(a.x-b.x),sy=(a.h+b.h)/2+3-(b.y-a.y);if(sx>0&&sy>0&&b.y>=a.y){var top=a.y-sy/2<a.h/2+4;if(!top)a.y-=sy/2;b.y+=top?sy:sy/2;}}
-    L.forEach(function(c){c.y=Math.min(c.y,H-c.h/2-58);c.e.style.transform='translate('+(c.x-c.w/2).toFixed(1)+'px,'+(c.y-c.h/2).toFixed(1)+'px)';});}
+    for(var v=0;v<3;v++)for(var i=0;i<L.length;i++)for(var j=i+1;j<L.length;j++){var a=L[i],b=L[j],sx=(a.w+b.w)/2+3-Math.abs(a.x-b.x),sy=(a.h+b.h)/2+3-(b.y-a.y);if(sx>0&&sy>0&&b.y>=a.y){var top=a.y-sy/2<a.h/2+4,ab=b.y+sy/2>piso(b);if(ab&&!top)a.y-=sy;else{if(!top)a.y-=sy/2;b.y+=top?sy:sy/2;}}}
+    L.forEach(function(c){c.y=Math.min(c.y,piso(c));c.e.style.transform='translate('+(c.x-c.w/2).toFixed(1)+'px,'+(c.y-c.h/2).toFixed(1)+'px)';});}
   function marco(ts){
     requestAnimationFrame(marco);
     if(!visible||document.hidden||!cont.isConnected||!tamano())return;
@@ -585,13 +600,199 @@ ESC.inmune=function(C){
       pon(lt,ruta([[0,3.1,.0,.1],[2.4,3.1,0,.1],[4.4,1.86,-.18,.12],[8,1.86,-.18,.12],[9.6,2.4,.0,.1],[L,2.4,0,.1]],u),k===2?vis:0,t,4);}};
 };
 
+/* ═════════════ RESPIRACIÓN CELULAR ═════════════
+   estado {p:0..11, u:0..1}: paso y avance, los mismos de respiracion-anim.js. Todo se calcula con p y u,
+   así que la escena se detiene cuando la página pausa y se puede ir a cualquier paso. */
+ESC.respiracion=function(C){
+  var p=0,u=1,i,j,ds={side:C.T.DoubleSide},V={th:.1,ph:1.36,x:-3,y:0,alto:3,ancho:3.4,fija:true},K=[-.2,0],LX=1.16,CY=[.82,.57,.32,.07];
+  function s(a,b){return sm((u-a)/(b-a));}
+  function L3(a,b,t){return [mez(a[0],b[0],t),mez(a[1],b[1],t),mez(a[2]||0,b[2]||0,t)];}
+  /* recorre los puntos P con u de 0 a 1 */
+  function camino(P,u){var n=P.length-1,k=Math.min(n-1,Math.floor(lim(u,0,1)*n));return L3(P[k],P[k+1],lim(u,0,1)*n-k);}
+  /* encuadre de cada paso: [x, y, alto, ancho] */
+  var VW=[[-3.15,.1,3,3.1],[-2.75,-.05,2.7,2.5],[-1.35,0,2.9,4.2],[-1.2,-.12,3.0,4.7],[-1.2,-.12,3.0,4.7],[-1.0,-.12,3.0,5.1],[.95,.32,1.75,2.0],[1.15,.25,1.95,2.2],[.85,.1,1.5,1.8],[1.55,-.02,2.6,3.1],[-1.3,-.05,3.1,5.0],[-2.85,.02,3.3,2.6]];
+  /* mitocondria (se apaga sin oxígeno) */
+  var mm=[['externa','#d9663a',.5],['interna','#f08a4b',.45],['matriz','#8a5a2c',.85],['ranura','#5b2a1c',.9]].map(function(a){var m=C.mate(a[1],a[2],ds);C.malla(a[0],m,null,{sombra:a[0]!=='matriz'});return m;}),mc=['#4a8fd6','#7b6fd0','#3f7fc4','#2f6aa8'].map(function(c){return C.mate(c,.45);}),mr=C.mate('#ffe08a',.4),mh=C.mate('#3fbf6b',.45),me=C.mate('#2c8f4e',.5),mk=C.mate('#a06be8',.45,{emissive:col('#5a2fa0'),emissiveIntensity:.35});
+  var vivos=mm.concat(mc,[mr,mh,me,mk]).map(function(m){var g=m.color.clone(),q=(g.r+g.g+g.b)/3;return {m:m,a:g,b:new C.T.Color(q*.45,q*.47,q*.5)};});
+  var CR=[[1.35,1,-.32],[2.0,-1,.32],[2.65,1,-.32]],SN=[];
+  CR.forEach(function(c){[-1,1].forEach(function(l){[0,2,3].concat(l<0?[1]:[]).forEach(function(k){var g=C.grupo(c[0]+l*.19,c[1]*CY[k],.02);g.scale.set(-l*.82,.82*c[1],.82);C.malla('c'+(k+1),mc[k],g);});});
+    var g=C.grupo(c[0],c[2],.03);if(c[1]<0)g.rotation.z=Math.PI;SN.push(C.malla('rotor',mr,g));C.malla('cabeza',mh,g);C.malla('estator',me,g);});
+  var ru=C.grupo(K[0],K[1],.02);C.malla('rueda',mk,ru,{sombra:false});
+  /* membrana de la célula y puertas */
+  var ca=C.nube(180,'#e9b98a',.055,{luz:.05}),n=0;for(j=0;j<3;j++)for(i=0;i<30;i++){var y=-1.75+i*.12;if(Math.abs(y-.55)<.2)continue;[-.1,.1].forEach(function(d){ca.at(n++,-4.35-.1*Math.cos(y*.7)+d,y,-j*.12,1);});}for(;n<180;n++)ca.at(n,0,0,0,0);ca.listo();
+  var mp=C.mate('#49b3a4',.45,ds);C.malla('puerta',mp,null,{pos:[-4.42,.55,.0]});[[-1.4,.62],[-1.17,.62]].forEach(function(q){C.malla('puerta',mp,null,{pos:[q[0],0,.02]}).scale.set(.55,q[1],q[1]);});
+  /* átomos y moléculas */
+  var car=C.nube(12,'#aeb8c4',.088,{luz:.1}),oxi=C.nube(28,'#f04545',.06,{luz:.25}),hid=C.nube(4,'#ffffff',.034,{luz:.3}),enl=C.barras(12,.03),ele=C.nube(40,'#fff27a',.03,{luz:1}),pro=C.nube(60,'#ff9be6',.034,{luz:.5});
+  var atA=C.nube(12,'#1fae55',1.15,{geo:C.pieza('atp'),luz:.25}),atF=C.nube(12,'#ff9a2e',1.15,{geo:C.pieza('fosfatos'),luz:.25}),cn=C.nube(10,'#f0b400',1,{geo:C.pieza('carro'),luz:.2}),cf=C.nube(2,'#ee6c1a',1,{geo:C.pieza('carro'),luz:.2});
+  var AZ=col('#ffb060'),MO=col('#c69bff'),VE=col('#4fd6c2');
+  var M=[[-2.75,.72,.1],[-2.75,.05,.1]],G=[-2.75,.4,.1],PM=[[-.2,.68,.1],[-.2,-.68,.1]],LA=[[-3.2,.72,.1],[-2.3,.72,.1]],ET=[[-3.2,-.3,.1],[-2.3,-.3,.1]];
+  function zig(c,n,i,k){k=k===undefined?1:k;return [c[0]+(i-(n-1)/2)*.2*k,c[1]+(i%2?.055:-.055),c[2]];}
+  function CX(k){return [-3.3+k*.36,-1.08,.12];}
+  /* carbono i de la glucosa: posición y si ya es CO₂ */
+  function carbono(i){var m=i<3?0:1,j=i%3,t,b,q;
+    if(p===0)return [zig([mez(-5.1,-2.75,s(.05,.8)),mez(.55,.4,s(.45,.8)),.1],6,i),0];
+    if(p===1)return [L3(zig(G,6,i),zig(M[m],3,j),s(.05,.5)),0];
+    if(p===2){q=camino([M[m],[-2.05,0,.08],[-.95,0,.08],PM[m]],s(m*.18,.82+m*.18));return [zig(q,3,j),0];}
+    if(p===3){t=s(.12,.75);b=zig(PM[m],3,j);if(j===0)return [t<=0?b:camino([b,[-.85,-.72,.12],[-1.7,-.95,.12],CX(m)],t),s(.12,.3)];return [L3(b,zig(PM[m],2,j-1),t),0];}
+    if(p===4){if(j===0)return [CX(m),1];b=m*.42;t=s(b,b+.13);var a=-u*4*Math.PI+j*.5+m*Math.PI,r=[K[0]+.4*Math.cos(a),K[1]+.4*Math.sin(a),.12];q=s(b+.14+(j-1)*.12,b+.31+(j-1)*.12);r=L3(zig(PM[m],2,j-1),r,t);
+      return [q<=0?r:camino([r,[-.85,-.72,.12],[-1.7,-.95,.12],CX(1+m*2+j)],q),q>0?sm(q*4):0];}
+    if(p<10)return [CX([0,2,3,1,4,5][i]),1];
+    if(p===10)return [zig(M[m],3,j),0];
+    return [L3(zig(M[m],3,j),zig(LA[m],3,j),s(0,.35)),0];}
+  function carro(k){/* 0-1 glucólisis, 2-3 piruvato, 4-9 Krebs, 10-11 FADH₂ */
+    if(k<2){if(p===0||(p>5&&p<10))return null;return [-2.3+k*.34-(p>=10?.22:0),p===11?-1.0:-.66,.1,p===1?s(.55,.95):1,p===11?1-s(.25,.6):1];}
+    if(p<3||p>8)return null;var r=k-2,g=[.45+(r%2)*.31,.42-Math.floor(r/2)*.21,.1],e=1,q;
+    if(k<4)e=p===3?s(.5+k*.05,.85):1;else if(p===3)return null;else if(p===4){q=k>=10?.34+(k-10)*.36:.06+(k-4)*.13;e=s(q,q+.1);}
+    if(p===5)g[0]+=.17*s(.1,.9);
+    var dk=k===3?0:k===10?1:-1;
+    if(p>=6){if(dk<0)return p===6?[g[0]+.17,g[1],g[2],1-s(.0,.2),1]:null;if(p===8)return null;q=p===6?s(0,.25):1;g=L3([g[0]+.17,g[1],.1],[LX-.36,CY[dk]+(dk?-.0:.1),.12],q);return [g[0],g[1],g[2],.8,p===6?1:1];}
+    return [g[0],g[1],g[2],e,1];}
+  var EA=[[LX-.3,CY[0]+.08,.16],[LX-.08,CY[0],.17],[LX+.17,CY[1],.17],[LX,CY[2],.17],[LX,CY[3],.17]],EB=[[LX-.3,CY[1],.16],[LX-.05,CY[1],.17],[LX,CY[2],.17],[LX,CY[3],.17]];
+  function hueco(k){var c=CR[Math.floor(k/12)],r=k%12,f=Math.floor(r/2);return [c[0]+(r%2?.07:-.07),c[2]+c[1]*(.14+f*.17),.02];}
+  function ch(tx,ps,pos,cl){return C.chip(tx,function(){return ps.indexOf(p)<0?null:typeof pos==='function'?pos():pos;},cl);}
+  ch('Membrana de la célula',[0],[-4.4,1.25,0]);ch('Glucosa (6 C)',[0],function(){return [mez(-5.1,-2.75,s(.05,.8)),mez(.55,.4,s(.45,.8))+.36,.1];},'l3-a');ch('Citoplasma',[0],[-2.2,-.75,0]);
+  ch('Glucosa (6 C)',[1],function(){return u<.2?[-2.75,.8,.1]:null;},'l3-a');ch('Dos piruvatos (3 C cada uno)|2 piruvatos (3 C)',[1],function(){return u>.45?[-2.75,.385,.1]:null;},'l3-a');ch('Ganancia: 2 ATP',[1],function(){return u>.6?[-3.35,-.95,.1]:null;},'l3-v');ch('2 NADH',[1],function(){return u>.7?[-2.15,-.95,.1]:null;},'l3-n');
+  ch('Membrana externa',[2],[-1.35,.95,0]);ch('Membrana interna',[2],[-1.05,-1.25,0]);ch('Matriz',[2],[.6,.1,0]);ch('Piruvatos',[2],function(){return u<.4?[-2.75,1.05,0]:null;},'l3-a');
+  ch('Acetil (2 C)',[3],function(){return u>.5?[-.2,.98,.1]:null;},'l3-a');ch('CO₂',[3],function(){return u>.7?[-3.12,-1.48,.1]:null;});ch('NADH',[3],function(){return u>.7?[.62,.72,.1]:null;},'l3-n');
+  ch('Ciclo de Krebs',[4],[-.2,0,.1]);ch('CO₂: el gas que exhalas',[4],function(){return u>.35?[-2.5,-1.48,.1]:null;});ch('+2 ATP',[4],function(){return u>.7?[-.35,-.62,.1]:null;},'l3-v');ch('NADH y FADH₂ cargados',[4],function(){return u>.5?[.9,.78,.1]:null;},'l3-n');
+  ch('6 carbonos → 6 CO₂',[5],[-2.4,-1.48,.1]);ch('Llevan electrones a las crestas',[5],[.7,.82,.1],'l3-n');
+  ch('NADH',[6],[LX-.55,1.12,.1],'l3-n');ch('FADH₂',[6],[LX-.6,CY[1]-.12,.1],'l3-a');ch('Cadena de proteínas',[6],[LX+.55,CY[2]-.1,.1]);ch('Cresta',[6],[LX+.42,.95,0]);
+  ch('H⁺ acumulados entre las membranas|H⁺ acumulados',[7],function(){return u>.4?[1.75,.75,.1]:null;},'l3-r');ch('Las proteínas bombean H⁺',[7],[.6,.35,.1]);ch('Matriz: quedan menos H⁺',[7],[.55,-.4,.1]);
+  ch('Oxígeno (O₂)',[8],function(){return u<.45?[.55,.12,.1]:null;},'l3-r');ch('O₂ + 4 e⁻ + 4 H⁺ → 2 H₂O',[8],function(){return u>.55?[.6,.35,.1]:null;},'l3-v');ch('Agua',[8],function(){return u>.8?[.5,-.52,.1]:null;});ch('Última proteína de la cadena',[8],[1.65,.2,.1]);
+  ch('ATP sintasa',[9],[1.02,-.42,.2]);ch('Los H⁺ vuelven a la matriz',[9],[1.75,-.2,.1],'l3-r');ch('ADP + fosfato → ATP',[9],function(){return u>.25?[.75,-1.2,.1]:null;},'l3-v');
+  ch('Piruvato',[10],[-2.75,1.05,.1],'l3-a');ch('El NADH se acumula',[10],[-2.75,-.95,.1],'l3-n');ch('Sin O₂, la cadena se detiene',[10],function(){return u>.35?[.9,.3,.2]:null;},'l3-r');
+  ch('En el músculo: ácido láctico|Músculo: ácido láctico',[11],[-2.75,1.08,.1],'l3-a');ch('O en la levadura: alcohol (2 C) y CO₂|O levadura: alcohol y CO₂',[11],[-2.75,.12,.1],'l3-v');ch('El NADH se descarga y la glucólisis sigue|El NADH se descarga',[11],function(){return u>.6?[-2.75,-1.32,.1]:null;},'l3-n');
+  var LE=[[0],[0,1,6],[0,1,6],[0,1,5,6],[0,1,2,3,5,6],[0,1,2,3,5,6],[1,2,3],[3,4],[3,4,5],[4,6],[0,1,6],[0,1,5,6]],lp=-1;
+  return {vista:V,leyenda:'<span><i style="background:#aeb8c4"></i>carbono</span><span><i style="background:#f0b400"></i>NADH</span><span><i style="background:#ee6c1a"></i>FADH₂</span><span><i style="background:#fff27a"></i>electrón</span><span><i style="background:#ff9be6"></i>H⁺</span><span><i style="background:#f04545"></i>oxígeno</span><span><i style="background:#35c46a"></i>ATP</span><span>No está a escala</span>',
+    poner:function(e){if(e.p!==undefined)p=e.p;if(e.u!==undefined)u=e.u;},
+    marco:function(){if(lp!==p&&C.ley){lp=p;C.ley(LE[p].concat(7));}var i,k,q,o,a,b,A=VW[Math.max(0,p-1)],B=VW[p],t=p?s(0,.2):1;V.x=mez(A[0],B[0],t);V.y=mez(A[1],B[1],t);V.alto=mez(A[2],B[2],t);V.ancho=mez(A[3],B[3],t);
+      var ap=p<10?0:p===10?s(.1,.5):1;vivos.forEach(function(x){x.m.color.copy(x.a).lerp(x.b,ap);});mk.emissiveIntensity=p===4?.6:.12*(1-ap);
+      ru.rotation.z=p===4?-u*4*Math.PI:0;SN.forEach(function(r,i){r.rotation.y=p===9?-u*14*Math.PI+i:i;});
+      /* carbonos, oxígenos del CO₂ y enlaces */
+      var P=[],no=0,ne=0;for(i=0;i<6;i++){q=carbono(i);P.push(q);car.at(i,q[0][0],q[0][1],q[0][2]);if(q[1]>0)[-1,1].forEach(function(d){oxi.at(no++,q[0][0]+d*.115,q[0][1],q[0][2],q[1]);});}
+      for(i=0;i<5;i++){var une=(i%3<2)&&!P[i][1]&&!P[i+1][1];if(i===2)une=p===0||(p===1&&u<.15);if(p===4&&une&&u>(i>2?.42:0)+.1)une=false;if(une)enl.set(ne++,P[i][0],P[i+1][0],1,p===11&&u>.3?MO:AZ);}
+      /* fermentación alcohólica: otras dos moléculas de piruvato, como alternativa */
+      for(i=0;i<6;i++){k=i<3?0:1;var j=i%3,e=p===11?s(0,.15):0,f=p===11?s(.25,.65):0;q=zig(ET[k],3,j);o=j===0?L3(q,[ET[k][0],ET[k][1]-.36,.1],f):L3(q,zig(ET[k],2,j-1),f);car.at(6+i,o[0],o[1],o[2],e);
+        if(j===0&&f>0)[-1,1].forEach(function(d){oxi.at(no++,o[0]+d*.115,o[1],o[2],f);});if(j===0)a=o;else{if(e>.5&&(j===2||f<.1))enl.set(ne++,a,o,1,f>.4?VE:AZ);a=o;}}
+      car.listo();enl.fin(ne);
+      /* transportadores y sus electrones */
+      var el=0;for(i=0;i<12;i++){q=carro(i);var w=i<10?cn:cf,ix=i<10?i:i-10;if(!q){w.at(ix,0,0,0,0);continue;}w.at(ix,q[0],q[1],q[2],q[3]);if(q[3]>.5&&!(p===6&&(i===3||i===10)&&u>.95&&false))[-.05,.05].forEach(function(d){ele.at(el++,q[0]+d,q[1]+.02,q[2]+.085,q[4]);});}cn.listo();cf.listo();
+      if(p===6||p===7){var vt=p===6?s(.2,.3):1;for(i=0;i<6;i++){q=(u*(p===6?3:4)+i/6)%1;o=camino(i%3===2?EB:EA,q);ele.at(el++,o[0],o[1],o[2],1.15*vt);}}
+      if(p===8)for(i=0;i<4;i++){q=s(.1+i*.05,.42+i*.05);o=camino([[LX,CY[2],.17],[LX,CY[3],.17],[.86,.0,.14]],q);ele.at(el++,o[0],o[1]+(i-1.5)*.035,o[2],1.15*(1-s(.5,.6)));}
+      for(;el<40;el++)ele.at(el,0,0,0,0);ele.listo();
+      /* H⁺: bombeo, acumulación y regreso */
+      var h=0,ll=p===7?s(.05,.95):p===8||p===9?1:0;for(i=0;i<36;i++){o=hueco(i);var or=((i%12)+Math.floor(i/12)*4)/20;pro.at(h++,o[0]+(p===9?.012*Math.sin(u*40+i*2):0),o[1],o[2],lim((ll*1.15-or)*6,0,1));}
+      if(p===7)for(i=0;i<9;i++){k=[0,2,3][i%3];q=(u*5+i/9)%1;o=camino([[.72,CY[k]-.03,.1],[LX-.1,CY[k],.17],[1.32,CY[k]+.05,.08]],q);pro.at(h++,o[0],o[1],o[2],u<.98?Math.min(1,q*6,(1-q)*6):0);}
+      if(p===8)for(i=0;i<4;i++){q=s(.15+i*.04,.48+i*.04);pro.at(h++,mez(.3,.8,q),mez(-.3+i*.12,.0+(i-1.5)*.05,q),.12,1-s(.52,.6));}
+      if(p===9)for(i=0;i<12;i++){var c=CR[i%3];q=(u*5+i/12+i*.09)%1;o=camino([[c[0],c[2]+c[1]*.2,.05],[c[0]+.03,c[2],.1],[c[0]+.2,c[2]-c[1]*.12,.2],[c[0]+.32,c[2]-c[1]*.4,.15]],q);pro.at(h++,o[0],o[1],o[2],1.1*Math.min(1,q*6,(1-q)*6));}
+      for(;h<60;h++)pro.at(h,0,0,0,0);pro.listo();
+      /* el oxígeno se vuelve agua */
+      if(p===8){var jn=s(.05,.4),sp=s(.52,.95),ap2=s(.5,.62);for(i=0;i<2;i++){k=i?1:-1;o=[mez(mez(.35,.8,jn),.42+i*.36,sp),mez(mez(-.1,0,jn),-.3-.08*i,sp),.12];o[0]+=k*.058*(1-sp);oxi.at(no++,o[0],o[1],o[2],1.35);[-1,1].forEach(function(d,z){hid.at(i*2+z,o[0]+d*.075,o[1]-.06,o[2]+.02,1.25*ap2);});}}else for(i=0;i<4;i++)hid.at(i,0,0,0,0);hid.listo();
+      for(;no<28;no++)oxi.at(no,0,0,0,0);oxi.listo();
+      /* ATP */
+      var na=0;function pon(x,y,z,k,r){atA.at(na,x,y,z,k,0,0,r||0);atF.at(na,x,y,z,k,0,0,r||0);na++;}
+      if(p>=1&&p<6||p>=10){k=p===1?s(.55,.95):1;pon(-3.62,p===11?-1.0:-.66,.1,k);pon(-3.16,p===11?-1.0:-.66,.1,k);}
+      if(p===4||p===5)for(i=0;i<2;i++){q=p===5?1:s(.3+i*.42,.42+i*.42);pon(-.4+i*.44,mez(-.35,-.86,q),.14,q);}
+      if(p===9)for(i=0;i<9;i++){c=CR[i%3];k=Math.floor(i/3);q=s(.08+k*.28+(i%3)*.05,.42+k*.28+(i%3)*.05);var dy=c[1];if(q>0)pon(mez(c[0]-.12,c[0]-(dy<0?.2:.42)+k*(dy<0?.16:.3),q),mez(c[2]-dy*.36,c[2]-dy*(.55+(k%2)*.08),q),mez(.12,.3,q),Math.min(1,q*3));}
+      for(;na<12;)pon(0,0,0,0);atA.listo();atF.listo();}};
+};
+
+/* ═════════════ DEL GEN A LA PROTEÍNA ═════════════
+   estado {p:0..15, u:0..1}, los mismos de dogma-anim.js; op.datos trae la secuencia y los colores. */
+ESC.dogma=function(C){
+  var D=C.op.datos,NB=D.CODIF.length,I0=D.I0,I1=D.I1,R=.42,GI=2*Math.PI/10.5,p=0,u=1,V={th:.06,ph:1.42,x:0,y:0,alto:2.6,ancho:3.4,fija:true},i;
+  function s(a,b){return sm((u-a)/(b-a));}
+  function X(i){return (i-(NB-1)/2)*.17;}
+  var VJ=col('#6f9bff'),NU=col('#3ddc84'),AR=col('#ff9a3d'),GR=col('#aab4c2'),RO=col('#ff5fb4'),BC={};Object.keys(D.BC).forEach(function(k){BC[k]=col(D.BC[k]);});
+  var ba=C.varios(230,C.pieza('base'),C.mate('#ffffff',.45)),hb=C.barras(260,.045),fo=C.varios(230,new C.T.SphereGeometry(.062,10,8),C.mate('#ffffff',.4)),let_=C.letras(['A','T','C','G','U'],90,.17),aa=C.varios(24,new C.T.SphereGeometry(.15,20,14),C.mate('#ffffff',.35)),ea=C.barras(12,.035),nom=C.letras(Object.keys(D.AA).map(function(k){return D.AA[k][0];}),4,.2);
+  var nb=0,nh=0,nf=0,na=0,ne=0,Y=new C.T.Vector3(0,1,0),dv=new C.T.Vector3(),qt=new C.T.Quaternion();
+  /* nucleótido: base l que sale del punto B de la hebra hacia (dy,dz) */
+  function nt(l,B,dy,dz,e,lg){e=e===undefined?1:e;if(e<=.02)return;var g=lg||(l==='A'||l==='G'?.46:.33);dv.set(0,dy,dz);qt.setFromUnitVectors(Y,dv);var y=B[1]+dy*g/2,z=B[2]+dz*g/2;
+    ba.set(nb++,[B[0],y,z],qt,[.135*e,g*e,.13*e],BC[l]);let_.pon(l,B[0],y,z,.1,e);}
+  function hebra(P,c,ok){for(var i=0;i<P.length;i++){if(!P[i])continue;var e=P[i][3]===undefined?1:P[i][3],cc=P[i][4]||c;if(e<=.02)continue;fo.set(nf++,P[i],null,[e,e,e],cc);if(P[i+1]&&(P[i+1][3]===undefined||P[i+1][3]>.5)&&(!ok||ok(i)))hb.set(nh++,P[i],P[i+1],e,cc);}}
+  /* doble cadena: f(i)=[altura del centro, ángulo, separación]; vis1/vis2 dicen qué bases existen */
+  function doble(f,c1,c2,v1,v2,ok1,k1,k2){var A=[],B=[];for(var i=0;i<NB;i++){var g=f(i),c=Math.cos(g[1]),z=Math.sin(g[1]),x=X(i),a=[x,g[0]+c*R+g[2],z*R],b=[x,g[0]-c*R-g[2],-z*R],o1=!v1||v1(i),o2=!v2||v2(i);
+      if(k1&&k1(i)){a[3]=1;a[4]=RO;}if(k2&&k2(i)){b[3]=1;b[4]=RO;}A.push(o1?a:null);B.push(o2?b:null);if(o1)nt(D.CODIF[i],a,-c,-z);if(o2)nt(D.MOLDE[i],b,c,z);}hebra(A,c1);hebra(B,c2,ok1);}
+  /* enzimas y orgánulos */
+  var hel=C.malla('helicasa',C.liq('#b48cff',.72)),po=[0,1].map(function(){return C.malla('polimerasa',C.mate('#f2a35e',.5));}),rp=C.malla('arnpol',C.mate('#5a86c8',.55)),env=C.grupo(0,-1.75,0),cap=C.malla('capucha',C.mate('#ffd23f',.4));cap.rotation.z=Math.PI/2;
+  C.malla('envoltura',C.mate('#9a7fd6',.55,{side:C.T.DoubleSide}),env);C.malla('poro',C.mate('#d6a3e8',.45),env);
+  var gr=C.malla('grande',C.mate('#7fa9cc',.6)),pe=C.malla('pequena',C.mate('#a9c6a0',.6)),ta=[0,1].map(function(){return C.malla('arnt',C.mate('#7fd0f2',.4));}),fa=C.malla('factor',C.mate('#b9c0ca',.5));
+  /* traducción: medidas del dibujo plano (1 unidad = 100 puntos) */
+  var CW=.66,NUM=D.COD.length,TY=.08,nt3=0,cad=[],avisos={};
+  function xC(i,c){return -.33+(i-c)*CW;}
+  function posC(n,x,y){var P=[];for(var j=0;j<n;j++){var k=n-1-j;P.push(k<5?[x+(k%2?-.16:0)+k*.02,y+k*.24,.2+.05*(k%2)]:[x+.08-(k-4)*.3,y+4*.24+.2+(k%2?.1:0),.2]);}return P;}
+  function cadena(P,op){cad=P;for(var j=0;j<P.length;j++){var a=D.AA[D.COD[j]];aa.set(na++,P[j],null,[1,1,1],col(a[1]));nom.pon(a[0],P[j][0],P[j][1],P[j][2],.17,1);if(j)ea.set(ne++,P[j-1],P[j],1,GR);}}
+  function arnt(x,y,c,e,con){if(e<=.02||nt3>1)return;var m=ta[nt3++];m.visible=true;m.position.set(x,y,.14);m.scale.setScalar(e);for(var k=0;k<3;k++)nt(D.ANTI[c[k]],[x+(k-1)*.2*e,y+.17*e,.24],-1,0,e,.22);if(con){var a=D.AA[c];aa.set(na++,[x+.1*e,y+1.2*e,.2],null,[e,e,e],col(a[1]));nom.pon(a[0],x+.1*e,y+1.2*e,.2,.17,e);}}
+  function arnm(c){var P=[];for(var i=0;i<NUM;i++)for(var k=0;k<3;k++){var B=[xC(i,c)+(k-1)*.2,-.33,.14];P.push(B);nt(D.COD[i][k],B,1,0,1,.24);}for(k=0;k<4;k++){var Q=[P[NUM*3-1][0]+.26+k*.2,-.33,.14];P.push(Q);nt('A',Q,1,0,1,.24);}cap.visible=true;cap.scale.setScalar(1);cap.position.set(P[0][0]-.3,-.33,.14);hebra([[P[0][0]-.3,-.33,.14]].concat(P),AR);}
+  function ribo(ys,yg,es,eg){pe.visible=es>.03;gr.visible=eg>.03;pe.position.set(0,ys,0);pe.scale.setScalar(Math.max(.01,es));gr.position.set(0,yg,0);gr.scale.setScalar(Math.max(.01,eg));}
+  function ciclo(c,v){var ll=sm(v/.35),ps=sm((v-.35)/.25),av=sm((v-.6)/.4),cr=c-1+av,xP=xC(c-1,cr),xA=xC(c,cr);ribo(-.42,.94,1,1);arnm(cr);
+    var sa=Math.max(0,(av-.35)/.65);arnt(xP-sa*.35,TY+sa*1.5,D.COD[c-1],1-Math.max(0,(av-.75)/.25),false);arnt(mez(xA+1.9,xA,ll),mez(TY+1.5,TY,ll),D.COD[c],1,ps<1);
+    cadena(ps<1?posC(c,mez(xP+.1,xA-.08,ps),TY+1.2+.2*ps):posC(c+1,xA+.1,TY+1.2));
+    if(ps>.6&&ps<1)ea.set(ne++,cad[cad.length-1],[xA+.1,TY+1.2,.2],1,GR);
+    avisos={xP:xP,xA:xA,ll:ll,ps:ps,av:av,sa:sa,c:c};}
+  var VW=[[0,2.1,3.2,-1.4],[0,2.6,3.2,0],[0,3.1,3.2,0],[0,3.4,4.2,0],[.2,2.9,3.4,-2],[.35,3.0,3.4,0],[.35,3.0,4.0,-1],[.4,3.0,4.2,-1],[-.75,5.0,6.3,0]];
+  function vista(q){if(q<9)return VW[q];return q===15?[.95,3.0,3.4,1]:q>12?[.95,4.5,3.8,0]:[.72,3.9,3.7,0];}
+  function ch(tx,ps,pos,cl){return C.chip(tx,function(){return ps.indexOf(p)<0?null:typeof pos==='function'?pos():pos;},cl);}
+  /* paso 5: la lectura se detiene en cuatro bases para poder leer la regla */
+  var PA=[['A',2],['C',9],['T',16],['G',24]].map(function(q){for(var d=0;d<9;d++)if(D.MOLDE[q[1]+d]===q[0])return q[1]+d+1;return q[1]+1;});
+  function lee(u){var t=u*14,v=NB/8,f=1,i,d;for(i=0;i<PA.length;i++){d=(PA[i]-f)/v;if(t<d)return [f+t*v,0];t-=d;f=PA[i];if(t<1.5)return [f,1];t-=1.5;}return [Math.min(NB+1,f+t*v),0];}
+  function foco(){return p===1?mez(-1,NB+4,u):p===4?mez(-9,1,s(0,1)):p===5?lee(u)[0]:p>5?NB+9:-1;}
+  ch('Cadena 1',[0],[X(4),.75,0]);ch('Cadena 2',[0],[X(8),-.75,0]);ch('A con T · C con G',[0],[X(16),.8,0],'l3-v');
+  ch('Helicasa',[1],function(){var f=foco();return f<NB?[X(f),.7,0]:null;},'l3-a');ch('Cadenas separadas: cada una es un molde|Cada una es un molde',[1],function(){return u>.5?[X(6),0,0]:null;},'l3-v');
+  ch('La primasa pone un cebador de ARN (rosado)|Cebador de ARN (rosado)',[2],function(){return u<.4?[X(6),0,.2]:null;},'l3-n');ch('ADN polimerasa',[2],function(){return u>.4&&u<.97?[po[1].position.x,0,.2]:null;},'l3-a');ch('Esta cadena se copia por pedazos|Por pedazos',[2],function(){return u>.3?[X(17),1.5,0]:null;});ch('Esta se copia de corrido|De corrido',[2],function(){return u>.5?[X(8),-1.6,0]:null;});
+  ch('Molécula 1',[3],function(){return u>.5?[X(6),1.5,0]:null;});ch('Molécula 2',[3],function(){return u>.5?[X(6),-1.5,0]:null;});ch('Azul: cadena vieja · Verde: cadena nueva',[3],function(){return u>.5?[X(20),0,.3]:null;},'l3-v');
+  ch('ARN polimerasa',[4,5],function(){return p===5&&lee(u)[1]?null:[X(Math.min(foco()+1,NB-3)),.62,.2];},'l3-a');ch('Un gen (inicio de la beta-globina)|Un gen',[4],[X(18),1.0,0]);
+  ch('',[5],function(){return lee(u)[1]?[X(Math.min(foco()+1,NB-3)),.62,.2]:null;},'l3-n');var frente=C.chips[C.chips.length-1];ch('ARN: empieza en 5′',[5],function(){return u>.35?[X(1),1.5,0]:null;},'l3-a');ch('Cadena molde (la que se lee)|Cadena molde',[4,5],function(){var f=foco();return [X(p===4?25:f<18?f+11:f-13),-1.0,0];});
+  function ancho(){return C.asp()*V.alto>6.2;}ch('5′',[2],function(){return ancho()?[X(-2),1.04,0]:null;},'l3-n');ch('3′',[2],function(){return ancho()?[X(NB+1),1.04,0]:null;},'l3-n');ch('3′',[2],function(){return ancho()?[X(-2),-1.04,0]:null;},'l3-n');ch('5′',[2],function(){return ancho()?[X(NB+1),-1.04,0]:null;},'l3-n');
+  ch('ARNm inmaduro',[6],[X(5),1.55,0],'l3-a');ch('Intrón (no se traduce)',[6],function(){return u>.5?[X((I0+I1-1)/2),.62,.1]:null;});ch('Exón',[6],function(){return u>.5?[X(3),.62,.1]:null;},'l3-v');ch('Exón',[6],function(){return u>.5?[X(23),.62,.1]:null;},'l3-v');
+  ch('Se corta el intrón',[7],function(){return u>.22&&u<.6?[X((I0+I1-1)/2)+.9,1.75,0]:null;});ch('Capuchón',[7],function(){return u>.08?[X(-1),1.5,0]:null;},'l3-n');ch('Cola de muchas A',[7],function(){return u>.86?[X(31),1.5,0]:null;},'l3-n');ch('ARNm maduro: solo exones',[7],function(){return u>.76?[X(13),.6,.1]:null;},'l3-v');
+  ch('Núcleo',[8],[-2.5,.65,0]);ch('Citoplasma',[8],[-2.5,-2.1,0]);ch('Poro nuclear',[8],[.95,-1.45,0]);ch('ARN mensajero (ARNm)|ARNm',[8],function(){return u>.7?[-.8,-3.05,0]:null;},'l3-a');ch('El ADN se queda en el núcleo|El ADN se queda',[8],function(){return u>.3?[1.6,.55,.2]:null;});
+  ch('Subunidad pequeña',[9],function(){return u>.12&&u<.65?[1.2,-.85,.1]:null;});ch('Codón de inicio AUG',[9],function(){return u>.1?[-.33,-.72,.2]:null;},'l3-r');ch('ARNt con metionina',[9],function(){var b=s(.28,.7);return b>.1&&u<.8?[mez(-2.33,-.33,b)-.55,mez(1.8,.08,b)+.8,.2]:null;});ch('Subunidad grande',[9],function(){return u>.75?[1.15,1.85,0]:null;});
+  ch('ARNm',[9,10,11,12,13],[-1.9,-.72,.1],'l3-a');ch('Sitio P|P',[10,11,13],function(){return avisos.av<.05?[-.33,-.72,.2]:null;});ch('Sitio A|A',[10,11,13],function(){return avisos.av<.05?[.33,-.72,.2]:null;});
+  ch('ARNt que llega',[10,13],function(){return avisos.ll<.95&&(p===10||avisos.c<4)?[mez(avisos.xA+1.9,avisos.xA,avisos.ll)+.5,mez(1.6,.1,avisos.ll)+.6,.2]:null;});ch('Anticodón CAC con codón GUG',[10],function(){return avisos.ll>.95?[1.45,.75,.2]:null;},'l3-v');
+  ch('Enlace peptídico',[11],function(){return avisos.ps>.6?[.95,1.65,.2]:null;},'l3-v');ch('ARNt vacío sale',[12],function(){return avisos.sa>.1?[avisos.xP-avisos.sa*.35-.6,TY+avisos.sa*1.5+.5,.2]:null;});ch('El ribosoma avanza tres letras →|Avanza un codón →',[12],[.9,-.72,.2],'l3-n');
+  ch('Cadena de aminoácidos|Cadena',[13,14],function(){return cad.length>3&&(p===13||u<.6)?[cad[0][0]-.62,cad[0][1]+.12,.2]:null;},'l3-v');
+  ch('Codón de parada UAA',[14],function(){return u<.7?[.33,-.72,.2]:null;},'l3-r');ch('Factor de liberación',[14],function(){return u<.6?[1.0,.4,.2]:null;});ch('Las subunidades se separan|Se separan',[14],function(){return u>.75?[-1.2,-1.3,.1]:null;});
+  ch('Cadena plegada (solo el inicio)',[15],function(){return u>.6?[1,.25,.2]:null;},'l3-v');
+  return {vista:V,leyenda:['A','T','U','C','G'].map(function(k){return '<span><i style="background:'+D.BC[k]+'"></i>'+k+'</span>';}).join('')+'<span>No está a escala</span>',
+    poner:function(e){if(e.p!==undefined)p=e.p;if(e.u!==undefined)u=e.u;},
+    marco:function(){
+      var i,k,q,t,cp=p<4?0:p<9?1:2,A=vista(p),B=p&&(p<5?0:p<10?1:2)===cp?vista(p-1):A,w=s(0,.18);V.y=mez(B[0],A[0],w);V.alto=mez(B[1],A[1],w);V.ancho=mez(B[2],A[2],w);
+      var f=foco(),fx=mez(B[3],A[3],w);if(p===1||p===4||p===5)fx=X(lim(f,0,NB));if(p===2)fx=X(NB*s(.08,.98));var an=Math.max(V.ancho,V.alto*C.asp()),tot=6.3;V.x=cp===2?A[3]*w+(p===15?0:0):an>=tot?0:lim(fx,-tot/2+an/2,tot/2-an/2);
+      nb=nh=nf=na=ne=nt3=0;cad=[];let_.ini();nom.ini();hel.visible=po[0].visible=po[1].visible=rp.visible=cap.visible=gr.visible=pe.visible=ta[0].visible=ta[1].visible=fa.visible=false;env.visible=cp===1;
+      if(p<2){doble(function(i){return [0,GI*Math.max(0,i-f)+(p?0:(u-1)*2.5),p?.62*sm((f-i)/4):0];},VJ,VJ);if(p===1&&u<.97){hel.visible=true;hel.position.set(X(f)+.05,0,0);hel.rotation.x=u*30;}}
+      if(p===2){t=lim((u-.08)/.9,0,1);var fr=Math.min(2,Math.floor(t*3)),av=t*3-fr,ni=NB*t;
+        var v2=function(i){var g=Math.floor(i/12);return g<fr||(g===fr&&i>=12*(g+1)-12*av);};
+        doble(function(){return [.62,0,0];},VJ,NU,null,v2,function(i){return i%12!==11;},null,function(i){return i%12>8;});doble(function(){return [-.62,0,0];},NU,VJ,function(i){return i<ni;},null,null,function(i){return i<3;});
+        if(u<.98)[[X(12*(fr+1)-12*av),.62,-1],[X(ni),-.62,1]].forEach(function(q,k){po[k].visible=true;po[k].position.set(q[0],q[1],-.12);po[k].scale.set(1.3*q[2],1.3,1.3);});}
+      if(p===3){t=s(.1,.9);[1,-1].forEach(function(l){doble(function(i){return [l*mez(.62,.78,t),GI*(i-NB/2)*t,0];},l>0?VJ:NU,l>0?NU:VJ);});}
+      if(cp===1){var YC=-.35,ROW=1.25,ab=p===4?s(.5,1):p===6?1-s(0,.4):p===5?1:0;if(p===6)f=mez(NB+1,NB+9,s(0,1));
+        doble(function(i){var d=i-f,a=ab*sm((d+4.7)/1.2)*sm((3.7-d)/1.2),g=d>2.5?d-2.5:d<-3.5?d+3.5:0;return [YC,GI*g,.36*a];},VJ,VJ);
+        if(p<7&&f<NB+8){rp.visible=true;rp.position.set(X(f)-.08,YC,-.12);rp.scale.setScalar(1.12);}
+        if(p>=5){var P=[],n=p===5?Math.floor(f+.4):NB,U=[],x,y,z,e,g;
+          if(p<7){for(i=0;i<n&&i<NB;i++){t=p===6?mez(sm((NB+1-3.2-i)/4.5),1,s(0,.4)):sm((f-3.2-i)/4.5);var yb=YC-R-.36+2*R;q=[X(i),mez(yb,ROW,t),.6*Math.sin(Math.PI*t),1,i>=I0&&i<I1?GR:AR];P.push(q);nt(D.PRE[i],q,-1,0);}hebra(P,AR);if(n>0&&n<=NB)frente.texto('Frente a '+D.MOLDE[n-1]+' pone '+D.PRE[n-1]+(D.MOLDE[n-1]==='A'?' (en el ARN no hay T)|Frente a A pone U':''));}
+          else{var c=s(0,.18),a=s(.2,.5),b=s(.45,.75),d=s(.82,1),corr=(I1-I0)*.17,p7=p===7,lz=[];
+            var via=function(k,x0){var s0=sm((u-k/35*.5)/.5),m;if(s0<.5){m=sm(s0*2);return [mez(x0,0,sm(m*1.2)),mez(ROW,-1.6,m),.62*Math.sin(Math.PI*Math.min(1,m*1.05))*(m<.95?1:0)+.08];}m=(s0-.5)*2;return [mez(0,x0,sm(m*1.3-.3)),mez(-1.6,-2.45,sm(m*1.6)),.08];};
+            for(i=0;i<NB+4;i++){var cola=i>=NB,ia=i<I0?i:i-(I1-I0);if(!cola&&i>=I0&&i<I1){if(p7){k=(i-I0)/(I1-I0)*2*Math.PI-Math.PI/2;q=[mez(X(i),X((I0+I1-1)/2)+.2*Math.cos(k),a),mez(ROW,ROW+.5+.35*b+.2*Math.sin(k),a),.1*a,1-b,GR];nt(D.PRE[i],q,-1,0,1-b);lz.push(q);}continue;}
+              x=X(ia);q=p7?[i>=I1&&!cola?X(i)-corr*b:x,ROW,0,cola?d:1]:via(ia+1,x);if(!p7)q[3]=1;P.push(q);nt(cola?'A':D.PRE[i],q,-1,0,q[3]);}
+            if(!p7)P.unshift(via(0,X(-1)));hebra(P,AR,function(i){return i!==I0-1||!p7||b>.9;});if(p7)hebra(lz,GR);
+            var cq=p7?[X(-1),ROW,0]:via(0,X(-1));cap.visible=!p7||c>.02;cap.position.set(cq[0]+.04,cq[1],cq[2]);cap.scale.setScalar(p7?Math.max(.01,c):1);}}}
+      if(cp===2){
+        if(p===9){var a1=s(0,.3),b1=s(.28,.7),c1=s(.65,1);avisos={av:0};ribo(mez(-1.3,-.42,a1),mez(2.9,.94,c1),a1,c1);arnm(0);arnt(mez(-2.33,-.33,b1),mez(1.78,TY,b1),D.COD[0],b1>0?Math.min(1,b1*5):0,true);}
+        if(p===10)ciclo(1,u*.35);if(p===11)ciclo(1,.35+u*.25);if(p===12)ciclo(1,.6+u*.4);if(p===13){var cc=Math.min(8.9999,2+u*7);ciclo(Math.floor(cc),cc-Math.floor(cc));}
+        if(p===14){var cr=NUM-2,su=s(.3,.75),sep=s(.55,1),xP=-.33,xA=.33;avisos={av:1};ribo(-.42-.45*sep,.94+.75*sep,1-.35*sep,1-.35*sep);arnm(cr);arnt(xP,TY+su*.6,D.COD[NUM-2],1-su,false);cadena(posC(NUM-1,xP+.1+su*1.5,TY+1.2-su*.1));fa.visible=sep<.97;fa.position.set(xA,TY-.02+sep*.8,.16);fa.scale.setScalar(Math.max(.01,1-sep));}
+        if(p===15){var ff=s(0,.85),p0=posC(NUM-1,1.27,1.18),Q=[],GO=[[0,0,.3],[.27,.12,.16],[.3,-.14,-.08],[.06,-.3,.06],[-.22,-.2,.2],[-.3,.06,0],[-.12,.26,.18],[.12,.3,-.08],[-.06,.04,-.22]];for(i=0;i<p0.length;i++)Q.push([mez(p0[i][0],1+GO[i][0],ff),mez(p0[i][1],.85+GO[i][1],ff),mez(p0[i][2],.2+GO[i][2],ff)]);arnm(NUM-2);cadena(Q);}}
+      ba.fin(nb);hb.fin(nh);fo.fin(nf);let_.fin();aa.fin(na);ea.fin(ne);nom.fin();}};
+};
+
+
 function estilos(){if(document.getElementById('l3-css'))return;var s=document.createElement('style');s.id='l3-css';s.textContent=
  '.l3{position:relative;width:100%;height:min(60vh,440px);min-height:320px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;background:radial-gradient(circle at 50% 40%,#2c7a66 0,#164a3f 50%,#0a2a26 100%)}.l3[hidden]{display:none}'+
  '.l3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.l3-cv:active{cursor:grabbing}.l3-cv:focus-visible{outline:3px solid #fff;outline-offset:-5px}'+
  '.l3-capa{position:absolute;inset:0;pointer-events:none;overflow:hidden}.l3-chip{position:absolute;left:0;top:0;display:none;width:max-content;max-width:170px;text-align:center;line-height:1.2;font:700 12px Outfit,system-ui,sans-serif;padding:3px 8px;border-radius:8px;background:#e8fff6;color:#0f172a;border:1.5px solid #0f172a}'+
  '.l3-chip small{font-weight:600;font-size:11px}.l3-chip.l3-a{background:#ffd58a}.l3-chip.l3-n{background:#fff3c4}.l3-chip.l3-v{background:#b9f3c4}.l3-chip.l3-r{background:#ffc2c2}'+
  '.l3-barra{position:absolute;right:8px;bottom:8px;display:flex;gap:5px}.l3-barra button{min-height:44px;min-width:44px;padding:2px 9px;font:700 12px Outfit,system-ui,sans-serif;background:#0f2f27;color:#e8fff6;border:1.5px solid #5bd1a8;border-radius:9px;cursor:pointer}.l3-barra button:focus-visible{outline:3px solid #fff}'+
- '.l3-ley{position:absolute;left:10px;top:8px;right:10px;display:flex;flex-wrap:wrap;gap:1px 12px;font:600 11.5px Outfit,system-ui,sans-serif;color:#e3f6ee;pointer-events:none}.l3-ley i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
+ '.l3-ley{position:absolute;left:6px;top:6px;max-width:calc(100% - 28px);padding:2px 8px;border-radius:8px;background:rgba(9,38,30,.74);display:flex;flex-wrap:wrap;gap:1px 12px;font:600 11.5px Outfit,system-ui,sans-serif;color:#e3f6ee;pointer-events:none}.l3-ley i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
  '.en-pantalla .l3{height:calc(100dvh - 120px);min-height:0}@media(orientation:portrait){.en-pantalla .l3{height:56dvh}}'+
  '@media(max-width:520px){.l3{height:min(56vh,360px)}.l3-chip{font-size:11px;max-width:128px;padding:2px 6px}}'+
  '@media(max-height:560px){.l3-chip small{display:none}}';document.head.appendChild(s);}

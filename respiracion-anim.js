@@ -158,8 +158,8 @@ function cadena(paso,u){
   var f0=FING[0],wx=f0.x-HW;
   // complejos en las crestas (azul) y ATP sintasa (verde)
   for(i=0;i<FING.length;i++){f=FING[i];y=fy(f);
-    var ys=f.arr?[y[0]+30,y[0]+64,y[0]+98]:[y[1]-30,y[1]-64,y[1]-98];
-    for(j=0;j<3;j++)o+='<ellipse cx="'+(f.x-HW)+'" cy="'+ys[j]+'" rx="7" ry="12" fill="'+AZUL+'" stroke="#fff" stroke-width="1.5"/>';
+    var ys=(f.arr?[100,74,48,22]:[22,48,74,100]).map(function(d){return f.arr?y[0]+d:y[1]-d;});
+    for(j=0;j<4;j++)o+='<ellipse cx="'+(f.x-HW)+'" cy="'+ys[j]+'" rx="'+(j===1?5:7)+'" ry="'+(j===1?8:11)+'" fill="'+(j===1?'#7b6fd0':AZUL)+'" stroke="#fff" stroke-width="1.5"/>';
     // ATP sintasa en la punta de la cresta (lado de la matriz)
     var ty=f.arr?y[1]:y[0],dir=f.arr?1:-1;
     o+='<rect x="'+(f.x-4)+'" y="'+(f.arr?ty:ty-14)+'" width="8" height="14" fill="#86efac" stroke="'+VERDE+'" stroke-width="1.5"/>';
@@ -169,8 +169,8 @@ function cadena(paso,u){
   
   if(paso===6||paso===7){
     // el transportador entrega electrones: NADH junto a la cresta 1
-    o+=car(wx-30,226,'NADH',1)+T(wx-30,250,'entrega',{s:10,c:'#a16207'})+T(wx-30,262,'electrones',{s:10,c:'#a16207'})+o2(wx-34,76,1);
-    var camino=[[wx-22,214],[wx,192],[wx,152],[wx,112],[wx-18,96]],tt=(paso===6?u:(u*3)%1);
+    o+=car(wx-32,160,'FADH₂',1)+car(wx-30,226,'NADH',1)+T(wx-30,250,'entrega',{s:10,c:'#a16207'})+T(wx-30,262,'electrones',{s:10,c:'#a16207'})+o2(wx-34,76,1);
+    var camino=[[wx-22,214],[wx,186],[wx+13,160],[wx,134],[wx,108],[wx-18,96]],tt=(paso===6?u:(u*3)%1);
     for(i=0;i<3;i++){var p=(tt+i/3)%1,s=p*(camino.length-1),k=Math.min(camino.length-2,Math.floor(s)),m=s-k;
       o+=elec(L(camino[k][0],camino[k+1][0],m),L(camino[k][1],camino[k+1][1],m),1);}
     if(paso===6)o+=T(340,358,'los electrones saltan de un complejo a otro',{s:12,c:'#334155'});
@@ -210,35 +210,52 @@ var PASOS=[
  [0,0,3200,'La glucosa entra a la célula','La respiración celular empieza con la <b>glucosa</b>, una molécula de <b>6 carbonos</b> (cada punto gris es un átomo de carbono). La primera etapa, la <b>glucólisis</b>, ocurre en el <b>citoplasma</b> y no necesita oxígeno.'],
  [0,1,4500,'La glucosa se parte en dos','La glucosa se divide en <b>dos piruvatos</b> de 3 carbonos. En el proceso se gastan 2 ATP y se producen 4: la ganancia neta es de <b>2 ATP</b>. También se cargan 2 moléculas transportadoras de energía (<b>NADH</b>).'],
  [0,2,4200,'El piruvato entra a la mitocondria','Si hay <b>oxígeno</b>, los piruvatos cruzan las dos membranas de la mitocondria y llegan a la <b>matriz</b>. Allí continúa la respiración.'],
- [1,0,5200,'El piruvato pierde un carbono','Cada piruvato pierde 1 carbono, que sale como <b>CO₂</b> (el gas que exhalas), y queda un fragmento de 2 carbonos: el <b>acetil</b>. Se carga otro NADH. Este paso previo ocurre en la matriz.'],
- [1,1,9000,'El ciclo de Krebs gira','Los fragmentos de 2 carbonos entran al <b>ciclo de Krebs</b>, una serie de reacciones que se repite como una rueda. En cada vuelta salen 2 CO₂, se produce 1 ATP y se cargan varios transportadores (<b>NADH</b> y <b>FADH₂</b>). Por cada glucosa el ciclo da dos vueltas.'],
- [1,2,5000,'Los 6 carbonos de la glucosa salieron como CO₂','Al final del ciclo, <b>los 6 carbonos de la glucosa ya salieron como 6 CO₂</b>: ese es el CO₂ que exhalas. Lo que queda son transportadores cargados de electrones que viajan hacia las <b>crestas</b>.'],
- [2,0,6000,'Los transportadores entregan sus electrones','En las crestas (la membrana interna plegada) hay una cadena de <b>complejos de proteínas</b>. El NADH y el FADH₂ entregan sus electrones (e⁻) al primer complejo, y los electrones saltan de uno a otro.'],
+ [1,0,5200,'El piruvato pierde un carbono','Cada piruvato pierde 1 carbono, que sale como <b>CO₂</b> (el gas que exhalas), y queda un fragmento de 2 carbonos: el <b>acetil</b>. El CO₂ atraviesa las membranas solo, sin puerta. Se carga otro NADH. Este paso previo ocurre en la matriz.'],
+ [1,1,9000,'El ciclo de Krebs gira','Los fragmentos de 2 carbonos entran al <b>ciclo de Krebs</b>, una serie de reacciones que se repite como una rueda: se unen a una molécula de 4 carbonos, que al final de la vuelta queda lista para recibir otro. En cada vuelta salen 2 CO₂, se produce 1 ATP y se cargan varios transportadores (<b>NADH</b> y <b>FADH₂</b>). Por cada glucosa el ciclo da dos vueltas.'],
+ [1,2,5000,'Los 6 carbonos de la glucosa salieron como CO₂','Al final del ciclo, <b>los 6 carbonos de la glucosa ya salieron como 6 CO₂</b>: ese es el CO₂ que exhalas. Lo que queda son transportadores cargados de electrones que se acercan a las <b>crestas</b>.'],
+ [2,0,6000,'Los transportadores entregan sus electrones','En las crestas (la membrana interna plegada) hay una cadena de <b>complejos de proteínas</b>. El NADH entrega sus electrones (e⁻) al primer complejo y el FADH₂ al segundo. Desde cualquiera de los dos, los electrones pasan al tercer complejo y luego al cuarto.'],
  [2,1,6500,'Se bombean protones (H⁺)','La energía de los electrones se usa para <b>bombear protones (H⁺)</b> hacia el espacio entre las dos membranas. Los H⁺ se acumulan allí, como el agua detrás de una represa.'],
  [2,2,5500,'El oxígeno recibe los electrones','Al final de la cadena, el <b>oxígeno (O₂)</b> que respiras recibe los electrones y los H⁺ y forma <b>agua (H₂O)</b>. Sin oxígeno, los electrones no tendrían a dónde ir y la cadena se detendría.'],
  [2,3,9000,'La ATP sintasa fabrica el ATP','Los H⁺ regresan a la matriz pasando por la <b>ATP sintasa</b>, una proteína que gira como una turbina. Con esa energía une ADP y fosfato para formar <b>ATP</b>: unos 26 a 28. En total, la respiración con oxígeno rinde <b>30 a 32 ATP por glucosa</b>.'],
  [3,0,4500,'¿Y si no hay oxígeno?','Sin oxígeno, la cadena respiratoria se detiene y la mitocondria no puede producir ATP. Solo funciona la <b>glucólisis</b> (2 ATP), pero el NADH se acumula y el piruvato queda en el citoplasma. La célula necesita otra salida: la <b>fermentación</b>.'],
- [3,1,6500,'Fermentación: láctica o alcohólica','En los <b>músculos</b> cansados el piruvato se convierte en <b>ácido láctico</b>. En las <b>levaduras</b> se convierte en <b>alcohol (etanol) y CO₂</b>: por eso se esponja el pan y se hace la chicha. En ambos casos el rendimiento es de solo <b>2 ATP por glucosa</b>.']
+ [3,1,6500,'Fermentación: láctica o alcohólica','En los <b>músculos</b>, durante un esfuerzo muy intenso, el piruvato se convierte en <b>ácido láctico</b>. En las <b>levaduras</b> se convierte en <b>alcohol (etanol) y CO₂</b>: por eso se esponja el pan y se hace la chicha. La fermentación no produce más ATP: descarga el NADH para que la glucólisis siga. El rendimiento es de solo <b>2 ATP por glucosa</b>.']
 ];
 
 raiz.innerHTML='<div class="rc-caps">'+CAPS.map(function(c,i){return '<button type="button" class="chip" data-cap="'+i+'">'+c.e+' '+(i+1)+'. '+c.n+' <small>('+c.lugar+')</small></button>';}).join('')+'</div>'+
   '<svg role="img" viewBox="0 0 680 400" aria-label="Animación de la respiración celular: glucólisis, ciclo de Krebs, cadena respiratoria y fermentación" style="width:100%;height:auto;display:block;border-radius:14px"></svg>'+
-  '<div class="rc-puntos"></div><div class="rc-info" aria-live="polite"><div class="rc-num"></div><h4></h4><p></p></div>'+
-  '<div class="ctrl rc-ctrl"><button type="button" class="cn-btn" data-d="ant">⏮ Anterior</button><button type="button" class="cn-btn cn-btn--primary" data-d="play">▶ Reproducir todo</button><button type="button" class="cn-btn" data-d="sig">Siguiente paso ⏭</button><button type="button" class="cn-btn" data-d="reini">🔄 Desde el inicio</button></div>';
+  '<div id="rc3-box" hidden></div><div class="rc-hud" hidden></div><div class="rc-puntos"></div><div class="rc-info" aria-live="polite"><div class="rc-num"></div><h4></h4><p></p></div>'+
+  '<div class="ctrl rc-ctrl"><button type="button" class="cn-btn" data-d="ant" aria-label="Paso anterior">⏮<span class="t"> Anterior</span></button><button type="button" class="cn-btn cn-btn--primary" data-d="play">▶ Reproducir todo</button><button type="button" class="cn-btn" data-d="sig" aria-label="Siguiente paso"><span class="t">Siguiente paso </span>⏭</button><button type="button" class="cn-btn" data-d="reini" aria-label="Desde el inicio">🔄<span class="t"> Desde el inicio</span></button></div>';
 var S=raiz.querySelector('svg'),PUN=raiz.querySelector('.rc-puntos'),bPlay=raiz.querySelector('[data-d=play]');
 PUN.innerHTML=PASOS.map(function(p,i){return '<button type="button" class="rc-pt c'+p[0]+'" data-p="'+i+'" aria-label="Paso '+(i+1)+': '+p[3]+'"></button>';}).join('');
 
 var si=0,u=1,corre=false,todo=false,vis=true,bucle=false,ult=null,espera=null;
+/* escenario en 3D (lab3d.js, escena «respiracion»): recibe el paso y su avance; el dibujo de arriba queda de respaldo */
+var en3=false,dicho=-1,v3=window.LAB3D_CARGA?LAB3D_CARGA(raiz.querySelector('#rc3-box'),'respiracion',{etiqueta:'La respiración celular en 3D',dibujo:S,estado:{p:0,u:1},alListo:function(){en3=true;dibujar();}}):null;
+var claro='',hudv='';
+/* al reproducir todo, cada paso espera lo que se tarda en leer su texto (unas 170 palabras por minuto) */
+function leer(){var n=PASOS[si][4].replace(/<[^>]*>/g,'').split(/\s+/).length/2.8*1000;return QUIETO?Math.max(4000,n):Math.max(1600,n-PASOS[si][2]);}
 function dibujar(){
   var P=PASOS[si],cap=CAPS[P[0]];
-  S.innerHTML=escena(P[0],si,u);
+  if(v3){v3.poner({p:si,u:u},dicho===si?'':'Paso '+(si+1)+': '+P[3]+'.');dicho=si;}
+  var ang=!en3&&raiz.clientWidth&&raiz.clientWidth<560;
+  /* sin 3D en el celular: el dibujo se recorta a la zona donde ocurre el paso, para que la letra se lea */
+  if(!en3)S.setAttribute('viewBox',ang?(P[0]===2?'270 0 410 348':'0 0 410 348'):'0 0 680 400');
+  if(!en3)S.innerHTML=escena(P[0],si,u);
+  if(en3||ang){var H=raiz.querySelector('.rc-hud'),na=atpTotal(si,u),lle=si===9&&u>=.95,hx=(lle?'30 a 32':na)+'|'+Math.min(100,na/32*100).toFixed(0);H.hidden=false;if(hx!==hudv){hudv=hx;hx=hx.split('|');H.innerHTML='<span>ATP de una glucosa: <b>'+hx[0]+'</b></span><i><em style="width:'+hx[1]+'%"></em></i>';}}
+  else raiz.querySelector('.rc-hud').hidden=true;
+  /* textos y botones: solo se reescriben cuando cambian, para que el lector de pantalla no los repita en cada cuadro */
+  var fin=si===PASOS.length-1&&u>=1,cl=si+'|'+corre+'|'+fin;
+  if(cl!==claro){var otro=claro.split('|')[0]!==String(si);claro=cl;
+  raiz.querySelector('[data-d=ant]').setAttribute('aria-disabled',si===0);raiz.querySelector('[data-d=sig]').setAttribute('aria-disabled',fin);
+  if(otro){
   var enCap=PASOS.filter(function(q){return q[0]===P[0];}).length,k=PASOS.slice(0,si+1).filter(function(q){return q[0]===P[0];}).length;
-  raiz.querySelector('.rc-num').innerHTML=cap.e+' '+cap.n+' · paso '+k+' de '+enCap+'  ('+(si+1)+' de '+PASOS.length+' en total)';
+  raiz.querySelector('.rc-num').innerHTML=cap.e+' '+cap.n+' · paso '+k+' de '+enCap+'  ('+(si+1)+' de '+PASOS.length+' en total) <span class="nivel-prof rc-prof">Profundización 10.°–11.°</span>';
   raiz.querySelector('.rc-info h4').innerHTML=P[3];raiz.querySelector('.rc-info p').innerHTML=P[4];
-  raiz.querySelectorAll('[data-cap]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-cap')===P[0]);});
-  PUN.querySelectorAll('.rc-pt').forEach(function(b,i){b.classList.toggle('on',i===si);b.classList.toggle('visto',i<si);});
-  raiz.querySelector('[data-d=ant]').disabled=si===0;raiz.querySelector('[data-d=sig]').disabled=si===PASOS.length-1&&u>=1;
-  bPlay.innerHTML=corre&&todo?'⏸ Pausa':'▶ Reproducir todo';
+  raiz.querySelectorAll('[data-cap]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-cap')===P[0]);b.setAttribute('aria-pressed',+b.getAttribute('data-cap')===P[0]);});
+  PUN.querySelectorAll('.rc-pt').forEach(function(b,i){b.classList.toggle('on',i===si);b.classList.toggle('visto',i<si);if(i===si)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  }
+  bPlay.innerHTML=corre?'⏸ Pausa':'▶ Reproducir<span class="t"> todo</span>';
+  }
   if(si===PASOS.length-1&&u>=1&&window.BIO&&BIO.marcarSeccion)BIO.marcarSeccion('energia');
 }
 function cuadro(ts){
@@ -246,26 +263,27 @@ function cuadro(ts){
   if(ult!==null)u=Math.min(1,u+Math.min(100,ts-ult)/PASOS[si][2]);
   ult=ts;dibujar();
   if(u>=1){bucle=false;ult=null;
-    if(todo&&si<PASOS.length-1){espera=setTimeout(function(){espera=null;if(corre&&todo){si++;u=0;arrancar();}},1600);}
+    if(todo&&si<PASOS.length-1){espera=setTimeout(function(){espera=null;if(corre&&todo){si++;u=0;arrancar();}},leer());}
     else{corre=false;todo=false;dibujar();}
     return;}
   requestAnimationFrame(cuadro);
 }
-function arrancar(){if(QUIETO){u=1;dibujar();if(todo&&si<PASOS.length-1){espera=setTimeout(function(){if(corre&&todo){si++;arrancar();}},4000);}else{corre=false;todo=false;dibujar();}return;}
+function arrancar(){if(QUIETO){u=1;dibujar();if(todo&&si<PASOS.length-1){espera=setTimeout(function(){if(corre&&todo){si++;arrancar();}},leer());}else{corre=false;todo=false;dibujar();}return;}
   if(!bucle&&corre&&vis){bucle=true;ult=null;requestAnimationFrame(cuadro);}}
 function parar(){corre=false;todo=false;if(espera){clearTimeout(espera);espera=null;}}
 function ir(i,auto){parar();si=Math.max(0,Math.min(PASOS.length-1,i));u=0;corre=true;todo=!!auto;dibujar();arrancar();}
-bPlay.onclick=function(){if(corre&&todo){parar();dibujar();return;}
+bPlay.onclick=function(){if(corre){parar();dibujar();return;}
   if(espera){clearTimeout(espera);espera=null;}
   if(si===PASOS.length-1&&u>=1){ir(0,true);return;}
   if(u>=1){ir(si+1,true);return;}
   corre=true;todo=true;dibujar();arrancar();};
-raiz.querySelector('[data-d=sig]').onclick=function(){if(!corre&&u<1){corre=true;todo=false;dibujar();arrancar();}else ir(si+1,false);};
-raiz.querySelector('[data-d=ant]').onclick=function(){ir(si-1,false);};
+raiz.querySelector('[data-d=sig]').onclick=function(){if(this.getAttribute('aria-disabled')==='true')return;if(!corre&&u<1){corre=true;todo=false;dibujar();arrancar();}else ir(si+1,false);};
+raiz.querySelector('[data-d=ant]').onclick=function(){if(si>0)ir(si-1,false);};
 raiz.querySelector('[data-d=reini]').onclick=function(){ir(0,true);};
 raiz.querySelectorAll('[data-cap]').forEach(function(b){b.onclick=function(){var c=+b.getAttribute('data-cap');for(var i=0;i<PASOS.length;i++)if(PASOS[i][0]===c){ir(i,false);break;}};});
 PUN.querySelectorAll('.rc-pt').forEach(function(b){b.onclick=function(){ir(+b.getAttribute('data-p'),false);};});
 if('IntersectionObserver' in window){vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting;arrancar();}).observe(raiz);}
+window.addEventListener('resize',dibujar);
 raiz._ir=function(i,uu){parar();si=i;u=uu;dibujar();};
 dibujar();
 })();

@@ -201,12 +201,12 @@ var CAPS=[{n:'Replicación',e:'🧬',lugar:'núcleo',f:replicacion,vb:[0,78,680,
 var PASOS=[
  [0,0,2500,'El ADN: dos cadenas unidas','El ADN está en el núcleo. Tiene dos cadenas unidas por sus bases, que siempre se emparejan igual: <b>A con T</b> y <b>C con G</b>. Antes de que la célula se divida, el ADN se copia completo: eso es la <b>replicación</b>.'],
  [0,1,4500,'La helicasa abre el ADN','La enzima <b>helicasa</b> avanza como un cierre que se abre: rompe los puentes de hidrógeno entre las bases y separa las dos cadenas. Cada cadena va a servir de <b>molde</b>.'],
- [0,2,6500,'La ADN polimerasa copia cada cadena','La <b>primasa</b> pone un cebador corto para empezar. Luego la <b>ADN polimerasa</b> recorre cada cadena vieja y le pone enfrente el nucleótido que le corresponde: A frente a T y C frente a G. Las cadenas nuevas se ven en verde. (Una de ellas se copia por pedazos, los fragmentos de Okazaki.)'],
+ [0,2,6500,'La ADN polimerasa copia cada cadena','La <b>primasa</b> pone un cebador corto de ARN. Luego la <b>ADN polimerasa</b> recorre cada cadena vieja y le pone enfrente el nucleótido que le corresponde: A frente a T y C frente a G. Las cadenas nuevas se ven en verde. Como solo construye de <b>5′ a 3′</b> y las cadenas van en sentidos opuestos, una se copia por pedazos (fragmentos de Okazaki).'],
  [0,3,2600,'Dos moléculas iguales','Resultan <b>dos moléculas de ADN idénticas</b>. Cada una tiene una cadena vieja (azul) y una nueva (verde): por eso la replicación es <b>semiconservativa</b>. Una molécula va para cada célula hija.'],
- [1,0,3000,'La ARN polimerasa llega al gen','Para fabricar una proteína no se copia todo el ADN: solo <b>un gen</b>. La <b>ARN polimerasa</b> se pega al inicio del gen (el promotor). De las dos cadenas, solo se lee una: la <b>cadena molde</b>.'],
- [1,1,8000,'Copia la cadena molde en ARN','La ARN polimerasa abre un tramo pequeño del ADN y avanza. Frente a cada base de la cadena molde pone la base de ARN que le corresponde: frente a C pone G, frente a G pone C, frente a T pone A y <b>frente a A pone U</b>, porque el ARN no tiene T sino <b>U (uracilo)</b>. El ARN siempre crece en un solo sentido, del extremo <b>5′ al 3′</b>.'],
+ [1,0,3000,'La ARN polimerasa llega al gen','Para fabricar una proteína no se copia todo el ADN: solo <b>un gen</b>. La <b>ARN polimerasa</b> se pega al <b>promotor</b>, justo antes de la parte que se copia. De las dos cadenas, solo se lee una: la <b>cadena molde</b>.'],
+ [1,1,14000,'Copia la cadena molde en ARN','La ARN polimerasa abre un tramo pequeño del ADN y avanza. Frente a cada base de la cadena molde pone la base de ARN que le corresponde: frente a C pone G, frente a G pone C, frente a T pone A y <b>frente a A pone U</b>, porque el ARN no tiene T sino <b>U (uracilo)</b>. El ARN siempre crece en un solo sentido, del extremo <b>5′ al 3′</b>.'],
  [1,2,2600,'Se suelta el ARN mensajero inmaduro','Al final del gen la polimerasa se suelta y el ADN se vuelve a cerrar. El ARN copiado tiene la misma secuencia que la cadena codificante, pero con U en vez de T. Todavía está <b>inmaduro</b>: tiene partes que no se traducen, los <b>intrones</b>.'],
- [1,3,5000,'Procesamiento del ARNm','Antes de salir del núcleo, el ARNm se arregla: se <b>cortan los intrones</b> y se unen los <b>exones</b>; además recibe un <b>capuchón</b> al inicio y una <b>cola de muchas A</b> (poli-A) al final, que lo protegen y le ayudan a llegar al ribosoma.'],
+ [1,3,5000,'Procesamiento del ARNm','Antes de salir del núcleo, el ARNm se arregla: recibe un <b>capuchón</b> al inicio, se <b>cortan los intrones</b> y se unen los <b>exones</b>, y al final se le agrega una <b>cola de muchas A</b> (poli-A). El capuchón y la cola lo protegen y le ayudan a llegar al ribosoma.'],
  [1,4,4800,'El ARNm sale por un poro nuclear','El ARNm maduro sale del núcleo por un <b>poro nuclear</b> y llega al <b>citoplasma</b>, donde están los ribosomas. El ADN se queda guardado en el núcleo: el ARNm es la copia que viaja.'],
  [2,0,4200,'El ribosoma se arma sobre el ARNm','La <b>subunidad pequeña</b> del ribosoma se pega al ARNm y busca el <b>codón de inicio AUG</b>. Llega el primer <b>ARN de transferencia</b>, con el anticodón UAC y el aminoácido <b>metionina (Met)</b>. Luego se acopla la <b>subunidad grande</b>.'],
  [2,1,2800,'Llega el segundo ARNt','Al <b>sitio A</b> llega un ARNt con el anticodón <b>CAC</b>, que encaja con el codón <b>GUG</b>. Trae el aminoácido <b>valina (Val)</b>. Cada ARNt carga un aminoácido según su anticodón.'],
@@ -214,30 +214,41 @@ var PASOS=[
  [2,3,2800,'El ribosoma avanza un codón','El ribosoma se corre <b>tres letras</b> sobre el ARNm. El ARNt vacío sale para cargar otro aminoácido, y el sitio A queda libre para el siguiente codón.'],
  [2,4,17000,'Se repite codón por codón','El ciclo se repite: llega un ARNt, se forma el enlace peptídico y el ribosoma avanza. Así se agregan histidina, leucina, treonina, prolina, glutamato, glutamato y lisina.'],
  [2,5,4200,'Codón de parada','Al llegar al codón <b>UAA</b> no hay ARNt que encaje. Entra un <b>factor de liberación</b>, la cadena se suelta y las dos subunidades del ribosoma se separan. El ARNm puede leerse otra vez, incluso por varios ribosomas a la vez.'],
- [2,6,3200,'La proteína se pliega','La cadena de aminoácidos se dobla y toma una forma propia: así se vuelve una <b>proteína</b> que funciona. Esta es el inicio de la <b>beta-globina</b>, una parte de la hemoglobina que lleva el oxígeno en la sangre.']
+ [2,6,3200,'La proteína se pliega','La cadena de aminoácidos se dobla y toma una forma propia: así se vuelve una <b>proteína</b> que funciona. Aquí ves solo los primeros 9 aminoácidos de la <b>beta-globina</b> (la completa tiene 147, contando la primera metionina), una parte de la hemoglobina que lleva el oxígeno en la sangre.']
 ];
 
 raiz.innerHTML='<div class="dg-caps">'+CAPS.map(function(c,i){return '<button type="button" class="chip" data-cap="'+i+'">'+c.e+' '+(i+1)+'. '+c.n+' <small>('+c.lugar+')</small></button>';}).join('')+'</div>'+
   '<svg role="img" aria-label="Animación del ADN a la proteína: replicación, transcripción y traducción" style="width:100%;height:auto;display:block;border-radius:14px"></svg>'+
-  '<div class="dg-puntos"></div><div class="dg-info" aria-live="polite"><div class="dg-num"></div><h4></h4><p></p></div>'+
-  '<div class="ctrl dg-ctrl"><button type="button" class="cn-btn" data-d="ant">⏮ Anterior</button><button type="button" class="cn-btn cn-btn--primary" data-d="play">▶ Reproducir todo</button><button type="button" class="cn-btn" data-d="sig">Siguiente paso ⏭</button><button type="button" class="cn-btn" data-d="reini">🔄 Desde el inicio</button></div>';
+  '<div id="dg3-box" hidden></div><div class="dg-puntos"></div><div class="dg-info" aria-live="polite"><div class="dg-num"></div><h4></h4><p></p></div>'+
+  '<div class="ctrl dg-ctrl"><button type="button" class="cn-btn" data-d="ant" aria-label="Paso anterior">⏮<span class="t"> Anterior</span></button><button type="button" class="cn-btn cn-btn--primary" data-d="play">▶ Reproducir todo</button><button type="button" class="cn-btn" data-d="sig" aria-label="Siguiente paso"><span class="t">Siguiente paso </span>⏭</button><button type="button" class="cn-btn" data-d="reini" aria-label="Desde el inicio">🔄<span class="t"> Desde el inicio</span></button></div>';
 var S=raiz.querySelector('svg'),PUN=raiz.querySelector('.dg-puntos'),bPlay=raiz.querySelector('[data-d=play]');
 PUN.innerHTML=PASOS.map(function(p,i){return '<button type="button" class="dg-pt c'+p[0]+'" data-p="'+i+'" aria-label="Paso '+(i+1)+': '+p[3]+'"></button>';}).join('');
 
 var si=0,u=1,corre=false,todo=false,vis=true,bucle=false,ult=null,espera=null,VX=0;
+/* escenario en 3D (lab3d.js, escena «dogma»): recibe el paso y su avance; el dibujo de arriba queda de respaldo */
+var en3=false,dicho=-1,v3=window.LAB3D_CARGA?LAB3D_CARGA(raiz.querySelector('#dg3-box'),'dogma',{etiqueta:'Del gen a la proteína en 3D',dibujo:S,estado:{p:0,u:1},datos:{CODIF:CODIF,MOLDE:MOLDE,PRE:PRE,COD:COD,AA:AA,ANTI:ANTI,BC:BC,I0:I0,I1:I1},alListo:function(){en3=true;dibujar();}}):null;
+var claro='';
+/* al reproducir todo, cada paso espera lo que se tarda en leer su texto (unas 170 palabras por minuto) */
+function leer(){var n=PASOS[si][4].replace(/<[^>]*>/g,'').split(/\s+/).length/2.8*1000;return QUIETO?Math.max(4000,n):Math.max(1600,n-PASOS[si][2]);}
 function dibujar(){
   var P=PASOS[si],cap=CAPS[P[0]],vb=cap.vb.slice();
   var ang=raiz.clientWidth&&raiz.clientWidth<560;VX=0;
   if(P[0]===2&&ang){VX=140;vb[0]=140;vb[2]=440;}
-  S.setAttribute('viewBox',vb.join(' '));
-  S.innerHTML=cap.f(P[1],u);
+  if(v3){v3.poner({p:si,u:u},dicho===si?'':'Paso '+(si+1)+': '+P[3]+'.');dicho=si;}
+  if(!en3){S.setAttribute('viewBox',vb.join(' '));S.innerHTML=cap.f(P[1],u);}
+  /* textos y botones: solo se reescriben cuando cambian, para que el lector de pantalla no los repita en cada cuadro */
+  var fin=si===PASOS.length-1&&u>=1,cl=si+'|'+corre+'|'+fin;
+  if(cl!==claro){var otro=claro.split('|')[0]!==String(si);claro=cl;
+  raiz.querySelector('[data-d=ant]').setAttribute('aria-disabled',si===0);raiz.querySelector('[data-d=sig]').setAttribute('aria-disabled',fin);
+  if(otro){
   var enCap=PASOS.filter(function(q){return q[0]===P[0];}).length,k=PASOS.slice(0,si+1).filter(function(q){return q[0]===P[0];}).length;
   raiz.querySelector('.dg-num').innerHTML=cap.e+' '+cap.n+' · paso '+k+' de '+enCap+'  ('+(si+1)+' de '+PASOS.length+' en total)'+(PROF.indexOf(si)>=0?' <span class="nivel-prof">Profundización 10.°–11.°</span>':'');
   raiz.querySelector('.dg-info h4').innerHTML=P[3];raiz.querySelector('.dg-info p').innerHTML=P[4];
-  raiz.querySelectorAll('[data-cap]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-cap')===P[0]);});
-  PUN.querySelectorAll('.dg-pt').forEach(function(b,i){b.classList.toggle('on',i===si);b.classList.toggle('visto',i<si);});
-  raiz.querySelector('[data-d=ant]').disabled=si===0;raiz.querySelector('[data-d=sig]').disabled=si===PASOS.length-1&&u>=1;
-  bPlay.innerHTML=corre&&todo?'⏸ Pausa':'▶ Reproducir todo';
+  raiz.querySelectorAll('[data-cap]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-cap')===P[0]);b.setAttribute('aria-pressed',+b.getAttribute('data-cap')===P[0]);});
+  PUN.querySelectorAll('.dg-pt').forEach(function(b,i){b.classList.toggle('on',i===si);b.classList.toggle('visto',i<si);if(i===si)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  }
+  bPlay.innerHTML=corre?'⏸ Pausa':'▶ Reproducir<span class="t"> todo</span>';
+  }
   if(si===PASOS.length-1&&u>=1&&window.BIO&&BIO.marcarSeccion)BIO.marcarSeccion('proteinas');
 }
 function cuadro(ts){
@@ -245,22 +256,22 @@ function cuadro(ts){
   if(ult!==null)u=Math.min(1,u+Math.min(100,ts-ult)/PASOS[si][2]);
   ult=ts;dibujar();
   if(u>=1){bucle=false;ult=null;
-    if(todo&&si<PASOS.length-1){espera=setTimeout(function(){espera=null;if(corre&&todo){si++;u=0;arrancar();}},1600);}
+    if(todo&&si<PASOS.length-1){espera=setTimeout(function(){espera=null;if(corre&&todo){si++;u=0;arrancar();}},leer());}
     else{corre=false;todo=false;dibujar();}
     return;}
   requestAnimationFrame(cuadro);
 }
-function arrancar(){if(QUIETO){u=1;dibujar();if(todo&&si<PASOS.length-1){espera=setTimeout(function(){if(corre&&todo){si++;arrancar();}},4000);}else{corre=false;todo=false;dibujar();}return;}
+function arrancar(){if(QUIETO){u=1;dibujar();if(todo&&si<PASOS.length-1){espera=setTimeout(function(){if(corre&&todo){si++;arrancar();}},leer());}else{corre=false;todo=false;dibujar();}return;}
   if(!bucle&&corre&&vis){bucle=true;ult=null;requestAnimationFrame(cuadro);}}
 function parar(){corre=false;todo=false;if(espera){clearTimeout(espera);espera=null;}}
 function ir(i,auto){parar();si=Math.max(0,Math.min(PASOS.length-1,i));u=0;corre=true;todo=!!auto;dibujar();arrancar();}
-bPlay.onclick=function(){if(corre&&todo){parar();dibujar();return;}
+bPlay.onclick=function(){if(corre){parar();dibujar();return;}
   if(espera){clearTimeout(espera);espera=null;}
   if(si===PASOS.length-1&&u>=1){ir(0,true);return;}
   if(u>=1){ir(si+1,true);return;}
   corre=true;todo=true;dibujar();arrancar();};
-raiz.querySelector('[data-d=sig]').onclick=function(){if(!corre&&u<1){corre=true;todo=false;dibujar();arrancar();}else ir(si+1,false);};
-raiz.querySelector('[data-d=ant]').onclick=function(){ir(si-1,false);};
+raiz.querySelector('[data-d=sig]').onclick=function(){if(this.getAttribute('aria-disabled')==='true')return;if(!corre&&u<1){corre=true;todo=false;dibujar();arrancar();}else ir(si+1,false);};
+raiz.querySelector('[data-d=ant]').onclick=function(){if(si>0)ir(si-1,false);};
 raiz.querySelector('[data-d=reini]').onclick=function(){ir(0,true);};
 raiz.querySelectorAll('[data-cap]').forEach(function(b){b.onclick=function(){var c=+b.getAttribute('data-cap');for(var i=0;i<PASOS.length;i++)if(PASOS[i][0]===c){ir(i,false);break;}};});
 PUN.querySelectorAll('.dg-pt').forEach(function(b){b.onclick=function(){ir(+b.getAttribute('data-p'),false);};});

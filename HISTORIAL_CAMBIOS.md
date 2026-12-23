@@ -6,6 +6,32 @@
 
 ---
 
+## Versión 2.130 — 23 de diciembre de 2026 · Respiración celular y del gen a la proteína en 3D (Blender)
+
+**Contexto.** El docente pidió seguir con la respiración celular y el dogma central en 3D, aplicar todas las correcciones de la auditoría y publicar en `main`.
+
+**Escenas nuevas** (`lab3d.js`, piezas `lab3d/respiracion.js` y `lab3d/dogma.js`, geometría en `herramientas/blender/laboratorio.py`).
+- **Respiración celular (`celula.html`, sección de fotosíntesis y respiración):** los mismos 12 pasos. Se sigue cada carbono de la glucosa hasta salir como CO₂; mitocondria cortada con crestas, cadena de proteínas, bombeo de H⁺, formación de agua, ATP sintasa que gira y fermentación. Contador de ATP debajo del modelo.
+- **Del gen a la proteína (`genetica.html`):** los mismos 16 pasos. Doble hélice que se abre y se copia (una cadena de corrido y la otra por pedazos), transcripción, corte del intrón, salida por el poro nuclear, ribosoma con sus ARNt y proteína plegada. Se leen las letras de las bases.
+- El dibujo plano queda de respaldo si el equipo no tiene 3D.
+
+**Otros.** «Pausa» detiene también un paso suelto. El texto decía que el FADH₂ entrega sus electrones al primer complejo: es al segundo. En el celular los botones quedan junto al modelo. La leyenda de todos los modelos de `lab3d.js` tiene fondo para que se lea. `sw.js`: `bionom-v143`.
+
+**Auditoría con agentes expertos (2).** Se aplicaron todos los hallazgos.
+- *Biología (6 medios y 12 bajos, ninguno alto).* Los electrones del NADH ya no pasan por el segundo complejo; el CO₂ cruza las membranas sin puerta; se rotulan desde el inicio las dos fermentaciones como alternativas; se dibuja el enlace peptídico; el ARNm recibe primero el capuchón, luego se cortan los intrones y al final va la cola; se rotulan la cadena molde y los extremos 5′ y 3′. También el giro de la ATP sintasa, el cebador de ARN, el promotor, los dos intrones del gen real (unas 130 y 850 bases) y los 147 aminoácidos de la cadena completa (146 sin la primera metionina).
+- *Didáctica y accesibilidad (3 altos, 9 medios y 6 bajos).* En el celular el recuadro «Mira la explicación» tapaba los botones: ahora modelo, botones y texto quedan juntos (`bio.js?v=32`). «Reproducir todo» espera lo que se tarda en leer cada texto. Los lectores de pantalla ya no repiten el texto en cada cuadro. Además: tres chequeos nuevos, pausas en cuatro bases para leer la regla de complementariedad, rótulos cortos en pantallas pequeñas, H⁺ rosado para no confundirlo con el oxígeno, leyenda según el paso, puntos y botones más grandes, etiqueta de profundización en pantalla completa y dibujo de respaldo recortado en el celular.
+- La pestaña «Respiración», que repetía la animación, se cambió por una tabla resumen después de ella.
+- *Aplicado de otra forma:* en el celular los botones van antes del texto y no después, para que no se muevan cuando cambia el largo del texto. El botón «Más despacio», que era opcional, no se agregó porque la espera ya se ajusta al texto.
+
+**Pasos manuales.** Ninguno.
+
+**Pendientes.**
+- Probar en un celular real (aquí se probaron simulados).
+- Siguen en 2D: sistema reproductor, animaciones de reproducción (incluida la del café), cuadro de Punnett, red trófica y perfil del suelo, entre otras.
+- Las piezas de `lab3d/` no están en el precaché: sin conexión solo cargan si ya se abrieron.
+
+---
+
 ## Versión 2.129 — 23 de diciembre de 2026 · Defensas, flor y polinización en 3D (Blender)
 
 **Contexto.** El docente pidió continuar los modelos 3D con las defensas, la flor y la polinización, aplicar todas las correcciones de la auditoría y publicar en `main`.
