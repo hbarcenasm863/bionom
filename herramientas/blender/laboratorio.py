@@ -799,6 +799,262 @@ def e_cosecha():
     d['aro'] = pieza(torno([(.7, -.018), (.73, 0), (.7, .018), (.685, 0), (.7, -.018)], 40)); d['mesa'] = mesa(4.6, 2.0)
     return d
 
+# ───────────── versión 2.132: dihíbrido, red trófica, suelo, café, embrión y desarrollo ─────────────
+def el(rx, ry, rz, x=0, y=0, z=0, rot=None, u=18, v=12): return mover(esfera(1, u, v, (rx, ry, rz)), (x, y, z), rot)
+def fig(bms, voxel=.03, tri=1500, s=4):
+    """Funde elipsoides y tubos en un solo cuerpo liso y lo deja en unos «tri» triángulos."""
+    bm = modificar(unir(*bms), ('REMESH', dict(mode='VOXEL', voxel_size=voxel)), ('SMOOTH', dict(factor=.5, iterations=s)))
+    bmesh.ops.triangulate(bm, faces=bm.faces[:]); n = len(bm.faces)
+    return modificar(bm, ('DECIMATE', dict(ratio=tri / n))) if n > tri else bm
+def tb(P, r, n=5, seg=9): return tubo(suave(P, n), r, seg, True)
+def adel(a, b): return lambda t: a + (b - a) * t
+def patas(xs, z, y, r, r2=None, dz=.0): return [tb([(x, y, s * z), (x + .02, y * .5, s * (z + dz)), (x, r * .5, s * (z + dz))], adel(r, r2 or r * .75), 3) for x in xs for s in (1, -1)]
+def ojos(r, x, y, z): return unir(*[esfera(r, 8, 6, pos=(x, y, s * z)) for s in (1, -1)])
+def manchas(bm, n, r, filtro=lambda c, k: True, semilla=3):
+    """Discos pegados a la piel, repartidos lejos unos de otros."""
+    R = random.Random(semilla); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.normal_update()
+    C = [(v.co.copy(), v.normal.copy()) for v in bm.verts if filtro(v.co, v.normal)]; el_ = [R.choice(C)]
+    while len(el_) < n: el_.append(max(R.sample(C, min(160, len(C))), key=lambda c: min((c[0] - q[0]).length for q in el_)))
+    out = []
+    for c, k in el_:
+        d = bmesh.new(); bmesh.ops.create_uvsphere(d, u_segments=7, v_segments=4, radius=1); e = r * R.uniform(.75, 1.2)
+        d.transform(Matrix.Translation(c + k * r * .02) @ k.to_track_quat('Z', 'Y').to_matrix().to_4x4() @ Matrix.Diagonal((e, e * .8, r * .16, 1))); out.append(d)
+    return unir(*out)
+def lamina_(P, esp=.012):
+    """Lámina plana (contorno x,z) con un poco de grosor."""
+    Q = suave([(x, 0, z) for x, z in P] + [(P[0][0], 0, P[0][1])], 6)[:-1]; bm = bmesh.new(); f = bm.faces.new([bm.verts.new(q) for q in Q]); g = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, esp, 0), verts=[v for v in g['geom'] if isinstance(v, bmesh.types.BMVert)]); return bm
+
+def rugosa_():
+    from mathutils import noise
+    b = esfera(1, 34, 24)
+    for v in b.verts:
+        c = v.co.normalized(); n = noise.noise(c * 2.1) * .55 + noise.noise(c * 4.3 + V((3, 1, 7))) * .5; v.co = c * (.95 - .34 * abs(n) ** .7 + .05)
+    return pieza(b)
+def e_dihibrido():
+    p = e_punnett(); d = {k: p[k] for k in ('arveja', 'ojo', 'oosfera', 'polen')}; d['rugosa'] = rugosa_()
+    L = [caja(4.3, .12, 4.3, .04)]
+    for k in range(5):
+        c = -2.08 + 1.04 * k; L += [mover(caja(.07, .18, 4.3, .025), (c, .12, 0)), mover(caja(4.3, .18, .07, .025), (0, .12, c))]
+    d['bandeja'] = pieza(unir(*L)); d['fondo'] = pieza(caja(.92, .05, .92, .02)); d['tablero'] = pieza(caja(5.6, .1, 4.3, .06)); return d
+
+# ── animales (miran hacia +x, apoyados en y = 0) ──
+def mariposa_():
+    d = {'mar_cuerpo': pieza(fig([el(.2, .05, .05), el(.07, .065, .065, .2, .01), tb([(.24, .03, .03), (.36, .12, .09)], .009, 3), tb([(.24, .03, -.03), (.36, .12, -.09)], .009, 3)], .014, 500, 2))}
+    A = [(.14, 0), (.3, .22), (.34, .46), (.24, .56), (.06, .5), (-.02, .3), (-.02, 0)]; B = [(0, 0), (.0, .28), (-.1, .42), (-.27, .4), (-.32, .22), (-.18, .03)]
+    d['mar_ala'] = pieza(unir(lamina_(A), lamina_(B)))
+    f = lambda P, k, c: [(c[0] + (x - c[0]) * k, c[1] + (z - c[1]) * k) for x, z in P]
+    d['mar_dibujo'] = pieza(mover(unir(lamina_(f(A, .68, (.13, .27)), .02), lamina_(f(B, .6, (-.13, .22)), .02)), (0, -.004, 0))); return d
+def gallina_():
+    d = {'ga_cuerpo': pieza(fig([el(.36, .27, .25, 0, .5), el(.2, .22, .19, .22, .58), tb([(.24, .62, 0), (.34, .82, 0), (.36, .95, 0)], adel(.16, .1)), el(.115, .115, .1, .38, .99), tb([(-.25, .58, 0), (-.42, .74, 0), (-.5, .9, 0)], adel(.17, .07))], .03, 1700))}
+    d['ga_ala'] = pieza(unir(*[fig([el(.25, .15, .05, -.06, .54, s * .235), el(.14, .07, .04, -.25, .5, s * .22)], .025, 420) for s in (1, -1)]))
+    d['ga_roja'] = pieza(fig([el(.05, .06, .025, x, y) for x, y in ((.3, 1.1), (.37, 1.13), (.44, 1.11))] + [el(.045, .025, .02, .38, 1.075), el(.025, .055, .025, .47, .9)], .012, 500, 2))
+    d['ga_amarilla'] = pieza(unir(torno([(.045, 0), (.03, .06), (0, .12)], 10), *[]))
+    pk = tubo([(.47, .99, 0), (.6, .965, 0)], adel(.045, .006), 10, True)
+    pt = [tb([(.02, .3, s * .1), (.0, .16, s * .11), (.02, .03, s * .11)], .022, 3) for s in (1, -1)] + [tb([(.02, .025, s * .11), (.14 * math.cos(a), .02, s * .11 + .14 * math.sin(a))], adel(.018, .009), 2, 6) for s in (1, -1) for a in (-.5, 0, .5, 3.14)]
+    d['ga_amarilla'] = pieza(unir(pk, *pt)); d['ga_ojo'] = pieza(ojos(.018, .42, 1.02, .088)); return d
+def pollito_():
+    d = {'po_cuerpo': pieza(fig([el(.23, .2, .2, 0, .32), el(.15, .15, .145, .14, .55), el(.09, .06, .07, -.22, .38)], .022, 1100)), 'po_ala': pieza(unir(*[el(.13, .08, .035, -.03, .34, s * .19, None, 12, 8) for s in (1, -1)]))}
+    d['po_naranja'] = pieza(unir(tubo([(.27, .55, 0), (.36, .535, 0)], adel(.035, .005), 8, True), *[tb([(.02, .16, s * .08), (.02, .02, s * .08), (.12, .015, s * .09)], .014, 3, 6) for s in (1, -1)])); d['po_ojo'] = pieza(ojos(.018, .23, .59, .1)); return d
+def vaca_():
+    c = [el(.56, .3, .27, 0, .82), el(.3, .28, .25, .32, .84), el(.27, .27, .26, -.34, .86), tb([(.45, .9, 0), (.66, 1.05, 0), (.76, 1.12, 0)], adel(.2, .14)), el(.19, .125, .115, .88, 1.08, 0, ('Z', -.45)), el(.085, .08, .085, 1.02, .98)] + patas((.38, -.42), .15, .72, .1, .055)
+    d = {'va_cuerpo': pieza(fig(c, .036, 2400))}
+    d['va_oreja'] = pieza(unir(*[mover(el(.11, .045, .03), (.78, 1.18, s * .17), ('Y', -s * 1.2)) for s in (1, -1)], *[], tb([(-.6, 1.0, 0), (-.7, .86, 0), (-.7, .5, 0)], adel(.028, .014)), el(.05, .1, .05, -.7, .42)))
+    d['va_cuerno'] = pieza(unir(*[tb([(.76, 1.21, s * .07), (.76, 1.25, s * .13), (.8, 1.3, s * .14)], adel(.028, .01)) for s in (1, -1)], *[mover(caja(.13, .07, .11, .02), (x, .035, s * .15)) for x in (.38, -.42) for s in (1, -1)]))
+    d['va_ubre'] = pieza(fig([el(.13, .1, .13, -.24, .55)] + [tb([(-.24 + a * .055, .5, b * .055), (-.24 + a * .06, .41, b * .06)], .022, 2) for a in (1, -1) for b in (1, -1)] + [el(.05, .055, .065, 1.055, .975)], .018, 700, 2))
+    d['va_ojo'] = pieza(ojos(.022, .9, 1.14, .105)); return d
+def ternero_():
+    c = [el(.3, .16, .14, 0, .5), tb([(.22, .55, 0), (.36, .68, 0)], .1), el(.13, .09, .085, .45, .72, 0, ('Z', -.4)), el(.06, .055, .06, .55, .665)] + patas((.2, -.2), .08, .44, .055, .035) + [tb([(-.29, .56, 0), (-.36, .42, 0), (-.35, .28, 0)], .016)] + [mover(el(.075, .03, .02), (.39, .79, s * .11), ('Y', -s * 1.2)) for s in (1, -1)]
+    return {'te_cuerpo': pieza(fig(c, .02, 1500, 3)), 'te_ojo': pieza(ojos(.015, .47, .76, .078))}
+def feto_():
+    c = [el(.2, .13, .12, 0, 0), el(.13, .12, .11, .2, .1), el(.11, .085, .08, .29, -.03, 0, ('Z', -1.1)), tb([(.1, -.08, .06), (.2, -.2, .05), (.1, -.24, .05)], .03), tb([(.08, -.08, -.06), (.16, -.22, -.05), (.05, -.25, -.05)], .03), tb([(-.12, -.05, .06), (-.08, -.2, .06), (.02, -.17, .06)], .035), tb([(-.12, -.05, -.06), (-.1, -.2, -.06), (0, -.19, -.06)], .035)]
+    return pieza(fig(c, .02, 900, 4))
+def tiburon_():
+    c = [el(.78, .27, .22, .1, 0), el(.4, .17, .14, .72, .02), tb([(-.45, .02, 0), (-.9, .05, 0), (-1.18, .1, 0)], adel(.17, .055))]
+    a = [silueta([(.12, .2), (-.02, .56), (-.12, .54), (-.16, .2)], .04, .012), silueta([(-1.1, .1), (-1.42, .58), (-1.5, .54), (-1.3, .12), (-1.44, -.18), (-1.38, -.22), (-1.1, .04)], .04, .012), silueta([(-.62, .13), (-.72, .24), (-.76, .12)], .03, .008)]
+    a += [mover(el(.13, .02, .3), (.22, -.17, s * .36), ('Y', s * .5)) for s in (1, -1)]
+    br = [tb([(.62 - k * .06, .1, s * (.175 + k * .012)), (.6 - k * .06, 0, s * (.19 + k * .012)), (.62 - k * .06, -.08, s * (.17 + k * .012))], .009, 3, 5) for k in range(5) for s in (1, -1)]
+    return {'ti_cuerpo': pieza(fig(c, .035, 1500, 5)), 'ti_aleta': pieza(unir(*a)), 'ti_oscuro': pieza(unir(ojos(.025, .92, .08, .1), *br))}
+def e_desarrollo():
+    d = {**gallina_(), **pollito_(), **vaca_(), **ternero_(), **tiburon_(), **mariposa_(), 'feto': feto_()}
+    H = lambda a: (.3 * math.sin(a) * (1 - .12 * math.cos(a)), .39 * (1 - math.cos(a)) - .0)
+    d['huevo'] = pieza(torno([H(k * pi / 20) for k in range(21)], 32), partir=False)
+    # huevo cortado de frente: cáscara abierta, clara y yema
+    P = [H(k * pi / 20) for k in range(21)]; Q = [(r * .92, .39 + (y - .39) * .93) for r, y in P]
+    d['cascara'] = pieza(torno(P + Q[::-1], 30, pi, 2 * pi), partir=False)
+    dien = lambda arriba: None
+    def rota(arriba):
+        bm = torno([H(k * pi / 28) for k in range(29)], 36); y0 = .44
+        # borde en zigzag
+        fuera = [f for f in bm.faces if (lambda c, b: (c.y < b) if arriba else (c.y > b))(f.calc_center_median(), y0 + .035 * (1 if int((math.atan2(f.calc_center_median().z, f.calc_center_median().x) + pi) / (2 * pi) * 18) % 2 else -1))]
+        bmesh.ops.delete(bm, geom=fuera, context='FACES'); return modificar(bm, ('SOLIDIFY', dict(thickness=.018)))
+    d['cas_abajo'] = pieza(rota(False)); d['cas_arriba'] = pieza(rota(True))
+    R = random.Random(4); L = []
+    for k in range(70):
+        a = R.uniform(0, 2 * pi); r = R.uniform(.42, .62); y = .04 + .22 * (r - .42) / .2 + R.uniform(-.03, .05); b = a + R.uniform(.5, .9)
+        L.append(tb([(r * math.cos(a), y, r * math.sin(a)), (r * 1.06 * math.cos((a + b) / 2), y + .03, r * 1.06 * math.sin((a + b) / 2)), (r * math.cos(b), y + R.uniform(-.03, .03), r * math.sin(b))], .014, 2, 5))
+    d['nido'] = pieza(unir(torno([(0, .02), (.4, .03), (.52, .12), (.6, .2), (.62, .1), (.45, 0), (0, 0)], 26), *L))
+    # embrión de ave con forma de coma
+    d['emb_ave'] = pieza(fig([el(.13, .11, .1, .12, .12), tb([(.08, .06, 0), (-.03, 0, 0), (-.08, -.12, 0), (0, -.2, 0)], adel(.09, .04)), el(.05, .03, .03, .02, -.03, .07)], .016, 700, 3))
+    d['hoja'] = pieza(modificar(hoja(2.6, .62, .18, 12), ('SOLIDIFY', dict(thickness=.02))))
+    d['rama'] = pieza(tb([(-1.5, 1.75, -.1), (-.5, 1.85, 0), (.5, 1.8, 0), (1.5, 1.95, -.1)], adel(.075, .045), 8, 12))
+    d['anillo'] = pieza(esfera(1, 18, 12, (.72, 1, 1))); d['crisalida'] = pieza(fig([el(.13, .26, .13, 0, -.34), el(.085, .14, .085, 0, -.62), el(.1, .12, .1, .03, -.17), el(.03, .05, .03, 0, -.05)], .02, 1000, 3))
+    d['utero'] = pieza(esfera(1, 26, 18)); d['cordon'] = pieza(tb([(0, 0, 0), (.1, .07, .05), (.2, -.02, .04), (.3, .05, 0)], .022, 8, 8)); d['placenta'] = pieza(fig([el(.05, .2, .17), *[el(.05, .06, .06, .02, .1 * math.sin(k * 1.05), .1 * math.cos(k * 1.05)) for k in range(6)]], .02, 700, 2)); return d
+
+def e_red():
+    R = random.Random(8); d = {**{k: v for k, v in mariposa_().items()}}
+    d['paso'] = pieza(caja(1, 1, 1, .02)); d['base'] = pieza(torno([(0, 0), (.6, 0), (.62, .02), (.6, .06), (0, .06)], 36)); d['agua'] = pieza(torno([(0, .055), (.52, .055), (.55, .075), (.52, .09), (0, .09)], 36))
+    # productores
+    d['ar_tronco'] = pieza(fig([tb([(0, 0, 0), (.03, .35, 0), (-.02, .75, 0)], adel(.12, .07)), tb([(0, .5, 0), (.2, .75, .1)], .045), tb([(0, .55, 0), (-.2, .8, -.05)], .045)] + [tb([(0, .14, 0), (.2 * math.cos(a), .02, .2 * math.sin(a))], adel(.05, .02), 3) for a in (0, 1.6, 3.1, 4.7)], .025, 700, 2))
+    co = [(0, 1.12, 0, .33), (.28, .95, .1, .25), (-.27, .97, -.03, .26), (.05, .95, .27, .24), (0, .98, -.27, .25), (.17, 1.2, -.12, .2)]
+    d['ar_copa'] = pieza(fig([el(r, r * .82, r, x, y, z) for x, y, z, r in co] + [el(.09, .07, .09, x + r * math.cos(a) * .9, y + r * .7 * math.sin(b), z + r * math.sin(a) * .9) for x, y, z, r in co for a, b in [(R.uniform(0, 6.28), R.uniform(-1, 1.4)) for _ in range(9)]], .04, 1500, 1))
+    d['ar_fruto'] = pieza(unir(*[esfera(.055, 10, 8, pos=(x + r * math.cos(a) * 1.02, y - r * .35, z + r * math.sin(a) * 1.02)) for x, y, z, r in co[:5] for a in (.6, 2.0, 1.2)]))
+    def nenufar(x, z, r): return torno([(0, 0), (r * .92, 0), (r, .02), (r, .055), (r * .96, .05), (r * .92, .015), (0, .015)], 26, .25, 2 * pi - .1)
+    d['ac_hoja'] = pieza(unir(*[mover(nenufar(0, 0, r), (x, y, z)) for x, y, z, r in ((-.18, .09, .1, .27), (.26, .1, .2, .19), (.15, .095, -.25, .23))], *[tb([(x, .06, z), (x + dx, .4, z), (x + dx * 2.2, h, z)], adel(.02, .006), 3, 6) for x, z, dx, h in ((-.38, -.2, -.03, .75), (-.33, -.25, .02, .9), (-.28, -.18, .05, .68), (.42, -.05, .04, .7), (.4, 0, -.01, .85))]))
+    d['ac_flor'] = pieza(unir(*[mover(mover(el(.11, .03, .04, .1, 0), (0, 0, 0), ('Z', .75 if k < 6 else 1.15)), (-.1, .13, .1), ('Y', k * 1.047 + (.5 if k > 5 else 0))) for k in range(12)]))
+    ped = []; 
+    for x, y, z, t in ((0, .8, 0, .35), (-.26, .6, .1, .25), (.25, .55, .12, -.2)):
+        for k in range(6):
+            a = k * pi / 3; q = el(.15, .022, .075, .14, .03); q.transform(Matrix.Translation((x, y, z)) @ Matrix.Rotation(t, 4, 'Z') @ Matrix.Rotation(.5, 4, 'X') @ Matrix.Rotation(a, 4, 'Y') @ Matrix.Rotation(.35, 4, 'Z')); ped.append(q)
+    d['fl_petalo'] = pieza(unir(*ped)); d['fl_centro'] = pieza(unir(*[esfera(.055, 12, 8, pos=(x, y + .035, z + .02)) for x, y, z in ((0, .8, 0), (-.26, .6, .1), (.25, .55, .12))]))
+    hj = [mover(hoja(.5, .11, .5, 6), (0, .08, 0), ('Y', a)) for a in (.4, 2.2, 3.7, 5.3)]
+    d['fl_tallo'] = pieza(unir(tb([(0, .02, 0), (.02, .4, 0), (0, .8, 0)], .022), tb([(0, .02, 0), (-.16, .3, .05), (-.26, .6, .1)], .018), tb([(0, .02, 0), (.14, .28, .06), (.25, .55, .12)], .018), *hj))
+    # consumidores primarios
+    c = [el(.4, .24, .21, 0, .5), el(.24, .24, .2, .22, .52), el(.24, .23, .2, -.24, .5), tb([(.32, .56, 0), (.5, .66, 0)], adel(.19, .15)), el(.17, .12, .1, .58, .64, 0, ('Z', -.35)), tb([(.66, .6, 0), (.77, .55, 0), (.8, .47, 0)], adel(.075, .045)), el(.05, .03, .03, -.46, .52)] + patas((.26, -.28), .12, .42, .085, .06) + [el(.04, .07, .03, .48, .8, s * .08) for s in (1, -1)]
+    d['da_cuerpo'] = pieza(fig(c, .028, 1900)); d['da_ojo'] = pieza(ojos(.018, .63, .69, .085))
+    c = [el(.16, .23, .16, 0, .36), el(.15, .14, .15, .02, .55), el(.13, .125, .125, .1, .74)] + [tb([(.05, .6, s * .12), (.2, .45, s * .2), (.24, .22, s * .12)], .05) for s in (1, -1)] + [tb([(-.02, .24, s * .1), (.2, .3, s * .17), (.16, .05, s * .15), (.24, .03, s * .15)], .058) for s in (1, -1)] + [tb([(-.1, .22, 0), (-.34, .16, .02), (-.52, .36, .05), (-.44, .6, .05), (-.3, .56, .05), (-.32, .46, .05)], adel(.055, .032), 7)]
+    d['mo_cuerpo'] = pieza(fig(c, .023, 2000)); d['mo_cara'] = pieza(fig([el(.06, .085, .085, .19, .73), el(.05, .045, .05, .235, .69)], .012, 400, 2)); d['mo_ojo'] = pieza(ojos(.016, .245, .765, .035))
+    d['gu_cuerpo'] = pieza(fig([el(.15, .25, .14, 0, .5, 0, ('Z', -.25)), el(.12, .115, .105, .1, .8), tb([(-.06, .34, 0), (-.18, .1, 0), (-.3, -.02, 0)], adel(.09, .02))], .022, 1200))
+    d['gu_ala'] = pieza(unir(*[mover(el(.09, .27, .035), (-.06, .42, s * .13), ('Z', -.38)) for s in (1, -1)])); d['gu_medio'] = pieza(unir(*[mover(el(.075, .1, .038), (-.01, .54, s * .136), ('Z', -.38)) for s in (1, -1)]))
+    d['gu_cara'] = pieza(unir(*[el(.055, .055, .02, .15, .8, s * .09) for s in (1, -1)])); d['gu_pico'] = pieza(unir(tb([(.18, .84, 0), (.28, .8, 0), (.27, .69, 0)], adel(.055, .008)), tb([(-.12, .24, 0), (.2, .24, 0)], .001, 2, 4))); d['gu_ojo'] = pieza(ojos(.017, .16, .815, .108))
+    d['gu_percha'] = pieza(unir(tb([(.04, .03, -.36), (.04, .23, -.36)], .03), tb([(.04, .03, .36), (.04, .23, .36)], .03), tb([(.04, .235, -.45), (.04, .235, .45)], .032), *[]))
+    pz = [((.0, .55, 0), 1), ((-.3, .34, .15), .75), ((.24, .3, -.15), .7)]
+    d['pz_cuerpo'] = pieza(unir(*[mover(fig([el(.2, .1, .055), el(.08, .07, .05, .13, 0)], .018, 420, 3), p, None, (k, k, k)) for p, k in pz])); d['pz_aleta'] = pieza(unir(*[mover(unir(silueta([(-.17, 0), (-.32, .12), (-.28, 0), (-.32, -.12)], .014, 0.003), silueta([(.06, .08), (-.02, .17), (-.1, .07)], .012, .003), silueta([(.02, -.08), (-.05, -.15), (-.09, -.06)], .012, .003)), p, None, (k, k, k)) for p, k in pz])); d['pz_ojo'] = pieza(unir(*[ojos_(.016 * k, p[0] + .14 * k, p[1] + .025 * k, p[2], .047 * k) for p, k in pz]))
+    # consumidores secundarios
+    c = [el(.26, .16, .2, 0, .2, 0, ('Z', .35)), el(.15, .1, .16, .18, .3)] + [el(.05, .055, .05, .16, .4, s * .1) for s in (1, -1)] + [tb([(-.12, .14, s * .16), (.08, .16, s * .34), (-.2, .05, s * .33), (.02, .03, s * .42)], adel(.07, .03), 6) for s in (1, -1)] + [tb([(.15, .18, s * .15), (.22, .1, s * .24), (.3, .03, s * .22)], .035) for s in (1, -1)]
+    f = fig(c, .021, 1700, 3); d['ra_mancha'] = pieza(manchas(f, 15, .05, lambda c, k: k.y > .5)); d['ra_cuerpo'] = pieza(f); d['ra_ojo'] = pieza(ojos(.034, .19, .415, .125))
+    c = [tb([(-.62, .3, 0), (-.3, .52, 0), (.05, .6, 0), (.35, .5, 0)], lambda t: .05 + .17 * math.sin(pi * min(1, t * .85 + .02)) ** .9), el(.14, .13, .12, .36, .5), tb([(.44, .45, 0), (.62, .37, 0), (.76, .32, 0)], adel(.05, .022)), el(.16, .05, .03, -.1, .78)] + [mover(el(.09, .02, .15), (.14, .4, s * .22), ('X', s * .5)) for s in (1, -1)] + [mover(el(.1, .02, .16), (-.68, .26, s * .12), ('Y', s * .6)) for s in (1, -1)]
+    d['de_cuerpo'] = pieza(fig(c, .024, 1900)); d['de_ojo'] = pieza(ojos(.014, .43, .53, .105))
+    c = [el(.36, .1, .15, 0, .16), el(.16, .09, .12, .36, .17), tb([(.42, .17, 0), (.62, .15, 0), (.76, .145, 0)], adel(.1, .06)), tb([(-.25, .15, 0), (-.55, .1, .06), (-.8, .06, .2)], adel(.12, .025))] + [tb([(x, .13, s * .12), (x + .04, .12, s * .26), (x + .1, .025, s * .27)], .038) for x in (.2, -.2) for s in (1, -1)] + [el(.035, .035, .03, .43, .265, s * .055) for s in (1, -1)]
+    d['ca_cuerpo'] = pieza(fig(c, .02, 1900, 3)); d['ca_escama'] = pieza(unir(*[torno_en([(.03, 0), (.018, .03), (0, .05)], (x, y, z)) for x, y, z in [(.25 - k * .075, .248 - .004 * abs(k - 3) ** 1.6, s * .045) for k in range(8) for s in (1, -1)] + [(-.36 - k * .07, .225 - .021 * k, .01 + .028 * k) for k in range(5)]])); d['ca_ojo'] = pieza(ojos(.018, .445, .275, .072))
+    P = [(.42 * math.cos(a) * (1 - .012 * k), .09 + .0125 * k, .38 * math.sin(a) * (1 - .012 * k)) for k, a in [(k, k * .42) for k in range(33)]]; P = [(p[0] * (1 if i < 16 else .72), p[1] + (.06 if i > 17 else 0), p[2] * (1 if i < 16 else .72)) for i, p in enumerate(P)] + [(.12, .66, .02), (.3, .82, 0), (.46, .84, 0)]
+    f = tb(P, lambda t: .03 + .085 * min(1, t * 6) - .05 * max(0, (t - .85) / .15), 3, 12); d['an_mancha'] = pieza(manchas(f, 34, .06, lambda c, k: k.y > .25)); d['an_cuerpo'] = pieza(f); d['an_cabeza'] = pieza(fig([el(.13, .06, .085, .53, .84), el(.06, .045, .06, .62, .83)], .014, 500)); d['an_ojo'] = pieza(ojos(.014, .58, .875, .062))
+    # superdepredadores
+    d['ha_dorso'] = pieza(fig([el(.17, .3, .18, -.04, .55, 0, ('Z', -.2)), *[mover(el(.09, .3, .05), (-.08, .5, s * .17), ('Z', -.22)) for s in (1, -1)], tb([(-.1, .35, 0), (-.2, .12, 0), (-.24, -.02, 0)], adel(.1, .06))], .026, 1100))
+    d['ha_claro'] = pieza(fig([el(.14, .23, .15, .06, .46, 0, ('Z', -.15)), *[el(.08, .12, .07, .06, .27, s * .08) for s in (1, -1)]], .024, 700)); d['ha_cabeza'] = pieza(fig([el(.125, .12, .12, .07, .89), el(.12, .1, .13, .02, .79)] + [tb([(-.02, .94, z), (-.12, 1.1, z * 2.2)], adel(.035, .012), 3) for z in (-.07, 0, .07)], .02, 900, 2))
+    d['ha_pico'] = pieza(tb([(.16, .9, 0), (.25, .885, 0), (.255, .81, 0)], adel(.045, .006))); d['ha_pata'] = pieza(unir(*[tb([(.06, .2, s * .08), (.07, .08, s * .08)], .035) for s in (1, -1)], *[tb([(.07, .09, s * .08), (.07 + .13 * math.cos(a), .07, s * .08 + .1 * math.sin(a))], adel(.026, .008), 3, 6) for s in (1, -1) for a in (-.6, 0, .6, 3.14)])); d['ha_ojo'] = pieza(ojos(.018, .15, .915, .09))
+    c = [el(.38, .17, .15, 0, .5), el(.2, .19, .165, .24, .52), el(.2, .185, .16, -.26, .5), tb([(.32, .56, 0), (.46, .65, 0)], .135), el(.14, .125, .125, .55, .69), el(.075, .065, .075, .655, .65), tb([(-.42, .52, 0), (-.62, .4, 0), (-.72, .2, .04), (-.84, .18, .08)], adel(.045, .03), 6)] + patas((.28, -.3), .1, .42, .072, .05) + [el(.05, .03, .045, .32, .03, s * .1) for s in (1, -1)] + [el(.05, .03, .045, -.26, .03, s * .1) for s in (1, -1)] + [el(.03, .045, .04, .5, .8, s * .085) for s in (1, -1)]
+    f = fig(c, .024, 2300, 3); d['ja_mancha'] = pieza(manchas(f, 95, .042, lambda c, k: k.y > -.25 and c.x < .62)); d['ja_cuerpo'] = pieza(f); d['ja_ojo'] = pieza(ojos(.017, .665, .725, .06)); d['ja_nariz'] = pieza(el(.022, .018, .028, .73, .665, 0, None, 10, 8)); return d
+def ojos_(r, x, y, z, dz): return unir(*[esfera(r, 7, 5, pos=(x, y, z + s * dz)) for s in (1, -1)])
+def torno_en(P, pos): return mover(torno(P, 6), pos)
+
+def e_suelo():
+    from mathutils import noise
+    d = {}; AX, AZ = 1.75, 1.0; NX, NZ = 30, 16; R = random.Random(5)
+    Y = [0, -.2, -.95, -1.8, -2.6, -3.2]; am = [.05, .04, .07, .13, .1, 0]
+    def h(k, x, z): return Y[k] + am[k] * noise.noise(V((x * 1.5 + 9 * k, z * 1.5, k * 3.1))) * 1.6 + am[k] * .5 * noise.noise(V((x * 4 + k, z * 4, 2)))
+    for k, n in enumerate('OABCR'):
+        bm = bmesh.new(); G = lambda q, lado: [[bm.verts.new((-AX + 2 * AX * i / NX, h(q, -AX + 2 * AX * i / NX, -AZ + 2 * AZ * j / NZ) + lado, -AZ + 2 * AZ * j / NZ)) for j in range(NZ + 1)] for i in range(NX + 1)]
+        a, b = G(k, -.004), G(k + 1, .004)
+        for i in range(NX):
+            for j in range(NZ): bm.faces.new((a[i][j], a[i][j + 1], a[i + 1][j + 1], a[i + 1][j])); bm.faces.new((b[i][j], b[i + 1][j], b[i + 1][j + 1], b[i][j + 1]))
+            for j in (0, NZ): bm.faces.new((a[i][j], a[i + 1][j], b[i + 1][j], b[i][j]))
+        for j in range(NZ):
+            for i in (0, NX): bm.faces.new((a[i][j], a[i][j + 1], b[i][j + 1], b[i][j]))
+        d['capa' + n] = pieza(bm)
+    def piedra(s):
+        q = bmesh.new(); bmesh.ops.create_icosphere(q, subdivisions=2, radius=1); r = random.Random(s)
+        for v in q.verts: v.co *= 1 + .5 * noise.noise(v.co * 1.3 + V((s, 0, 0)))
+        return modificar(q, ('DECIMATE', dict(ratio=.35)))
+    d['piedra1'] = pieza(piedra(1)); d['piedra2'] = pieza(piedra(7))
+    # rocas del horizonte C (asoman por las caras cortadas) y del A
+    C = []
+    for k in range(46):
+        x = R.uniform(-AX + .1, AX - .1); y = R.uniform(-2.52, -1.95); s = R.uniform(.07, .1 + .13 * (-1.9 - y)); lado = R.random()
+        p = (x, y, AZ - .03) if lado < .62 else ((AX - .03) * (1 if lado < .81 else -1), y, R.uniform(-AZ + .1, AZ - .1)); q = piedra(k + 20); C.append(mover(q, p, ('Y', R.uniform(0, 6)), (s, s * .75, s)))
+    d['rocas'] = pieza(unir(*C))
+    G = [];
+    for x0, y0 in ((-1.4, -2.7), (-.5, -2.75), (.45, -2.68), (1.3, -2.72)):
+        P = [(x0, y0, AZ + .004)]; 
+        for _ in range(4): P.append((P[-1][0] + R.uniform(-.16, .16), P[-1][1] - R.uniform(.07, .13), AZ + .004))
+        G.append(tubo(P, adel(.02, .005), 5, True))
+    d['grietas'] = pieza(unir(*G))
+    # árbol joven, arbusto de raíces y pasto
+    d['tronco'] = pieza(fig([tb([(-.95, -.15, .55), (-.93, .5, .5), (-.98, 1.25, .45)], adel(.13, .065)), tb([(-.94, .7, .5), (-.6, 1.1, .5)], .04), tb([(-.95, .85, .48), (-1.3, 1.2, .4)], .04)], .025, 700, 2))
+    co = [(-1.0, 1.55, .45, .36), (-.62, 1.33, .5, .27), (-1.35, 1.37, .4, .28), (-.95, 1.35, .75, .25)]
+    d['copa'] = pieza(fig([el(r, r * .8, r, x, y, z) for x, y, z, r in co] + [el(.09, .07, .09, x + r * math.cos(a) * .9, y + r * .7 * math.sin(b), z + r * math.sin(a) * .9) for x, y, z, r in co for a, b in [(R.uniform(0, 6.28), R.uniform(-1, 1.4)) for _ in range(9)]], .045, 1200, 1))
+    ra = [tb([(-.95, .0, .8), (-.95, -.4, 1.0), (-.86, -1.0, 1.03), (-.92, -1.7, 1.02), (-.84, -2.15, 1.02)], adel(.09, .015), 7)]
+    for y0, P in ((-.25, [(-.5, -.42), (-.2, -.5), (.02, -.75)]), (-.35, [(-1.25, -.55), (-1.5, -.8), (-1.6, -.9)]), (-.7, [(-.6, -.85), (-.42, -1.15), (-.38, -1.35)]), (-1.0, [(-1.1, -1.2), (-1.3, -1.45)]), (-1.4, [(-.7, -1.6), (-.55, -1.85)])):
+        ra.append(tb([(-.92, y0, 1.01)] + [(x, y, 1.02) for x, y in P], adel(.04, .008), 5, 7))
+    d['raices'] = pieza(unir(*ra)); f = []
+    for k in range(26):
+        x = R.uniform(.25, 1.65); y = -.2; P = [(x, y, 1.0)]
+        for _ in range(3): P.append((P[-1][0] + R.uniform(-.07, .07), P[-1][1] - R.uniform(.06, .17), 1.012))
+        f.append(tubo(P, adel(.011, .003), 5, True))
+    d['raicillas'] = pieza(unir(*f)); bm = bmesh.new()
+    for k in range(420):
+        x = R.uniform(-1.65, 1.68); z = R.uniform(-.92, .92); a = R.uniform(0, 6.28); H = R.uniform(.12, .3); w = .014; dx, dz = math.cos(a), math.sin(a); y = h(0, x, z) - .02
+        v = [bm.verts.new(p) for p in ((x - dz * w, y, z + dx * w), (x + dz * w, y, z - dx * w), (x + dx * .03 + dz * w * .7, y + H * .6, z + dz * .03 - dx * w * .7), (x + dx * .03 - dz * w * .7, y + H * .6, z + dz * .03 + dx * w * .7), (x + dx * .1, y + H, z + dz * .1))]
+        bm.faces.new(v[:4]); bm.faces.new((v[3], v[2], v[4]))
+    d['pasto'] = pieza(bm, partir=False); d['hojita'] = pieza(modificar(hoja(1, .28, .1, 5), ('DECIMATE', dict(ratio=.5))))
+    d['seta'] = pieza(torno([(0, 0), (.05, 0), (.04, .16), (.045, .2), (0, .2)], 14)); d['sombrero'] = pieza(torno([(0, .17), (.14, .18), (.15, .2), (.11, .27), (.05, .305), (0, .31)], 20))
+    # micelio, túnel, lombriz (3 formas), escarabajo y su larva
+    M = []
+    for k in range(11):
+        x = -.1 + R.uniform(-.25, .3); P = [(x, -.05, 1.0)]
+        for _ in range(4): P.append((P[-1][0] + R.uniform(-.16, .16), P[-1][1] - R.uniform(.03, .09), 1.01))
+        M.append(tubo(P, .005, 4, True))
+    d['micelio'] = pieza(unir(*M))
+    LO = lambda f_: tubo(suave([(.35 + .2 * k, -.58 + .07 * math.sin(k * 1.35 + f_), 1.03) for k in range(6)], 6), lambda t: .048 * min(1, 9 * t + .25, 9 * (1 - t) + .25) * (1 + .1 * math.sin(t * 95)), 10, True)
+    d['lombriz'] = pieza(LO(0), LO(1.6), LO(3.2), partir=False)
+    d['escarabajo'] = pieza(unir(el(.11, .06, .08, 0, .06), el(.05, .045, .06, .12, .055), *[tb([(x, .05, s * .06), (x + .02, .07, s * .12), (x + .04, 0, s * .15)], .008, 2, 5) for x in (-.05, .02, .08) for s in (1, -1)]))
+    d['larva'] = pieza(fig([tb([(.13 * math.cos(a), .13 * math.sin(a), 0) for a in (-.6, .4, 1.4, 2.4, 3.4)], lambda t: .055 + .008 * math.sin(t * 30), 12, 12)], .012, 700, 1)); d['larva_cab'] = pieza(esfera(.045, 12, 8, pos=(.12, -.09, 0)))
+    return d
+
+def e_cafe():
+    d = {}; R = random.Random(2)
+    d['rama'] = pieza(tb([(-2.3, -.1, 0), (-1.0, .08, 0), (.4, .05, 0), (1.6, .16, 0), (2.4, .1, 0)], adel(.09, .05), 8, 12))
+    bm = bmesh.new(); F = []
+    for i in range(17):
+        t = i / 16; w = .3 * math.sin(pi * min(1, t ** .85)) ** .75 * (1 - .25 * t) if 0 < t < 1 else .004; o = .035 * math.sin(t * 26)
+        F.append([bm.verts.new((1.5 * t, .14 * math.sin(t * 2.2) - .5 * t * t + .2 * abs(s) * w + (o if abs(s) > .9 else 0), s * w)) for s in (-1, -.5, 0, .5, 1)])
+    for a, b in zip(F, F[1:]):
+        for k in range(4): bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+    d['hoja'] = pieza(modificar(bm, ('SUBSURF', dict(levels=1, render_levels=1)))); d['nervio'] = pieza(tubo([(1.5 * t, .14 * math.sin(t * 2.2) - .5 * t * t + .012, 0) for t in [k / 14 for k in range(15)]], adel(.02, .004), 6))
+    # flor: tubo blanco, cinco pétalos angostos, cinco anteras y estilo con estigma de dos puntas (abre hacia +y)
+    pt = []
+    for k in range(5):
+        q = el(.17, .018, .052, .19, 0); q.transform(Matrix.Translation((0, .3, 0)) @ Matrix.Rotation(k * 2 * pi / 5, 4, 'Y') @ Matrix.Rotation(.22, 4, 'Z')); pt.append(q)
+    d['flor'] = pieza(unir(torno([(.018, 0), (.028, .1), (.034, .26), (.055, .31), (.045, .3), (.02, .24)], 14), *pt))
+    d['anteras'] = pieza(unir(*[mover(el(.014, .062, .012, .085, .41), (0, 0, 0), ('Y', k * 2 * pi / 5 + .63)) for k in range(5)])); d['estilo'] = pieza(unir(tubo([(0, .1, 0), (0, .47, 0)], .009, 7, True), tb([(0, .46, 0), (.03, .53, 0)], .009, 3, 6), tb([(0, .46, 0), (-.03, .53, 0)], .009, 3, 6)))
+    # la misma flor, grande y cortada: ovario debajo con dos óvulos
+    a0, a1 = pi / 2 + .75, pi / 2 + 2 * pi - .75
+    d['c_ovario'] = pieza(cascaron([(0, -1.0), (.3, -.92), (.42, -.6), (.38, -.25), (.2, -.05)], [(0, -.92), (.23, -.84), (.34, -.6), (.3, -.3), (.12, -.12)], a0, a1)); d['c_ovulo'] = pieza(esfera(.13, 18, 14, (.85, 1.5, .85)))
+    d['c_corola'] = pieza(cascaron([(.2, -.05), (.2, .5), (.24, 1.1), (.4, 1.3)], [(.15, -.05), (.155, .5), (.19, 1.1), (.36, 1.33)], a0, a1, 24)); pt = []
+    for k in range(5):
+        a = pi / 2 + pi / 5 + k * 2 * pi / 5; q = el(.62, .035, .19, .85, 0); q.transform(Matrix.Translation((0, 1.3, 0)) @ Matrix.Rotation(-a, 4, 'Y') @ Matrix.Rotation(.12, 4, 'Z')); pt.append(q)
+    d['c_petalo'] = pieza(unir(*pt)); d['c_estilo'] = pieza(cascaron([(.05, -.2), (.05, .8), (.055, 1.75)], [(.03, -.2), (.03, .8), (.035, 1.75)], a0, a1, 16)); d['c_estigma'] = pieza(unir(tb([(0, 1.73, 0), (.08, 1.9, 0), (.2, 2.02, 0)], adel(.055, .035), 4), tb([(0, 1.73, 0), (-.08, 1.9, 0), (-.2, 2.02, 0)], adel(.055, .035), 4)))
+    d['c_antera'] = pieza(unir(*[tb([(.3 * math.cos(a), 1.3, .3 * math.sin(a)), (.42 * math.cos(a), 1.5, .42 * math.sin(a))], .018, 3, 6) for a in [pi / 2 + k * 2 * pi / 5 for k in (1, 2, 3, 4)]])); d['c_polen'] = pieza(unir(*[mover(el(.05, .24, .045), (.46 * math.cos(a), 1.66, .46 * math.sin(a))) for a in [pi / 2 + k * 2 * pi / 5 for k in (1, 2, 3, 4)]]))
+    # cereza entera, cereza cortada, grano y plántula
+    d['cereza'] = pieza(unir(esfera(1, 22, 16, (.92, 1.08, .92)))); d['cer_punta'] = pieza(torno([(.0, -1.1), (.17, -1.09), (.2, -1.06), (.15, -1.04), (0, -1.05)], 16)); d['pedun'] = pieza(tb([(0, 1.0, 0), (.02, 1.3, 0)], .07, 3))
+    P = lambda k: [(.92 * k * math.sin(a), -1.08 * k * math.cos(a)) for a in [j * pi / 18 for j in range(19)]]
+    d['cx_piel'] = pieza(torno(P(1) + P(.93)[::-1], 28, pi, 2 * pi), partir=False); d['cx_pulpa'] = pieza(mover(esfera(.93, 26, 18, (.92, 1.08, .05)), (0, 0, -.05)))
+    g = esfera(1, 24, 18, (.31, .62, .36))
+    for v in g.verts:
+        if v.co.x > 0: v.co.x *= .28
+        if v.co.x > .02 and abs(v.co.z) < .09: v.co.x -= .1 * (1 - abs(v.co.z) / .09)
+    d['grano'] = pieza(modificar(g, ('SUBSURF', dict(levels=1, render_levels=1))))
+    d['ch_tallo'] = pieza(tubo([(0, 0, 0), (0, .5, 0), (0, 1, 0)], .035, 10, True))
+    co = lambda s: mover(el(.34, .02, .3), (s * .33, 1.03, 0), ('Z', s * .22))
+    d['ch_hoja'] = pieza(unir(co(1), co(-1))); d['ch_raiz'] = pieza(unir(tb([(0, 0, 0), (.02, -.3, 0), (0, -.62, 0)], adel(.035, .006)), *[tb([(0, -y, 0), (s * .16, -y - .1, .02), (s * .24, -y - .22, 0)], adel(.013, .004), 3, 5) for y, s in ((.1, 1), (.17, -1), (.28, 1), (.36, -1))]))
+    d['tierra'] = pieza(cascaron([(0, -.75), (.72, -.75), (.8, 0)], [(0, -.75), (.0, -.4), (.0, 0)], pi, 2 * pi, 30)); q = e_polinizacion(); d.update({k: q[k] for k in ('ab_cuerpo', 'ab_oscuro', 'ab_ala')}); return d
+
+def e_embrion():
+    from mathutils import noise
+    b = esfera(1, 16, 12)
+    for v in b.verts: v.co *= 1 + .09 * noise.noise(v.co * 1.7)
+    return {'celula': pieza(b), 'cigoto': pieza(esfera(1, 36, 24)), 'nucleo': pieza(esfera(1, 18, 12))}
+
 ESCENAS = {k[2:]: f for k, f in list(globals().items()) if k.startswith('e_')}
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [a for a in sys.argv[1:] if a in ESCENAS]

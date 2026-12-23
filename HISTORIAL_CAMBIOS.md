@@ -6,6 +6,31 @@
 
 ---
 
+## Versión 2.132 — 23 de diciembre de 2026 · Cruce de dos características, reproducción, red trófica y suelo en 3D (Blender)
+
+**Contexto.** El docente pidió seguir con el cruce de dos características, las animaciones de reproducción, la red trófica y el suelo.
+
+**Escenas nuevas** (`lab3d.js?v=6`; piezas `dihibrido`, `red`, `suelo`, `cafe`, `embrion` y `desarrollo` en `lab3d/`; geometría en `herramientas/blender/laboratorio.py`).
+- **Cruce de dos características (`genetica.html`):** bandeja de 16 arvejas unida a la tabla. Al tocar una casilla se ve de qué gametos salió. «Agrupar y contar» las reúne por apariencia; la proporción solo aparece después de predecir. Dos chequeos nuevos.
+- **Red trófica (`ecosistemas.html`):** 14 seres vivos de la selva en cuatro escalones, con flechas de energía. También se manejan desde una lista de botones. Un chequeo nuevo.
+- **Perfil del suelo (`ecosistemas.html`):** bloque cortado con raíces, hongos, lombriz y larva; se ve el recorrido del agua y de los nutrientes en cada capa.
+- **Reproducción (`repro-anim.js?v=11`):** en 3D el café, las primeras etapas del embrión, ovíparo, ovovivíparo, vivíparo, desarrollo directo e indirecto, y las fichas de mamíferos y artrópodos. Cada paso dura lo que se tarda en leerlo; con movimiento reducido avanza solo al tocar.
+- **Cargador (`lab3d-carga.js?v=6`):** máximo 5 modelos abiertos a la vez; los demás se cierran y se vuelven a abrir al verlos, para no agotar la memoria del celular.
+
+**Auditoría con agentes expertos (3).** Se aplicaron sus hallazgos.
+- *Biología (6 graves, 5 medios y 4 menores).* El cordón umbilical llegaba a la grupa de la cría; el huevo salía por la cabeza de la mariposa; un huevo del tiburón quedaba en las branquias; los nutrientes subían solos desde la roca; se llamaba «óvulo» al gameto de la planta (es la oosfera, también corregido en textos anteriores); al quitar un superdepredador el texto hablaba de presas que nadie perdía. Además: las cerezas maduraban antes de tiempo y la mariposa adulta «crecía». Comprobó los 49 cruces posibles.
+- *Didáctica y accesibilidad (3 graves, 7 medios y 5 menores).* Rótulos de la red sobre el animal equivocado; rótulo que tapaba las arvejas por contar; en horizontal no se veían juntos figura y texto; nombres errados del botón de pausa; foco perdido en «Restaurar todo»; botones que se movían al cambiar de paso.
+- *Evaluación Saber y currículo (8 ajustes).* Las tres claves son correctas. Se cambió un distractor, se mejoró la redacción y la tabla y el chequeo de las capas del embrión llevan ahora «Profundización 10.°–11.°».
+
+**Otros.** `sw.js`: `bionom-v145`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendientes.**
+- Probar en un celular real y con un lector de pantalla (aquí se probó simulado).
+- Siguen en 2D 16 fichas de reproducción por grupo: bacterias, protistas, hongos, musgos, helechos, gimnospermas, angiospermas, poríferos, cnidarios, platelmintos, moluscos, equinodermos, peces, anfibios, reptiles y aves.
+- Las piezas de `lab3d/` no están en el precaché: sin conexión solo cargan si ya se abrieron.
+
 ## Versión 2.131 — 23 de diciembre de 2026 · Sistema reproductor y cuadro de Punnett en 3D (Blender)
 
 **Contexto.** El docente pidió seguir los modelos 3D con el sistema reproductor y el cuadro de Punnett.

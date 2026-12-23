@@ -28,6 +28,12 @@
 #red .nd.fuera circle{fill:#ddd!important;stroke:#999!important}
 #red .nd.peligro circle{stroke:#b42318!important;stroke-dasharray:5 3}
 #red .nv{font:800 12px Outfit;letter-spacing:.1em;fill:#3c5446;text-transform:uppercase}
+.red-g{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.red-g:not(.en-pantalla){grid-template-columns:minmax(0,1fr);gap:10px}#red-l{flex-wrap:nowrap!important;overflow-x:auto;padding:3px 3px 8px}#red-l .chip{flex:none}}
+#red3-box.l3{height:480px}#red-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#red-l .chip{min-height:44px;padding:3px 11px}#red-l .chip.fuera{text-decoration:line-through}#red-bot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#red-bot .cn-btn{min-height:44px;margin:0!important}#red-l .chip.mal{border-color:#b42318;color:#b42318}
+#suelo3-box.l3{height:430px}@media(max-width:820px){#red3-box.l3{height:350px}#suelo3-box.l3{height:330px}.s3w:has(>#suelo3-box:not([hidden]))+.pasos{display:flex;flex-direction:column}.s3w:has(>#suelo3-box:not([hidden]))+.pasos .p-nav{order:1;padding-top:12px}.s3w:has(>#suelo3-box:not([hidden]))+.pasos .p-body{order:2}}
+.red-g.con-pantalla.en-pantalla{display:grid;align-content:start}.red-g.en-pantalla>.btn-pantalla{grid-column:1/-1}.red-g>.btn-pantalla{grid-column:1/-1;justify-self:end}@media(orientation:portrait){.red-g.con-pantalla.en-pantalla{grid-template-columns:minmax(0,1fr)}}
+.en-pantalla #red3-box.l3,.en-pantalla #suelo3-box.l3{height:min(60dvh,620px)}
+@media(max-height:500px) and (orientation:landscape){.red-g.con-pantalla.en-pantalla,.lado.en-pantalla:has(>.s3w){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.en-pantalla #suelo3-box.l3{height:calc(100dvh - 76px);min-height:220px}.en-pantalla #red3-box.l3{height:calc(100dvh - 134px);min-height:200px}.red-g.en-pantalla .det{padding:10px 14px;max-height:calc(100dvh - 70px);overflow:auto}.red-g.en-pantalla .det p{margin:3px 0}}
 .piram{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
 @media(max-width:760px){.piram{grid-template-columns:1fr}}
 #pir{width:100%;height:auto}
@@ -101,11 +107,15 @@
   <section class="sec" id="red-sec">
     <h2><span class="n">03</span> La red trófica de la selva amazónica</h2>
     <p class="lead">En la naturaleza las cadenas se cruzan y forman una <b>red trófica</b>. <b>Toca un ser vivo</b> para ver qué come (flechas <span style="color:#c2410c;font-weight:800">naranjas</span>) y quién se lo come (flechas <span style="color:#1774a6;font-weight:800">azules</span>). Después, prueba a <b>hacerlo desaparecer</b> y mira qué les pasa a los demás.</p>
-    <div class="lado">
-      <div class="fig"><svg id="red" class="ancha" viewBox="0 0 720 470" role="group" aria-label="Red trófica"></svg></div>
-      <div class="det" id="red-det" aria-live="polite"></div>
+    <div class="red-g" data-pantalla="Red trófica de la selva">
+      <div><div id="red3-box" hidden></div><div class="fig" id="red-2d"><svg id="red" class="ancha" viewBox="0 0 720 470" role="group" aria-label="Red trófica"></svg></div><div id="red-l" role="group" aria-label="Seres vivos de la red"></div></div>
+      <div class="det"><div id="red-det" aria-live="polite"></div><div id="red-bot"></div></div>
     </div>
     <div class="dato">Las flechas de una red trófica apuntan en la dirección en que <b>viaja la energía</b>: del que es comido al que come. Por eso la flecha va del árbol a la danta, y no al revés.</div>
+    <div class="chequeo" data-ok="1" data-exp="La rana de esta red solo come mariposas, y las mariposas dependen de las flores. El efecto pasa de un nivel al siguiente. El caimán y la anaconda también comen ranas, pero tienen otras presas.">
+      <div class="q"><b>Predice:</b> si desaparecen las <b>flores</b>, además de las mariposas, ¿qué animal de esta red se queda sin alimento? Después compruébalo en la red (toca antes «Restaurar todo»).</div>
+      <div class="ops"><button class="op" data-por="El caimán pierde a las ranas, pero todavía tiene peces.">El caimán.</button><button class="op">La rana.</button><button class="op" data-por="La guacamaya come frutos de los árboles, no flores ni mariposas.">La guacamaya.</button><button class="op" data-por="La anaconda pierde a las ranas, pero todavía tiene otras presas en la red.">La anaconda.</button></div>
+    </div>
   </section>
 
   <section class="sec" id="energia">
@@ -159,7 +169,7 @@
     <h2><span class="n">06</span> El suelo: depósito de nutrientes</h2>
     <p class="lead">El suelo no es solo tierra: es una mezcla de minerales, materia orgánica, agua, aire y millones de seres vivos. Guarda los nutrientes (nitrógeno, fósforo, potasio) que las plantas toman por sus raíces. Baja por sus capas.</p>
     <div class="lado">
-      <div class="fig"><svg id="suelo-svg" viewBox="0 0 260 260" role="img" aria-label="Perfil del suelo con sus horizontes"></svg></div>
+      <div class="s3w"><div id="suelo3-box" hidden></div><div class="fig" id="suelo-2d"><svg id="suelo-svg" viewBox="0 0 260 260" role="img" aria-label="Perfil del suelo con sus horizontes"></svg></div></div>
       <div class="pasos" data-titulo="Las capas (horizontes)" data-alcambiar="pasoSuelo">
         <div class="paso" data-t="O"><h3>🍂 Horizonte O: hojarasca</h3><p>Hojas, ramas y restos de animales. Hongos, bacterias, lombrices y cucarrones los descomponen y liberan sus nutrientes: así se forma el <b>humus</b>.</p></div>
         <div class="paso" data-t="A"><h3>🌱 Horizonte A: capa fértil</h3><p>Oscura por el humus. Aquí están casi todas las raíces y la mayor parte de los nutrientes. El humus retiene el agua y los nutrientes como una esponja.</p></div>
@@ -291,6 +301,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=32"></script>
+<script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
 /* ═══ 1. Bióticos y abióticos ═══ */
@@ -340,7 +351,7 @@ function pintarRed(){
   Object.keys(N).forEach(function(id){var n=N[id],p=pos(id);
     h+='<g class="nd" data-id="'+id+'" tabindex="0" role="button" aria-label="'+n[1]+'" transform="translate('+p[0]+' '+p[1]+')"><circle r="27" fill="#fff" stroke="'+COL[n[2]]+'"/><text y="9" text-anchor="middle" font-size="25">'+n[0]+'</text><text y="44" text-anchor="middle" style="font:700 12px Outfit" fill="#10261a">'+n[1]+'</text></g>';});
   red.innerHTML=h;
-  red.querySelectorAll('.nd').forEach(function(g){g.addEventListener('click',function(){elegir(g.getAttribute('data-id'));});g.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();elegir(g.getAttribute('data-id'));}});});
+  red.querySelectorAll('.nd').forEach(function(g){g.addEventListener('click',function(){elegir(g.getAttribute('data-id'));});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();elegir(g.getAttribute('data-id'));}});});
   marcarEstado();
 }
 function afectados(){ // consumidores que se quedaron sin ninguna presa (en cascada)
@@ -348,7 +359,12 @@ function afectados(){ // consumidores que se quedaron sin ninguna presa (en casc
   while(cambio){cambio=false;Object.keys(COME).forEach(function(p){if(fuera[p]||mal[p])return;var vivas=COME[p].filter(function(q){return !fuera[q]&&!mal[q];});if(!vivas.length){mal[p]=1;cambio=true;}});}
   return mal;
 }
-function marcarEstado(){var mal=afectados();red.querySelectorAll('.nd').forEach(function(g){var id=g.getAttribute('data-id');g.classList.toggle('fuera',!!fuera[id]);g.classList.toggle('peligro',!!mal[id]);});return mal;}
+var red3=null,redL=document.getElementById('red-l');
+redL.innerHTML=Object.keys(N).map(function(id){return '<button type="button" class="chip" data-r="'+id+'" aria-pressed="false">'+N[id][0]+' '+N[id][1]+'</button>';}).join('');
+redL.querySelectorAll('button').forEach(function(b){b.onclick=function(){elegir(b.getAttribute('data-r'));};});
+function manda3(mal){redL.querySelectorAll('button').forEach(function(b){var id=b.getAttribute('data-r');b.classList.toggle('on',id===sel);b.setAttribute('aria-pressed',id===sel);b.classList.toggle('fuera',!!fuera[id]);b.classList.toggle('mal',!!mal[id]);b.setAttribute('aria-label',N[id][1]+(fuera[id]?', desapareció':mal[id]?', en peligro':''));});
+  if(red3)red3.poner({sel:sel||'',fuera:Object.assign({},fuera),mal:mal},sel?'Escogiste: '+N[sel][1]+'.':'Red de 14 seres vivos en cuatro niveles.');}
+function marcarEstado(){var mal=afectados();manda3(mal);red.querySelectorAll('.nd').forEach(function(g){var id=g.getAttribute('data-id');g.classList.toggle('fuera',!!fuera[id]);g.classList.toggle('peligro',!!mal[id]);});return mal;}
 function elegir(id){
   sel=id;vistosR[id]=1;var n=N[id];
   red.classList.add('foco');
@@ -356,17 +372,20 @@ function elegir(id){
   red.querySelectorAll('.ar').forEach(function(a){a.classList.toggle('come',a.getAttribute('data-p')===id);a.classList.toggle('comido',a.getAttribute('data-q')===id);});
   var come=(COME[id]||[]).map(function(q){return N[q][0]+' '+N[q][1];}),lo=Object.keys(COME).filter(function(p){return COME[p].indexOf(id)>=0;}).map(function(p){return N[p][0]+' '+N[p][1];});
   rdet.innerHTML='<h3>'+n[0]+' '+n[1]+'</h3><span class="tag" style="background:'+COL[n[2]]+'22">'+NIV[n[2]]+'</span><p style="margin-top:8px">'+n[4]+'</p>'+
-   '<p style="margin-top:8px"><b style="color:#c2410c">Come:</b> '+(come.length?come.join(', '):'nada: fabrica su alimento con la luz del Sol')+'</p><p><b style="color:#1774a6">Se lo come:</b> '+(lo.length?lo.join(', '):'nadie (superdepredador)')+'</p>'+
-   '<button type="button" class="cn-btn" id="quitar" style="margin-top:10px">'+(fuera[id]?'↩️ Devolver al ecosistema':'🚫 Hacer desaparecer')+'</button> <button type="button" class="cn-btn" id="todo-r">🔄 Restaurar todo</button><div id="casc" style="margin-top:10px"></div>';
-  document.getElementById('quitar').onclick=function(){if(fuera[id])delete fuera[id];else fuera[id]=1;pintarRed();elegir(id);cascada();BIO.marcarSeccion('red-sec');};
-  document.getElementById('todo-r').onclick=function(){fuera={};pintarRed();elegir(id);};
+   '<p style="margin-top:8px"><b style="color:#c2410c">Come:</b> '+(come.length?come.join(', '):'nada: fabrica su alimento con la luz del Sol')+'</p><p><b style="color:#1774a6">Se lo come:</b> '+(lo.length?lo.join(', '):n[2]===3?'nadie (superdepredador)':'nadie en esta red')+'</p><div id="casc" style="margin-top:10px"></div>';
+  document.getElementById('red-bot').innerHTML='<button type="button" class="cn-btn" id="quitar" style="margin-top:10px">'+(fuera[id]?'↩️ Devolver al ecosistema':'🚫 Hacer desaparecer')+'</button> <button type="button" class="cn-btn" id="todo-r">🔄 Restaurar todo</button>';
+  document.getElementById('quitar').onclick=function(){if(fuera[id])delete fuera[id];else fuera[id]=1;pintarRed();elegir(id);BIO.marcarSeccion('red-sec');document.getElementById('quitar').focus({preventScroll:true});};
+  document.getElementById('todo-r').onclick=function(){fuera={};pintarRed();elegir(id);document.getElementById('todo-r').focus({preventScroll:true});};
   cascada();
 }
 function cascada(){var mal=marcarEstado(),ks=Object.keys(mal),q=Object.keys(fuera);if(!q.length){document.getElementById('casc').innerHTML='';return;}
   var sub=Object.keys(N).filter(function(x){return !fuera[x]&&N[x][2]===0;}).length;
-  document.getElementById('casc').innerHTML='<div class="dato ojo" style="margin:0">Desapareció: <b>'+q.map(function(x){return N[x][1];}).join(', ')+'</b>. '+(ks.length?'Se quedan sin alimento y su población está en peligro: <b>'+ks.map(function(x){return N[x][1];}).join(', ')+'</b>.':'Los demás todavía tienen otras presas, pero tendrán que comer más de las que quedan… y eso las afecta también.')+(q.indexOf('jaguar')>=0||q.indexOf('arpia')>=0?' Además, sin el superdepredador, sus presas pueden aumentar sin control y acabar con las plantas.':'')+'</div>';}
+  document.getElementById('casc').innerHTML='<div style="margin:0;padding:10px 12px;border-left:4px solid #b42318;border-radius:8px;background:#fff3f2"><b>Lo que pasa en la red.</b> Desapareció: <b>'+q.map(function(x){return N[x][1];}).join(', ')+'</b>. '+(ks.length?'Se quedan sin alimento y su población está en peligro: <b>'+ks.map(function(x){return N[x][1];}).join(', ')+'</b>.':q.some(function(x){return Object.keys(N).some(function(y){return !fuera[y]&&COME[y]&&COME[y].indexOf(x)>=0;});})?'Los demás todavía tienen otro alimento, pero tendrán que comer más del que queda… y eso también lo afecta.':'Nadie más pierde alimento, pero sus presas pueden aumentar.')+(q.indexOf('jaguar')>=0||q.indexOf('arpia')>=0?' Además, sin el superdepredador, los herbívoros pueden aumentar y comer más plantas.':'')+'</div>';}
+if(window.LAB3D_CARGA)red3=LAB3D_CARGA(document.getElementById('red3-box'),'red',{etiqueta:'Red trófica en 3D. Toca un ser vivo',dibujo:document.getElementById('red-2d'),estado:{sel:'',fuera:{},mal:{}},datos:{N:N,COME:COME},alTocar:elegir});
+/* en el celular vertical, «Hacer desaparecer» va pegado al modelo para ver el efecto */
+(function(){var mq=matchMedia('(max-width:900px) and (orientation:portrait)'),b=document.getElementById('red-bot'),d=b.parentNode;function u(){if(mq.matches)redL.after(b);else d.appendChild(b);}u();if(mq.addEventListener)mq.addEventListener('change',u);})();
 pintarRed();
-rdet.innerHTML='<div class="vacio"><div style="font-size:3rem">👆</div>Toca un ser vivo de la red.</div>';
+rdet.innerHTML='<div class="vacio"><div style="font-size:3rem">👆</div>Toca un ser vivo de la red o de la lista.</div>';
 
 /* ═══ 4. Pirámide ═══ */
 var ene=document.getElementById('ene'),pir=document.getElementById('pir');
@@ -522,7 +541,8 @@ function suelo(k){var y=40,s='<rect x="0" y="0" width="260" height="40" fill="#d
     if(i===1)s+='<path d="M60 '+y+' q-6 20 4 44 M200 '+y+' q8 24 -2 46" stroke="#d9c7a3" stroke-width="3" fill="none"/><path d="M130 '+(y+20)+' c8 -6 16 6 24 0" stroke="#e08a8a" stroke-width="5" fill="none" stroke-linecap="round"/>';
     y+=c[2];});
   document.getElementById('suelo-svg').innerHTML=s;}
-window.pasoSuelo=function(k){suelo(k);};suelo(0);
+var su3=window.LAB3D_CARGA?LAB3D_CARGA(document.getElementById('suelo3-box'),'suelo',{etiqueta:'Bloque de suelo cortado en 3D',dibujo:document.getElementById('suelo-2d'),estado:{k:0}}):null;
+window.pasoSuelo=function(k){suelo(k);if(su3)su3.poner({k:k},'Se resalta la capa '+['O, hojarasca','A, capa fértil','B, subsuelo','C, roca partida','roca madre'][k]+'.');};suelo(0);
 })();
 </script>
 <script src="narracion.js?v=14"></script>

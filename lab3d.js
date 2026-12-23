@@ -68,7 +68,7 @@ function montar(cont,nombre,op){
     barras:function(n,r){var v=C.varios(n,new T.CylinderGeometry(r,r,1,10,1),C.mate('#ffffff',.45)),Y=new T.Vector3(0,1,0),d=new T.Vector3(),q=new T.Quaternion();
       return {set:function(i,a,b,k,c){d.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]);var l=d.length()||.0001;q.setFromUnitVectors(Y,d.multiplyScalar(1/l));v.set(i,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],q,[k,l,k],c);},fin:v.fin};},
     /* textos cortos que siempre miran a la cámara: ini(); pon(texto,x,y,z,adelanto,tamaño)…; fin() */
-    letras:function(L,n,al){var O={},M=new T.Matrix4(),P=new T.Vector3(),E=new T.Vector3(),dc=new T.Vector3();L.forEach(function(tx){if(O[tx])return;var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.font='800 '+(tx.length>1?58:104)+'px Outfit,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=tx.length>1?8:12;x.lineJoin='round';x.strokeStyle='rgba(10,20,30,.85)';x.strokeText(tx,64,70);x.fillStyle='#fff';x.fillText(tx,64,70);
+    letras:function(L,n,al){var O={},M=new T.Matrix4(),P=new T.Vector3(),E=new T.Vector3(),dc=new T.Vector3();L.forEach(function(tx){if(O[tx])return;var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.font='800 '+(tx.length>2?42:tx.length>1?58:104)+'px Outfit,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=tx.length>1?8:12;x.lineJoin='round';x.strokeStyle='rgba(10,20,30,.85)';x.strokeText(tx,64,70);x.fillStyle='#fff';x.fillText(tx,64,70);
         var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;var m=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}),n);m.frustumCulled=false;m.renderOrder=4;scene.add(m);O[tx]={m:m,k:0};});
       return {ini:function(){for(var k in O)O[k].k=0;},pon:function(tx,x,y,z,ad,e){var o=O[tx];if(!o||o.k>=n)return;dc.copy(cam.position).sub(P.set(x,y,z)).normalize();P.addScaledVector(dc,ad);o.m.setMatrixAt(o.k++,M.compose(P,cam.quaternion,E.setScalar(al*e*(tx.length>1?1.35:1))));},fin:function(){for(var k in O){O[k].m.count=O[k].k;O[k].m.instanceMatrix.needsUpdate=true;}}};},
     asp:function(){return W&&H?W/H:1.6;},
@@ -81,6 +81,7 @@ function montar(cont,nombre,op){
       return {g:g,pon:function(v){f=v;},marco:function(t){g.visible=f>.03;var n=.5+.3*Math.sin(t*11)+.2*Math.sin(t*23+1);a.morphTargetInfluences[0]=n;a.scale.set(f,f*(1+.06*n),f);b.scale.set(.55*f,.42*f,.55*f);L.intensity=1.1*f*(.85+.2*n);}};},
     chip:function(tx,donde,cl){var e=document.createElement('span');e.className='l3-chip '+(cl||'');capa.appendChild(e);var c={e:e,donde:donde,tx:tx,pinta:function(){var q=c.tx.split('|');e.innerHTML=chico&&q[1]?q[1]:q[0];c.w=0;},texto:function(t){if(t!==c.tx){c.tx=t;c.pinta();}}};c.pinta();C.chips.push(c);return c;}
   };
+  C.chico=function(){return chico;};C.corto=function(){return cont.clientHeight<300;};
   var S=ESC[nombre](C),V=S.vista,vista={th:V.th,ph:V.ph,z:1},auto=!V.fija,pausa=false,cambio=false,visible=true,tt=0,ult=0;
   var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;C.quieto=quieto;
   var l=null;if(S.leyenda){l=document.createElement('div');l.className='l3-ley';l.innerHTML=S.leyenda;cont.appendChild(l);}
@@ -105,7 +106,6 @@ function montar(cont,nombre,op){
 
   var W=0,H=0,techo=26,barraW=170;
   function piso(c){return H-c.h/2-(c.x+c.w/2>W-barraW?56:6);}
-  C.chico=function(){return chico;};
   C.ley=function(ver,t){if(!l)return;if(t)l.children[0].lastChild.textContent=t;l.style.display=ver.length?'':'none';for(var i=0;i<l.children.length;i++)l.children[i].style.display=ver.indexOf(i)<0?'none':'';techo=l.offsetHeight+11;};
   function tamano(){var w=cont.clientWidth,h=cont.clientHeight;if(!w||!h)return false;if(w!==W||h!==H){W=w;H=h;rend.setPixelRatio(Math.min(2,window.devicePixelRatio||1));rend.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();chico=w<520||h<300;barraW=barra.offsetWidth+14;C.chips.forEach(function(c){c.pinta();});if(l)techo=l.offsetHeight+11;}return true;}
   function camara(t){var f=Math.tan(cam.fov*Math.PI/360),R=Math.max(V.alto/2/f,V.ancho/2/f/cam.aspect)*vista.z+.6,th=vista.th+(auto&&!quieto&&!pausa?.16*Math.sin(tt*.35):0),s=Math.sin(vista.ph);
@@ -118,8 +118,9 @@ function montar(cont,nombre,op){
     L.sort(function(a,b){return a.y-b.y;});
     for(var v=0;v<3;v++)for(var i=0;i<L.length;i++)for(var j=i+1;j<L.length;j++){var a=L[i],b=L[j],sx=(a.w+b.w)/2+3-Math.abs(a.x-b.x),sy=(a.h+b.h)/2+3-(b.y-a.y);if(sx>0&&sy>0&&b.y>=a.y){var top=a.y-sy/2<a.h/2+4,ab=b.y+sy/2>piso(b);if(ab&&!top)a.y-=sy;else{if(!top)a.y-=sy/2;b.y+=top?sy:sy/2;}}}
     L.forEach(function(c){c.y=Math.min(c.y,piso(c));c.e.style.transform='translate('+(c.x-c.w/2).toFixed(1)+'px,'+(c.y-c.h/2).toFixed(1)+'px)';});}
+  var vivo=true;
   function marco(ts){
-    requestAnimationFrame(marco);
+    if(!vivo)return;requestAnimationFrame(marco);
     if(!visible||document.hidden||!cont.isConnected||!tamano())return;
     var dt=Math.min(.05,(ts-ult)/1000||.016);ult=ts;if(pausa)dt=0;tt+=quieto?0:dt;
     S.marco(quieto?.05:dt,tt,quieto||(pausa&&cambio));camara(tt);rotulos();rend.render(scene,cam);
@@ -128,7 +129,9 @@ function montar(cont,nombre,op){
   cv.addEventListener('webglcontextlost',function(e){e.preventDefault();});
   if(op.estado)S.poner(op.estado);
   requestAnimationFrame(marco);
-  return {poner:function(e){S.poner(e);cambio=pausa;},el:cont,escena:S};
+  return {poner:function(e){if(e.pausa!==undefined&&V.fija)pausa=e.pausa;S.poner(e);cambio=pausa;},el:cont,escena:S,visible:function(){return visible&&cont.isConnected&&cont.clientWidth>0;},
+    /* cierra el modelo y libera la memoria: los celulares solo admiten unos 8 a la vez */
+    cerrar:function(){vivo=false;rend.dispose();if(rend.forceContextLoss)rend.forceContextLoss();cont.innerHTML='';}};
 }
 
 /* ═════════════ 1. MICROSCOPIO ═════════════
@@ -830,7 +833,7 @@ ESC.punnett=function(C){
   var MO=C.mate('#f08fae',.4),MP=C.mate('#f0a63c',.6),ma=[],pa=[];
   function gam(t,x,z){var g=C.grupo(x,.28,z);C.malla(t,t==='polen'?MP:MO,g);g.scale.setScalar(.27);return g;}
   for(i=0;i<2;i++){ma.push(gam('oosfera',-1.82,i?.65:-.65));pa.push(gam('polen',i?.65:-.65,-1.82));}var va=gam('oosfera',0,0),vp=gam('polen',0,0),L=C.letras(['A','a','?','AA','Aa','aa','✖'],16,.42);
-  C.chip('Gametos de la madre (óvulos)|De la madre',function(){return [-1.75,.3,1.5];},'l3-r');C.chip('Gametos del padre (viajan en el polen)|Del padre',function(){return C.chico()?[1.75,.3,-1.82]:[.0,.3,-2.45];},'l3-a');
+  C.chip('Gametos de la madre (oosferas)|De la madre',function(){return [-1.75,.3,1.5];},'l3-r');C.chip('Gametos del padre (viajan en el polen)|Del padre',function(){return C.chico()?[1.75,.3,-1.82]:[.0,.3,-2.45];},'l3-a');
   C.chip('Un alelo de la madre + uno del padre',function(){return e.ok&&tr<6?[.65,.3,1.75]:null;},'l3-v');
   function lt(x,g,s){L.pon(x,g.x,g.y,g.z,.32,s||1);}
   return {vista:V,leyenda:'<span><i style="background:#f2cc1d"></i>semilla amarilla (AA o Aa)</span><span><i style="background:#6fbf32"></i>semilla verde (aa)</span>',tocables:toc,toque:function(k){if(C.op.alTocar)C.op.alTocar(k);},
@@ -857,6 +860,207 @@ ESC.cosecha=function(C){
       ar.forEach(function(m,i){var f=i?1-esp:esp;m.visible=n>=100&&esp>=0;m.position.y=f>0?.28+(Math.ceil(f*100/19)-1)*.205:.06;});}};
 };
 
+/* ═════════════ DOS CARACTERÍSTICAS ═════════════
+   estado {g1:[4 gametos de la madre], g2:[4 del padre], cas:{'i-j':genotipo}, sel:'i-j'|'', orden:0|1}  orden 1 = arvejas agrupadas por apariencia */
+ESC.dihibrido=function(C){
+  var V={th:0,ph:.66,x:-.25,y:0,alto:5.9,ancho:6.5,fija:true},FE=['AB','Ab','aB','ab'],NOM={AB:'Amarilla lisa',Ab:'Amarilla rugosa',aB:'Verde lisa',ab:'Verde rugosa'},AM=col('#f2cc1d'),VD=col('#58a821'),e={g1:[],g2:[],cas:{},sel:'',orden:0},m=0,i,ce=[],toc=[],cn={},ro=0,pa=.4;
+  var gb=C.grupo();C.malla('bandeja',C.mate('#a8794c',.6),gb);var tab=C.malla('tablero',C.mate('#efe4cc',.75));tab.position.set(.05,-.12,0);
+  function fen(g){return (g.indexOf('A')<0?'a':'A')+(g.indexOf('B')<0?'b':'B');}
+  for(i=0;i<16;i++){var x=-1.56+1.04*(i%4),z=-1.56+1.04*Math.floor(i/4),q=C.mate('#f4ead6',.7),f=C.malla('fondo',q,gb,{pos:[x,.06,z]}),g=C.grupo(x,.45,z),mt=C.mate('#f2cc1d',.4),k=Math.floor(i/4)+'-'+(i%4);
+    var li=C.malla('arveja',mt,g),ru=C.malla('rugosa',mt,g);C.malla('ojo',C.mate('#5b4a1c',.6),g);g.rotation.x=.25;f.userData.toca=g.userData.toca=k;toc.push(f,g);ce.push({k:k,q:q,g:g,mt:mt,li:li,ru:ru,x:x,z:z});}
+  var MO=C.mate('#f08fae',.4),MP=C.mate('#f0a63c',.6),ga=[0,1].map(function(p){return [0,1,2,3].map(function(i){var c=-1.56+1.04*i,g=p?C.grupo(c,.25,-2.62):C.grupo(-2.62,.25,c);C.malla(p?'polen':'oosfera',p?MP:MO,g);return g;});});
+  var L=C.letras(['AB','Ab','aB','ab','AABB','AABb','AAbb','AaBB','AaBb','Aabb','aaBB','aaBb','aabb'],16,.46);
+  C.chip('Gametos de la madre (oosferas)|De la madre',function(){return m<.4?[-2.6,.3,2.35]:null;},'l3-r');C.chip('Gametos del padre|Del padre',function(){return m<.4?[-2.85,.3,-2.75]:null;},'l3-a');
+  FE.forEach(function(f,r){var c=C.chip('',function(){return m>.7&&cn[f]?[-2.3+cn[f]*pa+(C.chico()?1.15:.8),.25,-1.45+.97*cn[f+'r']]:null;},r<2?'l3-n':'l3-v');cn['c'+f]=c;});
+  return {vista:V,leyenda:'<span><i style="background:#f2cc1d"></i>A: amarilla</span><span><i style="background:#6fbf32"></i>aa: verde</span><span>B: lisa</span><span>bb: rugosa</span>',tocables:toc,toque:function(k){if(C.op.alTocar&&!e.orden)C.op.alTocar(k);},
+    poner:function(n){Object.assign(e,n);FE.forEach(function(f){cn[f]=0;});ce.forEach(function(c){var g=e.cas[c.k]||'AABB',f=fen(g);c.gen=g;c.f=f;c.n=cn[f]++;c.mt.color.copy(f[0]==='A'?AM:VD);c.li.visible=f[1]==='B';c.ru.visible=f[1]!=='B';});ro=0;FE.forEach(function(f){cn[f+'r']=ro;if(cn[f])ro++;cn['c'+f].texto(NOM[f]+': '+cn[f]);});},
+    marco:function(dt,t,qt){m=mez(m,e.orden?1:0,qt?1:1-Math.pow(.03,dt));var ch=C.chico();pa=Math.min(.44,(ch?2.9:4.6)/Math.max(cn.AB,cn.Ab,cn.aB,cn.ab,1));gb.visible=m<.55;tab.visible=m>.45;L.ini();
+      ga.forEach(function(G,p){G.forEach(function(g,i){var on=e.sel&&+e.sel.split('-')[p]===i;g.scale.setScalar((on?.44:.33)*(1-m)+.001);if(m<.5)L.pon((p?e.g2:e.g1)[i]||'AB',g.position.x,g.position.y,g.position.z,.56,on?1.2:1);g.visible=m<.9;});});
+      ce.forEach(function(c,i){var on=c.k===e.sel&&!e.orden,q=sm(lim(m*1.5-i*.03,0,1));c.g.position.set(mez(c.x,-2.3+pa*c.n,q),.42+Math.sin(q*Math.PI)*.9-.22*q,mez(c.z,-1.45+.97*cn[c.f+'r'],q));c.g.scale.setScalar(mez(on?.42:.35,pa*.48,q));c.q.color.copy(col(on?'#ffd58a':'#f4ead6'));
+        if(m<.3&&(!ch||on))L.pon(c.gen,c.x,.42,c.z,.5,on?1.25:1.05);});L.fin();}};
+};
+
+/* ═════════════ RED TRÓFICA ═════════════  datos {N,COME} de la página · estado {sel, fuera:{}, mal:{}} */
+ESC.red=function(C){
+  var vz=-1,D=C.op.datos,N=D.N,CO=D.COME,NC=['#3fbf74','#f0b93a','#f08a4b','#e0584a'],e={sel:'',fuera:{},mal:{}},V=C.chico()?{th:0,ph:1.02,x:0,y:1.45,alto:6.6,ancho:8.9}:{th:0,ph:1.02,x:0,y:1.12,alto:5.5,ancho:8.9},DS={side:C.T.DoubleSide},toc=[],F={},A=[],an=[],i;
+  var P={arbol:[['ar_tronco','#7a5230'],['ar_copa','#3c9142'],['ar_fruto','#f0862a']],acuat:[['ac_hoja','#4fa84a'],['ac_flor','#ffd3e6']],flores:[['fl_tallo','#4f9a3c'],['fl_petalo','#e8468a'],['fl_centro','#ffd23c']],danta:[['da_cuerpo','#6b5548'],['da_ojo','#0b0b0b']],mono:[['mo_cuerpo','#8a5a36'],['mo_cara','#3a2a22'],['mo_ojo','#0b0b0b']],
+    guaca:[['gu_cuerpo','#d93a2b'],['gu_ala','#2563c9'],['gu_medio','#f2c230'],['gu_cara','#f7efe4'],['gu_pico','#2a2a2e'],['gu_ojo','#0b0b0b'],['gu_percha','#7a5230']],peces:[['pz_cuerpo','#b9c7d1'],['pz_aleta','#e8862a'],['pz_ojo','#0b0b0b']],rana:[['ra_cuerpo','#58a836'],['ra_mancha','#2c5a20'],['ra_ojo','#1a1408']],delfin:[['de_cuerpo','#e79db0'],['de_ojo','#0b0b0b']],
+    caiman:[['ca_cuerpo','#6d7347'],['ca_escama','#454a2c'],['ca_ojo','#e8c23a']],anac:[['an_cuerpo','#7f8a3c'],['an_cabeza','#7f8a3c'],['an_mancha','#2c2a16'],['an_ojo','#0b0b0b']],arpia:[['ha_dorso','#4a4f57'],['ha_claro','#eceae4'],['ha_cabeza','#a5abb3'],['ha_pico','#26282c'],['ha_pata','#e8c23a'],['ha_ojo','#0b0b0b']],jaguar:[['ja_cuerpo','#e09a3c'],['ja_mancha','#2a1a10'],['ja_ojo','#1b1b10'],['ja_nariz','#c0615a']]},
+    AG={acuat:1,peces:1,delfin:1,caiman:1},ES={arbol:.78,jaguar:.82,delfin:.85,caiman:.85,danta:.82,rana:1.0,arpia:1.0,mari:1.2,peces:1.1,anac:.95,guaca:1.05},ALT={arbol:1.0,flores:.95,acuat:.9,danta:.8,mono:.95,guaca:.98,peces:.75,mari:.85,rana:.55,delfin:.7,caiman:.45,anac:.95,arpia:1.15,jaguar:.8};
+  for(i=0;i<4;i++){var p=C.malla('paso',C.mate(['#2f7a4b','#8a7632','#8f5a34','#80403a'][i],.85));p.scale.set(8.6,.62*(i+1),1.3);p.position.set(0,.31*(i+1)-.62,1.9-1.28*i);}
+  Object.keys(N).forEach(function(id){var n=N[id],l=n[2],g=C.grupo((n[3]-310)/72,.62*l,1.9-1.28*l),b=C.mate(NC[l],.5),f=C.grupo(0,.05,0,g);C.malla('base',b,g);if(AG[id])C.malla('agua',C.mate('#3b9fd6',.15),g);
+    if(id==='mari'){f.position.y=.5;var cu=C.grupo(0,0,0,f);cu.rotation.z=.35;cu.rotation.y=.5;C.malla('mar_cuerpo',C.mate('#2b1c12',.6),cu);[1,-1].forEach(function(s){var w=C.grupo(0,.03,0,cu),a=C.malla('mar_ala',C.mate('#e8741a',.55,DS),w),d=C.malla('mar_dibujo',C.mate('#ffd27a',.55,DS),w);a.scale.z=d.scale.z=s;an.push([w,s]);});}
+    else P[id].forEach(function(q){C.malla(q[0],C.mate(q[1],/ojo/.test(q[0])?.15:.6,DS),f);});
+    if({jaguar:1,caiman:1,peces:1}[id])f.rotation.y=Math.PI-.35;else if(id==='arbol'||id==='acuat'||id==='flores')f.rotation.y=0;else f.rotation.y=-.4;
+    f.scale.setScalar(ES[id]||1);g.userData.toca=id;toc.push(g);F[id]={g:g,f:f,b:b,l:l,k:1,e:ES[id]||1,x:g.position.x,y:g.position.y,z:g.position.z};
+    var ch=C.chip(n[1],function(){var s=e.sel,r=s&&(s===id||(CO[s]||[]).indexOf(id)>=0||(CO[id]||[]).indexOf(s)>=0);if(!(r||e.fuera[id]||e.mal[id]||(!C.chico()&&!s)))return null;return [F[id].x,F[id].y+(ALT[id]||.7)+.22,F[id].z];},'l3-chi');F[id].ch=ch;});
+  C.chip('Toca un ser vivo',function(){return C.chico()&&!e.sel?[0,3.5,-1.9]:null;},'l3-n');
+  Object.keys(CO).forEach(function(p){CO[p].forEach(function(q){var a=F[q],b=F[p],T=C.T,s=new T.Vector3(a.x,a.y+(ALT[q]||.7),a.z-.1),f=new T.Vector3(b.x+(a.x-b.x)*.12,b.y+.12,b.z+.62),d=f.clone().sub(s),c=new T.QuadraticBezierCurve3(s,s.clone().add(f).multiplyScalar(.5).add(new T.Vector3(0,.35+.12*d.length(),.25)),f),mt=new T.MeshBasicMaterial({color:col('#d9efe4'),transparent:true,depthWrite:false,toneMapped:false}),m=new T.Mesh(new T.TubeGeometry(c,26,.02,6),mt),co=new T.Mesh(new T.ConeGeometry(.075,.19,12),mt);
+    co.position.copy(f);co.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),c.getTangent(1));m.renderOrder=co.renderOrder=3;C.scene.add(m);C.scene.add(co);A.push({p:p,q:q,c:c,mt:mt,m:m,co:co,o:.4});});});
+  var en=C.nube(A.length*3,'#ffe66b',.05,{luz:1,orden:4}),v=new C.T.Vector3(),cN=col('#d9efe4'),cC=col('#ff9a3d'),cD=col('#58c4ff'),cR=col('#ff3b30'),cG=col('#5a625e');
+  return {vista:V,tocables:toc,toque:function(k){if(C.op.alTocar)C.op.alTocar(k);},leyenda:'<span><i style="background:#3fbf74"></i>productores</span><span><i style="background:#f0b93a"></i>consumidores 1.°</span><span><i style="background:#f08a4b"></i>consumidores 2.°</span><span><i style="background:#e0584a"></i>superdepredadores</span><span><i style="background:#ffe66b"></i>energía</span>',
+    poner:function(n){Object.assign(e,n);Object.keys(F).forEach(function(id){var c=F[id].ch;c.texto((e.fuera[id]?'Sin ':'')+N[id][1]+(e.mal[id]?': en peligro':''));c.e.className='l3-chip '+(e.fuera[id]||e.mal[id]?'l3-r':e.sel===id?'l3-a':'');c.w=0;});},
+    marco:function(dt,t,qt){var q=qt?1:1-Math.pow(.03,dt),s=e.sel,cc=C.corto()?2:C.chico()?1:0;if(cc!==vz){vz=cc;V.alto=[5.7,6.6,7.6][cc];V.y=[1.18,1.45,.95][cc];C.ley(cc===2?[]:[0,1,2,3,4]);}
+      Object.keys(F).forEach(function(id){var f=F[id],m=e.fuera[id]?0:e.mal[id]?.62:s===id?1.14:1;f.k=mez(f.k,m,q);f.f.visible=f.k>.03;f.f.scale.setScalar(f.e*Math.max(.001,f.k));f.b.color.copy(e.fuera[id]?cG:e.mal[id]?cR:col(NC[f.l]));f.b.emissive.copy(e.mal[id]&&!e.fuera[id]?cR:s===id?col('#ffffff'):col('#000000'));f.b.emissiveIntensity=e.mal[id]?.25+.25*(qt?1:Math.sin(t*4)):.3;});
+      an.forEach(function(a){a[0].rotation.x=-a[1]*(.55+.45*(qt?0:Math.sin(t*7)));});
+      A.forEach(function(a,i){var x=e.fuera[a.p]||e.fuera[a.q],c=s===a.p,d=s===a.q;a.o=mez(a.o,x?.0:!s?.42:c||d?1:.07,q);a.mt.opacity=a.o;a.m.visible=a.co.visible=a.o>.02;a.mt.color.copy(c?cC:d?cD:cN);
+        for(var j=0;j<3;j++){a.c.getPoint((t*.22+j/3+i*.17)%1,v);en.at(i*3+j,v.x,v.y,v.z,!x&&(!s||c||d)?1:0);}});en.listo();}};
+};
+
+/* ═════════════ PERFIL DEL SUELO ═════════════  estado {k:0..4}: O · A · B · C · roca madre */
+ESC.suelo=function(C){
+  var R=C.azar,k=0,V={th:.32,ph:1.2,x:0,y:-.75,alto:4.7,ancho:4.3},CP=[['O','#8a5a30'],['A','#4b3324'],['B','#b4713e'],['C','#c9a77c'],['R','#8c9096']],Y=[-.06,-.57,-1.38,-2.2,-2.92],VI=[[0,.35,2.9,3.6],[0,-.5,2.5,3.6],[0,-1.2,2.9,3.7],[0,-2.0,2.7,3.7],[0,-2.5,2.6,3.7]],i,DS={side:C.T.DoubleSide},tr=0;
+  var M=CP.map(function(c){var m=C.mate(c[1],.95);C.malla('capa'+c[0],m);return {m:m,c:col(c[1])};});
+  C.malla('rocas',C.mate('#8f8a82',.85));C.malla('grietas',C.mate('#3a3c40',.95));C.malla('tronco',C.mate('#7a5230',.85));C.malla('copa',C.mate('#3f9143',.75));C.malla('raices',C.mate('#d8b98a',.75));C.malla('raicillas',C.mate('#e8d6b0',.8));C.malla('pasto',C.mate('#69ad3f',.7,DS));C.malla('micelio',C.mate('#fbfbf5',.6,{emissive:col('#ffffff'),emissiveIntensity:.25}));
+  [[.08,.02,.72,1],[-.12,.0,.85,.75],[.24,.0,.86,.62]].forEach(function(s){var g=C.grupo(s[0],s[1]-.02,s[2]);g.scale.setScalar(s[3]*1.25);C.malla('seta',C.mate('#f3ead8',.7),g);C.malla('sombrero',C.mate('#c9542f',.55),g);});
+  var hj=C.varios(90,C.pieza('hojita'),C.mate('#ffffff',.8,DS)),Q=new C.T.Quaternion(),E=new C.T.Euler(),HC=['#a5642a','#c98a3a','#7a4a22','#b5762f','#8d6b33'].map(col);
+  for(i=0;i<90;i++){var fr=i<34,x=-1.6+3.2*R(),s=.2+.12*R();E.set(R()*.7-.35+(fr?1.2:0),R()*6.28,R()*.5-.25);hj.set(i,fr?[x,-.02-.13*R(),1.0]:[x,.06+.03*R(),-.9+1.85*R()],Q.setFromEuler(E),[s,s,s],HC[i%5]);}hj.fin(90);
+  var pi1=C.varios(16,C.pieza('piedra1'),C.mate('#9a938a',.85));for(i=0;i<16;i++){s=.025+.03*R();pi1.set(i,[-1.65+3.3*R(),-.4-.5*R(),1.0],null,[s,s,s]);}pi1.fin(16);
+  var lo=C.malla('lombriz',C.mate('#e08a86',.45)),es=C.grupo(.7,.03,.7);C.malla('escarabajo',C.mate('#1d2430',.25,{metalness:.4}),es);es.scale.setScalar(1.3);var la=C.grupo(-.28,-.82,1.03);la.scale.setScalar(.85);C.malla('larva',C.mate('#f4ead2',.55),la);C.malla('larva_cab',C.mate('#a5561f',.4),la);
+  var ag=C.nube(46,'#4db8ff',.03,{luz:.45}),nu=C.nube(60,'#ffd23c',.028,{luz:.6}),AQ=[],NU=[];for(i=0;i<46;i++)AQ.push([-1.55+3.1*R(),R(),.6+.5*R(),R()*6]);for(i=0;i<60;i++)NU.push([R(),R(),R(),R()]);
+  /* puntos de las raíces hacia donde viajan los nutrientes */
+  var RA=[[-.95,-.35],[-.86,-1.0],[-.2,-.5],[-1.5,-.8],[-.42,-1.15],[-.9,-1.7]];
+  /* del suelo a la raíz y de la raíz al tronco (por dentro) */
+  function sube(i,a,p){var r=RA[i%4===3?3:i%3],s0=r[0]+(a[2]-.5)*1.5,w0=-.25-.65*a[3],s;if(p<.6){s=sm(p/.6);return [mez(s0,r[0],s),mez(w0,r[1],s),1.04];}s=(p-.6)/.4;return [mez(r[0],-.84,sm(s*2.4)),mez(r[1],.9,s),mez(1.04,.66,sm(s*4))];}
+  CP.forEach(function(c,i){C.chip(['Horizonte O: hojarasca','Horizonte A: capa fértil','Horizonte B: subsuelo','Horizonte C: roca partida','Roca madre'][i],function(){return k===i?[i?(C.chico()?.6:1.2):-.95,Y[i]+(i?.2:.5),1.1]:null;},'l3-a');C.chip(['O','A','B','C','R'][i],function(){return k===i||Math.abs(Y[i]-V.y)>V.alto*.46?null:[1.62,Y[i],1.05];});});
+  function d(i,t,f,cl){C.chip(t,function(){return k===i?f:null;},cl);}
+  d(0,'Hongos',[.0,.55,.8]);d(0,'Cucarrón',[.95,.3,.9]);d(1,'Lombriz',[.85,-.78,1.05]);d(1,'Raíces: toman agua y nutrientes|Raíces',[-1.2,-.3,1.05],'l3-v');d(1,'Larva de cucarrón|Larva',[-.1,-1.0,1.05]);d(1,'Hilos de los hongos|Hilos de hongos',[-.15,-.18,1.05]);
+  d(2,'Raíces profundas',[-1.25,-1.5,1.05]);d(2,'El agua trae minerales de arriba|Minerales lavados',[.35,-1.75,1.05],'l3-n');d(3,'La roca se parte en trozos',[-.55,-2.45,1.05]);d(4,'Grietas: por aquí entra el agua|Grietas',[-.5,-2.72,1.05]);d(4,'La roca suelta minerales|Minerales',[.75,-2.5,1.05],'l3-n');
+  return {vista:V,leyenda:'<span><i style="background:#4db8ff"></i>agua</span><span><i style="background:#ffd23c"></i>nutrientes minerales</span><span>Grosor de las capas: no está a escala</span>',
+    poner:function(n){if(n.k!==undefined&&n.k!==k){k=n.k;tr=0;}},
+    marco:function(dt,t,qt){tr+=dt;var q=qt?1:1-Math.pow(.1,dt),z=VI[k],i,p,a;V.x=mez(V.x,z[0],q);V.y=mez(V.y,z[1],q);V.alto=mez(V.alto,z[2],q);V.ancho=mez(V.ancho,z[3],q);
+      M.forEach(function(m,i){var o=i===k?1.25:.62,c=m.c;m.m.color.r=mez(m.m.color.r,c.r*o,q);m.m.color.g=mez(m.m.color.g,c.g*o,q);m.m.color.b=mez(m.m.color.b,c.b*o,q);});
+      forma(lo,1+Math.sin(t*1.6));lo.position.x=.12*Math.sin(t*.4);es.position.x=.75+.35*Math.sin(t*.35);es.rotation.y=Math.cos(t*.35)>0?0:Math.PI;la.rotation.z=.15*Math.sin(t*1.3);
+      /* el agua baja rápido por la hojarasca, despacio donde hay humus y arcilla */
+      for(i=0;i<46;i++){a=AQ[i];p=(a[1]+t*.045*a[2])%1;var y=p<.12?1.5-p/.12*1.5:p<.55?-.02-(p-.12)/.43*.95:-.97-(p-.55)/.45*2.0;if(k===1&&i%3===0){var U=sube(i/3,[a[1],a[2],((i*7)%46)/46,((i*11)%46)/46],(a[1]+t*.09)%1);ag.at(i,U[0]+.03,U[1],U[2],1);}else ag.at(i,a[0]+.03*Math.sin(y*9+a[3]),y,1.03,p>.96?(1-p)*25:1);}ag.listo();
+      for(i=0;i<60;i++){a=NU[i];p=(a[0]+t*.09*(.6+a[1]))%1;var on=1,X,W,zz=1.04;
+        if(k===0){X=-1.6+3.2*a[2];W=.02-.35*p;}
+        else if(k===1){var P=sube(i,a,p);X=P[0];W=P[1];zz=P[2];}
+        else if(k===2){X=-1.6+3.2*a[2];W=mez(-.6,-1.25-.5*a[3],Math.min(1,p*1.7));}
+        else{X=-1.6+3.2*a[2];var b0=k===3?-2.05:-2.6;W=mez(b0-.35*a[3],b0-.45-.35*a[3],p);on=Math.min(1,p*6)*(1-p*.6);}
+        nu.at(i,X,W,zz,on);}nu.listo();}};
+};
+
+/* ayudas de las escenas que siguen una animación de la página: estado {p: paso, u: avance de 0 a 1} */
+function irA(V,z,q){V.x=mez(V.x,z[0],q);V.y=mez(V.y,z[1],q);V.alto=mez(V.alto,z[2],q);V.ancho=mez(V.ancho,z[3],q);}
+function tr_(u,a,b){return sm((u-a)/(b-a));}
+
+/* ═════════════ DE LA FLOR AL FRUTO: EL CAFÉ ═════════════ */
+ESC.cafe=function(C){
+  var R=C.azar,p=0,u=0,V={th:.1,ph:1.2,x:0,y:.1,alto:3.1,ancho:4.6,fija:true},DS={side:C.T.DoubleSide},Z=[[0,.1,3.0,4.6],[-.85,.45,1.7,2.3],[0,.5,3.7,3.4],[0,.0,3.0,4.6],[0,.0,3.1,4.4]],i,T=C.T,Yv=new T.Vector3(0,1,0),nu=0,pl=-1;
+  var gR=C.grupo();C.malla('rama',C.mate('#7d6246',.85),gR);var mH=C.mate('#2f7d3a',.32,DS),mN=C.mate('#9ccf7a',.6);
+  [[-.9,.08],[.95,.1]].forEach(function(n,k){[[1.0,.12],[-.85,-.75],[2.35,.2],[-2.2,-.7]].forEach(function(r,j){if(k&&j===3)return;var g=C.grupo(n[0]+(j>1?-.05:.05),n[1],j%2?.06:-.06,gR);g.rotation.set(0,r[0],r[1],'YXZ');g.scale.setScalar(j%2?.62:.8);C.malla('hoja',mH,g);C.malla('nervio',mN,g);});});
+  var FL=[],mF=C.mate('#fffef6',.5,DS),mA=C.mate('#e8c23a',.6),mE=C.mate('#f4f0d0',.6);
+  [-.9,.95].forEach(function(x){for(var i=0;i<6;i++){var a=-1.15+i*.46,d=new T.Vector3((i%2?.42:-.42)*(1+.2*R()),Math.cos(a),Math.sin(a)*.9+.35).normalize(),g=C.grupo(x+d.x*.09,.09+d.y*.07,d.z*.07,gR);g.quaternion.setFromUnitVectors(Yv,d);var f=C.grupo(0,0,0,g);C.malla('flor',mF,f);C.malla('anteras',mA,f);C.malla('estilo',mE,f);
+      var c=C.grupo(0,.06,0,g),mc=C.mate('#7cb342',.3);C.malla('cereza',mc,c);C.malla('cer_punta',C.mate('#5a4a26',.7),c);c.rotation.x=Math.PI;FL.push({g:g,f:f,c:c,mc:mc,d:d,r:R()});}});
+  var ab=C.grupo(),AL=[];C.malla('ab_cuerpo',C.mate('#f0a81c',.7),ab);C.malla('ab_oscuro',C.mate('#2b1c12',.55),ab);[1,-1].forEach(function(s){var h=C.grupo(-.02,.16,s*.08,ab),m=C.malla('ab_ala',C.vidrio('#e8f6ff',.3,.8),h,{orden:5});m.scale.z=s;AL.push(h);});ab.scale.setScalar(.34);
+  var po=C.nube(40,'#ffd23c',.014,{luz:.6}),PO=[];for(i=0;i<40;i++)PO.push([R(),R(),R()]);
+  /* flor cortada */
+  var gC=C.grupo(0,-.15,0);C.malla('c_ovario',C.mate('#8cc45a',.6,DS),gC);var mP=C.mate('#fffdf2',.55,DS);C.malla('c_corola',mP,gC);C.malla('c_petalo',mP,gC);C.malla('c_estilo',C.mate('#d9e8a8',.6,DS),gC);C.malla('c_estigma',C.mate('#c4dc7c',.6),gC);C.malla('c_antera',C.mate('#f1ead0',.6),gC);C.malla('c_polen',C.mate('#e8bd2f',.7),gC);
+  var OV=[-1,1].map(function(s){var m=C.mate('#fff6e0',.5),o=C.malla('c_ovulo',m,gC,{pos:[s*.165,-.58,.02]});return {o:o,m:m};}),TB=[-1,1].map(function(s){return [[s*.17,2.08,.06],[s*.08,1.92,.05],[s*.015,1.72,.02],[s*.012,.8,.02],[s*.012,-.12,.02],[s*.08,-.26,.08],[s*.165,-.42,.13]];}),tu=C.nube(240,'#ff9a2e',.02,{luz:.6,padre:gC}),gr=C.nube(2,'#ffd23c',.06,{luz:.4,padre:gC}),gm=C.nube(4,'#3f7fe0',.04,{luz:.7,padre:gC});
+  function enT(P,s){s=lim(s,0,1)*(P.length-1);var a=Math.min(P.length-2,Math.floor(s)),f=s-a;return [0,1,2].map(function(j){return mez(P[a][j],P[a+1][j],f);});}
+  /* cereza abierta y plántula */
+  var gX=C.grupo(-1.1,0,0);C.malla('cx_piel',C.mate('#c0392b',.35,DS),gX);C.malla('cx_pulpa',C.mate('#f0c9a0',.6),gX);C.malla('pedun',C.mate('#6b8a3a',.7),gX);var mG=C.mate('#e2cf9a',.5);[0,1].forEach(function(s){var g=C.grupo(s?.32:-.32,0,.1,gX);g.rotation.y=s?Math.PI+.75:-.75;C.malla('grano',mG,g);});
+  var gS=C.grupo(1.05,-.55,0);C.malla('tierra',C.mate('#5b3f2a',.95,DS),gS);var ta=C.malla('ch_tallo',C.mate('#8cc45a',.6),gS),ho=C.grupo(0,0,0,gS);C.malla('ch_hoja',C.mate('#4f9e3a',.45,DS),ho,{pos:[0,-1.03,0]});var ra=C.malla('ch_raiz',C.mate('#f0e6cc',.7),gS),se=C.grupo(0,0,0,gS);C.malla('grano',mG,se).scale.setScalar(.3);
+  var cv=col('#6fae3c'),ca=col('#f2c23c'),cr=col('#c0281f');
+  function on(n){return p===n;}function ch(n,t,f,cl){C.chip(t,function(){return p===n?f():null;},cl);}
+  ch(0,'Flores en grupos, junto a las hojas|Flores',function(){return [-.9,1.05,.3];},'l3-a');ch(1,'Anteras: sueltan el polen|Anteras',function(){return [-1.45,.95,.4];},'l3-n');ch(1,'El polen cae en el estigma de la misma flor|Se autopoliniza',function(){return u>.35?[-.75,1.15,.4]:null;},'l3-v');
+  ch(2,'Estigma',function(){return [.75,2.0,0];});ch(2,'Tubo polínico',function(){return u>.2?[-.8,.75,0]:null;},'l3-a');ch(2,'Ovario',function(){return [-.95,-.5,0];},'l3-v');ch(2,'Óvulo',function(){return [.85,-.85,.2];});ch(2,'Fecundación',function(){return u>.85?[1.05,-.2,.2]:null;},'l3-v');
+  ch(3,'El ovario se vuelve fruto: la cereza|Fruto: cereza',function(){return [-.9,1.05,.3];},'l3-a');var cm=C.chip('',function(){return p===3?[.95,1.05,.3]:null;},'l3-n');
+  ch(4,'Cereza abierta',function(){return [-1.1,1.4,0];});ch(4,'Dos semillas: los granos de café|2 semillas',function(){return [-1.1,-1.3,0];},'l3-n');ch(4,'Plántula: la «chapola»|Chapola',function(){return u>.75?[1.05,1.2,0]:null;},'l3-v');
+  return {vista:V,leyenda:'<span><i style="background:#ffd23c"></i>polen</span><span><i style="background:#3f7fe0"></i>gametos masculinos</span><span>No está a escala</span>',poner:function(e){if(e.p!==undefined)p=e.p;if(e.u!==undefined)u=e.u;var me=Math.max(1,Math.round(u*8));cm.texto('Mes '+me+' de 8');},
+    marco:function(dt,t,qt){var q=qt||!nu?1:1-Math.pow(.02,dt),i,a;nu=1;irA(V,Z[p],q);if(p!==pl){pl=p;C.ley(p===2?[0,1,2]:p===1?[0,2]:[2]);}gR.visible=p===0||p===1||p===3;gC.visible=p===2;gX.visible=gS.visible=p===4;ab.visible=p===1;
+      FL.forEach(function(f,i){var s=p===0?tr_(u,.04+i*.05,.35+i*.05):p===1?1:p===3?1-tr_(u,0,.12):0;f.f.visible=s>.01;f.f.scale.setScalar(Math.max(.001,1.15*s));f.c.visible=p===3;var c=.045+.12*tr_(u,.02,.8);f.c.scale.setScalar(c);f.c.position.y=.05+c*1.05;var w=lim((u-.78-f.r*.04)*6,0,1);if(w<.5)f.mc.color.copy(cv).lerp(ca,w*2);else f.mc.color.copy(ca).lerp(cr,(w-.5)*2);});
+      /* autopolinización: el polen pasa de las anteras al estigma de la misma flor */
+      gR.updateMatrixWorld();var v=new T.Vector3();for(i=0;i<40;i++){var f=FL[i%5+0],o=PO[i];a=Math.floor(o[2]*5)*1.2566+.63;var s=tr_(u,.15+o[0]*.3,.45+o[0]*.3);v.set(mez(.09*Math.cos(a),.03*(o[1]-.5),s),mez(.38+.07*o[1],.53,s)+.08*Math.sin(s*Math.PI),mez(-.09*Math.sin(a),0,s));f.f.localToWorld(v);po.at(i,v.x,v.y,v.z,p===1?1:0);}po.listo();
+      a=tr_(u,.4,.95);ab.position.set(mez(1.2,-.35,a),mez(1.5,.98,a)+.03*Math.sin(t*4),mez(.9,.45,a));ab.rotation.y=Math.PI-.5;AL.forEach(function(h,i){h.rotation.x=(i?1:-1)*(.35+.5*(qt?.5:Math.sin(t*34)));});
+      var l=tr_(u,.1,.82);for(i=0;i<240;i++){var j=i%2,s2=Math.floor(i/2)/119,P=enT(TB[j],s2);tu.at(i,P[0],P[1],P[2],p===2&&s2<=l&&l>.01?1:0);}tu.listo();[0,1].forEach(function(j){var a=TB[j][0],b=enT(TB[j],Math.max(0,l-.02));gr.at(j,a[0],a[1]+.05,a[2]+.02,p===2?1:0);gm.at(j,b[0],b[1],b[2]+.02,p===2&&l>.05?1:0);b=enT(TB[j],Math.max(0,l-.06));gm.at(j+2,b[0],b[1],b[2]+.02,p===2&&l>.1?1:0);var f=tr_(u,.82,.95);OV[j].m.color.copy(col('#fff6e0')).lerp(col('#ffc46b'),f);OV[j].o.scale.setScalar(1+.12*f);});gr.listo();gm.listo();
+      if(p===4){gX.rotation.y=.25*Math.sin(t*.5);var h=tr_(u,.2,.75),w=tr_(u,.68,.95),r=tr_(u,.02,.5);ra.scale.setScalar(Math.max(.001,r));ta.scale.set(1,Math.max(.001,h),1);se.position.y=.05+h;se.scale.setScalar(Math.max(.001,1-w));ho.position.y=h;ho.scale.setScalar(Math.max(.001,w));}}};
+};
+
+/* ═════════════ PRIMERAS ETAPAS DEL EMBRIÓN ═════════════  0 cigoto · 1 segmentación · 2 mórula · 3 blástula · 4 gástrula */
+ESC.embrion=function(C){
+  var pl=-1;
+  var p=0,u=0,V={th:.35,ph:1.25,x:0,y:0,alto:2.75,ancho:3.0,fija:true},i,NC=460,gz=C.pieza('celula'),T=C.T,E=new T.Euler(),Q=new T.Quaternion(),base=col('#f2b29a'),EC=col('#4f9fd8'),ME=col('#e0443c'),EN=col('#f2c230');
+  var z=C.malla('cigoto',C.vidrio('#dff1ff',.05,.55),null,{orden:6});z.scale.setScalar(1.16);
+  var co=C.malla('cigoto',C.mate('#f2b29a',.5,{transparent:true,opacity:.72}),null,{orden:2,sombra:false}),nc=C.nube(8,'#8a4fbf',.2,{luz:.25}),ce=C.varios(NC,gz,C.mate('#ffffff',.5)),gr=C.varios(8,C.pieza('cigoto'),C.mate('#ffffff',.5));
+  var P8=[];for(i=0;i<8;i++)P8.push([(i&1?1:-1),(i&2?1:-1),(i&4?1:-1)]);
+  var MO=[[0,0,0,.36]];for(i=0;i<12;i++){var y=1-2*(i+.5)/12,a=i*2.4,r=Math.sqrt(1-y*y);MO.push([.36*1.2*r*Math.cos(a),.43*y,.43*r*Math.sin(a),.3]);}for(i=0;i<40;i++){y=1-2*(i+.5)/40;a=i*2.4;r=Math.sqrt(1-y*y);MO.push([.76*r*Math.cos(a),.76*y,.76*r*Math.sin(a),.225]);}
+  /* esfera de células; las de abajo se hunden en la gástrula */
+  var SF=[],NS=300;for(i=0;i<NS;i++){y=1-2*(i+.5)/NS;a=i*2.39996;SF.push([Math.acos(-y),a]);}
+  function ch(n,t,f,cl){C.chip(t,function(){return p===n?f():null;},cl);}
+  var cn=C.chip('',function(){return p<3?[0,-1.32,0]:null;},'l3-n');ch(0,'Núcleo con ADN de los dos padres|Núcleo',function(){return [.75,.75,.3];});ch(1,'Cubierta: el conjunto no crece|No crece',function(){return [-.9,1.15,0];});
+  ch(3,'Hueca por dentro',function(){return u>.6?[0,.0,.9]:null;},'l3-a');ch(4,'Ectodermo',function(){return u>.5?[-1.15,.65,.2]:null;});ch(4,'Mesodermo',function(){return u>.72?[1.25,.35,.2]:null;},'l3-r');ch(4,'Endodermo',function(){return u>.5?[.3,.25,.6]:null;},'l3-n');ch(4,'Una parte se hunde',function(){return u>.12?[-.35,-1.3,.2]:null;},'l3-a');
+  return {vista:V,leyenda:'<span>Esquema de un embrión animal: en cada especie cambia</span>',poner:function(e){if(e.p!==undefined)p=e.p;if(e.u!==undefined)u=e.u;cn.texto(['1 célula: el cigoto',(u<.34?2:u<.67?4:8)+' células','Mórula: maciza'][p]||'');},
+    marco:function(dt,t,qt){if(p!==pl){pl=p;C.ley([0],'Esquema de un embrión animal'+(p>2?', cortado para ver por dentro':'')+': en cada especie cambia');}var i,k=0,kg=0,n,r;co.visible=p===0;z.visible=p<3;function pon(x,y,z,s,c){E.set(k*1.7,k*2.3,k);ce.set(k,[x,y,z],Q.setFromEuler(E),[s,s,s],c);k++;}
+      if(p===0){r=.9+.012*Math.sin(t*2);co.scale.setScalar(r);}
+      for(i=0;i<8;i++)nc.at(i,0,0,0,p===0&&i<1?1.25:0);
+      if(p===1){n=u<.34?2:u<.67?4:8;var f=tr_(u<.34?u/.34:u<.67?(u-.34)/.33:(u-.67)/.33,0,.45);r={2:.71,4:.56,8:.45}[n];var rA={2:.9,4:.71,8:.56}[n];
+        for(i=0;i<n;i++){var q=P8[i],x=q[0]*(n===2?mez(.02,.45,f):n===4?mez(.45,.42,f):.42),y=n>2?q[1]*(n===4?mez(.02,.42,f):.42):0,w=n>4?q[2]*mez(.02,.41,f):0;
+          var R1=mez(rA,r,f);gr.set(kg++,[x,y,w],null,[R1,R1,R1],base);}}
+      else if(p===2){n=u<.2?1:0;MO.forEach(function(m,i){var s=tr_(u,0,.35);pon(m[0]*mez(.75,1,s),m[1]*mez(.75,1,s),m[2]*mez(.75,1,s),m[3]*mez(1.15,1,s),base);});}
+      else if(p>2){var g=p===4?tr_(u,.05,.62):0,in_=p===3?tr_(u,.05,.55):1,me=p===4?tr_(u,.58,.9):0,co4=p===4?tr_(u,.35,.75):0,cu=p===3?tr_(u,.5,.8):1;
+        SF.forEach(function(s,i){var th=s[0],a=s[1],x,y,w,c=base,z0=.1,T0=1.0,R0=.92; /* th: ángulo desde el polo de abajo */
+          if(th<T0){ /* endodermo: dedo que sube */var v=1-th/T0,rL=mez(R0*Math.sin(T0),.34,g),yL=-R0*Math.cos(T0)-.22*g,yb=-R0*Math.cos(th),rb=R0*Math.sin(th),l=v*1.35,rf,yf;if(l<.95){rf=.36+.05*Math.sin(l*3);yf=yL+.1+l;}else{var b=(l-.95)/.4*Math.PI/2;rf=.36*Math.cos(b);yf=yL+.1+.95+.26*Math.sin(b);}x=mez(rb,rf,g);y=mez(yb,yf,g);c=base.clone().lerp(EN,co4);}
+          else{var h=(th-T0)/(Math.PI-T0),t2=mez(th,.36+h*(Math.PI-.36),g);x=R0*Math.sin(t2);y=-R0*Math.cos(t2);c=base.clone().lerp(EC,co4);}
+          var X=x*Math.cos(a)*in_,Z=x*Math.sin(a)*in_,Yy=y*in_;if(Z>.12&&cu>.5&&!(p===3&&u<.5)){return;}pon(X,Yy,Z,(th<T0&&g>.5?.088:.118)*mez(1.5,1,in_),c);});
+        if(me>.01)for(i=0;i<110;i++){var yy=1-2*(i+.5)/110,aa=i*2.4,h2=yy*.62+.06,rr=.63*Math.sqrt(Math.max(0,1-Math.pow(yy*.86,2)));if(h2<-.5)continue;var Z2=rr*Math.sin(aa);if(Z2>.12)continue;pon(rr*Math.cos(aa),h2,Z2,.088*me,ME);}}
+      nc.listo();ce.fin(k);gr.fin(kg);}};
+};
+
+/* ═════════════ ¿DÓNDE SE DESARROLLA EL EMBRIÓN? ¿CÓMO CRECE? ═════════════  estado {modo, p, u}  modo: oviparo · ovoviviparo · viviparo · directo · indirecto */
+ESC.desarrollo=function(C){
+  var R=C.azar,lm='',modo='oviparo',p=0,u=0,V={th:.25,ph:1.24,x:0,y:.6,alto:2.2,ancho:3.4,fija:true},DS={side:C.T.DoubleSide},nu=0,i,T=C.T;
+  var Z={oviparo:[[0,.55,1.75,2.9],[0,.62,1.75,2.4],[.05,.55,1.8,2.7]],ovoviviparo:[[0,0,1.7,3.3],[0,0,1.2,2.5],[-.3,-.15,2.0,4.0]],viviparo:[[.15,.75,1.9,2.9],[.05,.78,1.25,2.0],[.0,.7,2.0,3.9],[.05,.7,1.8,2.9]],directo:[[0,.55,1.7,2.9],[0,.55,1.7,2.9]],indirecto:[[.05,.85,1.9,2.9],[.05,.7,1.6,2.8],[0,1.2,1.9,2.6],[0,1.15,2.1,3.2]]};
+  function M(g,L){return L.map(function(q){return C.malla(q[0],q[1],g);});}
+  function gallina(){var g=C.grupo();M(g,[['ga_cuerpo',C.mate('#b5562c',.75)],['ga_ala',C.mate('#8f3f1e',.75)],['ga_roja',C.mate('#e02b2b',.5)],['ga_amarilla',C.mate('#f0ad2a',.5)],['ga_ojo',C.mate('#0b0b0b',.15)]]);return g;}
+  function pollito(){var g=C.grupo(),mc=C.mate('#ffd84a',.85),ma=C.mate('#f2c02a',.85);M(g,[['po_cuerpo',mc],['po_ala',ma],['po_naranja',C.mate('#f08a2a',.5)],['po_ojo',C.mate('#0b0b0b',.15)]]);g.mc=mc;g.ma=ma;return g;}
+  function tib(tr){var g=C.grupo(),m=tr?C.vidrio('#9fb4c6',.32,.9):C.mate('#7f93a5',.45);C.malla('ti_cuerpo',m,g,{orden:tr?5:0});C.malla('ti_aleta',C.mate('#6b7f91',.5),g);C.malla('ti_oscuro',C.mate('#14181c',.3),g);return g;}
+  var X={};function esc_(m,g){(X[m]=X[m]||[]).push(g);return g;}
+  /* ovíparo y directo */
+  var suelo=new T.Mesh(new T.CylinderGeometry(1.75,1.75,.08,48),C.mate('#6f9a4a',.9));suelo.position.y=-.04;suelo.receiveShadow=true;C.scene.add(suelo);
+  var ga=gallina(),ni=C.grupo(.62,0,.1),mC=C.mate('#f4e6cf',.55),mCD=C.mate('#f4e6cf',.6,DS);C.malla('nido',C.mate('#a97f45',.95),ni);var hu=C.malla('huevo',mC,ni);hu.scale.setScalar(.6);hu.position.y=.04;
+  var gH=C.grupo(0,-.1,0);gH.scale.setScalar(1.75);C.malla('cascara',mCD,gH);var cl=new T.Mesh(new T.SphereGeometry(1,28,20),C.vidrio('#fff6da',.16,.35));cl.scale.set(.265,.345,.265);cl.position.y=.39;cl.renderOrder=6;gH.add(cl);var ye=new T.Mesh(new T.SphereGeometry(1,28,20),C.mate('#ffb52e',.35));gH.add(ye);var em=C.malla('emb_ave',C.mate('#f0a08c',.5),gH);
+  var gN=C.grupo(0,.0,0),cA=C.malla('cas_abajo',mCD,gN),cB=C.malla('cas_arriba',mCD,gN);gN.scale.setScalar(1.15);var po=pollito(),g2=gallina();g2.position.set(.65,0,.1);g2.rotation.y=Math.PI-.6;
+  /* ovovivíparo */
+  var ti=tib(true),HU=[0,1,2].map(function(i){var g=C.grupo(-.42+i*.26,-.06+(i%2?.045:-.03),0,ti),y=new T.Mesh(new T.SphereGeometry(1,18,14),C.mate('#ffb52e',.4)),v=new T.Mesh(new T.SphereGeometry(.118,20,14),C.vidrio('#fff0d8',.14,.7)),b=C.grupo(0,.03,.03,g);v.renderOrder=6;g.add(y);g.add(v);C.malla('emb_ave',C.mate('#8fa3b5',.5),b);return {g:g,y:y,b:b,v:v};}),CR=[0,1,2].map(function(){var g=tib(false);g.scale.setScalar(.24);return g;}),bu=C.nube(22,'#dff4ff',.02,{op:.5,luz:.5}),BU=[];for(i=0;i<22;i++)BU.push([-1.7+3.4*R(),R(),-.6+1.2*R()]);
+  /* vivíparo */
+  var va=C.grupo(),mV=C.mate('#a5673f',.8,{transparent:true}),vC=C.malla('va_cuerpo',mV,va,{orden:5});M(va,[['va_oreja',C.mate('#8a5230',.8)],['va_cuerno',C.mate('#d9ccb0',.6)],['va_ubre',C.mate('#f0b3a5',.6)],['va_ojo',C.mate('#0b0b0b',.15)]]);
+  var gU=C.grupo(-.06,.8,0,va),ut=C.malla('utero',C.vidrio('#ff9fb0',.22,.85),gU,{orden:4}),fe=C.malla('feto',C.mate('#e8b08a',.6),gU),pl=C.malla('placenta',C.mate('#b3354a',.6),gU),cr=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[-.29,.02,.02],[-.24,-.1,.13],[-.12,-.19,.17],[.0,-.19,.13],[.03,-.14,.05],[.03,-.08,0]].map(function(q){return new T.Vector3(q[0],q[1],q[2]);})),40,.013,10),C.mate('#e88a9a',.5));gU.add(cr);
+  var te=C.grupo();M(te,[['te_cuerpo',C.mate('#c98a58',.8)],['te_ojo',C.mate('#0b0b0b',.15)]]);
+  /* indirecto */
+  var gM=C.grupo();C.malla('hoja',C.mate('#4f9e3a',.5,DS),gM);gM.position.set(-1.25,.1,0);gM.rotation.z=.1;var rm=C.malla('rama',C.mate('#7d6246',.85)),hm=C.malla('hoja',C.mate('#4f9e3a',.5,DS));hm.position.set(-.5,1.85,0);hm.rotation.set(0,.5,.25);hm.scale.setScalar(.5);
+  var hg=C.malla('huevo',C.mate('#fff3c9',.4));var ma=C.grupo(),AL=[];C.malla('mar_cuerpo',C.mate('#2b1c12',.6),ma);[1,-1].forEach(function(s){var w=C.grupo(0,.03,0,ma),a=C.malla('mar_ala',C.mate('#e8741a',.55,DS),w),d=C.malla('mar_dibujo',C.mate('#ffd27a',.55,DS),w);a.scale.z=d.scale.z=s;AL.push(w);});
+  var or=C.varios(26,C.pieza('anillo'),C.mate('#ffffff',.5)),c1=col('#8bc34a'),c2=col('#5f9a2c'),c3=col('#2b1c12'),cz=C.grupo(0,1.79,0),mZ=C.mate('#8bbf5a',.45,{transparent:true});C.malla('crisalida',mZ,cz);
+  function ch(m,n,t,f,cl){C.chip(t,function(){return modo===m&&p===n?f():null;},cl);}
+  ch('oviparo',0,'Pone el huevo afuera de su cuerpo|Huevo afuera',function(){return [.75,1.0,.2];},'l3-a');ch('oviparo',1,'Yema: es su alimento|Yema',function(){return [.75,.35,.3];},'l3-n');ch('oviparo',1,'Embrión',function(){return [-.75,.95,.2];},'l3-v');ch('oviparo',1,'Cáscara',function(){return [.65,1.2,0];});ch('oviparo',2,'Rompe la cáscara y nace|Nace',function(){return u>.3?[-.7,1.15,.2]:null;},'l3-v');
+  ch('ovoviviparo',0,'Huevos dentro de la madre',function(){return [0,-.62,.2];},'l3-a');ch('ovoviviparo',1,'Se alimenta de la yema, no de la madre|Come de la yema',function(){return [0,-.42,.2];},'l3-n');ch('ovoviviparo',1,'Embrión',function(){return [-.5,.42,.2];},'l3-v');ch('ovoviviparo',2,'Los huevos se abren adentro y nacen vivas|Nacen vivas',function(){return [-.9,-.8,.2];},'l3-v');
+  ch('viviparo',0,'Útero con el embrión|Útero',function(){return [-.1,.35,.4];},'l3-a');ch('viviparo',1,'Placenta: pasan alimento y oxígeno|Placenta',function(){return [-.75,1.2,.3];},'l3-r');ch('viviparo',1,'Cordón umbilical|Cordón',function(){return [-.45,.4,.3];});ch('viviparo',1,'Cría en formación|Cría',function(){return [.4,.42,.3];},'l3-v');ch('viviparo',2,'La cría nace formada|Nace formada',function(){return [-1.2,1.2,.2];},'l3-v');ch('viviparo',3,'Se alimenta de leche materna|Leche materna',function(){return [-.7,1.35,.5];},'l3-n');
+  ch('directo',0,'Adulto',function(){return [-.75,1.3,0];});ch('directo',0,'Cría: ya se parece al adulto|Cría',function(){return [.75,.75,0];},'l3-v');ch('directo',1,'Crece y cambia de plumas, sin metamorfosis|Crece, sin metamorfosis',function(){return [.65,1.35,0];},'l3-v');
+  ch('indirecto',0,'Huevo',function(){return u>.6?[.12,.35,.1]:null;},'l3-n');ch('indirecto',1,'Larva: la oruga come y crece|Larva',function(){return [.1,.25,.1];},'l3-a');ch('indirecto',2,'Pupa: la crisálida|Pupa',function(){return [.65,1.3,.1];},'l3-v');ch('indirecto',2,'Adentro cambia todo su cuerpo|Cambia adentro',function(){return u>.45?[-.75,1.0,.1]:null;},'l3-n');ch('indirecto',3,'Adulto: la mariposa|Adulto',function(){return u>.4?[.75,.75,.1]:null;},'l3-v');
+  /* altura de la hoja en x */
+  function yh(x){var X=(x+1.25)/2.6;return .1+.1*(x+1.25)+2.6*(.28*Math.sin(X*Math.PI*.55)-.18*X*X);}
+  function aletea(t,qt,k){AL.forEach(function(w,i){w.rotation.x=(i?1:-1)*(k===undefined?.5+.55*(qt?0:Math.sin(t*9)):k);});}
+  return {vista:V,leyenda:'<span>No está a escala</span>',poner:function(e){if(e.modo){if(e.modo!==modo)nu=0;modo=e.modo;}if(e.p!==undefined)p=e.p;if(e.u!==undefined)u=e.u;},
+    marco:function(dt,t,qt){var q=qt||!nu?1:1-Math.pow(.02,dt),o=modo==='oviparo',vv=modo==='ovoviviparo',w=modo==='viviparo',d=modo==='directo',n=modo==='indirecto',i,a,b,k=0;nu=1;irA(V,Z[modo][Math.min(p,Z[modo].length-1)],q);
+      suelo.visible=(o&&p!==1)||w||d;ga.visible=(o&&p===0)||d;ni.visible=o&&p===0;gH.visible=o&&p===1;gN.visible=o&&p===2;po.visible=(o&&p===2)||d;ti.visible=vv;va.visible=w;te.visible=w&&p>1;gM.visible=n&&p<2;rm.visible=hm.visible=n&&p>1;hg.visible=n&&p<2;ma.visible=n&&(p===0||p===3);cz.visible=n&&p>1;CR.forEach(function(c){c.visible=vv&&p===2;});
+      if(o&&p===0){a=tr_(u,.15,.75);ga.position.set(mez(.5,-.72,a),mez(.1,0,a)+.03*Math.abs(Math.sin(a*12)),.0);ga.rotation.y=mez(Math.PI,0,tr_(u,.75,1));}
+      if(o&&p===1){a=u;var yr=mez(.19,.07,a);ye.scale.setScalar(yr);ye.position.set(.02,mez(.36,.2,a),.02);em.scale.setScalar(mez(.22,1.15,a)*(1+.02*Math.sin(t*5)));em.position.set(mez(.0,-.03,a),mez(.56,.47,a),mez(.14,.05,a));}
+      if(o&&p===2){a=tr_(u,.25,.55);b=tr_(u,.4,.95);gN.position.x=0;gN.rotation.z=u<.28?.07*Math.sin(t*16):0;cB.position.set(.75*a,.25*Math.sin(a*Math.PI)-.32*a,.35*a);cB.rotation.z=-2.4*a;po.scale.setScalar(mez(.62,.95,b));po.position.set(0,mez(.0,.12,b),0);po.rotation.y=-.6;po.visible=u>.26;po.mc.color.copy(col('#ffd84a'));}
+      if(d){ga.position.set(-.7,0,0);ga.rotation.y=.5;po.position.set(.65,0,.1);po.rotation.y=Math.PI-.6;a=p?u:0;b=.7*tr_(a,.2,.5);po.mc.color.copy(col('#ffd84a')).lerp(col('#b5562c'),b);po.ma.color.copy(col('#f2c02a')).lerp(col('#8f3f1e'),b);po.scale.setScalar(mez(.5,.8,tr_(a,0,.5)));if(a>.5){po.visible=false;g2.visible=true;g2.scale.setScalar(mez(.55,1,tr_(a,.5,1)));}else g2.visible=false;}else g2.visible=false;
+      if(vv){ti.rotation.z=.02*Math.sin(t);ti.position.y=.03*Math.sin(t*1.1);HU.forEach(function(h,i){var k=p===0?tr_(u,.05+i*.12,.35+i*.12):p===1?1:1-tr_(u,.05+i*.14,.25+i*.14);h.g.scale.setScalar(Math.max(.001,k));a=p===0?0:p===1?u:1;h.y.scale.setScalar(mez(.085,.03,a));h.y.position.set(.0,mez(0,-.055,a),0);h.b.scale.setScalar(mez(.08,.42,a));h.v.visible=true;});
+        CR.forEach(function(c,i){a=tr_(u,.12+i*.18,.7+i*.15);c.visible=p===2&&a>.01;c.position.set(mez(-.45,-1.0-.42*i,a),mez(-.12,-.5-.2*(i%2),a)+.02*Math.sin(t*2+i),mez(0,.35-.3*i,a));c.rotation.y=Math.PI+.25*Math.sin(t*5+i);c.scale.setScalar(.24*mez(.5,1,a));});}
+      for(i=0;i<22;i++){var B=BU[i];bu.at(i,B[0],-1+((B[1]+t*.06)%1)*2.2,B[2],vv?.5+B[1]:0);}bu.listo();
+      if(w){a=p<2?1:0;mV.opacity=mez(mV.opacity,a?.3:1,q);mV.depthWrite=mV.opacity>.9;vC.castShadow=true;gU.visible=p<2;a=p===0?.25*u:mez(.25,1,u);var ur=mez(.16,.29,a);ut.scale.set(ur*1.25,ur,ur*.92);fe.scale.setScalar(mez(.16,.82,a));fe.position.set(.05*a+.02,-.02+.02*Math.sin(t*1.5)*a,0);pl.position.set(-ur*1.05,.02,0);pl.scale.setScalar(ur*2.6);cr.scale.setScalar(ur/.29);
+        va.position.x=p===2?.55:0;if(p===2){a=tr_(u,.25,.95);te.visible=u>.06;te.position.set(mez(-.72,-1.25,a),0,mez(.0,.4,a));te.rotation.y=Math.PI*(1-a)+.25*a;te.rotation.z=0;te.scale.setScalar(.9*tr_(u,.04,.2)+.001);}else if(p===3){te.position.set(-.63,0,.62);te.rotation.set(0,.95,-.16);te.scale.setScalar(.9);}}
+      if(n){hg.position.set(.12,yh(.12)-.01,.0);hg.scale.setScalar(p===0?.16*tr_(u,.42,.6):Math.max(.001,.16*(1-tr_(u,.05,.2))));
+        if(p===0){a=u<.4?tr_(u,0,.38):1;b=tr_(u,.65,1);ma.position.set(mez(mez(1.6,-.1,a),-1.4,b),mez(mez(1.7,yh(-.1)+.1,a),1.7,b)+.03*Math.sin(t*3),mez(.4,0,a));ma.rotation.set(0,Math.PI*b*.0+Math.PI-.6*(1-a),.25*a*(1-b));ma.scale.setScalar(1);AL.forEach(function(w){w.scale.setScalar(1);});aletea(t,qt,a>.98&&b<.02?1.15:undefined);}
+        if(p===1){var cr2=tr_(u,.12,1),N=Math.round(mez(5,12,cr2)),s=mez(.045,.105,cr2),x0=mez(.0,.75,cr2);for(i=0;i<N;i++){a=x0-i*s*1.25;var yy=yh(a)+s*.85+Math.abs(Math.sin(t*3-i*.7))*s*.35;or.set(k++,[a,yy,0],null,[s*(i?1:1.05),s*(i?1:1.05),s*(i?1:1.05)],i?(i%2?c1:c2):c3);}}
+        if(p>1){cz.rotation.z=.05*Math.sin(t*2)*(p===2?1:.3);a=p===2?tr_(u,0,.35):1;cz.scale.setScalar(Math.max(.05,a)*1.15);mZ.color.copy(col('#8bbf5a')).lerp(col('#7a5a34'),p===3?1:tr_(u,.6,1)*.6);mZ.opacity=p===3?.55:1;}
+        if(p===3){a=tr_(u,.05,.35);b=tr_(u,.5,1);ma.position.set(mez(0,.75,b),mez(1.05,1.35,b)+.04*Math.sin(t*3)*b,mez(.12,.45,b));ma.rotation.set(0,mez(.2,-.6,b),mez(1.45,.35,b));ma.scale.setScalar(1.15);AL.forEach(function(w){w.scale.setScalar(mez(.3,1,a));});aletea(t,qt,b<.02?mez(1.45,.7,tr_(u,.3,.5)):undefined);}}
+      or.fin(k);if(lm!==modo){lm=modo;C.ley([0],'No está a escala'+(w?'. Placenta simplificada':''));}
+    }};
+};
 
 
 function estilos(){if(document.getElementById('l3-css'))return;var s=document.createElement('style');s.id='l3-css';s.textContent=

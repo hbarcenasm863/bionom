@@ -49,7 +49,9 @@
 .anim .an-esc svg{display:block;width:100%;height:auto}
 .anim .an-txt{padding:10px 14px 4px;min-height:3.4em;font-size:.97rem;font-weight:600;color:var(--cn-tx)}
 .anim .an-ctl{display:flex;gap:6px;align-items:center;padding:4px 12px 12px}
-.anim .an-ctl button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--cn-brd);background:#fff;cursor:pointer;font-size:.95rem}
+.anim .an-3d.l3{border:0;border-radius:0;height:330px;min-height:0}@media(max-width:520px){.anim .an-3d.l3{height:290px}}.anim.en-pantalla .an-3d.l3,.en-pantalla .anim .an-3d.l3{height:min(62dvh,640px)}
+@media(max-height:500px) and (orientation:landscape){.con-pantalla.en-pantalla.lado:has(>[data-anim]),.con-pantalla.en-pantalla .lado:has(>[data-anim]){grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content}.en-pantalla .anim{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr auto}.en-pantalla .anim .an-3d.l3,.en-pantalla .anim .an-esc{grid-column:1;grid-row:1/3}.en-pantalla .anim .an-3d.l3{height:calc(100dvh - 84px);min-height:220px}.en-pantalla .anim .an-txt{grid-column:2;grid-row:1;min-height:0!important}.en-pantalla .anim .an-ctl{grid-column:2;grid-row:2;flex-wrap:wrap}}
+.anim .an-ctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--cn-brd);background:#fff;cursor:pointer;font-size:.95rem}
 .anim .an-ctl button:hover{border-color:var(--cn-brand)}
 .an-dots{display:flex;gap:6px;margin-left:auto}
 .an-dots i{width:11px;height:11px;border-radius:50%;background:#d6e8dc;cursor:pointer}
@@ -259,10 +261,10 @@
     <div class="lado">
       <div data-anim="embrion"></div>
       <div class="card"><h3>Las primeras etapas</h3><ol><li><b>Cigoto:</b> una sola célula.</li><li><b>Segmentación:</b> divisiones rápidas por mitosis.</li><li><b>Mórula:</b> bolita maciza de células.</li><li><b>Blástula:</b> esfera hueca.</li><li><b>Gástrula:</b> se forman tres capas que darán origen a todos los órganos.</li></ol>
-        <div class="tbl-wrap" style="margin-top:10px"><table class="t"><tr><th>Capa</th><th>Forma</th></tr><tr><td><b style="color:#2f6f9e">●</b> Ectodermo</td><td>Piel, pelo, uñas, sistema nervioso</td></tr><tr><td><b style="color:#c0392b">●</b> Mesodermo</td><td>Músculos, huesos, corazón, sangre, riñones</td></tr><tr><td><b style="color:#c99a00">●</b> Endodermo</td><td>Revestimiento del intestino, pulmones, hígado</td></tr></table></div></div>
+        <p style="margin:12px 0 0"><b>Las tres capas</b> <span class="nivel-prof">Profundización 10.°–11.°</span></p><div class="tbl-wrap" style="margin-top:6px"><table class="t"><tr><th>Capa</th><th>Forma</th></tr><tr><td><b style="color:#2f6f9e">●</b> Ectodermo</td><td>Piel, pelo, uñas, sistema nervioso</td></tr><tr><td><b style="color:#c0392b">●</b> Mesodermo</td><td>Músculos, huesos, corazón, sangre, riñones</td></tr><tr><td><b style="color:#c99a00">●</b> Endodermo</td><td>Revestimiento del intestino, pulmones, hígado</td></tr></table></div></div>
     </div>
     <div class="chequeo" data-ok="0" data-exp="El ectodermo da origen a la piel y al sistema nervioso. El mesodermo forma músculos, huesos, corazón y sangre; el endodermo, el revestimiento del intestino, los pulmones y el hígado.">
-      <div class="q">¿Qué capa del disco trilaminar origina el sistema nervioso y la piel?</div>
+      <div class="q"><span class="nivel-prof" style="margin:0 6px 0 0">Profundización 10.°–11.°</span> ¿Qué capa del disco trilaminar origina el sistema nervioso y la piel?</div>
       <div class="ops"><button class="op" data-por="Correcto: el ectodermo forma la piel, el pelo, las uñas y el sistema nervioso.">Ectodermo.</button><button class="op" data-por="No: el mesodermo forma músculos, huesos, corazón y sangre.">Mesodermo.</button><button class="op" data-por="No: el endodermo forma el revestimiento del intestino, los pulmones y el hígado.">Endodermo.</button></div>
     </div>
     <div class="chequeo" data-ok="2" data-exp="En la segmentación el cigoto se divide por mitosis sin crecer: dos células, cuatro, ocho… El conjunto sigue midiendo casi lo mismo (≈ 0,12 mm) hasta la mórula; después el blastocisto se expande.">
@@ -349,9 +351,9 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=32"></script>
-<script src="lab3d-carga.js?v=5"></script>
+<script src="lab3d-carga.js?v=6"></script>
 <script src="cuerpo.js?v=13"></script>
-<script src="repro-anim.js?v=10"></script>
+<script src="repro-anim.js?v=11"></script>
 <script>
 /* Desarrollo embrionario 3D: carga perezosa (three.js + modelos de Blender), solo con WebGL y sin ahorro de datos */
 (function(){
@@ -361,7 +363,7 @@
   function js(s){return new Promise(function(ok,mal){var t=document.createElement('script');t.src=s;t.onload=ok;t.onerror=mal;document.head.appendChild(t);});}
   var hecho=false,m=document.getElementById('emb3d-msg');
   function cargar(){if(hecho)return;hecho=true;sec.hidden=false;m.hidden=false;m.textContent='Cargando los modelos 3D… (se descargan una sola vez)';
-    js('vendor/three.min.js?v=1').then(function(){return js('embrion3d-datos.js?v=10');}).then(function(){return js('embrion3d.js?v=12');})
+    (window.THREE?Promise.resolve():window.__THREE_P||(window.__THREE_P=js('vendor/three.min.js?v=1'))).then(function(){return js('embrion3d-datos.js?v=10');}).then(function(){return js('embrion3d.js?v=12');})
       .then(function(){m.hidden=true;window.__e3=EMBRION3D.montar(document.getElementById('emb3d-box'));}).catch(function(){m.textContent='No se pudieron cargar los modelos 3D; usa la animación de abajo.';});}
   var ahorro=navigator.connection&&navigator.connection.saveData;
   if(window.IntersectionObserver&&!ahorro){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();cargar();}},{rootMargin:'500px'});io.observe(document.getElementById('desarrollo'));}

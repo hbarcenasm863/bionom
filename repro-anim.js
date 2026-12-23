@@ -209,7 +209,7 @@ A.embrion={fondo:'micro',pasos:[
  ['Segmentación: se divide en 2, 4, 8… células, sin crecer de tamaño.',function(p,t){var n=p<.33?2:p<.66?4:8;return celulas(180,110,n,48);}],
  ['Mórula: una bolita maciza de células, parecida a una mora.',function(p,t){return celulas(180,110,30,52+4*p);}],
  ['Blástula: las células se acomodan formando una esfera hueca.',function(p,t){var o='<circle cx="180" cy="110" r="44" fill="#fde6dc"/>';for(var i=0;i<22;i++){var a=i/22*Math.PI*2;o+=ball(180+Math.cos(a)*L(30,46,p),110+Math.sin(a)*L(30,46,p),8,'#f2b29a');}return o;}],
- ['Gástrula: una parte se hunde y se forman tres capas: ectodermo (piel y nervios), mesodermo (músculos, huesos y sangre) y endodermo (intestino y pulmones).',function(p,t){var h=30*p,ar='M126 110 A54 54 0 1 0 234 110 L'+f(206-6*p)+' 110 Q180 '+f(110-h*1.6)+' '+f(154+6*p)+' 110Z';
+ ['Gástrula: una parte se hunde y se forman tres capas de células que darán origen a todos los órganos. Sus nombres están en la tabla.',function(p,t){var h=30*p,ar='M126 110 A54 54 0 1 0 234 110 L'+f(206-6*p)+' 110 Q180 '+f(110-h*1.6)+' '+f(154+6*p)+' 110Z';
    return pa(ar,'#5aa7d6')+'<path d="M140 110 A40 40 0 1 0 220 110 L'+f(204-6*p)+' 110 Q180 '+f(110-h*1.3)+' '+f(156+6*p)+' 110Z" fill="'+G('#e5484d')+'"/><path d="M152 110 A28 28 0 1 0 208 110 L'+f(200-5*p)+' 110 Q180 '+f(110-h)+' '+f(160+5*p)+' 110Z" fill="'+G('#f5c542')+'"/>'+(p>.6?tx(300,60,'ectodermo','#2f6f9e',11)+tx(300,80,'mesodermo','#c0392b',11)+tx(300,100,'endodermo','#a07a00',11):'');}]]};
 A.oviparo={fondo:'tierra',pasos:[
  ['La madre pone el huevo afuera de su cuerpo.',function(p,t){return ave(110,120,1.1,'#c0392b')+huevo(L(130,220,p),L(130,170,p),1.6);}],
@@ -224,40 +224,54 @@ A.ovoviviparo={fondo:'agua',pasos:[
 A.viviparo=A.mamiferos;
 A.directo={fondo:'tierra',pasos:[
  ['Desarrollo directo: la cría nace parecida a sus padres, solo que más pequeña.',function(p,t){return ave(130,140,1,'#c0392b')+ave(240,170,.45,'#c0392b');}],
- ['Crece sin cambiar de forma hasta ser adulta.',function(p,t){return ave(130,140,1,'#c0392b')+ave(240,L(170,140,p),L(.45,1,p),'#c0392b');}]]};
+ ['Crece y le cambia el plumaje hasta ser adulta, pero no pasa por larva ni por metamorfosis.',function(p,t){return ave(130,140,1,'#c0392b')+ave(240,L(170,140,p),L(.45,1,p),'#c0392b');}]]};
 A.indirecto=A.artropodos;
 
 /* ════════════ MOTOR ════════════ */
 var EST='';Object.keys(FONDOS).forEach(function(k){EST+=FONDOS[k];});
-var HOLD=1200,DUR=3200,INST=0;
+var HOLD=1200,INST=0,RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* animaciones que tienen modelo 3D (lab3d.js): escena y modo. El dibujo plano queda de respaldo */
+var T3={cafe:['cafe'],embrion:['embrion'],oviparo:['desarrollo','oviparo'],ovoviviparo:['desarrollo','ovoviviparo'],viviparo:['desarrollo','viviparo'],mamiferos:['desarrollo','viviparo'],directo:['desarrollo','directo'],indirecto:['desarrollo','indirecto'],artropodos:['desarrollo','indirecto']};
 function montar(el,nombre){
   var a=A[nombre];if(!a)return;
   if(el._parar)el._parar();
   el.classList.add('anim');
   el.innerHTML='<div class="an-esc"><svg viewBox="0 0 360 220" role="img" aria-label="Animación"></svg></div><p class="an-txt" aria-live="polite"></p><div class="an-ctl"><button type="button" data-a="ant" aria-label="Paso anterior">⏮</button><button type="button" data-a="play" aria-label="Pausar">⏸</button><button type="button" data-a="sig" aria-label="Paso siguiente">⏭</button><span class="an-dots">'+a.pasos.map(function(){return '<i></i>';}).join('')+'</span></div>';
   var svg=el.querySelector('svg'),txt=el.querySelector('.an-txt'),dots=el.querySelectorAll('.an-dots i'),bp=el.querySelector('[data-a="play"]');
+  var DUR=3200,esc=el.querySelector('.an-esc'),c3=null,q3=T3[nombre];
+  if(q3&&window.LAB3D_CARGA){DUR=6500;var bx=document.createElement('div');bx.hidden=true;bx.className='an-3d';esc.parentNode.insertBefore(bx,esc);c3=LAB3D_CARGA(bx,q3[0],{etiqueta:'Animación en 3D',dibujo:esc,estado:{modo:q3[1],p:0,u:RED?1:0}});}
+  /* cada paso dura lo que se tarda en leerlo */
+  function dura(){return Math.max(DUR+HOLD,a.pasos[k][0].split(' ').length*330+1500);}
+  var oculto=0;
   var k=0,t0=performance.now(),juega=true,raf=0,visible=true,pausadoEn=0,fin=false;
-  function paso(n){k=Math.max(0,Math.min(a.pasos.length-1,n));t0=performance.now();fin=false;txt.textContent=(k+1)+'. '+a.pasos[k][0];dots.forEach(function(d,i){d.classList.toggle('on',i===k);d.classList.toggle('visto',i<k);});}
+  function paso(n){k=Math.max(0,Math.min(a.pasos.length-1,n));t0=performance.now();fin=false;txt.textContent=(k+1)+'. '+a.pasos[k][0];dots.forEach(function(d,i){d.classList.toggle('on',i===k);d.classList.toggle('visto',i<k);});if(c3)c3.poner({p:k,u:RED?1:0,pausa:false},'Paso '+(k+1)+' de '+a.pasos.length+'.');}
+  /* símbolo y nombre del botón central, siempre juntos */
+  function boton(){var q=fin?['↺','Repetir']:RED?['▶','Paso siguiente']:juega?['⏸','Pausar']:['▶','Seguir'];bp.textContent=q[0];bp.setAttribute('aria-label',q[1]);}
+  /* reserva el alto del texto más largo para que los botones no se muevan al avanzar */
+  var anchoTx=0;function reserva(){var w=txt.clientWidth;if(!w||w===anchoTx)return;anchoTx=w;var g=txt.cloneNode(false),m=0;g.removeAttribute('aria-live');g.style.cssText='position:absolute;visibility:hidden;min-height:0;width:'+txt.offsetWidth+'px';txt.parentNode.appendChild(g);a.pasos.forEach(function(q,i){g.textContent=(i+1)+'. '+q[0];m=Math.max(m,g.offsetHeight);});g.remove();txt.style.minHeight=m+'px';}
+  if(window.ResizeObserver)new ResizeObserver(reserva).observe(txt);
   var pre='i'+(++INST)+'-';
-  function dibujar(p,t){defs={};var cuerpo=a.pasos[k][1](p,t);var h='<defs>'+EST+Object.keys(defs).map(function(x){return defs[x];}).join('')+'</defs>'+fondo(a.fondo)+cuerpo;
+  function dibujar(p,t){if(RED)p=1;if(c3){c3.poner({p:k,u:p,pausa:!juega&&!fin&&!RED});if(c3.listo())return;}defs={};var cuerpo=a.pasos[k][1](p,t);var h='<defs>'+EST+Object.keys(defs).map(function(x){return defs[x];}).join('')+'</defs>'+fondo(a.fondo)+cuerpo;
     // nombres de degradado únicos por animación: si no, una animación oculta en otra pestaña deja sin color a las demás
     svg.innerHTML=h.replace(/(id="|url\(#)(ra|fmi|fag|fti|fpl)/g,'$1'+pre+'$2');}
   function bucle(now){
     if(!el.isConnected){return;}
     raf=requestAnimationFrame(bucle);
-    if(!visible||!juega)return;
+    if(!visible||!juega){if(!oculto&&juega)oculto=now;return;}
+    if(oculto){t0+=now-oculto;oculto=0;}
     var e=now-t0,p=cl(e/DUR);
     dibujar(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,now/1000);
-    if(e>DUR+HOLD){if(k<a.pasos.length-1)paso(k+1);else if(!fin){fin=true;juega=false;bp.textContent='↺';bp.setAttribute('aria-label','Repetir');}}
+    if(RED){juega=false;fin=k===a.pasos.length-1;boton();return;}
+    if(e>dura()){if(k<a.pasos.length-1)paso(k+1);else if(!fin){fin=true;juega=false;boton();}}
   }
-  bp.onclick=function(){if(fin){paso(0);juega=true;}else{juega=!juega;if(juega)t0=performance.now()-pausadoEn;else pausadoEn=performance.now()-t0;}bp.textContent=juega?'⏸':'▶';};
-  el.querySelector('[data-a="ant"]').onclick=function(){paso(k-1);juega=true;bp.textContent='⏸';};
-  el.querySelector('[data-a="sig"]').onclick=function(){paso(k+1);juega=true;bp.textContent='⏸';};
-  dots.forEach(function(d,i){d.onclick=function(){paso(i);juega=true;bp.textContent='⏸';};});
+  bp.onclick=function(){if(RED){paso(fin?0:k+1);fin=false;juega=true;}else if(fin){paso(0);juega=true;}else{juega=!juega;if(juega)t0=performance.now()-pausadoEn;else{pausadoEn=performance.now()-t0;if(c3)c3.poner({pausa:true});}}boton();};
+  el.querySelector('[data-a="ant"]').onclick=function(){paso(k-1);juega=true;boton();};
+  el.querySelector('[data-a="sig"]').onclick=function(){paso(k+1);juega=true;boton();};
+  dots.forEach(function(d,i){d.onclick=function(){paso(i);juega=true;boton();};});
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){visible=es[0].isIntersecting;});io.observe(el);}
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){juega=false;bp.textContent='▶';}
-  paso(0);dibujar(juega?0:1,0);raf=requestAnimationFrame(bucle);
-  el._parar=function(){cancelAnimationFrame(raf);};
+  if(RED)juega=false;
+  paso(0);boton();dibujar(juega?0:1,0);raf=requestAnimationFrame(bucle);
+  el._parar=function(){cancelAnimationFrame(raf);if(c3)c3.quitar();};
 }
 function auto(raiz){(raiz||document).querySelectorAll('[data-anim]').forEach(function(el){if(!el._parar)montar(el,el.getAttribute('data-anim'));});}
 window.ANIM={montar:montar,auto:auto,lista:Object.keys(A)};
