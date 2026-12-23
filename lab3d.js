@@ -105,7 +105,8 @@ function montar(cont,nombre,op){
 
   var W=0,H=0,techo=26,barraW=170;
   function piso(c){return H-c.h/2-(c.x+c.w/2>W-barraW?56:6);}
-  C.ley=function(ver){if(!l)return;for(var i=0;i<l.children.length;i++)l.children[i].style.display=ver.indexOf(i)<0?'none':'';techo=l.offsetHeight+11;};
+  C.chico=function(){return chico;};
+  C.ley=function(ver,t){if(!l)return;if(t)l.children[0].lastChild.textContent=t;l.style.display=ver.length?'':'none';for(var i=0;i<l.children.length;i++)l.children[i].style.display=ver.indexOf(i)<0?'none':'';techo=l.offsetHeight+11;};
   function tamano(){var w=cont.clientWidth,h=cont.clientHeight;if(!w||!h)return false;if(w!==W||h!==H){W=w;H=h;rend.setPixelRatio(Math.min(2,window.devicePixelRatio||1));rend.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();chico=w<520||h<300;barraW=barra.offsetWidth+14;C.chips.forEach(function(c){c.pinta();});if(l)techo=l.offsetHeight+11;}return true;}
   function camara(t){var f=Math.tan(cam.fov*Math.PI/360),R=Math.max(V.alto/2/f,V.ancho/2/f/cam.aspect)*vista.z+.6,th=vista.th+(auto&&!quieto&&!pausa?.16*Math.sin(tt*.35):0),s=Math.sin(vista.ph);
     var y=V.y;cam.position.set((V.x||0)+R*s*Math.sin(th),y+R*Math.cos(vista.ph),R*s*Math.cos(th));cam.lookAt(V.x||0,y,0);cam.updateMatrixWorld();}
@@ -784,6 +785,78 @@ ESC.dogma=function(C){
         if(p===15){var ff=s(0,.85),p0=posC(NUM-1,1.27,1.18),Q=[],GO=[[0,0,.3],[.27,.12,.16],[.3,-.14,-.08],[.06,-.3,.06],[-.22,-.2,.2],[-.3,.06,0],[-.12,.26,.18],[.12,.3,-.08],[-.06,.04,-.22]];for(i=0;i<p0.length;i++)Q.push([mez(p0[i][0],1+GO[i][0],ff),mez(p0[i][1],.85+GO[i][1],ff),mez(p0[i][2],.2+GO[i][2],ff)]);arnm(NUM-2);cadena(Q);}}
       ba.fin(nb);hb.fin(nh);fo.fin(nf);let_.fin();aa.fin(na);ea.fin(ne);nom.fin();}};
 };
+
+/* ═════════════ SISTEMA REPRODUCTOR ═════════════
+   estado {sx:'fem'|'mas', sel:órgano, rec:recorrido sí/no}. Esquema de frente con las piezas huecas cortadas. */
+ESC.reproductor=function(C){
+  var sx='fem',sel='',rec=false,tr=0,ds={side:C.T.DoubleSide},V={th:.12,ph:1.38,x:0,y:-.42,alto:4.7,ancho:4.6},G={fem:C.grupo(),mas:C.grupo()},K={fem:{},mas:{}},CU=C.D.curva,toc=[],i;
+  function p(s,k,n,c,r,o){var g=K[s][k]||(K[s][k]={g:C.grupo(0,0,0,G[s]),m:[]});g.g.userData.toca=k;if(toc.indexOf(g.g)<0)toc.push(g.g);var m=C.mate(c,r,Object.assign({emissive:col('#ffb020'),emissiveIntensity:0},o||{}));g.m.push(m);C.malla(n,m,g.g);return m;}
+  p('fem','utero','ligamento','#d8a58f',.6);p('fem','utero','utero','#dd8294',.5,ds);p('fem','endometrio','endometrio','#c23a55',.45,ds);p('fem','cuello','cuello','#b85570',.5,ds);p('fem','vagina','vagina','#efb3bd',.55,ds);
+  p('fem','trompas','trompas','#ee9aab',.45);p('fem','trompas','fimbrias','#e0708a',.5);p('fem','ovarios','ovario_e','#ecc08e',.5);p('fem','ovarios','ovario_c','#ecc08e',.5);p('fem','ovarios','foliculos','#fff3d8',.35);
+  p('mas','escroto','escroto','#e3b79c',.65);p('mas','testiculos','testiculos','#f2dcc0',.45);p('mas','epididimo','epididimo','#c9764f',.5);p('mas','deferentes','deferentes','#e8b56a',.45);p('mas','vejiga','vejiga','#f0cf62',.45);
+  p('mas','vesiculas','vesiculas','#a884d6',.45);p('mas','prostata','prostata','#b98a62',.5);p('mas','pene','pene','#e9bfa4',.6,ds);p('mas','pene','cuerpos','#c96a6a',.55);p('mas','uretra','uretra','#ff9f2e',.4);
+  /* cada órgano: [nombre, lugar del nombre, lugar del número]. En cajas pequeñas solo va el número, el mismo de los botones de la página */
+  var N={fem:{ovarios:['Ovarios',[1.55,-.3,.2],[1.5,.12,.3]],trompas:['Trompa de Falopio',[-1.4,1.4,0],[-1.42,1.1,.1]],utero:['Útero',[.0,1.45,0],[.6,.62,.1]],endometrio:['Endometrio',[0,.55,.2],[0,.62,.2]],cuello:['Cuello uterino',[.85,-.8,.1],[0,-.78,.2]],vagina:['Vagina',[.75,-1.6,.1],[0,-1.5,.2]]},
+    mas:{escroto:['Escroto',[1.25,-2.1,.1],[.72,-1.98,.1]],testiculos:['Testículos',[-1.0,-2.05,.2],[-.62,-1.42,.4]],epididimo:['Epidídimo',[1.5,-1.35,.1],[.93,-1.3,.3]],vejiga:['Vejiga urinaria',[0,1.75,.2],[0,1.4,.6]],vesiculas:['Vesículas seminales',[1.25,.95,-.3],[.6,1.0,-.2]],deferentes:['Conducto deferente',[-1.5,.2,.1],[-1.02,-.1,.3]],prostata:['Próstata',[-.9,.62,.1],[-.3,.5,.3]],pene:['Pene',[.62,-.7,.6],[.18,-.75,.75]],uretra:['Uretra',[.6,.1,.5],[0,.2,.4]]}};
+  Object.keys(N).forEach(function(s){Object.keys(N[s]).forEach(function(k,i){var a=N[s][k];C.chip(a[0]+'|'+(i+1),function(){return s!==sx||rec||sel?null:C.chico()?a[2]:a[1];},'l3-a');C.chip(a[0],function(){return s===sx&&!rec&&sel===k?a[1]:null;},'l3-a');});});
+  /* recorridos */
+  var ov=C.nube(1,'#fff2b8',.085,{luz:.5}),es=C.nube(14,'#ffffff',.034,{luz:.8});
+  function por(P,u){var n=P.length-1,f=lim(u,0,1)*n,k=Math.min(n-1,Math.floor(f)),t=f-k;return [mez(P[k][0],P[k+1][0],t),mez(P[k][1],P[k+1][1],t),mez(P[k][2],P[k+1][2],t)];}
+  var RO=[[1.5,.12,.2],[1.62,.34,.32],[1.9,.42,.26]].concat(CU.t.slice().reverse().slice(1,20).map(function(q){return [q[0],q[1],q[2]+.16];}));
+  var EP=[[.62,-1.42,.34],[.58,-1.0,.22],[.8,-1.06,.22],[.93,-1.26,.22],[.95,-1.52,.22],[.84,-1.8,.2],[.93,-1.62,.06]];
+  var RE=CU.d.map(function(q){return [q[0],q[1],q[2]+.03];});
+  function pasoO(){return tr<2?0:tr<7?1:tr<11?2:3;}
+  function cr(tx,s,f,pos,cl){C.chip(tx,function(){return rec&&sx===s&&f()?pos:null;},cl);}
+  cr('Ovulación: sale el óvulo','fem',function(){return pasoO()===0;},[1.5,-.35,.2],'l3-n');cr('Las fimbrias lo recogen y la trompa lo lleva','fem',function(){return pasoO()===1;},[1.35,1.5,.1],'l3-n');cr('Aquí puede ocurrir la fecundación','fem',function(){return pasoO()===2;},[1.2,1.5,.1],'l3-v');cr('Si no hay fecundación, el óvulo se deshace en cerca de un día','fem',function(){return pasoO()===3;},[1.1,1.5,.1]);
+  /* recorrido masculino: los cinco números quedan fijos y el texto se muestra de a uno */
+  [['Se forman en los testículos',[-.62,-1.42,.4]],['Maduran en el epidídimo',[.93,-1.3,.3]],['Suben por los conductos deferentes',[-1.02,-.2,.3]],['Se mezclan con otros líquidos: semen',[.12,.55,.3]],['Salen por la uretra',[0,-.75,.75]]].forEach(function(q,i){
+    C.chip(String(i+1),function(){return rec&&sx==='mas'?q[1]:null;},'l3-n');C.chip((i+1)+'. '+q[0],function(){return rec&&sx==='mas'&&!C.quieto&&Math.floor(tr/3)%5===i?[0,-2.3,.2]:null;},'l3-a');});
+  return {vista:V,leyenda:'<span>Esquema cortado de frente. No está a escala</span>',tocables:toc,toque:function(k){if(C.op.alTocar)C.op.alTocar(k);},
+    poner:function(e){if(e.sx&&e.sx!==sx){sx=e.sx;tr=0;}if(e.sel!==undefined)sel=e.sel;if(e.rec!==undefined){rec=e.rec;tr=0;}},
+    marco:function(dt,t,qt){if(rec&&!qt)tr+=dt;if(rec&&qt)tr=9;if(tr>15)tr=0;var i,q;G.fem.visible=sx==='fem';G.mas.visible=sx==='mas';C.scene.updateMatrixWorld();
+      Object.keys(K[sx]).forEach(function(k){K[sx][k].m.forEach(function(m){m.emissiveIntensity=sel===k&&!rec?.32+(qt?0:.08*Math.sin(t*3)):0;});});
+      if(rec&&sx==='fem'){q=por(RO,sm(tr/7.5));ov.at(0,q[0],q[1],q[2],tr<.4?tr/.4:1-sm((tr-11)/2.5));}else ov.at(0,0,0,0,0);ov.listo();
+      for(i=0;i<14;i++){if(!(rec&&sx==='mas')){es.at(i,0,0,0,0);continue;}var w=((qt?.5:tr/9)+Math.floor(i/2)/7)%1,l=i%2?1:-1;
+        q=w<.3?por(EP,w/.3):w<.7?por(RE,(w-.3)/.4):por(CU.u,(w-.7)/.3);es.at(i,q[0]*l,q[1],q[2]+(w<.3?0:.05),Math.min(1,w*14,(1-w)*14));}es.listo();}};
+};
+
+/* ═════════════ CUADRO DE PUNNETT ═════════════
+   estado {g1:'Aa' (madre, filas), g2:'Aa' (padre, columnas), resp:{'0-1':'Aa'…}, mal:{'0-1':1}, ok}. Muestra lo que
+   puso el estudiante; el recorrido de los gametos solo se ve cuando el cuadro ya está bien (ok). */
+ESC.punnett=function(C){
+  var e={g1:'Aa',g2:'Aa',resp:{},mal:{},ok:false},tr=99,i,V={th:0,ph:.72,x:-.14,y:.12,alto:4.3,ancho:4.7,fija:true},AM=col('#e6b800'),VD=col('#58a821');
+  C.malla('bandeja',C.mate('#a8794c',.6));var fo=[],pe=[],toc=[];
+  for(i=0;i<4;i++){var g=C.grupo(i%2?.65:-.65,.075,i<2?-.65:.65),m=C.mate('#f4ead6',.7);C.malla('fondo',m,g);g.userData.toca=Math.floor(i/2)+'-'+(i%2);toc.push(g);fo.push(m);var b=C.grupo(0,.32,.04,g),mp=C.mate('#f2cc1d',.38);C.malla('arveja',mp,b);C.malla('ojo',C.mate('#5b4a1c',.6),b);b.rotation.x=.25;pe.push({g:b,m:mp});}
+  var MO=C.mate('#f08fae',.4),MP=C.mate('#f0a63c',.6),ma=[],pa=[];
+  function gam(t,x,z){var g=C.grupo(x,.28,z);C.malla(t,t==='polen'?MP:MO,g);g.scale.setScalar(.27);return g;}
+  for(i=0;i<2;i++){ma.push(gam('oosfera',-1.82,i?.65:-.65));pa.push(gam('polen',i?.65:-.65,-1.82));}var va=gam('oosfera',0,0),vp=gam('polen',0,0),L=C.letras(['A','a','?','AA','Aa','aa','✖'],16,.42);
+  C.chip('Gametos de la madre (óvulos)|De la madre',function(){return [-1.75,.3,1.5];},'l3-r');C.chip('Gametos del padre (viajan en el polen)|Del padre',function(){return C.chico()?[1.75,.3,-1.82]:[.0,.3,-2.45];},'l3-a');
+  C.chip('Un alelo de la madre + uno del padre',function(){return e.ok&&tr<6?[.65,.3,1.75]:null;},'l3-v');
+  function lt(x,g,s){L.pon(x,g.x,g.y,g.z,.32,s||1);}
+  return {vista:V,leyenda:'<span><i style="background:#f2cc1d"></i>semilla amarilla (AA o Aa)</span><span><i style="background:#6fbf32"></i>semilla verde (aa)</span>',tocables:toc,toque:function(k){if(C.op.alTocar)C.op.alTocar(k);},
+    poner:function(n){if(n.ok)tr=0;Object.assign(e,n);},
+    marco:function(dt,t,qt){tr+=qt?99:dt;L.ini();var i,k,q;[0,1].forEach(function(i){lt(e.g1[i],ma[i].position);lt(e.g2[i],pa[i].position);});va.visible=vp.visible=false;
+      for(i=0;i<4;i++){k=Math.floor(i/2)+'-'+(i%2);var r=e.resp[k],P=pe[i],x=i%2?.65:-.65,z=i<2?-.65:.65,s=r?1:0;fo[i].color.copy(col(e.mal[k]?'#e98a80':e.ok&&tr>i*1.4+1.1?'#c9e8b8':'#f4ead6'));
+        if(e.ok){q=(tr-i*1.4)/1.1;s=sm((tr-i*1.4-1)/.35);if(q>=0&&q<1.12){var f=sm(q);va.visible=vp.visible=true;va.position.set(mez(-1.82,x-.1,f),.28+.9*Math.sin(Math.PI*f*.85),z);vp.position.set(x+.1*f,.28+.9*Math.sin(Math.PI*f*.85),mez(-1.82,z,f));lt(e.g1[Math.floor(i/2)],va.position);lt(e.g2[i%2],vp.position);}}
+        P.g.visible=s>.02;P.g.scale.setScalar(Math.max(.01,.36*s));if(r){P.m.color.copy(r==='aa'?VD:AM);if(s>.5)L.pon(r,x,.48,z,.5,1.05);}else L.pon('?',x,.2,z,.1,1);if(e.mal[k])L.pon('✖',x+.4,.2,z+.38,.2,.8);}
+      L.fin();}};
+};
+
+/* ═════════════ COSECHA DE ARVEJAS ═════════════
+   estado {n: hijos simulados, am: amarillas que salieron, esp: fracción amarilla que predice el cuadro} */
+ESC.cosecha=function(C){
+  var n=0,am=0,esp=.75,tr=99,i,V={th:0,ph:1.28,x:0,y:.9,alto:2.75,ancho:3.5,fija:true},CX=[-.85,.85],PO=[];
+  C.malla('mesa',C.mate('#8a6a48',.7));CX.forEach(function(x){C.malla('frasco',C.vidrio('#d7f0ff',.1,.8),null,{pos:[x,0,0],orden:3});});
+  var ar=CX.map(function(x){return C.malla('aro',C.mate('#ff4f4f',.4),null,{pos:[x,0,0]});}),geo_=C.pieza('arveja'),na=C.nube(100,'#dba800',.115,{geo:geo_,luz:.05}),nv=C.nube(100,'#4c9a1c',.115,{geo:geo_,luz:.05});na.m.castShadow=nv.m.castShadow=true;
+  for(i=0;i<100;i++){var c=Math.floor(i/19),k=i%19,a=k<1?0:k<7?(k-1)*Math.PI/3:(k-7)*Math.PI/6,r=k<1?0:k<7?.235:.465;a+=c*.5;PO.push([r*Math.cos(a),.165+c*.205,r*Math.sin(a)]);}
+  function alt(q){return .05+Math.ceil(q/19)*.205;}
+  var lm='';
+  C.chip('Escoge cuántos hijos simular',function(){return n?null:[0,1.2,.6];},'l3-n');var a1=C.chip('',function(){return n?[-.85,2.15,0]:null;},'l3-n'),a2=C.chip('',function(){return n?[.85,2.15,0]:null;},'l3-v');
+  return {vista:V,leyenda:'<span><i style="background:none;border:2px solid #ff6b6b"></i>lo que predice el cuadro</span><span>Se dibujan 100: cada una representa unas 80 semillas</span>',poner:function(e){n=e.n||0;am=e.am||0;if(e.esp!==undefined)esp=e.esp;tr=0;a1.texto('Amarillas: '+am+'');a2.texto('Verdes: '+(n-am)+'');},
+    marco:function(dt,t,qt){var k=[n>=100&&esp>=0,n>100,esp].join();if(k!==lm){lm=k;C.ley([n>=100&&esp>=0?0:9,n>100?1:9].filter(function(x){return x<9;}),'lo esperado: '+esp*100+' y '+(100-esp*100)+' de cada 100');}tr+=qt?99:dt;var A=n>100?Math.round(am/n*100):am,B=Math.min(100,n)-A;[[na,A,0],[nv,B,1]].forEach(function(z){for(var i=0;i<100;i++){var q=PO[i],u=lim((tr-i*(n>4?.022:.25))/.55,0,1);z[0].at(i,CX[z[2]]+q[0],mez(2.5,q[1],u*u),q[2],n&&i<z[1]&&u>0?1:0,q[0]*5,i,0);}z[0].listo();});
+      ar.forEach(function(m,i){var f=i?1-esp:esp;m.visible=n>=100&&esp>=0;m.position.y=f>0?.28+(Math.ceil(f*100/19)-1)*.205:.06;});}};
+};
+
 
 
 function estilos(){if(document.getElementById('l3-css'))return;var s=document.createElement('style');s.id='l3-css';s.textContent=

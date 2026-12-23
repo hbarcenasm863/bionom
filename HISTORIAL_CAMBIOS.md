@@ -6,6 +6,30 @@
 
 ---
 
+## Versión 2.131 — 23 de diciembre de 2026 · Sistema reproductor y cuadro de Punnett en 3D (Blender)
+
+**Contexto.** El docente pidió seguir los modelos 3D con el sistema reproductor y el cuadro de Punnett.
+
+**Escenas nuevas** (`lab3d.js?v=5`; piezas `lab3d/reproductor.js`, `lab3d/punnett.js` y `lab3d/cosecha.js`; geometría en `herramientas/blender/laboratorio.py`).
+- **Sistema reproductor (`reproduccion.html`, sección 04):** esquema cortado de frente, femenino y masculino. Los órganos se tocan en el modelo o en botones numerados. Botón nuevo para ver el recorrido del óvulo o el de los espermatozoides, también escrito por pasos. El dibujo plano queda de respaldo.
+- **Cuadro de Punnett (`genetica.html`, sección 03):** bandeja con arvejas conectada a la tabla: tocar una casilla en cualquiera de las dos la cambia. Solo muestra lo que puso el estudiante; el recorrido de cada alelo se ve cuando el cuadro está bien o al pedir la solución.
+- **Simulación de hijos:** las arvejas caen en dos frascos y un aro marca lo esperado.
+
+**Auditoría con agentes expertos (2).** Se aplicaron todos los hallazgos.
+- *Biología y genética (2 altos, 7 medios y 6 bajos).* Al cambiar los padres quedaban las proporciones del cruce anterior (error que ya existía). El texto parecía decir que la fecundación ocurre en el útero: ocurre en la trompa. Los espermatozoides ahora pasan por el epidídimo. El aro queda a la altura del montón esperado y se avisa que con 8023 hijos se dibujan 100 semillas. También: el polen lleva los gametos, no es el gameto; proporción 1 : 1 simplificada; «como Mendel» solo en Aa × Aa; mensaje propio para los cruces sin variación; capacidad del útero; posición de la uretra; y dos emojis cambiados por otros neutros.
+- *Didáctica y accesibilidad (3 altos, 11 medios y 7 bajos).* Las casillas dicen su contenido al lector de pantalla y muestran ✔ y ✖ además del color; no se pierde el foco del teclado; la simulación ya no revela lo esperado antes de llenar el cuadro; en el celular los órganos llevan números; en pantalla completa horizontal el cuadro, la tabla y «Revisar» se ven a la vez; botones más grandes; el mensaje de error señala qué da cada padre en la casilla marcada; chequeo nuevo sobre dónde ocurre la fecundación.
+
+**Otros.** `sw.js`: `bionom-v144`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendientes.**
+- Probar en un celular real y con un lector de pantalla (aquí se probó simulado).
+- Siguen en 2D: animaciones de reproducción (incluida la del café), cruce de dos características, red trófica y perfil del suelo, entre otras.
+- Las piezas de `lab3d/` no están en el precaché: sin conexión solo cargan si ya se abrieron.
+
+---
+
 ## Versión 2.130 — 23 de diciembre de 2026 · Respiración celular y del gen a la proteína en 3D (Blender)
 
 **Contexto.** El docente pidió seguir con la respiración celular y el dogma central en 3D, aplicar todas las correcciones de la auditoría y publicar en `main`.

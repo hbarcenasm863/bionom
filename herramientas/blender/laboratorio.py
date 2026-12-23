@@ -703,6 +703,102 @@ def e_dogma():
     d['capucha'] = pieza(torno([(0, .13), (.07, .11), (.11, .04), (.12, -.05), (.12, -.11), (.095, -.11), (.095, -.03), (0, .02)], 24))
     return d
 
+# ───────────── sistema reproductor (esquema de frente; las piezas huecas van cortadas en z = 0) ─────────────
+RX = lambda x, y, z=0: ((x - 200) / 70, (165 - y) / 70, z)          # del dibujo plano a unidades 3D
+def pared(contorno, z0, prof, grosor, cortes=6):
+    """Órgano hueco cortado de frente: contorno derecho [(x,y)…] de arriba abajo, girado media vuelta por detrás."""
+    bm = bmesh.new(); seg = 28; n = len(contorno); dentro = []
+    for i, (x, y) in enumerate(contorno):                            # contorno de adentro: corrido según la perpendicular
+        (x0, y0), (x1, y1) = contorno[max(i - 1, 0)], contorno[min(i + 1, n - 1)]; l = math.hypot(x1 - x0, y1 - y0) or 1
+        dentro.append((0, y - grosor) if i == 0 and x < .05 else (max(.004, x + (y1 - y0) / l * grosor), y - (x1 - x0) / l * grosor))
+    def capa(d):
+        out = []
+        for k in range(seg + 1):
+            a = pi * k / seg; out.append([V((max(.001, x) * math.cos(a), y, z0 - max(.001, x) * prof * math.sin(a))) for x, y in (dentro if d else contorno)])
+        return out
+    A, B = capa(0), capa(grosor)
+    for L, inv in ((A, 0), (B, 1)):
+        G = [[bm.verts.new(q) for q in f] for f in L]
+        for a, b in zip(G, G[1:]):
+            for i in range(len(a) - 1): bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]) if not inv else (a[i], b[i], b[i + 1], a[i + 1]))
+        if not inv: GA = G
+        else: GB = G
+    for k in (0, seg):
+        for i in range(len(contorno) - 1): bm.faces.new((GA[k][i], GA[k][i + 1], GB[k][i + 1], GB[k][i]))
+    for k in range(seg): bm.faces.new((GA[k][0], GA[k + 1][0], GB[k + 1][0], GB[k][0])); bm.faces.new((GA[k][-1], GB[k][-1], GB[k + 1][-1], GA[k + 1][-1]))
+    return bm
+def perfil2(P, n=6): return [(p.x, p.y) for p in suave([(x, y, 0) for x, y in P], n)]
+def dos(f): return unir(f(1), f(-1))
+
+def e_reproductor():
+    d = {}; R = random.Random(3)
+    # ── femenino ──
+    ut = perfil2([(.02, 1.28), (.42, 1.2), (.72, .95), (.74, .55), (.55, .0), (.33, -.42), (.27, -.56)])
+    d['utero'] = pieza(pared(ut, 0, .62, .235), partir=False)
+    en = perfil2([(.02, 1.07), (.28, 1.0), (.46, .86), (.44, .5), (.3, .02), (.13, -.4), (.09, -.54)])
+    d['endometrio'] = pieza(pared(en, .012, .6, .085), partir=False)
+    d['cuello'] = pieza(pared(perfil2([(.27, -.56), (.3, -.7), (.31, -.86), (.27, -.97), (.2, -1.0)]), 0, .8, .15), partir=False)
+    d['vagina'] = pieza(pared(perfil2([(.36, -.84), (.35, -1.1), (.32, -1.5), (.34, -1.95), (.36, -2.08)]), 0, .55, .1), partir=False)
+    T = suave([(.62, 1.0, -.12), (1.0, 1.16, -.1), (1.42, 1.1, -.05), (1.78, .8, .02), (1.92, .5, .06)], 8)
+    def tr(s): return tubo([V((p.x * s, p.y, p.z)) for p in T], lambda t: .075 + .075 * sm_(t * 1.2), 16)
+    d['trompas'] = pieza(dos(tr))
+    def fi(s):
+        L = []
+        for k in range(9):
+            a = 2 * pi * k / 9; q = V((1.92 * s, .5, .06)); L.append(tubo(suave([q + V((.12 * math.cos(a), .04, .12 * math.sin(a))), q + V((.2 * math.cos(a) - .02 * s, -.08, .19 * math.sin(a))), q + V((.23 * math.cos(a) - .1 * s, -.21 - .05 * (k % 2), .2 * math.sin(a)))], 4), lambda t: .042 * (1 - .45 * t), 8, True))
+        return unir(*L)
+    d['fimbrias'] = pieza(dos(fi))
+    OV = (1.5, .12, .02)
+    d['ovario_e'] = pieza(modificar(esfera(1, 26, 18, (.36, .23, .22), (-OV[0], OV[1], OV[2])), ('SMOOTH', dict(factor=.2, iterations=1))))
+    bm = esfera(1, 30, 20, (.36, .23, .22), OV)                     # el ovario derecho del dibujo va cortado, para ver los folículos
+    for v in bm.verts: v.co.z = min(v.co.z, .05)
+    d['ovario_c'] = pieza(bm)
+    d['foliculos'] = pieza(unir(*[esfera(r, 14, 10, (1, 1, .6), (OV[0] + x, OV[1] + y, .05)) for x, y, r in ((-.2, .05, .045), (-.1, -.1, .055), (.05, .1, .05), (-.05, .05, .035), (.14, -.09, .065), (.23, .03, .04))]))
+    d['ligamento'] = pieza(dos(lambda s: tubo([(.62 * s, .68, -.16), (.95 * s, .42, -.12), (1.2 * s, .16, -.02)], .035, 8)))
+    # ── masculino ──
+    d['vejiga'] = pieza(organico([esfera(.55, 20, 14, (1.08, .78, .8), (0, 1.3, .1)), esfera(.2, 12, 10, (1, 1.2, 1), (0, .86, .05))], .06, 5, .4))
+    def pr(corte):
+        b = organico([esfera(.33, 18, 12, (1.1, .8, .85), (s * .1, .52, 0)) for s in (1, -1)], .035, 4, .6)
+        for v in b.verts: v.co.z = min(v.co.z, .04)
+        return b
+    d['prostata'] = pieza(pr(1))
+    def vs(s): return organico([esfera(.12, 12, 8, (1.15, 1, .9), (s * (.2 + .1 * k), .78 + .115 * k + .03 * (k % 2), -.34 - .05 * (k % 2))) for k in range(5)], .036, 2, .45)
+    d['vesiculas'] = pieza(dos(vs))
+    # conducto deferente: sube del epidídimo, pasa por delante y por encima de la vejiga y baja por detrás hasta la próstata
+    DF = suave([(.93, -1.62, -.02), (1.0, -1.1, .05), (1.02, -.4, .16), (1.0, .4, .2), (.92, 1.1, .12), (.74, 1.42, -.2), (.42, 1.22, -.46), (.16, .92, -.42), (.07, .62, -.16), (.02, .5, .03)], 7)
+    d['deferentes'] = pieza(dos(lambda s: tubo([V((p.x * s, p.y, p.z)) for p in DF], .045, 10)))
+    d['testiculos'] = pieza(dos(lambda s: esfera(1, 24, 16, (.31, .41, .3), (s * .62, -1.42, -.02))))
+    d['epididimo'] = pieza(dos(lambda s: tubo(suave([(s * .58, -1.0, .06), (s * .8, -1.06, .07), (s * .93, -1.26, .07), (s * .95, -1.52, .07), (s * .84, -1.8, .07), (s * .93, -1.62, .02)], 6), lambda t: .1 - .045 * t, 12, True)))
+    e = organico([esfera(.62, 20, 14, (1.0, 1.02, .85), (s * .62, -1.42, -.05)) for s in (1, -1)] + [esfera(.4, 16, 12, (1, 1, .8), (0, -1.1, -.05))], .08, 5, .4)
+    for v in e.verts: v.co.z = min(v.co.z, .0)                         # cortado de frente, para ver los testículos
+    d['escroto'] = pieza(e)
+    P = perfil2([(.24, .12), (.24, -.4), (.245, -1.0), (.3, -1.16), (.26, -1.36), (.1, -1.48), (.05, -1.5)], 5)
+    d['pene'] = pieza(mover(pared(P, 0, .9, .055), (0, 0, .62)), partir=False)
+    d['cuerpos'] = pieza(dos(lambda s: tubo(suave([(s * .115, .1, .56), (s * .115, -.5, .56), (s * .115, -1.08, .56)], 6), .068, 12, True)))
+    d['uretra'] = pieza(tubo(suave([(0, .86, .05), (0, .5, .06), (0, .22, .18), (0, .05, .44), (0, -.5, .5), (0, -1.1, .5), (0, -1.5, .54)], 7), .036, 12))
+    d['curva'] = dict(d=[[round(c, 3) for c in p] for p in DF], t=[[round(c, 3) for c in p] for p in T], u=[[round(c, 3) for c in p] for p in suave([(0, .5, .06), (0, .22, .18), (0, .05, .44), (0, -.5, .51), (0, -1.1, .51), (0, -1.6, .56)], 5)])
+    return d
+
+# ───────────── cuadro de Punnett ─────────────
+def arveja_():
+    b = esfera(1, 26, 18, (1, .97, 1)); return pieza(b)
+def e_punnett():
+    d = {'arveja': arveja_(), 'ojo': pieza(esfera(1, 12, 8, (.16, .07, .06), (0, .1, .985)))}
+    # bandeja: marco con cuatro casillas hundidas (plano x-z) y dos canales para los gametos
+    L = [caja(2.7, .12, 2.7, .04)]
+    for x in (-1.3, 0, 1.3): L.append(mover(caja(.1, .2, 2.7, .035), (x, .13, 0)))
+    for z in (-1.3, 0, 1.3): L.append(mover(caja(2.7, .2, .1, .035), (0, .13, z)))
+    d['bandeja'] = pieza(unir(*L))
+    d['fondo'] = pieza(caja(1.12, .05, 1.12, .02))
+    d['oosfera'] = pieza(esfera(1, 24, 16, (1, 1, 1)))
+    d['polen'] = pieza(unir(esfera(.86, 20, 14), *[esfera(.13, 8, 6, pos=tuple(q * .88)) for q in [V((math.sin(b) * math.cos(a), math.cos(b), math.sin(b) * math.sin(a))) for a, b in [(k * 2.39996, math.acos(1 - 2 * (k + .5) / 42)) for k in range(42)]]]))
+    return d
+def e_cosecha():
+    d = {'arveja': arveja_()}
+    d['frasco'] = pieza(torno([(0, 0), (.62, 0), (.68, .06), (.68, 1.62), (.6, 1.74), (.6, 1.86), (.64, 1.88), (.64, 1.92), (.56, 1.92), (.56, 1.74), (.64, 1.6), (.64, .08), (.6, .05), (0, .05)], 40))
+    d['aro'] = pieza(torno([(.7, -.018), (.73, 0), (.7, .018), (.685, 0), (.7, -.018)], 40)); d['mesa'] = mesa(4.6, 2.0)
+    return d
+
 ESCENAS = {k[2:]: f for k, f in list(globals().items()) if k.startswith('e_')}
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [a for a in sys.argv[1:] if a in ESCENAS]

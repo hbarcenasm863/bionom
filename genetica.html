@@ -41,6 +41,12 @@
 .barras .b .t i{display:block;height:100%;border-radius:999px;transition:width .6s}
 .pun-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:820px){.pun-wrap{grid-template-columns:1fr}}
+#pun3-box.l3{height:320px;min-height:0;margin-bottom:10px}#cos3-box.l3{height:270px;min-height:0;margin-top:10px}.en-pantalla #pun3-box.l3{height:min(50dvh,420px)}.en-pantalla #cos3-box.l3{height:max(230px,min(44dvh,340px))}
+.pun-iz{display:flex;flex-direction:column;text-align:center}.pun-bo .ctrl{justify-content:center;margin:8px 0 4px}#pun-fb{font-weight:600}
+#pun-tab td{position:relative;padding:0}#pun-tab td button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:58px;padding:7px 5px;cursor:pointer;text-align:center}#pun-tab td button:focus-visible{outline:3px solid #1d4ed8;outline-offset:1px;border-radius:8px}
+#pun-tab td.ok::after,#pun-tab td.mal::after{position:absolute;right:5px;top:2px;font:800 .85rem Outfit,system-ui,sans-serif;pointer-events:none}#pun-tab td.ok::after{content:'✔';color:#15803d}#pun-tab td.mal::after{content:'✖';color:#b91c1c}
+@media(max-width:560px){#pun-padres{flex-wrap:nowrap;gap:8px}#pun-padres .p{flex:1;min-width:0}#pun-padres .p svg,#pun-padres .p>br{display:none}#pun-padres select{width:100%;min-height:44px;font-size:.84rem;padding-left:6px;padding-right:2px}#pun3-box.l3{height:250px}#pun3-box:not([hidden])~.pun-bo{order:1}#pun3-box:not([hidden])~#pun-tab{order:2}}
+@media(max-height:500px) and (orientation:landscape){.en-pantalla #pun-padres{flex-wrap:nowrap;margin:0 0 4px}.en-pantalla #pun-padres svg,.en-pantalla #pun-padres br{display:none}.en-pantalla #pun-padres select{margin-left:6px;min-height:38px}.en-pantalla .pun-wrap{grid-template-columns:minmax(0,1fr)}.en-pantalla .pun-iz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 12px}.en-pantalla #pun3-box.l3{grid-row:1/3;height:calc(100dvh - 122px);min-height:220px}.en-pantalla #pun-tab td button{min-height:46px;padding:3px}.en-pantalla #pun-tab td svg{height:22px}.en-pantalla .pun-bo .cn-btn{min-height:40px;padding:4px 10px;font-size:.82rem}.en-pantalla #pun-fb{font-size:.82rem;margin:2px 0}}
 .padres{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:8px}
 .padres .p{text-align:center;font-weight:700}
 .padres .x{font-size:1.6rem;font-weight:900;color:var(--cn-dim)}
@@ -202,14 +208,15 @@
   <!-- ═══ PUNNETT ═══ -->
   <section class="sec" id="punnett">
     <h2><span class="n">03</span> El cuadro de Punnett</h2>
-    <p class="lead">Es una tabla para predecir los hijos de un cruce. Arriba van los alelos que puede dar un padre en sus gametos y a la izquierda los del otro. Cada casilla es una combinación posible. <b>Escoge los padres y llena tú las casillas</b>: tócalas para cambiar las letras y luego revisa.</p>
+    <p class="lead">Es una tabla para predecir los hijos de un cruce. Arriba van los alelos que puede dar el padre en sus gametos y a la izquierda los de la madre. En la arveja, los gametos de la madre son los óvulos y los del padre viajan dentro del polen. Cada casilla es una combinación posible. <b>Escoge los padres y llena tú las casillas</b>: tócalas para cambiar las letras y luego revisa.</p>
     <div class="card" data-pantalla="El cuadro de Punnett">
       <div class="padres" id="pun-padres"></div>
       <div class="pun-wrap">
-        <div style="text-align:center">
+        <div class="pun-iz">
+          <div id="pun3-box" hidden></div>
           <div id="pun-tab"></div>
-          <div class="ctrl" style="justify-content:center"><button type="button" class="cn-btn cn-btn--primary" id="pun-rev">✔ Revisar</button><button type="button" class="cn-btn" id="pun-sol">👀 Ver solución</button></div>
-          <p id="pun-fb" aria-live="polite" style="font-weight:600"></p>
+          <div class="pun-bo"><div class="ctrl"><button type="button" class="cn-btn cn-btn--primary" id="pun-rev">✔ Revisar</button><button type="button" class="cn-btn" id="pun-sol">👀 Ver solución</button></div>
+          <p id="pun-fb" aria-live="polite"></p></div>
         </div>
         <div>
           <h3>Proporciones esperadas</h3>
@@ -217,6 +224,7 @@
           <h3 style="margin-top:16px">🎲 ¿Y en la vida real?</h3>
           <p style="font-size:.92rem">Las proporciones son <b>probabilidades</b>: con pocos hijos el resultado puede variar mucho. Simula cruces y compara.</p>
           <div class="ctrl"><button type="button" class="cn-btn" data-sim="4">4 hijos</button><button type="button" class="cn-btn" data-sim="100">100 hijos</button><button type="button" class="cn-btn" data-sim="8023">8023 (como Mendel)</button></div>
+          <div id="cos3-box" hidden></div>
           <div id="pun-sim" aria-live="polite"></div>
         </div>
       </div>
@@ -448,6 +456,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=32"></script>
+<script src="lab3d-carga.js?v=5"></script>
 <script>
 (function(){
 var esc=BIO.esc;
@@ -517,46 +526,59 @@ function barras(items){ // items: [etiqueta, valor 0-1, color, texto]
 function selector(id,ops,val,fn){return '<label class="p">'+id+'<br><select data-sel="'+id+'">'+ops.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></label>';}
 
 /* ═══ 3. Punnett monohíbrido con práctica ═══ */
-var P1='Aa',P2='Aa',resp={},GEN=['AA','Aa','aa'];
+var P1='Aa',P2='Aa',resp={},malas={},hecho=false,sim=null,pun3=null,cos3=null,GEN=['AA','Aa','aa'];
 var OPS_M=[['AA','AA · amarilla pura'],['Aa','Aa · amarilla híbrida'],['aa','aa · verde']];
 function pintarPadres(){
-  var c=document.getElementById('pun-padres');
+  var c=document.getElementById('pun-padres');document.querySelector('[data-sim="8023"]').textContent=P1+P2==='AaAa'?'8023 (como Mendel)':'8023 hijos';
   c.innerHTML='<div class="p">'+arveja(P1.indexOf('A')>=0?'am':'ve',true,50)+'<br>'+selector('Madre',OPS_M,P1)+'</div><span class="x">×</span><div class="p">'+arveja(P2.indexOf('A')>=0?'am':'ve',true,50)+'<br>'+selector('Padre',OPS_M,P2)+'</div>';
-  c.querySelectorAll('select').forEach(function(s){s.onchange=function(){if(s.getAttribute('data-sel')==='Madre')P1=s.value;else P2=s.value;resp={};pintarPadres();pintarPun(false);};});
+  c.querySelectorAll('select').forEach(function(s){s.onchange=function(){var q=s.getAttribute('data-sel');if(q==='Madre')P1=s.value;else P2=s.value;resp={};malas={};limpiarProp();sim=null;if(cos3)cos3.poner({n:0,am:0},'Frascos vacíos.');document.getElementById('pun-sim').innerHTML='';pintarPadres();pintarPun(false);c.querySelector('[data-sel="'+q+'"]').focus({preventScroll:true});};});
 }
+function limpiarProp(){hecho=false;document.getElementById('pun-prop').innerHTML='<p style="color:var(--cn-dim)">Aparecen cuando el cuadro esté completo.</p>';document.getElementById('pun-fb').textContent='';if(sim)pintarSim();}
+function nomCas(k,v){var q=k.split('-');return 'Madre '+P1[+q[0]]+', padre '+P2[+q[1]]+': '+(v||'vacía')+(malas[k]?', incorrecta':hecho&&v?', correcta':'');}
 function pintarPun(sol){
   var g1=P1.split(''),g2=P2.split('');
   document.getElementById('pun-tab').innerHTML=tabla(g1,g2,function(a,b,i,j){
     var k=i+'-'+j,v=sol?ordenar(a,b):resp[k];
-    return '<td data-k="'+k+'" data-ok="'+ordenar(a,b)+'" tabindex="0" role="button" aria-label="Casilla">'+(v?(arveja(v.indexOf('A')>=0?'am':'ve',true,30)+'<div>'+v+'</div>'):'<span style="color:#6b7280">?</span>')+'</td>';});
+    return '<td data-k="'+k+'" data-ok="'+ordenar(a,b)+'" ><button type="button" aria-label="'+nomCas(k,v)+'">'+(v?(arveja(v.indexOf('A')>=0?'am':'ve',true,30)+'<div>'+v+'</div>'):'<span style="color:#6b7280">?</span>')+'</button></td>';});
   document.getElementById('pun-tab').querySelectorAll('td').forEach(function(td){
-    function cic(){var k=td.getAttribute('data-k'),v=resp[k];resp[k]=GEN[(GEN.indexOf(v)+1)%3];pintarPun(false);document.getElementById('pun-fb').textContent='';}
-    td.onclick=cic;td.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();cic();}};});
-  if(sol){[0,1].forEach(function(i){[0,1].forEach(function(j){resp[i+'-'+j]=ordenar(g1[i],g2[j]);});});proporciones();}
+    function cic(){var k=td.getAttribute('data-k');tocaCasilla(k);var n=document.querySelector('#pun-tab td[data-k="'+k+'"] button');if(n)n.focus({preventScroll:true});}
+    td.onclick=cic;});
+  if(sol){[0,1].forEach(function(i){[0,1].forEach(function(j){resp[i+'-'+j]=ordenar(g1[i],g2[j]);});});malas={};proporciones();}
+  else pun3d(false);
 }
-function proporciones(){
+/* el modelo 3D solo muestra lo que puso el estudiante; el recorrido de los gametos sale cuando el cuadro está bien */
+function pun3d(ok){if(!pun3)return;pun3.poner({g1:P1,g2:P2,resp:Object.assign({},resp),mal:Object.assign({},malas),ok:ok},ok?'Cuadro completo.':'Casillas llenas: '+Object.keys(resp).length+' de 4.');}
+function tocaCasilla(k){resp[k]=GEN[(GEN.indexOf(resp[k])+1)%3];malas={};limpiarProp();pintarPun(false);}
+function proporciones(){hecho=true;pun3d(true);if(sim)pintarSim();
   var g1=P1.split(''),g2=P2.split(''),cnt={};g1.forEach(function(a){g2.forEach(function(b){var g=ordenar(a,b);cnt[g]=(cnt[g]||0)+1;});});
   var am=(cnt.AA||0)+(cnt.Aa||0),ve=cnt.aa||0;
   document.getElementById('pun-prop').innerHTML='<p><b>Genotipos:</b> '+GEN.filter(function(g){return cnt[g];}).map(function(g){return g+' '+cnt[g]+'/4 ('+cnt[g]*25+' %)';}).join(' · ')+'</p>'+
     barras([['💛 Amarillas',am/4,'#e7c21c',am*25+' %'],['💚 Verdes',ve/4,'#7cb83a',ve*25+' %']])+
-    '<p style="margin-top:6px;font-size:.9rem"><b>Proporción fenotípica:</b> '+(am&&ve?am+' amarilla'+(am>1?'s':'')+' : '+ve+' verde'+(ve>1?'s':''):am?'todas amarillas':'todas verdes')+'.</p>';
+    '<p style="margin-top:6px;font-size:.9rem"><b>Proporción fenotípica:</b> '+(am&&ve?(am===ve?'1 amarilla : 1 verde':am+' amarillas : '+ve+' verde'):am?'todas amarillas':'todas verdes')+'.</p>';
   BIO.marcarSeccion('punnett');
 }
 document.getElementById('pun-rev').onclick=function(){
-  var tds=document.querySelectorAll('#pun-tab td'),bien=0,llen=0;
-  tds.forEach(function(td){var v=resp[td.getAttribute('data-k')];if(v)llen++;var ok=v===td.getAttribute('data-ok');if(ok)bien++;td.classList.toggle('ok',ok);td.classList.toggle('mal',!!v&&!ok);});
+  var tds=document.querySelectorAll('#pun-tab td'),bien=0,llen=0;malas={};
+  tds.forEach(function(td){var v=resp[td.getAttribute('data-k')];if(v)llen++;var ok=v===td.getAttribute('data-ok');if(ok)bien++;td.classList.toggle('ok',ok);td.classList.toggle('mal',!!v&&!ok);if(v&&!ok)malas[td.getAttribute('data-k')]=1;});if(bien<4)pun3d(false);
   var fb=document.getElementById('pun-fb');
   if(llen<4)fb.textContent='Llena las 4 casillas: toca cada una hasta que muestre la combinación correcta.';
   else if(bien===4){fb.innerHTML='✅ ¡Perfecto! Cada casilla junta un alelo de la madre (fila) y uno del padre (columna).';proporciones();}
-  else fb.innerHTML='❌ Tienes '+bien+' de 4. En cada casilla combina la letra de su fila con la de su columna.';
+  else{var m=Object.keys(malas)[0].split('-');fb.innerHTML='❌ Tienes '+bien+' de 4. En una casilla marcada con ✖, la madre da <b>'+P1[+m[0]]+'</b> y el padre da <b>'+P2[+m[1]]+'</b>: ¿qué pareja forman?';}
+  tds.forEach(function(td){var k=td.getAttribute('data-k');td.querySelector('button').setAttribute('aria-label',nomCas(k,resp[k]));});
 };
 document.getElementById('pun-sol').onclick=function(){pintarPun(true);document.getElementById('pun-fb').textContent='';};
 document.querySelectorAll('[data-sim]').forEach(function(b){b.onclick=function(){
   var n=+b.getAttribute('data-sim'),am=0;for(var i=0;i<n;i++){var g=P1[Math.random()<.5?0:1]+P2[Math.random()<.5?0:1];if(g.indexOf('A')>=0)am++;}
-  var esp=(function(){var c=0;P1.split('').forEach(function(a){P2.split('').forEach(function(x){if((a+x).indexOf('A')>=0)c++;});});return c/4;})();
-  document.getElementById('pun-sim').innerHTML=barras([['💛 Amarillas',am/n,'#e7c21c',am],['💚 Verdes',(n-am)/n,'#7cb83a',n-am]])+
-    '<p style="font-size:.9rem;margin-top:6px">Salieron '+(am/n*100).toFixed(1)+' % amarillas; el cuadro predice '+(esp*100)+' %. '+(n<10?'Con tan pocos hijos la diferencia puede ser grande: vuelve a simular.':'Con muchos hijos el resultado se acerca a lo esperado.')+'</p>';
+  sim={n:n,am:am};pintarSim();
 };});
+/* lo esperado (texto y aro) solo se compara cuando el cuadro ya está resuelto, para no dar la respuesta */
+function pintarSim(){var n=sim.n,am=sim.am,c=0,pc=function(x){return (x/n*100).toFixed(1).replace('.',',')+' %';};P1.split('').forEach(function(a){P2.split('').forEach(function(x){if((a+x).indexOf('A')>=0)c++;});});
+  if(cos3)cos3.poner({n:n,am:am,esp:hecho?c/4:-1},'Salieron '+am+' amarillas y '+(n-am)+' verdes.');
+  document.getElementById('pun-sim').innerHTML=(document.getElementById('cos3-box').hidden?barras([['💛 Amarillas',am/n,'#e7c21c',am],['💚 Verdes',(n-am)/n,'#7cb83a',n-am]]):'')+
+    '<p style="font-size:.9rem;margin-top:6px">Salieron <b>'+pc(am)+'</b> amarillas y <b>'+pc(n-am)+'</b> verdes. '+(hecho?'El cuadro predice '+c*25+' % y '+(100-c*25)+' %. '+(c%4===0?'En este cruce todas las semillas salen del mismo color, sin importar cuántas sean.':n<10?'Con tan pocos hijos la diferencia puede ser grande: vuelve a simular.':'Con muchos hijos el resultado se acerca a lo esperado.'):'Completa el cuadro para comparar con lo esperado.')+'</p>';}
+if(window.LAB3D_CARGA){
+  pun3=LAB3D_CARGA(document.getElementById('pun3-box'),'punnett',{etiqueta:'Cuadro de Punnett en 3D. Toca una casilla para cambiarla',estado:{g1:P1,g2:P2,resp:{},mal:{},ok:false},alTocar:tocaCasilla});
+  cos3=LAB3D_CARGA(document.getElementById('cos3-box'),'cosecha',{etiqueta:'Dos frascos con las arvejas de la simulación',estado:{n:0,am:0}});}
 pintarPadres();pintarPun(false);
 
 /* ═══ 4. Dihíbrido ═══ */
@@ -750,7 +772,6 @@ document.querySelectorAll('#biotec [data-v]').forEach(function(b){b.onclick=func
 <script src="text-zoom.js?v=13"></script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>
-<script src="lab3d-carga.js?v=4"></script>
 <script src="dogma-anim.js?v=4"></script>
 </body>
 </html>

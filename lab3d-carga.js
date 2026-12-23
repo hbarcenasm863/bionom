@@ -9,7 +9,7 @@ var gl=null;function hayGL(){if(gl===null){try{var c=document.createElement('can
 window.LAB3D_CARGA=function(caja,escena,op){
   op=op||{};var est=op.estado||{},v=null,pedido=false,ref;
   function pedir(){if(pedido)return;pedido=true;
-    (window.THREE?Promise.resolve():js('vendor/three.min.js?v=1')).then(function(){return Promise.all([js('lab3d.js?v=4'),js('lab3d/'+escena+'.js?v=4')]);}).then(function(){
+    (window.THREE?Promise.resolve():js('vendor/three.min.js?v=1')).then(function(){return Promise.all([js('lab3d.js?v=5'),js('lab3d/'+escena+'.js?v=5')]);}).then(function(){
       if(!window.LAB3D)return;op.estado=est;v=LAB3D.montar(caja,escena,op);if(!v){caja.hidden=true;return;}
       if(op.dibujo)[].concat(op.dibujo).forEach(function(d){d.style.display='none';});decir();if(op.alListo)op.alListo(v);
     }).catch(function(e){pedido=false;caja.innerHTML='';caja.hidden=true;if(window.console)console.warn('Experimento 3D:',e);});}

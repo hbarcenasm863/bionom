@@ -28,7 +28,9 @@
 .badges .tag{font-size:.78rem}
 .anat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:820px){.anat{grid-template-columns:1fr}}
+@media(max-height:500px) and (orientation:landscape){.en-pantalla .anat{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
 .anat svg{width:100%;height:auto}
+.sr-bs .chip,#sr-l .chip{min-height:44px}#sr-l .chip{padding:3px 11px;margin:2px}#sr-t ol{margin:6px 0 6px 20px;padding:0}#sr-t li{margin:3px 0}
 .anat .zona{cursor:pointer}
 .anat .zona.on{filter:drop-shadow(0 0 5px rgba(240,140,30,.9))}
 #ciclo-c{width:100%;height:auto;background:#fff;border:1px solid var(--cn-brd);border-radius:12px}
@@ -182,17 +184,22 @@
 
   <section class="sec" id="humano">
     <h2><span class="n">04</span> El sistema reproductor humano</h2>
-    <p class="lead">Durante la <b>pubertad</b> (más o menos entre los 9 y los 15 años) las hormonas sexuales hacen madurar el sistema reproductor. Cada persona tiene su propio ritmo y todos los cambios son normales. Toca cada órgano.</p>
+    <p class="lead">Durante la <b>pubertad</b> (más o menos entre los 9 y los 15 años) las hormonas sexuales hacen madurar el sistema reproductor. Cada persona tiene su propio ritmo y todos los cambios son normales. Toca cada órgano y mira el recorrido de los gametos.<span id="sr-3dt" hidden> El modelo 3D se gira con el dedo o con el ratón.</span></p>
     <div class="sim-grupo" data-pantalla="El sistema reproductor humano">
-    <div class="chips" style="margin-bottom:10px"><button class="chip on" data-sx="fem">♀ Sistema femenino</button><button class="chip" data-sx="mas">♂ Sistema masculino</button></div>
+    <div class="chips sr-bs" style="margin-bottom:10px"><button type="button" class="chip on" data-sx="fem" aria-pressed="true">♀ Sistema femenino</button><button type="button" class="chip" data-sx="mas" aria-pressed="false">♂ Sistema masculino</button><button type="button" class="chip" id="sr-rec" aria-pressed="false">▶ Recorrido del óvulo</button></div>
     <div class="anat">
-      <div class="fig"><svg id="sr-svg" viewBox="0 0 400 320" role="group" aria-label="Sistema reproductor"></svg><div class="ayuda">Esquema en vista frontal</div></div>
-      <div class="det" id="sr-t" aria-live="polite"></div>
+      <div id="sr3-box" hidden></div>
+      <div class="fig" id="sr-2d"><svg id="sr-svg" viewBox="0 0 400 320" role="group" aria-label="Sistema reproductor"></svg><div class="ayuda">Esquema en vista frontal</div></div>
+      <div class="det"><div id="sr-t" aria-live="polite"></div><div id="sr-l"></div></div>
     </div>
     </div>
     <div class="grid g2" style="margin-top:12px">
       <div class="card"><h3>♀ Gametos femeninos</h3><p>Al nacer, los ovarios ya tienen cerca de un millón de óvulos inmaduros. Desde la pubertad, normalmente madura <b>un óvulo por mes</b> (ovulación). Cada óvulo lleva 23 cromosomas, uno de ellos un <b>X</b>.</p></div>
       <div class="card"><h3>♂ Gametos masculinos</h3><p>Desde la pubertad, los testículos producen <b>millones de espermatozoides cada día</b>. Cada uno lleva 23 cromosomas: la mitad lleva un <b>X</b> y la otra mitad un <b>Y</b>. Por eso el espermatozoide define el sexo cromosómico del bebé.</p></div>
+    </div>
+      <div class="chequeo" data-ok="1" data-exp="El óvulo y el espermatozoide se encuentran en la trompa. El embrión llega al útero unos días después y allí se implanta.">
+      <div class="q">¿Dónde ocurre normalmente la fecundación?</div>
+      <div class="ops"><button class="op" data-por="Al útero llega el embrión, unos días después de la fecundación. Allí se implanta y crece.">En el útero.</button><button class="op">En la trompa de Falopio.</button><button class="op" data-por="Del ovario sale el óvulo. La fecundación ocurre después, en el camino hacia el útero.">En el ovario.</button></div>
     </div>
       <div class="chequeo" data-ok="0" data-exp="Todos los óvulos llevan un cromosoma X. La mitad de los espermatozoides lleva X (XX: sexo femenino) y la otra mitad lleva Y (XY: sexo masculino).">
       <div class="q">¿Qué gameto define el sexo cromosómico del bebé?</div>
@@ -342,7 +349,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=32"></script>
-<script src="lab3d-carga.js?v=4"></script>
+<script src="lab3d-carga.js?v=5"></script>
 <script src="cuerpo.js?v=13"></script>
 <script src="repro-anim.js?v=10"></script>
 <script>
@@ -461,17 +468,17 @@ window.pasoPolen=function(k){kP=k;polPinta();};
 var DEFS='<defs><radialGradient id="rp" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fbd0d8"/><stop offset="1" stop-color="#d9798d"/></radialGradient><radialGradient id="rp2" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f6b3c2"/><stop offset="1" stop-color="#b9566e"/></radialGradient><radialGradient id="ov" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fde8d2"/><stop offset="1" stop-color="#e2a96b"/></radialGradient><radialGradient id="ve" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fbe6a2"/><stop offset="1" stop-color="#d9ad3c"/></radialGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".2"/></filter></defs>';
 function tubo(d,w,a,b){return '<path d="'+d+'" fill="none" stroke="'+a+'" stroke-width="'+(w+2.5)+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+b+'" stroke-width="'+w+'" stroke-linecap="round"/>';}
 var FEM={
- ovarios:['🥚 Ovarios','Dos glándulas del tamaño de una almendra. Guardan y hacen madurar los <b>óvulos</b> (un óvulo al mes, desde la pubertad) y producen las hormonas <b>estrógenos y progesterona</b>.',
+ ovarios:['🥚 Ovarios','Dos glándulas del tamaño de una almendra. Guardan y hacen madurar los <b>óvulos</b> (un óvulo al mes, desde la pubertad) y producen las hormonas <b>estrógenos y progesterona</b>. Un ligamento sujeta cada ovario al útero; el óvulo no pasa por ahí.',
    '<ellipse cx="88" cy="150" rx="24" ry="15" fill="url(#ov)" stroke="#b07a3a" stroke-width="1.4"/><ellipse cx="312" cy="150" rx="24" ry="15" fill="url(#ov)" stroke="#b07a3a" stroke-width="1.4"/><g fill="#fff" stroke="#c99a5a" stroke-width=".8"><circle cx="80" cy="146" r="4"/><circle cx="94" cy="154" r="3"/><circle cx="318" cy="146" r="4"/><circle cx="304" cy="155" r="3"/></g>'],
  trompas:['〰️ Trompas de Falopio','Dos tubos de unos 10 cm que recogen el óvulo con sus <b>fimbrias</b> (flecos) y lo llevan al útero. Aquí ocurre la <b>fecundación</b>.',
    tubo(sp([[156,96],[128,86],[100,96],[78,118],[66,138]],false),7,'#b9566e','#f2a7b8')+tubo(sp([[244,96],[272,86],[300,96],[322,118],[334,138]],false),7,'#b9566e','#f2a7b8')+'<path d="M66 138 l-10 6 M66 138 l-8 12 M66 138 l-2 14 M66 138 l4 13 M334 138 l10 6 M334 138 l8 12 M334 138 l2 14 M334 138 l-4 13" stroke="#d9798d" stroke-width="2.6" stroke-linecap="round"/>'],
- utero:['🍐 Útero','Órgano muscular hueco del tamaño de una pera. Su capa interna, el <b>endometrio</b>, se engrosa cada mes; si no hay embarazo, se desprende con la menstruación. Durante el embarazo, el bebé crece aquí: ¡puede estirarse hasta 500 veces su volumen!',
+ utero:['🍐 Útero','Órgano muscular hueco del tamaño de una pera. Su capa interna, el <b>endometrio</b>, se engrosa cada mes; si no hay embarazo, se desprende con la menstruación. Durante el embarazo, el bebé crece aquí: ¡su capacidad interior puede aumentar unas 500 veces!',
    '<g filter="url(#sh)"><path d="'+sp([[156,90],[200,74],[244,90],[258,130],[240,176],[216,204],[184,204],[160,176],[142,130]],true)+'" fill="url(#rp)" stroke="#a9455e" stroke-width="1.6"/></g>'],
  endometrio:['🔴 Endometrio','La capa interna del útero, llena de vasos sanguíneos. Se prepara para recibir al embrión; si no llega, se desprende: es la <b>menstruación</b>.',
    '<path d="'+sp([[170,100],[200,94],[230,100],[214,150],[206,176],[194,176],[186,150]],true)+'" fill="#e88aa0" stroke="#a9455e" stroke-width="1.2"/>'],
  cuello:['⭕ Cuello uterino','La parte baja y estrecha del útero, que se comunica con la vagina. Se dilata durante el parto. El virus del papiloma (VPH) puede causar cáncer aquí: por eso existen la vacuna y la citología.',
    '<path d="M184 204 L216 204 L212 230 L188 230Z" fill="url(#rp2)" stroke="#a9455e" stroke-width="1.4"/>'],
- vagina:['🕳️ Vagina','Conducto elástico de unos 8 a 10 cm que va del cuello uterino al exterior. Por aquí sale la menstruación y nace el bebé en un parto vaginal.',
+ vagina:['🌸 Vagina','Conducto elástico de unos 8 a 10 cm que va del cuello uterino al exterior. Por aquí sale la menstruación y nace el bebé en un parto vaginal.',
    '<path d="M188 230 L212 230 L218 300 Q200 308 182 300Z" fill="#f6c6cf" stroke="#a9455e" stroke-width="1.4"/><path d="M200 234 L200 300" stroke="#e88aa0" stroke-width="2"/>']
 };
 var MAS={
@@ -491,17 +498,25 @@ var MAS={
    '<path d="'+sp([[176,118],[200,112],[224,118],[226,138],[200,148],[174,138]],true)+'" fill="#c8a07a" stroke="#7a5230" stroke-width="1.4"/>'],
  uretra:['〰️ Uretra','Conducto que pasa por la próstata y el pene y lleva al exterior la orina o el semen.',
    '<path d="M200 104 L200 114 M200 146 L200 262" stroke="#e8a13a" stroke-width="3.2"/>'],
- pene:['🔻 Pene','Órgano por donde pasa la uretra. Tiene tejido esponjoso que se llena de sangre (erección) para la relación sexual.',
+ pene:['🔹 Pene','Órgano por donde pasa la uretra. Tiene tejido esponjoso que se llena de sangre (erección) para la relación sexual.',
    '<path d="M186 150 L214 150 L214 252 Q214 268 200 268 Q186 268 186 252Z" fill="#efc9b0" stroke="#b98d72" stroke-width="1.5"/><path d="M186 244 Q200 236 214 244" stroke="#b98d72" stroke-width="1.2" fill="none"/>']
 };
+var srB=document.getElementById('sr-rec'),srR=false,sr3=LAB3D_CARGA(document.getElementById('sr3-box'),'reproductor',{etiqueta:'Sistema reproductor en 3D. Toca un órgano',dibujo:document.getElementById('sr-2d'),estado:{sx:'fem',sel:''},alListo:function(){document.getElementById('sr-3dt').hidden=false;},alTocar:function(k){var g=svgR.querySelector('[data-z="'+k+'"]');if(g)g.onclick();}});
+function sr3d(k,r){srR=r;srB.innerHTML='▶ Recorrido '+(sx==='fem'?'del óvulo':'de los espermatozoides');srB.classList.toggle('on',r);srB.setAttribute('aria-pressed',r);sr3.poner({sx:sx,sel:k,rec:r},r?'Recorrido '+(sx==='fem'?'del óvulo':'de los espermatozoides')+'.':k?'Órgano escogido: '+(sx==='fem'?FEM:MAS)[k][0].replace(/^\S+ /,'')+'.':'Sistema reproductor '+(sx==='fem'?'femenino':'masculino')+'.');}
+var REC={fem:'<h3>Recorrido del óvulo</h3><ol><li>Cada mes, un ovario suelta un <b>óvulo</b>: es la ovulación.</li><li>Las fimbrias lo recogen y entra en la <b>trompa</b>, que lo lleva hacia el útero.</li><li>Si <b>en la trompa</b> se une con un espermatozoide, hay <b>fecundación</b>, y el embrión llega al útero unos días después.</li><li>Si no hay fecundación, el óvulo se deshace en cerca de un día.</li></ol>',
+  mas:'<h3>Recorrido de los espermatozoides</h3><ol><li>Se forman en los <b>testículos</b>.</li><li>Maduran en el <b>epidídimo</b>.</li><li>Suben por los <b>conductos deferentes</b>.</li><li>Se mezclan con los líquidos de las vesículas seminales y la próstata: eso es el <b>semen</b>.</li><li>El semen sale por la <b>uretra</b>.</li></ol>'};
+srB.onclick=function(){if(srR)elige('');else{marca('');srT.innerHTML=REC[sx];sr3d('',true);}};
 var srT=document.getElementById('sr-t'),svgR=document.getElementById('sr-svg'),sx='fem',vR={};
+var srL=document.getElementById('sr-l');
+function marca(k){svgR.querySelectorAll('.zona').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-z')===k);});srL.querySelectorAll('[data-o]').forEach(function(b){var y=b.getAttribute('data-o')===k;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y);});}
+/* muestra un órgano (o ninguno); los botones no se vuelven a crear, para no perder el foco del teclado */
+function elige(k){var O=sx==='fem'?FEM:MAS;marca(k);srT.innerHTML=k?'<h3>'+O[k][0]+'</h3><p>'+O[k][1]+'</p>':'<p style="color:var(--cn-dim)">Toca un órgano del dibujo o de la lista.</p>';sr3d(k,false);if(k){vR[sx+k]=1;if(Object.keys(vR).length>=10)BIO.marcarSeccion('humano');}}
 function pintarSR(){var O=sx==='fem'?FEM:MAS,ord=sx==='fem'?['ovarios','trompas','utero','endometrio','cuello','vagina']:['escroto','testiculos','epididimo','vejiga','vesiculas','deferentes','prostata','pene','uretra'];
   svgR.innerHTML=DEFS+'<rect width="400" height="320" fill="#fff" opacity="0"/>'+ord.map(function(k){return z(k,O[k][2]);}).join('');
-  svgR.querySelectorAll('.zona').forEach(function(g){g.onclick=function(){var k=g.getAttribute('data-z');vR[sx+k]=1;svgR.querySelectorAll('.zona').forEach(function(x){x.classList.toggle('on',x===g);});
-    srT.innerHTML='<h3>'+O[k][0]+'</h3><p>'+O[k][1]+'</p>';if(Object.keys(vR).length>=10)BIO.marcarSeccion('humano');};g.onkeydown=function(e){if(e.key==='Enter')g.onclick();};});
-  srT.innerHTML='<p style="color:var(--cn-dim)">Órganos: '+ord.map(function(k){return '<button type="button" class="chip" style="min-height:36px;padding:3px 11px;margin:2px" data-o="'+k+'">'+O[k][0]+'</button>';}).join('')+'</p>';
-  srT.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){svgR.querySelector('[data-z="'+b.getAttribute('data-o')+'"]').onclick();};});}
-document.querySelectorAll('[data-sx]').forEach(function(b){b.onclick=function(){sx=b.getAttribute('data-sx');document.querySelectorAll('[data-sx]').forEach(function(x){x.classList.toggle('on',x===b);});pintarSR();};});
+  svgR.querySelectorAll('.zona').forEach(function(g){var k=g.getAttribute('data-z');g.setAttribute('aria-label',O[k][0].replace(/^\S+ /,''));g.onclick=function(){elige(k);};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();elige(k);}};});
+  srL.innerHTML='<p style="color:var(--cn-dim);margin-top:10px">Órganos: '+ord.map(function(k,i){return '<button type="button" class="chip" aria-pressed="false" data-o="'+k+'">'+(i+1)+'. '+O[k][0]+'</button>';}).join('')+'</p>';
+  srL.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){elige(b.getAttribute('data-o'));};});elige('');}
+document.querySelectorAll('[data-sx]').forEach(function(b){b.onclick=function(){sx=b.getAttribute('data-sx');document.querySelectorAll('[data-sx]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});pintarSR();};});
 pintarSR();
 
 /* ═══ Ciclo menstrual ═══ */
