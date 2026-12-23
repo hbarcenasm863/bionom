@@ -148,7 +148,7 @@ function montarPasos(raiz){
   (raiz||document).querySelectorAll('.pasos:not([data-listo])').forEach(function(P){
     P.setAttribute('data-listo','');
     var pasos=[].slice.call(P.querySelectorAll('.paso'));
-    var body=document.createElement('div');body.className='p-body';
+    var body=document.createElement('div');body.className='p-body';body.setAttribute('aria-live','polite');
     pasos.forEach(function(p){body.appendChild(p);});
     var top=document.createElement('div');top.className='p-top';
     var nav=document.createElement('div');nav.className='p-nav';
@@ -161,7 +161,7 @@ function montarPasos(raiz){
     function ir(i,desdeUsuario){
       k=Math.max(0,Math.min(pasos.length-1,i));
       pasos.forEach(function(p,j){p.classList.toggle('on',j===k);});
-      dots.forEach(function(d,j){d.classList.toggle('on',j===k);if(j<=k)d.classList.add('visto');});
+      dots.forEach(function(d,j){d.classList.toggle('on',j===k);if(j===k)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');if(j<=k)d.classList.add('visto');});
       nav.children[0].disabled=k===0;
       nav.children[1].textContent=k===pasos.length-1?'✓ Terminado':'Siguiente →';
       nav.children[1].disabled=k===pasos.length-1;

@@ -14,6 +14,14 @@
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
 <link rel="stylesheet" href="bio.css?v=31">
 <style>
+.lado:has(>div[id$="3-box"][hidden]){grid-template-columns:minmax(0,1fr)!important}
+#neurona .fig{max-width:520px}
+/* celular en horizontal: el menú de secciones no se queda fijo, porque taparía los modelos */
+@media(max-height:500px){.toc{position:static!important}}
+/* en el celular, los botones de los pasos van pegados al modelo 3D para que se vea el cambio al tocar «Siguiente» */
+@media(max-width:820px){.lado>div[id$="3-box"]{height:320px}.lado>div[id$="3-box"]+div .pasos{display:flex;flex-direction:column}.lado>div[id$="3-box"]+div .p-nav{order:1;padding-top:12px}.lado>div[id$="3-box"]+div .p-body{order:2;min-height:0}}
+.con-pantalla.en-pantalla>div[id$="3-box"]{height:calc(100dvh - 120px)}
+@media(orientation:portrait){.con-pantalla.en-pantalla>div[id$="3-box"]{height:50dvh}}
 .escalon{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
 .escalon .e{flex:1;min-width:110px;text-align:center;background:#fff;border:2px solid var(--cn-brd);border-radius:14px;padding:10px 6px;transition:all .3s}
 .escalon .e .i{font-size:2.2rem;display:block}
@@ -184,21 +192,39 @@
 
   <section class="sec" id="neurona">
     <h2><span class="n">08</span> La neurona y el impulso nervioso <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h2>
-    <p class="lead">Un mensaje nervioso es eléctrico <b>y</b> químico. Dentro de la neurona viaja como una onda eléctrica; para pasar a la siguiente neurona se convierte en sustancias químicas. Avanza y mira cómo cambia el voltaje de la membrana.</p>
-    <div class="lado">
-      <div class="fig"><svg id="pa-svg" viewBox="0 0 320 210" role="img" aria-label="Gráfica del potencial de acción"></svg></div>
+    <p class="lead">Un mensaje nervioso es eléctrico <b>y</b> químico. Dentro de la neurona viaja como una onda eléctrica; para pasar a la siguiente célula hace que se liberen sustancias químicas. Avanza y mira cómo cambia el voltaje de la membrana.</p>
+    <div class="lado" data-pantalla="La neurona en 3D">
+      <div id="neu3-box" hidden></div>
+      <div>
       <div class="pasos" data-titulo="Un impulso, paso a paso" data-alcambiar="pasoNeurona">
-        <div class="paso" data-t="Reposo"><h3>🔋 Potencial de reposo</h3><p>Sin estímulo, adentro de la neurona hay unos <b>−70 mV</b> respecto a afuera. La <b>bomba de sodio y potasio</b> gasta ATP para dejar más sodio (Na⁺) afuera y más potasio (K⁺) adentro.</p></div>
+        <div class="paso" data-t="Reposo"><h3>🔋 Potencial de reposo</h3><p>Sin estímulo, adentro de la neurona hay unos <b>−70 mV</b> respecto a afuera. La <b>bomba de sodio y potasio</b> gasta ATP para dejar más sodio (Na⁺) afuera y más potasio (K⁺) adentro. Como la membrana deja escapar un poco de K⁺, el interior queda negativo.</p></div>
         <div class="paso" data-t="Estímulo"><h3>⚡ Llega un estímulo</h3><p>Si el estímulo es suficiente y el voltaje sube hasta unos −55 mV (el <b>umbral</b>), se abren de golpe unos canales de sodio. Si no llega al umbral, no pasa nada: es «todo o nada».</p></div>
         <div class="paso" data-t="Despolarización"><h3>⬆️ Entra el sodio</h3><p>El Na⁺ entra rápido y el interior se vuelve positivo, hasta unos <b>+30 mV</b>. Eso es el <b>potencial de acción</b>, y se repite a lo largo del axón como una ola.</p></div>
-        <div class="paso" data-t="Repolarización"><h3>⬇️ Sale el potasio</h3><p>Se cierran los canales de sodio y se abren los de potasio: el K⁺ sale y el voltaje vuelve a ser negativo. La bomba restablece las concentraciones. Todo dura unos 2 milisegundos.</p></div>
+        <div class="paso" data-t="Repolarización"><h3>⬇️ Sale el potasio</h3><p>Se cierran los canales de sodio y se abren los de potasio: el K⁺ sale y el voltaje vuelve a ser negativo. Por un instante baja un poco más (unos −80 mV) y luego vuelve a −70 mV. La bomba, que trabaja todo el tiempo, mantiene las concentraciones. Todo dura unos 2 milisegundos.</p></div>
         <div class="paso" data-t="Sinapsis"><h3>🧪 La sinapsis</h3><p>Al final del axón, el impulso libera <b>neurotransmisores</b> (acetilcolina, dopamina, serotonina) que cruzan un espacio diminuto y se pegan a receptores de la neurona siguiente o del músculo. Muchas drogas actúan aquí.</p></div>
         <div class="paso" data-t="Mielina"><h3>🏎️ La mielina acelera</h3><p>La <b>vaina de mielina</b> aísla el axón y el impulso salta de un nodo a otro: viaja hasta a 100 m/s. En la esclerosis múltiple esa vaina se daña y los mensajes se vuelven lentos.</p></div>
+      </div>
+      <div class="fig" style="margin-top:12px"><svg id="pa-svg" viewBox="0 0 320 210" role="img" aria-label="Gráfica del potencial de acción"></svg></div>
       </div>
     </div>
     <div class="chequeo" data-ok="1" data-exp="El potencial de acción ocurre cuando se abren los canales de sodio y el Na⁺ entra a la neurona: el interior pasa de negativo a positivo.">
       <div class="q">¿Qué hace que el interior de la neurona se vuelva positivo durante el impulso?</div>
       <div class="ops"><button class="op" data-por="La salida de potasio hace lo contrario: lo vuelve negativo.">La salida de potasio.</button><button class="op">La entrada de sodio por canales que se abren.</button><button class="op" data-por="Los neurotransmisores actúan en la sinapsis, entre neuronas.">La llegada de neurotransmisores al axón.</button></div>
+    </div>
+    <h3 style="margin-top:18px">🧪 La sinapsis por dentro</h3>
+    <p>El botón terminal de una neurona casi toca a la siguiente célula: las separan unos 20 a 40 nanómetros. Avanza paso a paso y luego escoge qué pasa si una sustancia interviene.</p>
+    <div class="lado sin-panel" data-pantalla="La sinapsis en 3D">
+      <div id="sin3-box" hidden></div>
+      <div>
+        <div class="pasos" data-titulo="El mensaje químico" data-alcambiar="pasoSinapsis">
+          <div class="paso" data-t="Llega"><h3>1. Llega el impulso</h3><p>El impulso eléctrico llega al final del axón y se abren canales de <b>calcio</b> (Ca²⁺). El calcio entra.</p></div>
+          <div class="paso" data-t="Libera"><h3>2. Se liberan los neurotransmisores</h3><p>El calcio hace que las <b>vesículas</b> se unan a la membrana y suelten los neurotransmisores en el <b>espacio sináptico</b>.</p></div>
+          <div class="paso" data-t="Recibe"><h3>3. La otra neurona recibe</h3><p>Normalmente se unen a sus <b>receptores</b>, como una llave en su cerradura. En esta sinapsis se abren canales, entra Na⁺ y puede nacer otro impulso. Otras sinapsis, en cambio, frenan a la neurona.</p></div>
+          <div class="paso" data-t="Termina"><h3>4. El mensaje termina</h3><p>Normalmente los neurotransmisores se retiran: muchos vuelven a la primera neurona (<b>recaptación</b>, que es la que ves en el modelo) y otros los destruye una enzima. Así queda lista para el siguiente mensaje.</p></div>
+        </div>
+        <div class="chips" id="sin-m" role="group" aria-label="Condición de la sinapsis" style="margin:12px 0 8px"><button type="button" class="chip on" aria-pressed="true" data-s="normal">Normal</button><button type="button" class="chip" aria-pressed="false" data-s="receptor">Receptores bloqueados</button><button type="button" class="chip" aria-pressed="false" data-s="recaptacion">Recaptación bloqueada</button></div>
+        <p id="sin-t" aria-live="polite"></p>
+      </div>
     </div>
         <div class="dato">El impulso nervioso depende de una proteína de la membrana, la <b>bomba de sodio y potasio</b>, que gasta energía para sacar sodio y meter potasio. Es tan importante que usa entre una cuarta y una tercera parte de la energía de tu cuerpo en reposo.</div>
     <div class="chequeo" data-ok="2" data-exp="Entre dos neuronas hay un espacio: la señal eléctrica libera neurotransmisores (señal química) que llevan el mensaje a la siguiente célula.">
@@ -245,15 +271,23 @@
 
   <section class="sec" id="orina">
     <h2><span class="n">12</span> Cómo se forma la orina</h2>
-    <p class="lead">Cada riñón tiene alrededor de un millón de unidades filtradoras, las <b>nefronas</b>. Cada una trabaja en tres pasos.</p>
-    <div class="pasos" data-titulo="La nefrona">
-      <div class="paso" data-t="Filtración"><h3>1. Filtración</h3><p>En el glomérulo, la presión de la sangre empuja agua, sales, glucosa y urea hacia el interior de la nefrona. Las células y las proteínas grandes se quedan en la sangre.</p></div>
-      <div class="paso" data-t="Reabsorción"><h3>2. Reabsorción</h3><p>El cuerpo recupera casi toda el agua, toda la glucosa y muchas sales: vuelven a la sangre.</p></div>
-      <div class="paso" data-t="Orina"><h3>3. Orina</h3><p>Lo que sobra (urea, exceso de sales y de agua) forma la <b>orina</b>, que baja por los uréteres a la vejiga y sale por la uretra. Al día se filtran unos 180 litros, pero se eliminan solo 1 o 2.</p></div>
+    <p class="lead">Cada riñón tiene alrededor de un millón de unidades filtradoras, las <b>nefronas</b>. Cada una es un tubo muy delgado que trabaja en tres pasos.</p>
+    <div class="lado nef-panel" data-pantalla="La nefrona en 3D">
+      <div id="nef3-box" hidden></div>
+      <div>
+    <div class="pasos" data-titulo="La nefrona" data-alcambiar="pasoNefrona">
+      <div class="paso" data-t="Filtración"><h3>1. Filtración</h3><p>En el <b>glomérulo</b>, un ovillo de capilares, la presión de la sangre empuja agua, sales, glucosa y urea hacia el interior de la nefrona. Las células y las proteínas grandes se quedan en la sangre.</p></div>
+      <div class="paso" data-t="Reabsorción"><h3>2. Reabsorción</h3><p>El cuerpo recupera casi toda el agua, toda la glucosa y muchas sales: salen del <b>túbulo</b> y vuelven a la sangre por los capilares que lo rodean.</p></div>
+      <div class="paso" data-t="Orina"><h3>3. Orina</h3><p>El <b>tubo colector</b> recibe lo que sobra de varias nefronas y ajusta cuánta agua se pierde. Lo que sobra (urea, exceso de sales y de agua) forma la <b>orina</b>, que baja por los uréteres a la vejiga y sale por la uretra. Al día se filtran unos 180 litros, pero normalmente se eliminan solo 1 o 2.</p></div>
     </div>
+        <div class="chips" id="nef-a" role="group" aria-label="Cuánta agua tomas" style="margin-top:10px"><button type="button" class="chip" aria-pressed="false" data-a="0">Tomas poca agua</button><button type="button" class="chip on" aria-pressed="true" data-a="1">Normal</button><button type="button" class="chip" aria-pressed="false" data-a="2">Tomas mucha agua</button></div>
+        <p id="nef-t" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+    </div>
+    <div class="dato"><span class="nivel-prof">Profundización 10.°–11.°</span> La copa que rodea el glomérulo es la <b>cápsula de Bowman</b>. El túbulo tiene tres tramos: <b>proximal</b>, <b>asa de Henle</b> y <b>distal</b>. Además, el túbulo recibe de la sangre otros desechos, como ácidos y algunos medicamentos: es la <b>secreción</b>.</div>
     <div class="chequeo" data-ok="1" data-exp="En la reabsorción el cuerpo recupera casi toda el agua y toda la glucosa: por eso la orina normal no tiene glucosa.">
       <div class="q">¿Qué pasa en la reabsorción de la nefrona?</div>
-      <div class="ops"><button class="op" data-por="Eso es lo contrario: en la reabsorción las sustancias útiles vuelven a la sangre.">Se eliminan todas las sustancias que entraron a la nefrona.</button><button class="op">Casi toda el agua y la glucosa vuelven a la sangre.</button><button class="op" data-por="La urea se elimina; no se reabsorbe en su mayor parte.">La urea regresa a la sangre.</button></div>
+      <div class="ops"><button class="op" data-por="Eso es lo contrario: en la reabsorción las sustancias útiles vuelven a la sangre.">Se eliminan todas las sustancias que entraron a la nefrona.</button><button class="op">Casi toda el agua y la glucosa vuelven a la sangre.</button><button class="op" data-por="Una parte de la urea sí vuelve, pero cerca de la mitad sale en la orina.">Toda la urea vuelve a la sangre y nada sale en la orina.</button></div>
     </div>
   </section>
 
@@ -279,7 +313,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=30"></script>
+<script src="bio.js?v=31"></script>
+<script src="lab3d-carga.js?v=2"></script>
 <script src="cuerpo.js?v=14"></script>
 <script>
 window.pasoEsc=function(k){document.querySelectorAll('#esc .e').forEach(function(e,i){e.classList.toggle('on',i===k);});};
@@ -525,14 +560,36 @@ var pts=[[0,-70],[40,-70],[60,-55],[80,30],[100,-80],[130,-70],[160,-70]];
 function X(t){return 40+t*1.6;} function Y(v){return 105-v*1.05;}
 function graf(k){var marca=[1,2,3,4,6,6][k],s='<rect x="40" y="10" width="270" height="170" fill="#fbfdfb" stroke="#d7e3da"/>';
   [30,0,-55,-70].forEach(function(v){s+='<line x1="40" y1="'+Y(v)+'" x2="310" y2="'+Y(v)+'" stroke="'+(v===-55?'#f08c1e':'#e3ebe5')+'" stroke-dasharray="'+(v===-55?'4 3':'0')+'"/><text x="36" y="'+(Y(v)+4)+'" text-anchor="end" style="font:600 10px Outfit" fill="#557">'+(v>0?'+':'')+v+'</text>';});
-  s+='<text x="300" y="'+(Y(-55)-4)+'" text-anchor="end" style="font:600 10px Outfit" fill="#c06a10">umbral</text><text x="8" y="16" style="font:700 10px Outfit" fill="#557">mV</text><text x="300" y="198" text-anchor="end" style="font:600 10px Outfit" fill="#557">tiempo (ms)</text>';
+  s+='<text x="300" y="'+(Y(-55)-4)+'" text-anchor="end" style="font:600 10px Outfit" fill="#c06a10">umbral</text><text x="8" y="16" style="font:700 10px Outfit" fill="#557">mV</text><text x="300" y="198" text-anchor="end" style="font:600 10px Outfit" fill="#557">tiempo</text>';
   var d='M'+X(pts[0][0])+' '+Y(pts[0][1]);for(var i=1;i<=marca;i++)d+=' L'+X(pts[i][0])+' '+Y(pts[i][1]);
   s+='<path d="M'+pts.map(function(p){return X(p[0])+' '+Y(p[1]);}).join(' L')+'" fill="none" stroke="#d7e3da" stroke-width="3"/><path d="'+d+'" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-linejoin="round"/>';
   var p=pts[marca];s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="6" fill="#c0392b"/>';
   if(k===4)s+='<text x="175" y="60" text-anchor="middle" style="font:700 12px Outfit" fill="#7b4bb7">sinapsis: el mensaje sigue con neurotransmisores</text>';
   if(k===5)s+='<text x="175" y="60" text-anchor="middle" style="font:700 12px Outfit" fill="#1774a6">con mielina, el impulso salta y llega antes</text>';
-  document.getElementById('pa-svg').innerHTML=s;}
-window.pasoNeurona=function(k){graf(k);};graf(0);
+  var sv=document.getElementById('pa-svg');sv.innerHTML=s;sv.setAttribute('aria-label','Gráfica del potencial de acción. Voltaje en este paso: '+(p[1]<0?'menos '+(-p[1]):'más '+p[1])+' milivoltios.');}
+/* Modelos 3D: neurona, sinapsis y nefrona (lab3d.js) */
+graf(0);
+var B=function(i){return document.getElementById(i);},CARGA=window.LAB3D_CARGA||function(){return {poner:function(){}};};
+var DN=['En reposo: adentro −70 mV; la bomba saca sodio y mete potasio.','Umbral: −55 mV; se abren los canales de sodio.','Entra sodio: adentro +30 mV.','Sale potasio: baja a −80 mV y vuelve a −70 mV.','El impulso llega a los terminales y se liberan neurotransmisores.','Dos neuronas: con mielina el impulso salta de nodo en nodo y llega primero; sin mielina avanza más lento.'];
+var neu3=CARGA(B('neu3-box'),'neurona',{etiqueta:'Neurona y membrana del axón en 3D',estado:{k:0}});
+window.pasoNeurona=function(k){graf(k);neu3.poner({k:k},DN[k]);};
+var sin3=CARGA(B('sin3-box'),'sinapsis',{etiqueta:'Sinapsis en 3D',estado:{k:0,modo:'normal'}});
+var kS=0,mS='normal',kN=0,aN=1,DS=['Llega el impulso y entra calcio.','Las vesículas liberan el neurotransmisor.','El neurotransmisor se une a los receptores y entra sodio.','El neurotransmisor vuelve a la primera neurona.'];
+/* lleva los pasos al número k (como si se tocara su botón), para que se vea el efecto de la condición escogida */
+function irPaso(t,k){var d=document.querySelectorAll('.pasos[data-titulo="'+t+'"] .p-dot')[k];if(d)d.click();}
+function sinPinta(){sin3.poner({k:kS,modo:mS},mS==='receptor'&&kS>1?(kS===2?'Receptores bloqueados: el mensaje no pasa.':'Una enzima destruye el neurotransmisor.'):mS==='recaptacion'&&kS>2?'Recaptación bloqueada: el neurotransmisor sigue actuando.':DS[kS]);}
+window.pasoSinapsis=function(k){kS=k;sinPinta();};
+var nef3=CARGA(B('nef3-box'),'nefrona',{etiqueta:'Nefrona en 3D',estado:{k:0,agua:1}});
+var DF=['La sangre se filtra en el glomérulo.','El agua, la glucosa y las sales vuelven a la sangre.','La orina sale por el tubo colector.'],DA=['Poca orina, oscura.','Orina normal.','Mucha orina, clara.'];
+function nefPinta(){nef3.poner({k:kN,agua:aN},DF[kN]+(kN===2?' '+DA[aN]:''));}
+window.pasoNefrona=function(k){kN=k;nefPinta();};
+function grupo(id,fn){var b=[].slice.call(B(id).querySelectorAll('button'));b.forEach(function(x){x.onclick=function(){b.forEach(function(y){var on=y===x;y.classList.toggle('on',on);y.setAttribute('aria-pressed',on);});fn(x);};});}
+var ST={normal:'El mensaje pasa y después se apaga.',receptor:'Una sustancia ocupa los receptores, como el <b>curare</b>, veneno que pueblos indígenas de la Amazonia usan para cazar. El neurotransmisor no puede unirse y el mensaje no pasa: el músculo no se contrae. Al final, una enzima destruye el neurotransmisor.',recaptacion:'El neurotransmisor no se recoge y sigue actuando más tiempo. Algunos medicamentos contra la depresión, que receta un médico, lo hacen sobre todo con la serotonina y de forma gradual. La <b>cocaína</b> lo hace de golpe con la dopamina y otros neurotransmisores: altera el cerebro y causa adicción.'};
+function sinT(m){B('sin-t').innerHTML=ST[m];mS=m;sinPinta();}
+grupo('sin-m',function(x){var m=x.getAttribute('data-s');sinT(m);if(m==='receptor'&&kS<2)irPaso('El mensaje químico',2);if(m==='recaptacion'&&kS<3)irPaso('El mensaje químico',3);});sinT('normal');
+var NT=['Tu cuerpo ahorra agua: el cerebro libera más <b>hormona antidiurética (ADH)</b> y el tubo colector devuelve más agua a la sangre. Sale poca orina, oscura y concentrada.','El tubo colector devuelve parte del agua a la sangre. Sale cerca de un litro y medio de orina al día.','Sobra agua: baja la hormona antidiurética (ADH) y el tubo colector devuelve menos agua. Sale mucha orina, muy clara.'];
+function nefT(a){B('nef-t').innerHTML=NT[a];aN=a;nefPinta();}
+grupo('nef-a',function(x){nefT(+x.getAttribute('data-a'));if(kN<2)irPaso('La nefrona',2);});nefT(1);
 })();
 </script>
 <script src="narracion.js?v=14"></script>

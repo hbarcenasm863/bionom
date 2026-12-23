@@ -6,6 +6,31 @@
 
 ---
 
+## Versión 2.128 — 23 de diciembre de 2026 · Neurona, sinapsis y nefrona en 3D (Blender)
+
+**Contexto.** El docente pidió continuar los modelos 3D con la neurona, la sinapsis y la nefrona. Antes la neurona solo tenía una gráfica, y la sinapsis y la nefrona eran solo texto.
+
+**Escenas nuevas en `sistemas.html`** (`lab3d.js?v=2`, piezas en `lab3d/`, geometría en `herramientas/blender/laboratorio.py`).
+- **Neurona (sección 08):** la neurona completa y, debajo, un trozo de la membrana del axón ampliado, con la bomba de Na⁺ y K⁺ y los canales. Cada paso mueve el modelo y la gráfica. En el paso 6 compiten una neurona con mielina y otra sin ella.
+- **Sinapsis (sección 08, recuadro nuevo):** cuatro pasos (calcio, vesículas, receptores, recaptación) y tres condiciones: normal, receptores bloqueados (curare) y recaptación bloqueada (antidepresivos y cocaína).
+- **Nefrona (sección 12):** se siguen el agua, la glucosa, las sales, la urea, las proteínas y los glóbulos rojos. Tres condiciones según el agua que se toma, con el efecto de la hormona antidiurética (ADH) en la orina.
+- Al escoger una condición, los pasos pasan solos al momento en que se nota. En el celular los botones de los pasos van pegados al modelo, para que el cambio se vea al tocar «Siguiente». Con el celular en horizontal, el menú de secciones de esta página ya no queda fijo, porque tapaba los controles.
+
+**Correcciones de contenido.** Urea: el chequeo decía que casi no se reabsorbe, y cerca de la mitad vuelve a la sangre. Reposo: se explica que el interior es negativo porque escapa K⁺. Repolarización: baja por un instante a unos −80 mV. Los nombres cápsula de Bowman, asa de Henle y túbulos proximal y distal pasaron a un recuadro de profundización 10.°–11.°.
+
+**Otros.** `bio.js?v=31`: en todos los «paso a paso», el lector de pantalla anuncia el cambio y el número del paso actual. `lab3d-carga.js?v=2`: el nombre del modelo 3D cambia con el paso. `sw.js`: `bionom-v141`.
+
+**Auditoría con agentes expertos (2).** Ciencias: ningún error grave, 3 hallazgos medios y 7 bajos. Didáctica, currículo y accesibilidad: 16 hallazgos (los altos: la neurona quedaba fuera de la pantalla completa, y en el celular el modelo quedaba lejos de los pasos). Se aplicaron todos.
+
+**Pasos manuales.** Ninguno.
+
+**Pendientes.**
+- Probar los modelos en un celular real (aquí se probaron simulados).
+- Siguen en 2D: defensas, flor y polinización, sistema reproductor, animaciones de reproducción, dogma central, respiración celular, cuadro de Punnett, red trófica y perfil del suelo, entre otras.
+- Las piezas de `lab3d/` no están en el precaché: sin conexión solo cargan si ya se abrieron.
+
+---
+
 ## Versión 2.127 — 23 de diciembre de 2026 · Microscopio con dos tornillos reales y experimentos de laboratorio en 3D (Blender)
 
 **Contexto.** El docente pidió (1) que los tornillos macrométrico y micrométrico fueran controles distintos y más parecidos a los reales, (2) arreglar el reinicio después de romper la lámina y (3) modelar con Blender los experimentos de Pasteur y las demás simulaciones de las páginas. También pidió cuidar las tildes.

@@ -331,6 +331,128 @@ ESC.arteria=function(C){
       for(var i=0;i<N;i++){var b=B[i];b.x+=(qt?0:dt)*1.15*r*r*(1-.75*b.q*b.q);if(b.x>2.75)b.x-=5.5;var q=b.q*mx;gb.at(i,b.x,q*Math.sin(b.a),q*Math.cos(b.a),lim(n-i,0,1),b.s+t*b.w*.5,b.s*2,b.s*3+t*b.w*.3);}gb.listo();}};
 };
 
+/* ═════════════ 10. NEURONA ═════════════  estado {k:0..5}: reposo · umbral · entra Na⁺ · sale K⁺ · terminales · mielina
+   Arriba la neurona completa; abajo, un trozo de la membrana del axón muy ampliado. En «mielina», dos neuronas compiten. */
+ESC.neurona=function(C){
+  var ch=innerWidth<560;   /* celular: rótulos cortos y corridos para no tapar las piezas */
+  var R=C.azar,mS=C.mate('#e9a27c',.55),mx=C.mate('#f0b896',.5),mm=C.mate('#e8edf5',.38);
+  function neu(y,mie){var g=C.grupo(0,y,0);C.malla('soma',mS,g);C.malla('axon',mx,g);C.malla('terminales',mS,g);if(mie)for(var i=0;i<5;i++)C.malla('mielina',mm,g,{pos:[-1.15+.6*i,0,0]});
+    var L=C.nube(6,'#ffe45c',.17,{padre:g,orden:6,mat:C.brillo('#ffd84a',{opacity:.55})}),F=C.nube(4,'#ffe45c',.17,{padre:g,orden:6,mat:C.brillo('#ffd84a',{opacity:.55})});return {g:g,L:L,F:F};}
+  var A=neu(1.35,true),B=neu(-1.2,false),mp=C.grupo(0,-1.15,0),CX=[-1.5,0,1.5],TY=[[2.56,.42,.1],[2.56,.15,-.18],[2.56,-.14,.2],[2.56,-.42,-.05]];
+  /* bicapa de lípidos: cabezas y colas, con huecos donde van las proteínas */
+  var P=[],i,j;for(i=0;i<33;i++)for(j=0;j<5;j++){var x=-2.4+.15*i,z=-.52+.16*j;if(CX.every(function(c,n){return Math.hypot(x-c,z)>(n?.27:.34);}))P.push([x,z]);}
+  var cab=C.nube(P.length*2,'#e7b84f',.07,{padre:mp,luz:.08}),col_=C.nube(P.length*2,'#f3e3b0',1,{padre:mp,luz:.05,geo:new C.T.CylinderGeometry(.014,.014,.17,5)});
+  P.forEach(function(p,n){[1,-1].forEach(function(s,k){cab.at(n*2+k,p[0],.215*s,p[1],1);col_.at(n*2+k,p[0],.095*s,p[1],1);});});cab.listo();col_.listo();
+  C.malla('bomba',C.mate('#4fb286',.5),mp,{pos:[CX[0],0,0]});
+  var cN=C.malla('canal',C.mate('#e8743b',.5),mp,{pos:[CX[1],0,0]}),cK=C.malla('canal',C.mate('#8b6fd6',.5),mp,{pos:[CX[2],0,0]}),gN=C.malla('compuerta',C.mate('#8f3412',.5),mp),gK=C.malla('compuerta',C.mate('#47308a',.5),mp);
+  var tin=new C.T.Mesh(new C.T.BoxGeometry(4.95,.75,.8),new C.T.MeshBasicMaterial({color:col('#3f7fe0'),transparent:true,opacity:.2,depthWrite:false}));tin.position.set(0,-.64,-.2);tin.renderOrder=1;mp.add(tin);
+  var NA=C.nube(67,'#ff9d3c',.05,{padre:mp}),KA=C.nube(62,'#b79bff',.058,{padre:mp}),NT=C.nube(28,'#c04bd6',.045,{luz:.55}),D=[];for(i=0;i<126;i++)D.push([R(),R(),R(),R()*6.28]);
+  /* líneas de la lupa */
+  var lu=new C.T.LineSegments(new C.T.BufferGeometry().setAttribute('position',new C.T.BufferAttribute(new Float32Array([-.25,1.27,0,-2.45,-.12,.1,-.25,1.27,0,2.45,-.12,.1]),3)),new C.T.LineBasicMaterial({color:col('#ffe9a0'),transparent:true,opacity:.55}));C.scene.add(lu);
+  var k=0,VV=['−70 mV','−55 mV (umbral)','+30 mV',ch?'baja a −80 mV':'baja a −80 mV y vuelve a −70 mV'],aN=0,aK=0,cr=col('#ff5a4d'),ca=col('#3f7fe0');
+  var m=function(){return k<4;};
+  C.chip('Dendritas: reciben',function(){return k<5?[-2.75,2.62,0]:null;});C.chip('Cuerpo celular',function(){return k<4?[-2.75,.35,.4]:k===4?[-2.6,-.85,.4]:null;});C.chip('Axón',function(){return k<4?[.35,1.85,0]:null;});
+  C.chip('Nodo de Ranvier',function(){return k===5?(ch?[-.25,.68,0]:[-.25,2.0,0]):null;},'l3-a');C.chip('Vaina de mielina',function(){return k===5?(ch?[1.45,.72,.2]:[1.05,.75,.2]):null;},'l3-n');
+  C.chip(ch?'Terminales: liberan neurotransmisores':'Terminales: liberan neurotransmisores (mira la sinapsis abajo)',function(){return k===4?[1.9,1.45,0]:null;},'l3-n');
+  C.chip(ch?'Con mielina: salta y llega primero':'Con mielina: el impulso salta y llega primero',function(){return k===5?(ch?[1.0,2.05,0]:[-1.0,2.95,0]):null;},'l3-v');C.chip('Sin mielina: avanza sin saltos y más lento',function(){return k===5?[.4,-.6,0]:null;},'l3-r');
+  C.chip('Afuera: mucho Na⁺',function(){return m()?[-2.1,-.32,.2]:null;},'l3-a');var cv=C.chip('',function(){return m()?(ch?[-2.25,-2.05,.2]:[-1.9,-2.3,.2]):null;},'l3-n');
+  C.chip('Bomba de Na⁺ y K⁺',function(){return k===0||k===3&&!ch?(ch?[0,-1.62,.4]:[CX[0]+.95,-1.55,.4]):null;},'l3-v');C.chip('Canal de Na⁺ abierto',function(){return k===1||k===2?[CX[1]+.72,-1.62,.4]:null;},'l3-a');C.chip('Canal de K⁺ abierto',function(){return k===3?[CX[2]-.05,-1.75,.4]:null;},'l3-n');
+  function poro(p,c,o){var y=mez(.85,-.85,p),a=Math.max(0,Math.abs(y)-.3);return [c+Math.cos(o)*a*1.1,y,.04+Math.sin(o)*a*.45];}
+  return {vista:{th:.1,ph:1.36,y:.2,x:-.1,alto:5.9,ancho:5.9},leyenda:'<span><i style="background:#ff9d3c"></i>sodio (Na⁺)</span><span><i style="background:#b79bff"></i>potasio (K⁺)</span><span><i style="background:#ffd84a"></i>impulso</span><span><i style="background:#c04bd6"></i>neurotransmisor</span><span>Todo está muy lento y no está a escala</span>',
+    poner:function(e){k=e.k;cv.texto('Adentro: '+(VV[k]||''));},
+    marco:function(dt,t,qt){var q=qt?1:1-Math.pow(.02,dt),i,p,x,d,T=qt?.45:t;
+      mp.visible=lu.visible=k<4;B.g.visible=k===5;A.g.position.y=mez(A.g.position.y,k===4?.35:1.35,q);
+      /* impulso con mielina: salta de nodo en nodo; sin mielina: avanza seguido y tarda unas 4 veces más */
+      var f=(T*.55)%1*(k===5?4.6:k===4?2.6:1.5),on=k>0;if(qt&&k===4)f=1.2;
+      for(i=0;i<6;i++){d=f-i*.16;A.L.at(i,-1.45+.6*i,0,0,on&&d>0?Math.max(0,1-d*2.2):0);}A.L.listo();
+      for(i=0;i<4;i++){d=f-1.0;p=TY[i];A.F.at(i,p[0],p[1],p[2],on&&d>0?Math.max(0,1-d*1.6)*(k===4?1.25:1):0);}A.F.listo();
+      for(i=0;i<28;i++){p=TY[i%4];d=k===4?lim((f-1.05-D[i][0]*.35)/1.1,0,1):0;NT.at(i,p[0]+.1+d*(.25+.3*D[i][1]),p[1]+(D[i][2]-.5)*(.1+.3*d),p[2]+(D[i][3]/6.28-.5)*.25,d>0?1-d*.9:0);}NT.listo();
+      if(k===5){for(i=0;i<6;i++){x=-1.5+(f-i*.07)*.86;B.L.at(i,x,0,0,x>-1.5&&x<1.85?1-i*.15:0);}B.L.listo();for(i=0;i<4;i++){d=f-3.95;p=TY[i];B.F.at(i,p[0],p[1],p[2],d>0?Math.max(0,1-d*1.6):0);}B.F.listo();}
+      if(k>3)return;
+      aN=mez(aN,k===1?.55:k===2?1:0,q);aK=mez(aK,k===3?1:0,q);gN.position.set(CX[1]+.13*aN,-.31-.1*aN,.03);gN.rotation.z=-1.2*aN;gK.position.set(CX[2]+.13*aK,-.31-.1*aK,.03);gK.rotation.z=-1.2*aK;
+      tin.material.color.lerp(k===2?cr:k===1?col('#8a72c8'):ca,q);
+      /* iones de fondo: 42 Na⁺ afuera y 8 adentro; 8 K⁺ afuera y 40 adentro */
+      function fondo(n,i,o,af){var y=(af?.38:-.98)+o[1]*.58;n.at(i,-2.35+4.7*o[0]+.05*Math.sin(t*1.3+o[3]),y+.035*Math.cos(t*1.7+o[3]),-.5+.75*o[2],1);}
+      for(i=0;i<50;i++)fondo(NA,i,D[i],i<42);for(i=0;i<48;i++)fondo(KA,i,D[60+i],i<8);
+      var na=k===1?3:k===2?14:0;for(i=0;i<14;i++){p=(i/14*(k===1?3.5:1)+T*(k===2?.75:.4))%1;x=poro(p,CX[1],i*2.4);NA.at(50+i,x[0],x[1],x[2],i<na?1:0);}
+      /* bomba: por cada ATP saca 3 Na⁺ y mete 2 K⁺ */
+      var u=(T*.28)%1;for(i=0;i<3;i++){p=sm(u/.45);NA.at(64+i,CX[0]+(i-1)*.16,mez(-.8,.8,p),.3,u<.5?1:0);}
+      for(i=0;i<2;i++){p=sm((u-.5)/.45);KA.at(60+i,CX[0]+(i-.5)*.2,mez(.8,-.8,p),.3,u>.5?1:0);}
+      for(i=0;i<12;i++){if(k===3){p=1-(i/12+T*.55)%1;x=poro(p,CX[2],i*2.4);KA.at(48+i,x[0],x[1],x[2],1);}else KA.at(48+i,0,-9,0,0);}
+      NA.listo();KA.listo();}};
+};
+
+/* ═════════════ 11. SINAPSIS ═════════════  estado {k:0..3, modo:'normal'|'receptor'|'recaptacion'} */
+ESC.sinapsis=function(C){
+  var R=C.azar,k=0,modo='normal',i,ds={side:C.T.DoubleSide};
+  C.malla('boton',C.mate('#e9a27c',.55,ds));C.malla('post',C.mate('#7fb0d8',.55,ds));var mi=C.grupo(-.55,1.12,-.35);mi.rotation.z=.5;C.malla('mito',C.mate('#d9603f',.5,{transparent:true,opacity:.6}),mi);C.malla('cresta',C.mate('#f6c39a',.5),mi);
+  var XR=[-.76,-.38,0,.38,.76],RE=XR.map(function(x){var g=C.grupo(x,-.23,.02);C.malla('receptor',C.mate('#3b6fb5',.45),g);var c=C.malla('compuerta',C.mate('#173a68',.5),g),b=C.malla('bloqueo',C.mate('#5b626b',.6),g,{pos:[0,.19,.02]});return {g:g,c:c,b:b,a:0};});
+  var XT=[-1.0,1.0],TR=XT.map(function(x){var g=C.grupo(x,.395,.02);g.scale.setScalar(.95);C.malla('receptor',C.mate('#49a86d',.45),g);return {g:g,b:C.malla('bloqueo',C.mate('#5b626b',.6),g,{pos:[0,-.2,.02]})};});
+  var CA=[-1.17,1.17].map(function(x,j){var g=C.grupo(x,.74,.02);g.rotation.z=Math.PI/2;g.scale.setScalar(.8);C.malla('receptor',C.mate('#c9a227',.45),g);return g;});
+  var VE=[[-.62,.56,.05],[0,.56,.12],[.62,.56,.05],[-.3,.85,-.1],[.36,.88,.0],[.02,1.12,-.1],[.68,.92,-.15],[-.82,.84,-.15],[.3,1.25,.05]],mv=C.liq('#f7d9a8',.42);mv.depthWrite=false;
+  var ve=VE.map(function(p){return C.malla('vesicula',mv,null,{pos:p,orden:3});}),NT=C.nube(9*7,'#c04bd6',.034,{luz:.55}),O=[];for(i=0;i<63;i++){var u=R()*2-1,a=R()*6.28,r=.085*Math.cbrt(R());O.push([Math.cos(a)*Math.sqrt(1-u*u)*r,u*r,Math.sin(a)*Math.sqrt(1-u*u)*r,R()*6.28,R(),R()]);}
+  var ca=C.nube(16,'#7fe07a',.04),na=C.nube(24,'#ff9d3c',.042),im=C.nube(5,'#ffd84a',.17,{orden:6,mat:C.brillo('#ffd84a',{opacity:.35})}),t0=0,tr=0;
+  function lib(){return k===0?0:k===1?sm((t0-.5)/1.2):1;}
+  C.chip('Neurona que envía',function(){return [-1.5,2.0,.1];},'l3-a');C.chip('Neurona que recibe',function(){return modo!=='receptor'?[-1.75,-.75,.5]:null;});C.chip('Célula que recibe (aquí, un músculo)',function(){return modo==='receptor'?[-1.75,-.75,.5]:null;});
+  C.chip('Vesícula con neurotransmisores',function(){return k<2?[1.35,1.45,.2]:null;},'l3-n');C.chip('Entra calcio (Ca²⁺)',function(){return k===0?[1.75,.72,.2]:null;},'l3-v');
+  C.chip('Espacio sináptico',function(){return k===1?[-1.85,.12,.2]:null;});C.chip('Receptor',function(){return k===2&&modo!=='receptor'?[1.75,-.3,.4]:null;});C.chip('Entra Na⁺: nace otra señal',function(){return k===2&&modo!=='receptor'?[-.1,-1.3,.5]:null;},'l3-v');
+  C.chip('Receptor bloqueado: el mensaje no pasa',function(){return modo==='receptor'&&k>0?[.3,-.85,.5]:null;},'l3-r');
+  C.chip('Una enzima destruye el neurotransmisor',function(){return k===3&&modo==='receptor'?[1.75,.12,.2]:null;},'l3-v');C.chip('Recaptación: vuelven a la neurona',function(){return k===3&&modo==='normal'?[1.6,.95,.2]:null;},'l3-v');C.chip('Recaptación bloqueada: siguen actuando',function(){return k===3&&modo==='recaptacion'?[1.5,1.0,.2]:null;},'l3-r');
+  return {vista:{th:.05,ph:1.35,y:.55,alto:4.5,ancho:4.1},leyenda:'<span><i style="background:#c04bd6"></i>neurotransmisor</span><span><i style="background:#7fe07a"></i>calcio (Ca²⁺)</span><span><i style="background:#ff9d3c"></i>sodio (Na⁺)</span>',
+    poner:function(e){if(e.k!==undefined&&e.k!==k||e.modo&&e.modo!==modo)tr=0;k=e.k===undefined?k:e.k;modo=e.modo||modo;RE.forEach(function(r){r.b.visible=modo==='receptor';});TR.forEach(function(r){r.b.visible=modo==='recaptacion';r.g.visible=modo!=='receptor';});},
+    marco:function(dt,t,qt){if(!qt)tr+=dt;t0=qt?3:tr;var i,p,o,l=lib(),n=0,T=qt?.4:t,q=qt?1:1-Math.pow(.03,dt);
+      for(i=0;i<5;i++){p=(T*.45)%1;im.at(i,0,2.6-p*1.7-i*.02,0,k===0&&i<2?(.7+.3*Math.sin(p*3)):0);}im.listo();
+      for(i=0;i<16;i++){var s=i%2?1:-1;p=(i/16+T*.35)%1;ca.at(i,s*mez(1.95,.75,p),.74+Math.sin(i*2.4)*.22*Math.abs(p-.5)*2-(p>.6?(p-.6)*.4:0),.05+Math.cos(i*2.4)*.15*Math.abs(p-.5)*2,k<2?1:0);}ca.listo();
+      /* tres vesículas se funden con la membrana y vacían su contenido */
+      ve.forEach(function(m,i){var d=i<3,b=.015*Math.sin(t*1.4+i);m.position.set(VE[i][0]+b,VE[i][1]-(d?l*.12:0)+b,VE[i][2]);var e=d?1-l:1;m.visible=e>.03;m.scale.set(1+(d?l*.6:0),Math.max(.02,e),1+(d?l*.3:0));});
+      var fuera=0;
+      for(i=0;i<63;i++){o=O[i];var v=Math.floor(i/7),x=VE[v][0]+o[0],y=VE[v][1]+o[1],z=VE[v][2]+o[2],g=1;
+        if(v<3&&l>0){fuera++;var w=sm((l-.35)/.65),j=i%5,dif=k===1?sm((t0-1.1-o[4]*1.2)/1.6):1,rx=XR[j]+o[0]*.5,ry=modo==='receptor'?.09+o[4]*.12:-.03+o[1]*.3;
+          var mx=mez(x,VE[v][0]*1.05+(o[4]-.5)*.5,w),my=mez(y,.25-o[5]*.15,w);x=mez(mx,rx+(modo==='receptor'?(o[5]-.5)*.3:0),dif);y=mez(my,ry,dif)+.02*Math.sin(t*2.3+o[3])*w;z=mez(z,.05+o[2],dif);
+          if(k===3&&modo==='receptor')g=1-sm((t0-o[4]*2)/1.2)*(qt?.75:1);
+          if(k===3&&modo==='normal'){var h=sm((t0-o[4]*2.2)/1.8),ti=XT[rx<0?0:1];x=h<.6?mez(x,ti,h/.6):ti;y=h<.6?mez(y,.18,h/.6):mez(.18,.72,(h-.6)/.4);z=mez(z,.05,h);if(h>.98){x=ti*.8+o[0]*2;y=.75+o[1]*2;}}}
+        NT.at(i,x,y,z,g);}NT.listo();
+      var ab=(k===2||(k===3&&(modo==='recaptacion'||t0<1.4)))&&modo!=='receptor'?1:0;
+      RE.forEach(function(r){r.a=mez(r.a,ab,q);r.c.position.set(.08*r.a,-.14-.05*r.a,.02);r.c.rotation.z=-1.2*r.a;});var ra=RE[0].a;
+      for(i=0;i<24;i++){p=(i/24*3+T*.55+i*.37)%1;y=mez(.12,-.95,p);var e2=Math.max(0,Math.abs(y+.23)-.12);na.at(i,XR[i%5]+Math.cos(i*2.4)*e2*.45,y,.06+Math.sin(i*2.4)*e2*.25,ra>.4?ra:0);}na.listo();}};
+};
+
+/* ═════════════ 12. NEFRONA ═════════════  estado {k:0..2, agua:0|1|2 (poca, normal, mucha)} */
+ESC.nefrona=function(C){
+  var ch=innerWidth<560;
+  var R=C.azar,D=C.D,k=0,agua=1,i,RU=D.ruta,SA=D.sangre,OV=D.ovillo;
+  C.malla('glomerulo',C.mate('#d8343c',.4));C.malla('aferente',C.mate('#c9242d',.45));C.malla('capilar1',C.mate('#c4414f',.5));C.malla('capilar2',C.mate('#5b6fc4',.5));
+  var tb=['proximal','asa','distal'].map(function(n,i){return C.malla(n,C.vidrio(['#ffd9a0','#ffe9a8','#ffc7a0'][i],.2,.85),null,{orden:4});});C.malla('capsula',C.vidrio('#ffe2b0',.14,.85),null,{orden:5});var mc=C.vidrio('#ffd9a0',.22,.85);C.malla('colector',mc,null,{orden:4});
+  /* corteza y médula del riñón, como fondo */
+  [['#c9695c',.17,1.62,2.0],['#a63a45',.2,-.95,3.1]].forEach(function(f){var m=new C.T.Mesh(new C.T.PlaneGeometry(6.2,f[3]),new C.T.MeshBasicMaterial({color:col(f[0]),transparent:true,opacity:f[1]*2,depthWrite:false}));m.position.set(-.2,f[2],-.95);m.renderOrder=0;C.scene.add(m);});
+  function en(L,s){s=lim(s,0,1)*(L.length-1);var i=Math.min(L.length-2,Math.floor(s)),f=s-i,a=L[i],b=L[i+1];return [mez(a[0],b[0],f),mez(a[1],b[1],f),mez(a[2],b[2],f)];}
+  var CER=RU.map(function(p){var m=9,j=0;SA.forEach(function(q,i){var d=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(d<m){m=d;j=i;}});return j/(SA.length-1);});
+  /* s = punto del túbulo donde la partícula vuelve a la sangre (2 = no vuelve). La glucosa vuelve toda en el túbulo proximal */
+  var G={agua:[84,'#4db8ff',.042],glu:[22,'#ffe04a',.046],sal:[34,'#ffffff',.034],ure:[26,'#5fd35f',.046]},M=D.marcas;
+  Object.keys(G).forEach(function(n){var g=G[n];g.n=C.nube(g[0],g[1],g[2],{luz:.5,orden:3});g.p=[];for(var i=0;i<g[0];i++){var u=R();g.p.push({f:i/g[0],o:R()*6.28,q:Math.sqrt(R())*.06,u:u,v:R()});}});
+  function sale(n,p,i){if(n==='glu')return .04+p.u*(M[0]-.06);if(n==='ure')return i%2?2:.05+p.u*M[0];if(n==='sal')return i%9===0?2:p.u<.66?.05+p.u*(M[0]-.05)/.66:mez((M[0]+M[1])/2,M[2],(p.u-.66)/.34);
+    var fin=[2,5,8][agua];if(i%28<1||i<fin)return 2;return p.u<.67?.04+p.u/.67*(M[0]-.05):p.u<.84?mez(M[0],(M[0]+M[1])/2,(p.u-.67)/.17):agua<2?mez(M[2],.97,(p.u-.84)/.16):p.v<.3?mez(M[2],.97,p.v/.3):2;}
+  var gb=C.nube(26,'#d3212c',.52,{geo:geo(D.globulo),mat:C.mate('#ff6a6a',.4,{side:C.T.DoubleSide,emissive:col('#c21f2a'),emissiveIntensity:.7})}),pr=C.nube(9,'#b57bff',.075,{luz:.5}),ol=C.nube(12,'#ffd23c',.05,{luz:.4}),cq=[col('#e08a1c'),col('#ffd23c'),col('#fff2a6')],L=['unos 0,6 L al día, de color amarillo oscuro','unos 1,5 L al día, amarilla','unos 3 L al día, casi transparente'];
+  C.chip('Arteriola: llega la sangre',function(){return k===0&&!ch?[-2.55,2.6,0]:null;},'l3-r');C.chip(ch?'Glomérulo':'Glomérulo: filtra la sangre',function(){return k===0?(ch?[-2.75,1.35,.2]:[-1.75,2.25,.2]):null;},'l3-a');C.chip('Cápsula: recoge lo filtrado',function(){return k===0?(ch?[-1.6,.35,.3]:[-1.35,.72,.3]):null;});C.chip('Pasan agua, sales, glucosa y urea',function(){return k===0?(ch?[-1.75,-.75,.4]:[-.35,1.1,.4]):null;},'l3-v');
+  C.chip(ch?'Aquí vuelve toda la glucosa':'Primer tramo del túbulo: vuelve toda la glucosa',function(){return k===1?(ch?[-1.0,.5,.2]:[-.75,2.55,.2]):null;},'l3-a');C.chip('Asa: vuelven agua y sales',function(){return k===1?[-.55,-1.1,.2]:null;});C.chip('Capilares: recogen lo útil',function(){return k===1?(ch?[-1.9,-.35,.2]:[-1.7,.35,.2]):null;},'l3-r');
+  C.chip('Tubo colector',function(){return k>0?[2.3,.3,.2]:null;},'l3-n');var co=C.chip('',function(){return k===2?[-1.5,-2.0,.3]:null;},'l3-n');C.chip('La sangre limpia sigue su camino',function(){return k===2?[1.6,2.75,0]:null;},'l3-r');
+  C.chip('Corteza del riñón',function(){return k===2?[-2.6,1.0,0]:null;});C.chip('Médula del riñón',function(){return k===2?[-2.6,-.9,0]:null;});
+  return {vista:{th:.06,ph:1.4,y:-.15,x:-.15,alto:5.9,ancho:5.4},leyenda:'<span><i style="background:#4db8ff"></i>agua</span><span><i style="background:#ffe04a"></i>glucosa</span><span><i style="background:#fff"></i>sales</span><span><i style="background:#5fd35f"></i>urea</span><span><i style="background:#b57bff"></i>proteínas</span><span><i style="background:#ff6a6a"></i>glóbulos rojos</span><span>No está a escala</span>',
+    poner:function(e){if(e.k!==undefined)k=e.k;if(e.agua!==undefined)agua=e.agua;co.texto('Orina: '+L[agua]);},
+    marco:function(dt,t,qt){var i,q=qt?1:1-Math.pow(.05,dt);mc.color.lerp(cq[agua],q);
+      Object.keys(G).forEach(function(n){var g=G[n];g.p.forEach(function(p,i){
+        var s=((p.f+(qt?0:t)*.035)%1)*1.25,sa=sale(n,p,i),x,r=p.q,a=p.o+t*.3,ta=1;
+        if(s<.06){x=en(OV,.45+.4*p.v);var y=RU[0],w=s/.06;x=[mez(x[0],y[0],w),mez(x[1],y[1],w),mez(x[2],y[2],w)];}
+        else{var u=(s-.06)/.94;if(u<sa){if(u>1){ta=0;x=[0,-9,0];}else x=en(RU,u);if(n==='agua'&&agua<2&&u>M[2])r*=1;}
+          else{var j=en2(sa),v=(u-sa);if(v<.05){var A=en(RU,sa),B=en(SA,j);w=sm(v/.05);x=[mez(A[0],B[0],w),mez(A[1],B[1],w),mez(A[2],B[2],w)];}else{x=en(SA,Math.min(1,j+(v-.05)*1.1));if(j+(v-.05)*1.1>=1)ta=0;r*=.6;}}}
+        /* se resalta la parte que se está estudiando */
+        g.n.at(i,x[0]+Math.cos(a)*r,x[1]+Math.sin(a)*r,x[2]+Math.sin(a*1.3)*r,ta*(k===0&&s>.4?.55:1));});g.n.listo();});
+      for(i=0;i<26;i++){var s=((i/26+(qt?0:t)*.05)%1),p=s<.45?en(OV,s/.45):en(SA,(s-.45)/.55);gb.at(i,p[0],p[1],p[2]+.03,1,i+t,i*2,t*.5);}gb.listo();
+      for(i=0;i<9;i++){var s2=((i/9+.03+(qt?0:t)*.05)%1),p2=s2<.45?en(OV,s2/.45):en(SA,(s2-.45)/.55);pr.at(i,p2[0],p2[1],p2[2]+.04,1);}pr.listo();
+      ol.m.material.color.copy(mc.color);ol.m.material.emissive.copy(mc.color);var ng=[2,4,9][agua];for(i=0;i<12;i++){var g2=(i/ng+(qt?.3:t)*.45)%1;ol.at(i,1.62+.05*Math.sin(i*2),-2.1-g2*g2*.55,.0,k===2&&i<ng?1:0);}ol.listo();}};
+  function en2(s){return CER[Math.round(lim(s,0,1)*(CER.length-1))];}
+};
+
 function estilos(){if(document.getElementById('l3-css'))return;var s=document.createElement('style');s.id='l3-css';s.textContent=
  '.l3{position:relative;width:100%;height:min(60vh,440px);min-height:320px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;background:radial-gradient(circle at 50% 40%,#2c7a66 0,#164a3f 50%,#0a2a26 100%)}.l3[hidden]{display:none}'+
  '.l3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.l3-cv:active{cursor:grabbing}.l3-cv:focus-visible{outline:3px solid #fff;outline-offset:-5px}'+

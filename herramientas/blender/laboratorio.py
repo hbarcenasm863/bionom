@@ -379,6 +379,91 @@ def e_arteria():
     d['globulo'] = pieza(torno([(0, -.022), (.05, -.03), (.1, -.05), (.14, -.045), (.16, 0), (.14, .045), (.1, .05), (.05, .03), (0, .022)], 20), partir=False)
     return d
 
+def barril(ri, re, h, corte=.8, seg=26):
+    """Canal de la membrana: barril con el frente (+z) abierto para que se vea pasar lo que cruza el poro."""
+    b = min(.05, (re - ri) * .4); P = [(ri, -h / 2 + b), (ri + b, -h / 2), (re - b, -h / 2), (re, -h / 2 + b), (re * .93, 0), (re, h / 2 - b), (re - b, h / 2), (ri + b, h / 2), (ri, h / 2 - b), (ri * .85, 0), (ri, -h / 2 + b)]
+    m = torno(P, seg, pi / 2 + corte, pi / 2 + 2 * pi - corte); bmesh.ops.remove_doubles(m, verts=m.verts, dist=1e-5)
+    bmesh.ops.holes_fill(m, edges=[e for e in m.edges if e.is_boundary]); return m
+
+def e_neurona():
+    d = {}; R = random.Random(11); cx = -2.15
+    # soma y dendritas ramificadas, fundidas con el remallado de Blender
+    B = [esfera(.4, 24, 16, (1, .95, .8), (cx, 0, 0)), tubo([(cx + .2, 0, 0), (cx + .45, 0, 0), (cx + .75, 0, 0)], lambda t: .24 - .16 * t, 14, True)]
+    def rama(p, a, L, r, niv):
+        z = R.uniform(-.35, .35); pts = [p]
+        for k in range(4): a += R.uniform(-.28, .28); pts.append(pts[-1] + V((math.cos(a), math.sin(a), z * .6)) * (L / 4))
+        B.append(tubo(suave(pts, 4), lambda t: r * (1 - .6 * t), 9, True))
+        if niv:
+            for s in (1, -1): rama(pts[-1], a + s * R.uniform(.3, .6), L * .62, r * .5, niv - 1)
+            rama(pts[2], a + R.choice((1, -1)) * .75, L * .5, r * .4, 0)
+    for a in (1.25, 1.95, 2.7, 3.5, 4.25, 5.0): rama(V((cx + .3 * math.cos(a), .3 * math.sin(a), 0)), a, .62, .105, 2)
+    d['soma'] = pieza(organico(B, .026, 4, .3)); d['nucleo'] = pieza(esfera(.17, 20, 14, pos=(cx, 0, .05)))
+    d['axon'] = pieza(tubo([(-1.55 + .1 * k, 0, 0) for k in range(35)], .075, 14, True))
+    # un segmento de mielina (centrado, a lo largo de x), con las vueltas marcadas en los extremos
+    P = [(.08, -.29), (.12, -.29), (.125, -.265), (.15, -.265), (.155, -.24), (.18, -.235), (.19, -.18), (.19, .18), (.18, .235), (.155, .24), (.15, .265), (.125, .265), (.12, .29), (.08, .29)]
+    m = torno(P, 28); m.transform(Matrix.Rotation(-pi / 2, 4, 'Z')); d['mielina'] = pieza(m)
+    T = []
+    for y, z in ((.42, .1), (.15, -.18), (-.14, .2), (-.42, -.05)):
+        T += [tubo(suave([(1.8, 0, 0), (2.05, y * .35, z * .4), (2.3, y * .85, z), (2.5, y, z)], 6), lambda t: .06 - .025 * t, 10, True), esfera(.095, 14, 10, (1.1, 1, 1), (2.56, y, z))]
+    d['terminales'] = pieza(organico(T, .02, 2, .45))
+    d['canal'] = pieza(barril(.085, .23, .66)); d['compuerta'] = pieza(esfera(.088, 16, 10, (1, .55, 1)))
+    d['bomba'] = pieza(organico([esfera(.27, 18, 12, (1, .95, .9), (0, -.12, 0)), esfera(.2, 16, 10, (1.15, .9, .9), (.06, .2, 0)), esfera(.17, 14, 10, (1, 1, 1), (-.18, -.32, .02)), esfera(.17, 14, 10, (1, 1, 1), (.19, -.33, 0))], .03, 4, .5))
+    return d
+
+def e_sinapsis():
+    d = {}; a0, a1 = pi / 2 + 1.05, pi / 2 + 2 * pi - 1.05      # el frente queda abierto
+    def cascara(P, g=.06):
+        """Pared con grosor g a partir del perfil exterior."""
+        Q = []
+        for i, (r, y) in enumerate(P):
+            a, b = P[max(0, i - 1)], P[min(len(P) - 1, i + 1)]; tx, ty = b[0] - a[0], b[1] - a[1]; L = math.hypot(tx, ty) or 1; Q.append((max(0.0, r - g * ty / L if ty else r), y + g * tx / L))
+        return P, Q
+    ext = [(.30, 2.6), (.30, 2.0), (.34, 1.75), (.5, 1.5), (.8, 1.28), (1.05, 1.05), (1.18, .8), (1.2, .58), (1.1, .42), (.95, .36), (.5, .35), (0.0, .35)]
+    inte = [(.24, 2.6), (.24, 2.0), (.28, 1.79), (.46, 1.56), (.77, 1.34), (1.0, 1.09), (1.12, .8), (1.14, .6), (1.06, .475), (.93, .42), (.5, .41), (0.0, .41)]
+    def pared(e, i):
+        # las dos caras del corte se cierran con cuadros entre la pared de afuera y la de adentro
+        e = [(max(0, p[0]), p[1]) for p in suave([(r, y, 0) for r, y in e], 4)]; i = [(max(0, p[0]), p[1]) for p in suave([(r, y, 0) for r, y in i], 4)]
+        m = torno(e + i[::-1] + [e[0]], 48, a0, a1); n = len(e); k = 2 * n + 1
+        for a in (a0, a1):
+            pe = [m.verts.new((r * math.cos(a), y, r * math.sin(a))) for r, y in e]; pi_ = [m.verts.new((r * math.cos(a), y, r * math.sin(a))) for r, y in i]
+            for j in range(n - 1): m.faces.new((pe[j], pe[j + 1], pi_[j + 1], pi_[j]))
+        bmesh.ops.remove_doubles(m, verts=m.verts, dist=1e-5); return m
+    d['boton'] = pieza(pared(ext, inte))
+    e2 = [(0.0, -.2), (.6, -.2), (1.1, -.22), (1.3, -.3), (1.36, -.45), (1.28, -.7), (1.1, -.95), (1.0, -1.3)]; i2 = [(0.0, -.26), (.6, -.26), (1.08, -.28), (1.24, -.345), (1.3, -.46), (1.22, -.68), (1.04, -.93), (.94, -1.3)]
+    d['post'] = pieza(pared(e2, i2))
+    d['mito'] = pieza(modificar(esfera(.2, 20, 12, (1.5, .8, .8)), ('SUBSURF', dict(levels=0, render_levels=0))))
+    d['cresta'] = pieza(unir(*[mover(esfera(.12, 14, 8, (.18, 1, 1)), (x, 0, .05)) for x in (-.16, -.08, 0, .08, .16)]))
+    d['vesicula'] = pieza(esfera(.135, 18, 12)); d['receptor'] = pieza(barril(.05, .14, .3, .85, 20)); d['compuerta'] = pieza(esfera(.055, 12, 8, (1, .55, 1)))
+    d['bloqueo'] = pieza(caja(.13, .1, .13, .025, 2))
+    return d
+
+def e_nefrona():
+    d = {}; C = V((-1.55, 1.55, 0)); R = random.Random(5)
+    # glomérulo: un solo capilar hecho ovillo (entra y sale por la izquierda)
+    ov = [C + V((-.42, .12, 0))]
+    for k in range(1, 40):
+        t = k / 40; a = t * 2 * pi * 5.0; b = t * 2 * pi * 2.0
+        ov.append(C + V((.3 * math.cos(b) * (.55 + .45 * math.cos(a)), .3 * math.sin(a), .3 * math.sin(b) * (.55 + .45 * math.cos(a)))))
+    ov.append(C + V((-.42, -.12, 0))); g = suave(ov, 4); d['glomerulo'] = pieza(tubo(g, .062, 9))
+    af = suave([(-3.0, 2.3, 0), (-2.6, 2.15, 0), (-2.2, 1.85, 0), tuple(C + V((-.42, .12, 0)))], 8); d['aferente'] = pieza(tubo(af, lambda t: .13 - .045 * t, 14, True))
+    # cápsula de Bowman: copa transparente alrededor del ovillo, con salida al túbulo por la derecha
+    P = [(.10, -.60), (.13, -.55), (.24, -.49), (.38, -.36), (.49, -.17), (.52, .02), (.48, .22), (.37, .38), (.22, .46)]
+    m = torno(P, 40); m.transform(Matrix.Translation(C) @ Matrix.Rotation(pi / 2, 4, 'Z')); d['capsula'] = pieza(m, partir=False)
+    prox = [(-1.0, 1.55, 0), (-.8, 1.6, .05), (-.72, 1.9, .1), (-.5, 2.05, 0), (-.38, 1.8, -.12), (-.5, 1.5, -.05), (-.38, 1.22, .1), (-.1, 1.3, .12), (.0, 1.62, 0), (.18, 1.72, -.08), (.3, 1.45, 0), (.25, 1.05, 0)]
+    asa = [(.22, .5, 0), (.22, -.3, 0), (.22, -1.1, 0), (.27, -1.5, 0), (.45, -1.68, 0), (.63, -1.5, 0), (.68, -1.1, 0), (.68, -.3, 0), (.68, .6, 0)]
+    dist = [(.68, 1.15, 0), (.6, 1.5, .1), (.72, 1.85, .05), (.98, 1.9, -.05), (1.08, 1.6, -.08), (1.2, 1.35, 0), (1.42, 1.45, .05), (1.58, 1.35, 0)]
+    col = [(1.62, .9, 0), (1.62, 0, 0), (1.62, -1.0, 0), (1.62, -2.1, 0)]
+    todo = suave(prox + asa + dist + col, 6); n1 = 6 * len(prox); n2 = n1 + 6 * len(asa); n3 = n2 + 6 * len(dist)
+    d['proximal'] = pieza(tubo(todo[:n1 + 1], .115, 16), partir=False); d['asa'] = pieza(tubo(todo[n1:n2 + 1], lambda t: .115 - .045 * math.sin(pi * min(1, t * 1.5)) ** .7 if t < .66 else .115, 16), partir=False)
+    d['distal'] = pieza(tubo(todo[n2:n3 + 1], .115, 16), partir=False); d['colector'] = pieza(tubo([(1.62, 1.95, 0), (1.62, 1.6, 0)] + todo[n3:], lambda t: .15 + .03 * t, 18), partir=False)
+    # capilares que acompañan al túbulo y recogen lo que se reabsorbe
+    q = [tuple(C + V((-.42, -.12, 0))), (-2.15, 1.05, -.1), (-1.6, .75, -.2), (-1.0, .95, -.25), (-.85, 1.3, -.3), (-.95, 1.85, -.3), (-.6, 2.3, -.25), (-.2, 2.0, -.3), (-.2, 1.5, -.35), (-.12, 1.0, -.3), (-.03, .4, -.2), (-.03, -.4, -.2), (-.02, -1.2, -.2), (.1, -1.75, -.2), (.45, -1.98, -.2), (.82, -1.75, -.2), (.93, -1.2, -.2), (.93, -.4, -.2), (.93, .5, -.2), (.95, 1.1, -.3), (1.3, 1.75, -.3), (1.25, 2.15, -.2), (1.7, 2.35, -.1), (2.5, 2.4, 0)]
+    cp = suave(q, 6); h = 6 * 12; d['capilar1'] = pieza(tubo(cp[:h + 1], .065, 11, True)); d['capilar2'] = pieza(tubo(cp[h:], lambda t: .065 + .06 * max(0, t * 2 - 1), 12, True))
+    r = lambda L, k=1: [[round(c, 3) for c in p] for p in L[::k]]
+    d['ruta'] = r(todo, 2); d['sangre'] = r(cp, 2); d['ovillo'] = r(af, 3) + r(g, 3); d['marcas'] = [round(x / (len(todo) - 1), 3) for x in (n1, n2, n3)]
+    d['globulo'] = pieza(torno([(0, -.022), (.05, -.03), (.1, -.05), (.14, -.045), (.16, 0), (.14, .045), (.1, .05), (.05, .03), (0, .022)], 16), partir=False)
+    return d
+
 ESCENAS = {k[2:]: f for k, f in list(globals().items()) if k.startswith('e_')}
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [a for a in sys.argv[1:] if a in ESCENAS]
