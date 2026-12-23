@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=30">
+<link rel="stylesheet" href="bio.css?v=31">
 <style>
 .hist-card{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:16px;align-items:center}
 .hist-card .ilu{font-size:4rem;text-align:center;background:var(--cn-brand-l);border-radius:16px;padding:10px 0}
@@ -72,6 +72,7 @@
   .en-pantalla #rc-anim .rc-num{display:none}
   .en-pantalla #rc-anim .rc-ctrl .cn-btn{font-size:.72rem;padding:4px 8px;min-height:0}
 }
+#pap3-box.l3{height:300px;min-height:0}.en-pantalla #pap3-box.l3{height:48dvh}
 </style>
 </head>
 <body>
@@ -116,10 +117,10 @@
     <h3 style="margin-top:22px">🧪 El experimento de Pasteur, paso a paso</h3>
     <p>Durante siglos se creyó en la <span class="term" data-def="Idea antigua de que los seres vivos aparecen solos a partir de materia sin vida (por ejemplo, gusanos que «nacen» de la carne podrida).">generación espontánea</span>. Pasteur la derrotó con un frasco muy ingenioso.</p>
     <div class="pasos" data-titulo="Pasteur, 1862" data-alcambiar="pasoPasteur">
-      <div class="paso" data-t="Caldo"><div class="lado"><div><h3>1. Hierve el caldo</h3><p>Pasteur pone caldo de carne en un frasco y lo <b>hierve</b> para matar todos los microorganismos que tenga.</p></div><div id="pas-fig" class="fig"></div></div></div>
-      <div class="paso" data-t="Cuello"><div class="lado"><div><h3>2. Dobla el cuello del frasco</h3><p>Calienta el cuello de vidrio y lo dobla en forma de <b>«S» o cuello de cisne</b>. El aire puede entrar, pero el polvo y los microbios del aire quedan atrapados en la curva.</p></div><div class="fig" data-pas="1"></div></div></div>
-      <div class="paso" data-t="Espera"><div class="lado"><div><h3>3. Espera varias semanas</h3><p>El caldo sigue <b>limpio</b>. Si la vida apareciera sola, el caldo se habría dañado igual, porque le llegaba aire.</p></div><div class="fig" data-pas="2"></div></div></div>
-      <div class="paso" data-t="Rompe"><div class="lado"><div><h3>4. Rompe el cuello</h3><p>Al quitar la curva, el polvo cae al caldo… y en pocos días se llena de microorganismos. <b>Conclusión:</b> los microbios vienen de otros microbios que llegan del aire, no aparecen solos.</p></div><div class="fig" data-pas="3"></div></div></div>
+      <div class="paso" data-t="Cuello"><div class="lado"><div><h3>1. Dobla el cuello del frasco</h3><p>Pasteur pone un caldo nutritivo en un frasco. Luego calienta el cuello de vidrio y lo dobla en forma de <b>«S» o cuello de cisne</b>. El caldo todavía tiene microbios.</p></div><div class="fig" data-pas="1"></div></div></div>
+      <div class="paso" data-t="Hierve"><div class="lado"><div><h3>2. Hierve el caldo</h3><p>Lo <b>hierve</b> varios minutos para matar los microorganismos que tenga. El vapor sale por el cuello, que queda abierto. Al enfriarse, el aire vuelve a entrar.</p></div><div class="fig" data-pas="0"></div></div></div>
+      <div class="paso" data-t="Espera"><div class="lado"><div><h3>3. Espera varias semanas</h3><p>El aire puede entrar, pero el polvo y los microbios que trae quedan atrapados en la curva. El caldo sigue <b>limpio</b>. Si la vida apareciera sola, el caldo se habría dañado igual, porque le llegaba aire.</p></div><div class="fig" data-pas="2"></div></div></div>
+      <div class="paso" data-t="Rompe"><div class="lado"><div><h3>4. Rompe el cuello</h3><p>Al quitar la curva, el polvo cae al caldo… y en pocos días se llena de microorganismos. El frasco que conserva su cuello sigue limpio: sirve para comparar. <b>Conclusión:</b> los microbios vienen de otros microbios que llegan del aire, no aparecen solos.</p></div><div class="fig" data-pas="3"></div></div></div>
     </div>
   </section>
 
@@ -315,7 +316,7 @@
       <div class="paso" data-t="Pregunta"><h3>1. La pregunta</h3><p>¿Qué le pasa a la masa de un trozo de papa cuando lo dejamos en soluciones de azúcar con distinta concentración? ¿Podemos usar eso para averiguar la concentración del interior de sus células?</p></div>
       <div class="paso" data-t="Hipótesis"><h3>2. Tu hipótesis</h3><p>Escoge la que te parezca más razonable (no hay castigo por equivocarse: así trabajan los científicos).</p><div class="chips" id="hip" style="margin-top:8px"><button class="chip" data-h="a">En agua pura la papa ganará masa y en mucha azúcar la perderá.</button><button class="chip" data-h="b">La papa perderá masa en todas las soluciones.</button><button class="chip" data-h="c">La masa de la papa no cambiará.</button></div><p id="hip-t" style="margin-top:8px;font-weight:600"></p></div>
       <div class="paso" data-t="Variables"><h3>3. Las variables</h3><p>Toca cada variable y luego su tipo.</p><div id="vars"></div></div>
-      <div class="paso" data-t="Datos"><h3>4. Toma los datos</h3><p>Toca cada tubo para medir. Las balanzas reales tienen un pequeño <b>margen de error</b>, así que los datos no caen exactamente en una línea.</p><div id="tubos" class="chips" style="margin:10px 0"></div><div class="lado"><div class="tbl-wrap"><table class="t" id="tab-papa"><tr><th>Sacarosa (M)</th><th>Masa inicial (g)</th><th>Masa final (g)</th><th>Cambio (%)</th></tr></table></div><canvas id="g-papa" width="460" height="300" style="width:100%;height:auto;background:#fff;border:1px solid var(--cn-brd);border-radius:12px"></canvas></div></div>
+      <div class="paso" data-t="Datos"><h3>4. Toma los datos</h3><p>Toca cada tubo para medir. Las balanzas reales tienen un pequeño <b>margen de error</b>, así que los datos no caen exactamente en una línea.</p><div id="tubos" class="chips" style="margin:10px 0"></div><div id="pap3-box" hidden style="margin-bottom:12px"></div><div class="lado"><div class="tbl-wrap"><table class="t" id="tab-papa"><tr><th>Sacarosa (M)</th><th>Masa inicial (g)</th><th>Masa final (g)</th><th>Cambio (%)</th></tr></table></div><canvas id="g-papa" width="460" height="300" style="width:100%;height:auto;background:#fff;border:1px solid var(--cn-brd);border-radius:12px"></canvas></div></div>
       <div class="paso" data-t="Conclusión"><h3>5. Analiza y concluye</h3><p>Mira la gráfica: ¿en qué concentración la papa <b>ni gana ni pierde</b> masa (el cambio es 0 %)?</p><div class="chips" id="iso" style="margin:8px 0"><button class="chip" data-c="0">0 M</button><button class="chip" data-c="0.3">≈ 0,3 M</button><button class="chip" data-c="0.6">≈ 0,6 M</button><button class="chip" data-c="1">1 M</button></div><p id="iso-t" style="font-weight:600" aria-live="polite"></p></div>
     </div>
       <div class="conclusion" data-lab="papa" data-tabla="tab-papa" data-titulo="Laboratorio: ósmosis en la papa"></div>
@@ -364,7 +365,7 @@
     <p>En 1771 Joseph Priestley puso una vela bajo una campana de vidrio cerrada: se apagó. Luego puso una planta junto a la vela… Escoge qué metes en la campana, si hay luz, y deja pasar el tiempo.</p>
     <div class="card">
       <div class="ctrl"><label><input type="checkbox" data-pr="planta" checked> 🌿 Planta</label><label><input type="checkbox" data-pr="raton"> 🐭 Ratón</label><label><input type="checkbox" data-pr="vela"> 🕯️ Vela</label><label><input type="checkbox" id="pr-luz" checked> ☀️ Luz</label></div>
-      <div class="lado" style="align-items:center"><svg id="campana" viewBox="0 0 300 220" style="width:100%;max-width:380px" aria-hidden="true"></svg><div><input type="range" id="pr-t" min="0" max="12" value="0" style="width:100%" aria-label="Horas"><p><b id="pr-h">0 horas</b></p><div id="pr-gas"></div><p id="pr-txt" style="margin-top:8px" aria-live="polite"></p></div></div>
+      <div class="lado" style="align-items:center"><div id="pr3-box" hidden></div><svg id="campana" viewBox="0 0 300 220" style="width:100%;max-width:380px" aria-hidden="true"></svg><div><input type="range" id="pr-t" min="0" max="12" value="0" style="width:100%" aria-label="Horas"><p><b id="pr-h">0 horas</b></p><div id="pr-gas"></div><p id="pr-txt" style="margin-top:8px" aria-live="polite"></p></div></div>
     </div>
     <div class="chequeo" data-ok="1" data-exp="Las plantas respiran todo el tiempo; de día, además, hacen fotosíntesis, que produce más oxígeno del que gastan respirando.">
       <div class="q">¿Las plantas respiran?</div>
@@ -407,6 +408,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=30"></script>
+<script src="lab3d-carga.js?v=1"></script>
 <script>
 (function(){
 var esc=BIO.esc;
@@ -438,22 +440,25 @@ verHist(0);
 
 /* ═══ Frascos de Pasteur ═══ */
 function frasco(estado){
-  // estado 0: caldo hirviendo, 1: cuello en S, 2: limpio tras semanas, 3: cuello roto y contaminado
+  // estado 0: caldo hirviendo, 1: cuello en S (primer paso), 2: limpio tras semanas, 3: cuello roto y contaminado
   var cuello=estado===3?'M150 70 L150 40':'M150 70 C150 30 190 20 200 45 C210 70 240 70 250 30';
   var caldo=estado===3?'#c9b458':'#f5d76e';
   var mic='';
   if(estado===3)for(var i=0;i<14;i++)mic+='<circle cx="'+(110+Math.random()*80)+'" cy="'+(130+Math.random()*30)+'" r="3" fill="#6b4f1d"/>';
   var polvo='';
-  if(estado>=1&&estado<3)polvo='<circle cx="203" cy="58" r="3" fill="#7a6a55"/><circle cx="208" cy="62" r="2.5" fill="#7a6a55"/><circle cx="198" cy="56" r="2" fill="#7a6a55"/>';
-  var vapor=estado===0?'<path d="M140 60 q-8 -12 0 -24 q8 -12 0 -24" stroke="#9bb" stroke-width="3" fill="none"/><path d="M160 60 q-8 -12 0 -24" stroke="#9bb" stroke-width="3" fill="none"/>':'';
+  if(estado===2)polvo='<circle cx="203" cy="58" r="3" fill="#7a6a55"/><circle cx="208" cy="62" r="2.5" fill="#7a6a55"/><circle cx="198" cy="56" r="2" fill="#7a6a55"/>';
+  var vapor=estado===0?'<path d="M256 26 q-6 -8 2 -14 q8 -6 2 -12 M266 28 q10 -6 6 -16" stroke="#9bb" stroke-width="3" fill="none"/>':'';
   var fuego=estado===0?'<path d="M135 205 q15 -30 15 -10 q10 -25 15 0 q10 -20 10 10 z" fill="#f08c1e"/>':'';
-  var cal=estado===2?'<text x="210" y="190" style="font:800 13px Outfit" fill="#2e7d4f">semanas después: limpio ✓</text>':estado===3?'<text x="210" y="190" style="font:800 13px Outfit" fill="#b42318">días después: ¡contaminado!</text>':'';
+  var cal=estado===2?'<text text-anchor="end" x="354" y="190" style="font:800 13px Outfit" fill="#2e7d4f">semanas después: limpio ✓</text>':estado===3?'<text text-anchor="end" x="354" y="190" style="font:800 13px Outfit" fill="#b42318">días después: ¡contaminado!</text>':'';
   return '<svg viewBox="0 0 360 215" aria-hidden="true"><path d="M140 70 L140 95 C90 105 85 175 150 182 C215 175 210 105 160 95 L160 70" fill="#eef7fb" stroke="#4a6b7a" stroke-width="4"/>'+
    '<path d="M100 135 C100 165 120 178 150 179 C180 178 200 165 200 135 Z" fill="'+caldo+'"/>'+mic+
    '<path d="'+cuello+'" stroke="#4a6b7a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="'+cuello+'" stroke="#eef7fb" stroke-width="5" fill="none" stroke-linecap="round"/>'+polvo+vapor+fuego+cal+'</svg>';
 }
-document.getElementById('pas-fig').innerHTML=frasco(0);
 document.querySelectorAll('[data-pas]').forEach(function(f){f.innerHTML=frasco(+f.getAttribute('data-pas'));});
+/* En 3D hay una sola caja: pasa al paso que se está leyendo, junto a su texto */
+var pasF=[].slice.call(document.querySelectorAll('[data-pas]')),pasC=document.createElement('div');pasC.hidden=true;pasF[0].parentNode.appendChild(pasC);
+var pas3=LAB3D_CARGA(pasC,'pasteur',{estado:{k:0},etiqueta:'Experimento de Pasteur en 3D',dibujo:pasF});
+window.pasoPasteur=function(k){if(pasC.parentNode!==pasF[k].parentNode)pasF[k].parentNode.appendChild(pasC);pas3.poner({k:k});};
 
 /* ═══ Escala ═══ */
 var ESC=[
@@ -744,11 +749,11 @@ document.querySelectorAll('#hip [data-h]').forEach(function(b){b.onclick=functio
 BIO.clasificar(document.getElementById('vars'),{
   cajas:[{id:'ind',titulo:'🎛️ Independiente (la que yo cambio)'},{id:'dep',titulo:'📏 Dependiente (la que mido)'},{id:'con',titulo:'🔒 Controlada (la dejo igual)'}],
   fichas:[{t:'Concentración de azúcar',caja:'ind'},{t:'Cambio de masa de la papa',caja:'dep'},{t:'Tamaño de los trozos',caja:'con'},{t:'Tiempo en la solución (24 h)',caja:'con'},{t:'Temperatura',caja:'con'},{t:'Tipo de papa',caja:'con',pista:'Si cambiara el tipo de papa no sabríamos qué causó el cambio.'}]});
-var CONC=[0,0.2,0.4,0.6,0.8,1.0],medidas={};
+var CONC=[0,0.2,0.4,0.6,0.8,1.0],medidas={},pap3=LAB3D_CARGA(document.getElementById('pap3-box'),'papa',{etiqueta:'Seis vasos con cilindros de papa en 3D',estado:{conc:CONC,med:{}}});
 function cambio(c){return 28*(0.3-c)/(0.3+c*0.95);}
 document.getElementById('tubos').innerHTML=CONC.map(function(c){return '<button class="chip" data-c="'+c+'">🧪 '+c.toFixed(1).replace('.',',')+' M</button>';}).join('');
 document.querySelectorAll('#tubos [data-c]').forEach(function(b){b.onclick=function(){var c=+b.getAttribute('data-c');if(medidas[c])return;
-  var m0=+(5+Math.random()*0.4).toFixed(2),pc=cambio(c)+(Math.random()-.5)*3,m1=+(m0*(1+pc/100)).toFixed(2);medidas[c]=[m0,m1,(m1-m0)/m0*100];b.classList.add('on');
+  var m0=+(5+Math.random()*0.4).toFixed(2),pc=cambio(c)+(Math.random()-.5)*3,m1=+(m0*(1+pc/100)).toFixed(2);medidas[c]=[m0,m1,(m1-m0)/m0*100];var md={};Object.keys(medidas).forEach(function(q){md[q]=medidas[q][2];});pap3.poner({conc:CONC,med:md});b.classList.add('on');
   var t=document.getElementById('tab-papa');t.insertAdjacentHTML('beforeend','<tr><td>'+c.toFixed(1).replace('.',',')+'</td><td>'+m0.toFixed(2).replace('.',',')+'</td><td>'+m1.toFixed(2).replace('.',',')+'</td><td><b style="color:'+(pc>0?'#15803d':'#b42318')+'">'+(medidas[c][2]>0?'+':'')+medidas[c][2].toFixed(1).replace('.',',')+'</b></td></tr>');
   grafPapa();};});
 function grafPapa(){var g=document.getElementById('g-papa'),c=g.getContext('2d'),W=460,H=300,px=46,py=24;
@@ -767,19 +772,21 @@ document.querySelectorAll('#iso [data-c]').forEach(function(b){b.onclick=functio
 window.pasoPapa=function(k){if(k===4&&Object.keys(medidas).length<4)document.getElementById('iso-t').textContent='💡 Primero mide al menos 4 tubos en el paso anterior.';};
 
 /* ═══ Campana de Priestley ═══ */
-var prT=document.getElementById('pr-t');
+var prT=document.getElementById('pr-t'),pr3=LAB3D_CARGA(document.getElementById('pr3-box'),'priestley',{etiqueta:'Campana de Priestley en 3D',dibujo:document.getElementById('campana'),estado:{O2:21,CO2:.04}});
 function priestley(){
   var h=+prT.value,luz=document.getElementById('pr-luz').checked,tiene=function(k){return document.querySelector('[data-pr="'+k+'"]').checked;};
   var O2=21,CO2=0.04,vela=tiene('vela'),velaHasta=-1,raton=tiene('raton'),planta=tiene('planta'),desm=-1;
   for(var t=1;t<=h;t++){
-    if(planta){if(luz){O2+=1.6;CO2=Math.max(0.01,CO2-0.5);}else{O2-=0.3;CO2+=0.3;}}
-    if(raton&&desm<0){O2-=1.4;CO2+=1.2;}
-    if(vela&&velaHasta<0){O2-=3;CO2+=2.6;}
+    /* por cada O₂ que se gasta sale más o menos un CO₂; la planta solo puede liberar tanto O₂ como CO₂ encuentre */
+    if(raton&&desm<0){O2-=1.4;CO2+=1.4;}
+    if(vela&&velaHasta<0){O2-=3;CO2+=3;}
+    if(planta){var fx=luz?Math.min(1.6,CO2-0.01):-0.3;O2+=fx;CO2-=fx;}
     O2=Math.max(0,Math.min(30,O2));CO2=Math.max(0.01,CO2);
     if(vela&&velaHasta<0&&O2<16)velaHasta=t;
     if(raton&&desm<0&&O2<12)desm=t;
   }
   var velaViva=vela&&velaHasta<0,ratonBien=raton&&desm<0;
+  pr3.poner({planta:planta,raton:raton,vela:vela,luz:luz,velaViva:velaViva,ratonBien:ratonBien,O2:O2,CO2:CO2});
   var s='<defs><linearGradient id="vid" x1="0" x2="1"><stop offset="0" stop-color="#e6f3fb" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#d6eaf6" stop-opacity=".9"/></linearGradient></defs>';
   s+='<rect width="300" height="220" rx="14" fill="'+(luz?'#fffbea':'#2a3446')+'"/>'+(luz?'<circle cx="270" cy="30" r="16" fill="#ffd34d"/>':'<circle cx="270" cy="30" r="12" fill="#e9eef7"/><circle cx="276" cy="26" r="12" fill="#2a3446"/>');
   s+='<rect x="40" y="186" width="220" height="12" rx="4" fill="#8a6d4b"/>';
@@ -788,13 +795,14 @@ function priestley(){
   if(vela)s+='<g transform="translate(205 186)"><rect x="-6" y="-30" width="12" height="30" fill="#f5f0e1" stroke="#c9bfa5"/>'+(velaViva?'<path d="M0 -44 C-6 -36 -4 -32 0 -30 C4 -32 6 -36 0 -44Z" fill="#f08c1e"/>':'<path d="M0 -32 q-6 -8 0 -14 q6 -6 0 -12" stroke="#999" stroke-width="2" fill="none"/>')+'</g>';
   s+='<path d="M50 186 L50 70 C50 30 250 30 250 70 L250 186" fill="url(#vid)" stroke="#7fb3d5" stroke-width="3"/><ellipse cx="150" cy="42" rx="14" ry="6" fill="#7fb3d5"/>';
   document.getElementById('campana').innerHTML=s;
-  document.getElementById('pr-h').textContent=h+' horas';
-  document.getElementById('pr-gas').innerHTML='<div style="display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;font-size:.9rem"><b>O₂</b><span style="height:14px;background:#eef3ef;border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:'+(O2/30*100)+'%;background:#1774a6"></i></span><span>'+O2.toFixed(1).replace('.',',')+' %</span><b>CO₂</b><span style="height:14px;background:#eef3ef;border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,CO2/10*100)+'%;background:#6b7280"></i></span><span>'+CO2.toFixed(1).replace('.',',')+' %</span></div>';
+  document.getElementById('pr-h').textContent=h+(h===1?' hora':' horas');
+  document.getElementById('pr-gas').innerHTML='<div style="display:grid;grid-template-columns:70px 1fr 64px;gap:8px;align-items:center;font-size:.9rem"><b>O₂</b><span style="height:14px;background:#eef3ef;border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:'+(O2/30*100)+'%;background:#1774a6"></i></span><span>'+O2.toFixed(1).replace('.',',')+' %</span><b>CO₂</b><span style="height:14px;background:#eef3ef;border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.min(100,CO2/10*100)+'%;background:#6b7280"></i></span><span>'+CO2.toFixed(CO2<1?2:1).replace('.',',')+' %</span></div>';
   var m=[];
   if(!planta&&!raton&&!vela)m.push('La campana está vacía: no pasa nada.');
-  if(vela)m.push(velaViva?'🕯️ La vela sigue encendida.':'🕯️ La vela se apagó a las '+velaHasta+' h: la combustión gastó el oxígeno.');
-  if(raton)m.push(ratonBien?'🐭 El ratón está bien.':'🐭 Desde las '+desm+' h al ratón le falta oxígeno (en la vida real, Priestley no lo dejaba llegar a este punto).');
-  if(planta)m.push(luz?'🌿 Con luz, la planta hace fotosíntesis: consume CO₂ y libera O₂, y así «repara» el aire.':'🌿 Sin luz la planta solo respira: también gasta oxígeno.');
+  if(vela)m.push(velaViva?'🕯️ La vela sigue encendida.':'🕯️ La vela se apagó a las '+velaHasta+' h: el oxígeno bajó de 16 %. Todavía queda, pero ya no alcanza para mantener la llama.');
+  if(raton)m.push(ratonBien?'🐭 El ratón está bien.':'🐭 Desde las '+desm+' h al ratón le falta oxígeno y le sobra CO₂ (en la vida real, Priestley no lo dejaba llegar a este punto).');
+  if(planta&&luz&&!raton&&!vela)m.push('🌿 Sola, la planta casi no cambia el aire: hay muy poco CO₂ para usar. Agrega el ratón o la vela.');
+  else if(planta)m.push(luz?'🌿 Con luz, la planta hace fotosíntesis: consume CO₂ y libera O₂, y así «repara» el aire.':'🌿 Sin luz la planta solo respira: también gasta oxígeno.');
   if(h===0)m=['Mueve el control del tiempo para ver qué pasa.'];
   document.getElementById('pr-txt').innerHTML=m.join(' ');
   if(h>=8&&planta&&(raton||vela))BIO.marcarSeccion('energia');

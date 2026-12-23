@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=30">
+<link rel="stylesheet" href="bio.css?v=31">
 <style>
 .mol-tab{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,.8fr));gap:4px;font-size:.88rem}
 .mol-tab .h{font-weight:800;text-align:center;padding:6px 2px;color:var(--cn-brand-d)}
@@ -70,7 +70,7 @@
     <p>En el laboratorio se usan <b>reactivos</b> que cambian de color con cada biomolécula. Escoge un alimento y un reactivo.</p>
     <div class="card lab-n">
       <div><div class="chips" id="lab-al" role="group" aria-label="Alimento" style="margin-bottom:8px"></div><div class="chips" id="lab-re" role="group" aria-label="Reactivo"></div><p id="lab-t" aria-live="polite" style="margin-top:10px"></p></div>
-      <svg id="tubo" viewBox="0 0 120 220" aria-hidden="true"></svg>
+      <div><div id="rea3-box" hidden></div><svg id="tubo" viewBox="0 0 120 220" aria-hidden="true"></svg></div>
     </div>
     <h3 style="margin-top:18px">⚙️ Una enzima y su sustrato: ¿qué pasa con el pH y la temperatura?</h3>
     <p>Una <b>enzima</b> es una proteína que acelera una reacción sin gastarse. Su <b>sitio activo</b> es una hendidura donde encaja el <b>sustrato</b>. En la digestión, el agua parte el sustrato en dos <b>productos</b> (hidrólisis). Cambia el pH o la temperatura y mira la forma de la enzima.</p>
@@ -233,6 +233,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=30"></script>
+<script src="lab3d-carga.js?v=1"></script>
 <script>
 (function(){
 /* ═══ Biomoléculas en todos los grupos ═══ */
@@ -253,14 +254,16 @@ document.getElementById('mol-t').textContent='👆 Toca una casilla para ver un 
 
 /* ═══ Laboratorio de biomoléculas ═══ */
 var AL=[['🌽','Arepa de maíz',{lugol:1,biuret:0,sudan:0,benedict:0}],['🍳','Aceite',{lugol:0,biuret:0,sudan:1,benedict:0}],['🥚','Clara de huevo',{lugol:0,biuret:1,sudan:0,benedict:0}],['🍊','Jugo de naranja',{lugol:0,biuret:0,sudan:0,benedict:1}],['🌱','Fríjol molido',{lugol:1,biuret:1,sudan:0,benedict:0}],['🥛','Leche',{lugol:0,biuret:1,sudan:1,benedict:1}]];
-var RE={lugol:['Lugol','almidón','azul oscuro casi negro','#1d1a4a','amarillo ámbar','#e0b04a'],biuret:['Biuret','proteínas','violeta','#7b3fa8','azul claro','#7fb2e6'],sudan:['Sudán III','lípidos','gotas rojo-naranja','#e0582a','rosado claro','#f2c0b0'],benedict:['Benedict (calentando)','azúcares como la glucosa','rojo ladrillo','#b5432a','azul','#4a86d0']};
+var RE={lugol:['Lugol','almidón','azul oscuro casi negro','#1d1a4a','amarillo ámbar','#e0b04a'],biuret:['Biuret','proteínas','violeta','#7b3fa8','azul claro','#7fb2e6'],sudan:['Sudán III','lípidos','gotas o una capa rojo-naranja que flota','#e0582a','rosado claro','#f2c0b0'],benedict:['Benedict (calentando)','azúcares como la glucosa','rojo ladrillo','#b5432a','azul','#4a86d0']};
 var sa=0,sr='lugol',la=document.getElementById('lab-al'),lr=document.getElementById('lab-re'),vistL={};
 la.innerHTML=AL.map(function(a,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-a="'+i+'">'+a[0]+' '+a[1]+'</button>';}).join('');
 lr.innerHTML=Object.keys(RE).map(function(k,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-r="'+k+'">🧪 '+RE[k][0]+'</button>';}).join('');
 function tubo(col,pos){return '<path d="M40 10 h40 v170 a20 20 0 0 1 -40 0z" fill="#f4f8fb" stroke="#4a6b7a" stroke-width="3"/><path d="M42 80 h36 v100 a18 18 0 0 1 -36 0z" fill="'+col+'"/>'+(pos?'<circle cx="54" cy="120" r="3" fill="#fff" opacity=".6"/><circle cx="66" cy="150" r="2" fill="#fff" opacity=".6"/>':'')+'<rect x="34" y="4" width="52" height="10" rx="4" fill="#4a6b7a"/>';}
+var rea3=LAB3D_CARGA(document.getElementById('rea3-box'),'reactivos',{etiqueta:'Gradilla con cuatro tubos de ensayo en 3D',dibujo:document.getElementById('tubo')});
 function verLab(){var a=AL[sa],r=RE[sr],pos=a[2][sr];vistL[sa+sr]=1;
+  var K=Object.keys(RE);rea3.poner({al:a[1],act:K.indexOf(sr),tubos:K.map(function(k){var v=vistL[sa+k];return {n:RE[k][0],pos:!!a[2][k],capa:k==='sudan'&&!!a[2][k],col:v?RE[k][a[2][k]?3:5]:null};})});
   document.getElementById('tubo').innerHTML=tubo(pos?r[3]:r[5],pos);
-  document.getElementById('lab-t').innerHTML=(pos?'✅ <b>Positivo:</b> se puso '+r[2]+'. '+a[1]+': tiene <b>'+r[1]+'</b>.':'➖ <b>Negativo:</b> quedó '+r[4]+'. No se detectan '+r[1]+' (o hay muy pocos).');
+  document.getElementById('lab-t').innerHTML=(pos?'✅ <b>Positivo:</b> el resultado es '+r[2]+'. '+a[1]+': tiene <b>'+r[1]+'</b>.':'➖ <b>Negativo:</b> quedó '+r[4]+'. No se detectan '+r[1]+' (o hay muy pocos).');
   if(Object.keys(vistL).length>=6)BIO.marcarSeccion('moleculas');}
 la.querySelectorAll('button').forEach(function(b){b.onclick=function(){sa=+b.dataset.a;la.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});verLab();};});
 lr.querySelectorAll('button').forEach(function(b){b.onclick=function(){sr=b.dataset.r;lr.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});verLab();};});

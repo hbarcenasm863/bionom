@@ -6,6 +6,37 @@
 
 ---
 
+## Versión 2.127 — 23 de diciembre de 2026 · Microscopio con dos tornillos reales y experimentos de laboratorio en 3D (Blender)
+
+**Contexto.** El docente pidió (1) que los tornillos macrométrico y micrométrico fueran controles distintos y más parecidos a los reales, (2) arreglar el reinicio después de romper la lámina y (3) modelar con Blender los experimentos de Pasteur y las demás simulaciones de las páginas. También pidió cuidar las tildes.
+
+**Laboratorio de microscopía (`microlab.js?v=7`, `microscopio.html`).**
+- Error encontrado: «Empezar el laboratorio de nuevo» borraba los retos y la tabla, pero dejaba puesta la lámina rota. Ahora reinicia todo (lámina, luz, objetivo, enfoque, aceite, diafragma y tabla). Pide un segundo toque en el mismo botón en vez de la ventana de confirmar del navegador, que podía sacar de la pantalla completa.
+- Al romperse la lámina aparece el botón «🧪 Poner una lámina nueva», que conserva los retos.
+- Dos perillas que se giran en círculo: la macrométrica (grande y negra) mueve la platina 100 unidades por vuelta y la micrométrica (pequeña y metálica), 10. También funcionan con los botones ▼ ▲, con el teclado y girándolas en el modelo 3D.
+- Microscopio en 3D al lado del ocular: revólver con cuatro objetivos (aros rojo, amarillo, azul y blanco), platina que sube y baja, diafragma, lámpara y lámina que se parte. Se tocan los objetivos y la lámpara. En el celular se cambia entre «Ver el microscopio» y «Ver por el ocular».
+- Si la platina está muy alta, no deja pasar a 40× o 100× y avisa. Subir demasiado también rompe la lámina con el micrométrico.
+
+**Experimentos en 3D (nuevos: `lab3d.js`, `lab3d-carga.js`, carpeta `lab3d/`, `herramientas/blender/laboratorio.py`).** Reemplazan el dibujo plano, que queda de respaldo sin WebGL:
+- `celula.html`: Pasteur (con frasco de comparación), campana de Priestley y laboratorio de la papa.
+- `evolucion.html`: Miller y Urey. `reinos.html`: levadura (botella y globo a escala).
+- `nutricion.html`: gradilla con los cuatro reactivos. `funciones.html`: fototropismo y radio de la arteria.
+
+**Correcciones de contenido.** Pasteur: el orden real es doblar el cuello y luego hervir (estaba al revés). Priestley: el O₂ y el CO₂ ahora cambian en igual cantidad, así que la planta ya no fabrica oxígeno sin CO₂; la vela se apaga con cerca de 16 % de O₂, no cuando «se gasta». Levadura: al cambiar una variable el globo vuelve a estar vacío. Miller: «varios aminoácidos» en vez de «una docena».
+
+**Otros.** `bio.css?v=31`: el botón de pantalla completa ya no descuadra las tarjetas de dos columnas. Se quitaron emojis que Windows no dibuja (gota de sangre, cebolla, cuadro café). `sw.js`: `bionom-v140`.
+
+**Auditoría con agentes expertos (2).** Ciencia e historia: 12 hallazgos (polvo que atravesaba el matraz, explicación de la vela, CO₂ mostrado como 0,0 %, planta sola, docena de aminoácidos, entre otros). Didáctica, accesibilidad, ortografía y currículo: 14 hallazgos (animaciones con movimiento reducido, botón Pausar, aviso del aceite que tapaba el botón de lámina nueva, foco del teclado, botones de 44 px); tildes y codificación sin errores, salvo una frase. Se aplicaron todos.
+
+**Pasos manuales.** Ninguno.
+
+**Pendientes.**
+- Probar las perillas con el dedo en un celular real (aquí se probaron simuladas).
+- Siguen en 2D: neurona y sinapsis, nefrona, defensas, flor y polinización, sistema reproductor, animaciones de reproducción, dogma central, respiración celular, cuadro de Punnett, red trófica y perfil del suelo, entre otras. Las gráficas y los mapas conviene dejarlos en 2D.
+- Las piezas de `lab3d/` no están en el precaché: sin conexión solo cargan si ya se abrieron.
+
+---
+
 ## Versión 2.126 — 14 de diciembre de 2026 · Torso 3D: zoom y desplazamiento libres, pineal, y sin «DBA» en los textos
 
 **Contexto.** El docente probó el torso 3D en su celular y pidió dos cosas: (1) no nombrar los DBA en ningún texto de las páginas (el docente decide cuál usar y cuándo); (2) poder elegir el sistema, acercar y alejar a voluntad, moverse por cada parte sin que la vista «vuelva a algo más grande», y poder escoger la glándula pineal, que no existía.

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=30">
+<link rel="stylesheet" href="bio.css?v=31">
 <style>
 .taxo{display:grid;gap:6px}
 .taxo .fila{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
@@ -68,7 +68,7 @@
 .ruta .pr .bt{display:flex;gap:8px;margin-top:8px}
 .ruta .pr.resp{opacity:.7}
 .ruta .res{background:var(--cn-ok-l);border:2px solid var(--cn-ok);border-radius:12px;padding:12px;font-size:1.05rem;animation:aparece .3s ease}
-.lev{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
+.lev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
 .lev-fig svg{width:100%;max-width:200px;display:block;margin:auto}
 @media(max-width:560px){.lev{grid-template-columns:1fr}}
 </style>
@@ -227,7 +227,7 @@
     <h3 style="margin-top:20px">🧪 Laboratorio virtual: la levadura y el pan <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h3>
     <p>Una panadería quiere saber en qué condiciones la levadura (<i>Saccharomyces cerevisiae</i>) produce más gas. La levadura fermenta el azúcar y suelta <b>CO₂</b>: ese gas es el que esponja el pan. En el experimento, el gas infla un globo puesto en la boca de una botella con agua tibia, azúcar y levadura.</p>
     <div class="card lev">
-      <div class="lev-fig"><svg id="lev-svg" viewBox="0 0 200 250" role="img" aria-label="Botella con levadura y un globo en la boca"></svg></div>
+      <div class="lev-fig"><div id="lev3-box" hidden></div><svg id="lev-svg" viewBox="0 0 200 250" role="img" aria-label="Botella con levadura y un globo en la boca"></svg></div>
       <div>
         <label for="lev-az" style="font-weight:800">Azúcar: <span id="lev-az-v"></span></label><input type="range" id="lev-az" min="0" max="20" step="5" value="10" style="width:100%">
         <label for="lev-t" style="font-weight:800;display:block;margin-top:8px">Temperatura del agua: <span id="lev-t-v"></span></label><input type="range" id="lev-t" min="5" max="70" step="5" value="35" style="width:100%">
@@ -306,6 +306,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=30"></script>
+<script src="lab3d-carga.js?v=1"></script>
 <script>
 (function(){
 /* Modelo de clasificación: lo escoge el docente (5, 6 o 7 reinos; con o sin dominios).
@@ -562,9 +563,10 @@ reto(5);
 <script>
 (function(){
 (function(){ // Laboratorio de la levadura
-  var az=document.getElementById('lev-az'),te=document.getElementById('lev-t'),sv=document.getElementById('lev-svg'),tab=document.getElementById('lev-tab'),msg=document.getElementById('lev-msg'),n=0,tok=0;
+  var az=document.getElementById('lev-az'),te=document.getElementById('lev-t'),sv=document.getElementById('lev-svg'),tab=document.getElementById('lev-tab'),msg=document.getElementById('lev-msg'),n=0,tok=0,
+   l3=LAB3D_CARGA(document.getElementById('lev3-box'),'levadura',{etiqueta:'Botella con levadura y globo en 3D',dibujo:sv,estado:{v:0,az:10,t:35,act:0}});
   function gas(a,t){var fa=(a+.5)/(a+4.5),ft=t>=55?0:t>50?(55-t)/5*.35:Math.max(0,1-Math.pow((t-35)/22,2));return Math.round(260*fa*ft);}
-  function dib(v){var r=8+Math.sqrt(v)*2.2;
+  function dib(v,act){var r=8+Math.sqrt(v)*2.2;l3.poner({v:v,az:+az.value,t:+te.value,act:act||0});
     sv.innerHTML='<rect x="0" y="0" width="200" height="250" rx="12" fill="#f8fafc"/>'+
      '<path d="M70 120 L70 210 Q70 222 82 222 L118 222 Q130 222 130 210 L130 120 Q130 100 112 92 L112 78 L88 78 L88 92 Q70 100 70 120 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>'+
      '<rect x="73" y="150" width="54" height="68" rx="8" fill="#fde68a" opacity=".85"/>'+
@@ -572,12 +574,14 @@ reto(5);
      '<ellipse cx="100" cy="'+(76-r)+'" rx="'+(r*.85)+'" ry="'+r+'" fill="#f43f5e" opacity=".88"/><rect x="92" y="70" width="16" height="10" rx="3" fill="#be123c"/>'+
      '<text x="100" y="240" text-anchor="middle" style="font:700 10px Outfit" fill="#0c4a6e">agua + azúcar + levadura</text>';}
   function eti(){document.getElementById('lev-az-v').textContent=az.value+' g';document.getElementById('lev-t-v').textContent=te.value+' °C';}
-  az.oninput=eti;te.oninput=eti;eti();dib(0);
+  /* al cambiar una variable empieza otro ensayo: el globo vuelve a estar vacío */
+  function cambia(){tok++;eti();dib(0);msg.textContent='';}
+  az.oninput=cambia;te.oninput=cambia;eti();dib(0);
   document.getElementById('lev-go').onclick=function(){var a=+az.value,t=+te.value,v=gas(a,t),k=++tok,t0=null;
     msg.textContent='Esperando…';
-    (function cuadro(ts){if(k!==tok)return;if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/1400);dib(v*u);if(u<1){requestAnimationFrame(cuadro);return;}
+    (function cuadro(ts){if(k!==tok)return;if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/(l3.listo()?3500:1400));dib(v*u,v/217*(u<1?1:.3));if(u<1){requestAnimationFrame(cuadro);return;}
       n++;var tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>'+a+'</td><td>'+t+'</td><td><b>'+v+'</b></td>';tab.appendChild(tr);
-      msg.textContent=t>=55?'El globo casi no se infló: a esa temperatura la levadura muere.':t<15?'Muy poco gas: con el frío la levadura trabaja muy despacio.':a===0?'Poco gas: sin azúcar, la levadura solo tiene el poco alimento que trae la masa.':'Se produjeron '+v+' mL de CO₂. Compara con otros ensayos cambiando una sola variable.';
+      msg.textContent=t>=55?'El globo casi no se infló: a esa temperatura la levadura muere.':t<15?'Muy poco gas: con el frío la levadura trabaja muy despacio.':a===0?'Poco gas: sin azúcar, la levadura solo usa las reservas de sus propias células.':'Se produjeron '+v+' mL de CO₂. Compara con otros ensayos cambiando una sola variable.';
       if(n>=3)BIO.marcarSeccion('microbios');})(performance.now());};
   document.getElementById('lev-rs').onclick=function(){tok++;n=0;tab.querySelectorAll('tr:not(:first-child)').forEach(function(r){r.remove();});dib(0);msg.textContent='';};
 })();

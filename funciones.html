@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=30">
+<link rel="stylesheet" href="bio.css?v=31">
 <style>
 .cor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 @media(max-width:640px){.cor{grid-template-columns:1fr}}
@@ -124,7 +124,7 @@
     <div class="tab-p" id="r-fit"><div class="card"><p>Las <b>auxinas</b> hacen que el tallo crezca hacia la luz (<b>fototropismo</b>) y la raíz hacia abajo (gravitropismo). Las <b>giberelinas</b> estiran el tallo y activan la germinación. El <b>etileno</b> madura los frutos: por eso un plátano maduro acelera la maduración del aguacate en la misma bolsa. El <b>ácido abscísico</b> cierra los estomas en la sequía.</p></div></div>
     <h3 style="margin-top:18px">🔦 Experimento: ¿hacia dónde crece la plántula?</h3>
     <div class="card cor">
-      <svg id="trop-svg" viewBox="0 0 300 220" role="img" aria-label="Plántula y fuente de luz"></svg>
+      <div id="tro3-box" hidden></div><svg id="trop-svg" viewBox="0 0 300 220" role="img" aria-label="Plántula y fuente de luz"></svg>
       <div><div class="chips" id="trop-b" role="group" aria-label="Posición de la luz"><button type="button" class="chip on" data-l="-1">💡 Luz a la izquierda</button><button type="button" class="chip" data-l="0">💡 Luz arriba</button><button type="button" class="chip" data-l="1">💡 Luz a la derecha</button></div><p id="trop-t" aria-live="polite" style="margin-top:10px"></p></div>
     </div>
     <div class="fotos" style="margin:12px 0"><div data-foto="f_dormidera" data-pie="La dormidera cierra sus hojas en segundos cuando la tocas: una respuesta sin nervios"></div><div data-foto="f_drosera" data-pie="La drosera atrapa insectos con gotas pegajosas y dobla sus pelos sobre la presa"></div></div>
@@ -162,7 +162,7 @@
     <h3 style="margin-top:18px">🧮 Modelo: el radio de un vaso sanguíneo</h3>
     <p>Según la ley de Poiseuille, el caudal que pasa por un tubo depende del radio <b>a la cuarta potencia</b>. Si una arteria se estrecha un poco, el caudal cae muchísimo. Mueve el control.</p>
     <div class="card cor">
-      <svg id="vaso-svg" viewBox="0 0 300 160" aria-hidden="true"></svg>
+      <div id="art3-box" hidden></div><svg id="vaso-svg" viewBox="0 0 300 160" aria-hidden="true"></svg>
       <div><div class="ctrl"><label for="rad">Radio del vaso</label><input type="range" id="rad" min="50" max="120" step="5" value="100"><b id="rad-n"></b></div><div class="big" id="cau"></div><p id="rad-t" aria-live="polite"></p></div>
     </div>
     <div class="chequeo" data-ok="2" data-exp="El caudal depende del radio a la cuarta potencia: (0,5)⁴ ≈ 0,06, es decir, pasa solo cerca del 6 % de la sangre. Por eso una arteria tapada por grasa es tan peligrosa.">
@@ -176,6 +176,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=30"></script>
+<script src="lab3d-carga.js?v=1"></script>
 <script>
 (function(){
 /* ═══ Respiración ═══ */
@@ -233,14 +234,14 @@ BIO.clasificar(document.getElementById('clas-exc'),{
   fichas:[{t:'🐟 Pez de río',caja:'amo'},{t:'🐸 Renacuajo',caja:'amo',pista:'Vive en el agua como un pez.'},{t:'🐄 Vaca',caja:'ure'},{t:'🧑 Ser humano',caja:'ure'},{t:'🐸 Rana adulta',caja:'ure',pista:'Al salir del agua cambia a un desecho menos tóxico.'},{t:'🐦 Paloma',caja:'uri'},{t:'🦎 Iguana',caja:'uri'},{t:'🐝 Abeja',caja:'uri'}]});
 
 /* ═══ Fototropismo ═══ */
-var tb=document.getElementById('trop-b');
+var tb=document.getElementById('trop-b'),tro3=LAB3D_CARGA(document.getElementById('tro3-box'),'fototropismo',{etiqueta:'Plántula y lámpara en 3D',dibujo:document.getElementById('trop-svg'),estado:{l:-1}});
 function planta(l){var x=150+l*110,ang=l*28,s='<rect x="0" y="180" width="300" height="40" fill="#8a6a45"/>';
   s+='<circle cx="'+x+'" cy="'+(l?110:24)+'" r="16" fill="#ffd34d"/><path d="M'+(x-10)+' '+(l?135:48)+' h20" stroke="#888" stroke-width="5"/>';
   s+='<g transform="rotate('+ang+' 150 180)"><path d="M150 180 C150 150 '+(150)+' 120 150 90" stroke="#3f8f3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 100 c-18 -10 -30 -4 -36 6 c14 6 26 4 36 -6z M150 100 c18 -10 30 -4 36 6 c-14 6 -26 4 -36 -6z" fill="#5cb85c"/></g>';
   s+='<path d="M150 180 v26 M150 196 l-12 12 M150 196 l12 12" stroke="#d9c7a3" stroke-width="3" fill="none"/>';
   if(l)s+='<text x="'+(150-l*60)+'" y="60" text-anchor="middle" style="font:700 11px Outfit" fill="#2e7d4f">más auxina en</text><text x="'+(150-l*60)+'" y="74" text-anchor="middle" style="font:700 11px Outfit" fill="#2e7d4f">el lado de sombra</text>';
   return s;}
-function verTrop(l){tb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.l===l);});document.getElementById('trop-svg').innerHTML=planta(l);
+function verTrop(l){tro3.poner({l:l});tb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.l===l);});document.getElementById('trop-svg').innerHTML=planta(l);
   document.getElementById('trop-t').innerHTML=l?'La auxina se acumula en el lado del tallo que queda a la <b>sombra</b>: esas células se alargan más y el tallo se curva <b>hacia la luz</b>. Eso es el <b>fototropismo</b>. La raíz sigue creciendo hacia abajo (gravitropismo).':'Con la luz justo arriba, la auxina se reparte igual en los dos lados y el tallo crece derecho.';
   if(l)BIO.marcarSeccion('regulacion');}
 tb.querySelectorAll('button').forEach(function(b){b.onclick=function(){verTrop(+b.dataset.l);};});verTrop(-1);
@@ -251,8 +252,8 @@ BIO.clasificar(document.getElementById('clas-def'),{
   fichas:[{t:'Espinas del cactus',caja:'mor'},{t:'Caparazón del armadillo',caja:'mor'},{t:'Garras del jaguar',caja:'mor'},{t:'Camuflaje del insecto palo',caja:'mor',pista:'Es la forma de su cuerpo, que parece una rama.'},{t:'Toxina de la piel de la rana dorada',caja:'fis'},{t:'Veneno de la serpiente',caja:'fis'},{t:'Látex que suelta una planta herida',caja:'fis',pista:'Es una sustancia que la planta fabrica.'},{t:'Cafeína de las hojas del cafeto',caja:'fis'},{t:'Tinta del pulpo',caja:'fis'}]});
 
 /* ═══ Poiseuille ═══ */
-var rad=document.getElementById('rad');
-function verRad(){var r=+rad.value/100,q=Math.pow(r,4);document.getElementById('rad-n').textContent=Math.round(r*100)+' %';
+var rad=document.getElementById('rad'),art3=LAB3D_CARGA(document.getElementById('art3-box'),'arteria',{etiqueta:'Arteria cortada en 3D con glóbulos rojos',dibujo:document.getElementById('vaso-svg'),estado:{r:1}});
+function verRad(){var r=+rad.value/100,q=Math.pow(r,4);art3.poner({r:r});document.getElementById('rad-n').textContent=Math.round(r*100)+' %';
   document.getElementById('cau').textContent='caudal: '+String(Math.round(q*100)).replace('.',',')+' %';
   var h=24*r,R=Math.max(24,h),sv='<rect x="10" y="'+(80-R-8)+'" width="280" height="'+(2*R+16)+'" rx="10" fill="#f2b7b0"/>';
   if(r<1)sv+='<rect x="10" y="'+(80-R)+'" width="280" height="'+(2*R)+'" fill="#f6d36b"/>';

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=30">
+<link rel="stylesheet" href="bio.css?v=31">
 <style>
 .jir{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.jir{grid-template-columns:1fr}}
@@ -123,7 +123,7 @@
     </div>
     <div class="fotos mini" style="margin:12px 0"><div data-foto="v_miller" data-pie="Aparato de Miller y Urey: los gases, el agua que hierve y las chispas que imitan los rayos"></div></div>
     <h3 style="margin-top:18px">⚡ Simula el experimento de Miller y Urey</h3>
-    <div class="card mil-lado"><svg id="mil-svg" viewBox="0 0 320 250" role="img" aria-label="Aparato de Miller y Urey: matraz con agua que hierve, esfera con gases y chispas, condensador y trampa donde se acumulan las moléculas"></svg>
+    <div class="card mil-lado"><div id="mil3-box" hidden></div><svg id="mil-svg" viewBox="0 0 320 250" role="img" aria-label="Aparato de Miller y Urey: matraz con agua que hierve, esfera con gases y chispas, condensador y trampa donde se acumulan las moléculas"></svg>
       <div><div class="ctrl"><label for="mil">Días con chispas eléctricas</label><input type="range" id="mil" min="0" max="7" step="1" value="0"><b id="mil-n"></b></div><p id="mil-t" aria-live="polite"></p>
       <p class="mil-ley"><span style="color:#2563eb">●</span> agua y vapor · <span style="color:#a855f7">●</span> gases (metano, amoníaco, hidrógeno) · <span style="color:#16a34a">●</span> aminoácidos</p></div></div>
     <div class="chequeo" data-ok="1" data-exp="Miller y Urey mostraron que, con los gases de la Tierra primitiva y energía, se forman moléculas de la vida como los aminoácidos. No crearon células vivas.">
@@ -420,6 +420,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=30"></script>
+<script src="lab3d-carga.js?v=1"></script>
 <script>
 (function(){
 /* ═══ 1. Línea del tiempo de ideas ═══ */
@@ -752,9 +753,9 @@ if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(
 <script src="text-zoom.js?v=13"></script>
 <script>
 (function(){
-var mil=document.getElementById('mil');
-var MOL=['Gases de la Tierra primitiva: metano, amoníaco, hidrógeno y vapor de agua. Todavía no hay moléculas orgánicas.','El agua se tiñe de rosado: empiezan a formarse moléculas pequeñas como el formaldehído y el cianuro de hidrógeno.','Aparecen los primeros <b>aminoácidos</b>: glicina y alanina.','Más aminoácidos: ácido aspártico y otros. El agua se pone café.','Ya hay una docena de aminoácidos distintos, de los que forman las proteínas.','Se acumulan más moléculas orgánicas; en experimentos posteriores también se formaron bases de los ácidos nucleicos.','La mezcla sigue cambiando, pero <b>no aparece ninguna célula</b>: falta organizar las moléculas.','Resultado de Miller y Urey (1953): con gases simples y energía se forman <b>moléculas de la vida</b>. El paso de moléculas a células sigue en investigación.'];
-function verMil(){var d=+mil.value;document.getElementById('mil-n').textContent=d+(d===1?' día':' días');document.getElementById('mil-t').innerHTML=MOL[d];if(d===7)BIO.marcarSeccion('origen');}
+var mil=document.getElementById('mil'),mil3=LAB3D_CARGA(document.getElementById('mil3-box'),'miller',{etiqueta:'Aparato de Miller y Urey en 3D',dibujo:document.getElementById('mil-svg'),estado:{d:0}});
+var MOL=['Gases de la Tierra primitiva: metano, amoníaco, hidrógeno y vapor de agua. Todavía no hay moléculas orgánicas complejas.','El agua se tiñe de rosado: empiezan a formarse moléculas pequeñas como el formaldehído y el cianuro de hidrógeno.','Aparecen los primeros <b>aminoácidos</b>: glicina y alanina.','Más aminoácidos: ácido aspártico y otros. El agua se pone café.','Ya hay varios aminoácidos; algunos forman parte de las proteínas. Análisis posteriores de las muestras hallaron más de 20.','Se acumulan más moléculas orgánicas; en experimentos posteriores también se formaron bases de los ácidos nucleicos.','La mezcla sigue cambiando, pero <b>no aparece ninguna célula</b>: falta organizar las moléculas.','Resultado de Miller y Urey (1953): con gases simples y energía se forman <b>moléculas de la vida</b>. El paso de moléculas a células sigue en investigación.'];
+function verMil(){var d=+mil.value;mil3.poner({d:d});document.getElementById('mil-n').textContent=d+(d===1?' día':' días');document.getElementById('mil-t').innerHTML=MOL[d];if(d===7)BIO.marcarSeccion('origen');}
 /* Animación del aparato: el agua hierve, el vapor y los gases circulan, las chispas
    saltan y en la trampa se acumulan moléculas; el color depende de los días. */
 var MS=document.getElementById('mil-svg'),MQ=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,mVis=true,mT0=performance.now();
