@@ -354,3 +354,15 @@ html.sin-scroll .site-nav,html.sin-scroll .toc,html.sin-scroll .sub-nav,html.sin
 @media (orientation:landscape) and (max-height:500px){.con-pantalla.en-pantalla .tabs~.tab-p svg,.con-pantalla.en-pantalla .chips~* svg{max-height:calc(100dvh - 110px)}.con-pantalla.en-pantalla .tabs .chip{padding:3px 10px;font-size:.8rem}}
 .con-pantalla.en-pantalla.sec{margin:0;max-width:none}
 html.sin-scroll,html.sin-scroll body{overflow:hidden}
+/* módulos «modelo 3D + pasos» (cajas con id terminado en 3-box) */
+.lado:has(>div[id$="3-box"][hidden]),.anat:has(>div[id$="3-box"][hidden]):not(:has(>.fig)){grid-template-columns:minmax(0,1fr)!important}
+/* celular en horizontal: el menú de secciones no se queda fijo, porque taparía los modelos */
+@media(max-height:500px){.toc{position:static!important}}
+/* en el celular, los botones de los pasos van pegados al modelo 3D para que se vea el cambio al tocar «Siguiente» */
+@media(max-width:820px){.lado>div[id$="3-box"]{height:320px}.lado>div[id$="3-box"]+div .pasos{display:flex;flex-direction:column}.lado>div[id$="3-box"]+div .p-nav{order:1;padding-top:12px}.lado>div[id$="3-box"]+div .p-body{order:2;min-height:0}}
+.con-pantalla.en-pantalla>div[id$="3-box"]{height:calc(100dvh - 120px)}
+@media(orientation:portrait){.con-pantalla.en-pantalla>div[id$="3-box"]{height:50dvh}}
+.con-pantalla.en-pantalla div[id$="3-box"]{flex-shrink:0}
+.con-pantalla.en-pantalla.anat{display:grid;align-content:start}
+.con-pantalla.en-pantalla.anat>.btn-pantalla{grid-column:1/-1}
+@media(orientation:landscape){.con-pantalla.en-pantalla.anat{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}

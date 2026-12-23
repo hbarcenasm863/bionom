@@ -12,16 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=31">
+<link rel="stylesheet" href="bio.css?v=32">
 <style>
-.lado:has(>div[id$="3-box"][hidden]){grid-template-columns:minmax(0,1fr)!important}
 #neurona .fig{max-width:520px}
-/* celular en horizontal: el menú de secciones no se queda fijo, porque taparía los modelos */
-@media(max-height:500px){.toc{position:static!important}}
-/* en el celular, los botones de los pasos van pegados al modelo 3D para que se vea el cambio al tocar «Siguiente» */
-@media(max-width:820px){.lado>div[id$="3-box"]{height:320px}.lado>div[id$="3-box"]+div .pasos{display:flex;flex-direction:column}.lado>div[id$="3-box"]+div .p-nav{order:1;padding-top:12px}.lado>div[id$="3-box"]+div .p-body{order:2;min-height:0}}
-.con-pantalla.en-pantalla>div[id$="3-box"]{height:calc(100dvh - 120px)}
-@media(orientation:portrait){.con-pantalla.en-pantalla>div[id$="3-box"]{height:50dvh}}
 .escalon{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
 .escalon .e{flex:1;min-width:110px;text-align:center;background:#fff;border:2px solid var(--cn-brd);border-radius:14px;padding:10px 6px;transition:all .3s}
 .escalon .e .i{font-size:2.2rem;display:block}
@@ -159,11 +152,16 @@
   <section class="sec" id="inmune">
     <h2><span class="n">06</span> El sistema inmune: tres líneas de defensa</h2>
     <p class="lead">Todos los días entran a tu cuerpo millones de bacterias y virus. El sistema inmune los detiene con tres barreras, una detrás de otra. Puedes ver sus órganos en la figura de arriba, en el botón «🛡️ Inmune».</p>
-    <div class="pasos" data-titulo="Las defensas">
+    <div class="lado" data-pantalla="Las defensas en 3D">
+      <div id="inm3-box" hidden></div>
+      <div>
+    <div class="pasos" data-titulo="Las defensas" data-alcambiar="pasoInmune">
       <div class="paso" data-t="1.ª"><h3>🧱 Primera línea: las barreras</h3><p>La <b>piel</b> es una muralla. Las <b>mucosas</b> de la nariz y la garganta atrapan microbios con moco; las lágrimas y la saliva tienen enzimas que los destruyen; el <b>ácido del estómago</b> mata a muchos de los que tragas.</p></div>
       <div class="paso" data-t="2.ª"><h3>🔥 Segunda línea: la defensa innata</h3><p>Si un microbio entra (por ejemplo, por una herida), llegan glóbulos blancos llamados <b>fagocitos</b> que se lo «comen» (fagocitosis). La zona se pone roja, caliente e hinchada: es la <b>inflamación</b>. La <b>fiebre</b> también ayuda, porque a muchos microbios no les gusta el calor. Actúa igual contra cualquier invasor.</p></div>
       <div class="paso" data-t="3.ª"><h3>🎯 Tercera línea: la defensa adaptativa</h3><p>Los <b>linfocitos</b> reconocen a cada invasor en particular. Los linfocitos B fabrican <b>anticuerpos</b>, proteínas que se pegan al microbio y lo marcan para destruirlo; los linfocitos T atacan a las células infectadas. Lo mejor: quedan <b>células de memoria</b> que lo recuerdan por años.</p></div>
       <div class="paso" data-t="Vacunas"><h3>💉 Las vacunas</h3><p>Una vacuna le presenta al sistema inmune un microbio muerto, debilitado o solo una parte de él (o las instrucciones en ARNm para fabricarla). El cuerpo produce memoria <b>sin enfermarse</b>. Si luego llega el microbio de verdad, la respuesta es rápida y fuerte.</p></div>
+    </div>
+      </div>
     </div>
     <div class="fotos mini" style="margin:12px 0"><div data-foto="i_neutro" data-pie="Un neutrófilo (amarillo) atrapa bacterias (naranja): fagocitosis"></div><div data-foto="i_macro" data-pie="Un macrófago, otro fagocito, al microscopio electrónico"></div></div>
     <h3 style="margin-top:18px">📈 Compara: primera infección y segunda (o con vacuna)</h3>
@@ -171,6 +169,10 @@
       <canvas id="anti" width="900" height="240" style="width:100%;height:auto;background:#fff;border:1px solid var(--cn-brd);border-radius:12px" aria-label="Anticuerpos en la sangre según los días"></canvas>
       <div class="ctrl"><button type="button" class="cn-btn" id="an-1">🦠 Primera infección</button><button type="button" class="cn-btn cn-btn--primary" id="an-2">💉 Con memoria (vacuna)</button></div>
       <p id="an-t" aria-live="polite"></p>
+    </div>
+    <div class="chequeo" data-ok="1" data-exp="La vacuna le presenta al cuerpo un microbio inactivado, debilitado o una parte de él. Los linfocitos responden y dejan células de memoria, que actúan rápido si llega el microbio de verdad.">
+      <div class="q">¿Por qué una vacuna te protege tiempo después de recibirla?</div>
+      <div class="ops"><button class="op" data-por="Eso lo hacen los antibióticos, y solo con bacterias. La vacuna no mata microbios: prepara al cuerpo.">Porque mata los microbios que ya están en el cuerpo.</button><button class="op">Porque deja células de memoria que reconocen al microbio.</button><button class="op" data-por="La piel es la primera línea de defensa, pero la vacuna no la cambia: actúa sobre los linfocitos.">Porque hace más gruesa la piel.</button></div>
     </div>
     <div class="dato">Los <b>antibióticos</b> solo sirven contra bacterias, no contra virus como el de la gripa. Tomarlos sin necesidad ayuda a que aparezcan bacterias resistentes.</div>
     <div class="dato">A veces el sistema inmune se equivoca. Las <b>alergias</b> son reacciones exageradas contra sustancias inofensivas (polen, ácaros, algunos alimentos). En las <b>enfermedades autoinmunes</b> ataca a células del propio cuerpo, como ocurre en la diabetes tipo 1 o en la artritis reumatoide.</div>
@@ -314,7 +316,7 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=31"></script>
-<script src="lab3d-carga.js?v=2"></script>
+<script src="lab3d-carga.js?v=3"></script>
 <script src="cuerpo.js?v=14"></script>
 <script>
 window.pasoEsc=function(k){document.querySelectorAll('#esc .e').forEach(function(e,i){e.classList.toggle('on',i===k);});};
@@ -498,7 +500,7 @@ function grafAnti(){var cv=document.getElementById('anti'),c=cv.getContext('2d')
 document.getElementById('an-1').onclick=function(){curvas=[{A:0.3,pico:12,ancho:5,col:'#c0392b',nom:'1.ª vez'}];grafAnti();
   document.getElementById('an-t').innerHTML='La primera vez el cuerpo tarda <b>1 a 2 semanas</b> en producir suficientes anticuerpos, y en ese tiempo te enfermas.';};
 document.getElementById('an-2').onclick=function(){curvas=[{A:0.3,pico:12,ancho:5,col:'#c0392b',nom:'1.ª vez'},{A:0.95,pico:5,ancho:4,col:'#2e7d4f',nom:'con memoria'}];grafAnti();
-  document.getElementById('an-t').innerHTML='Con memoria (por una infección anterior o por una vacuna) la respuesta es <b>más rápida y mucho más fuerte</b>: el microbio es eliminado antes de que te enfermes.';BIO.marcarSeccion('inmune');};
+  document.getElementById('an-t').innerHTML='Con memoria (por una infección anterior o por una vacuna) la respuesta es <b>más rápida y mucho más fuerte</b>: casi siempre el microbio es eliminado antes de que te enfermes, o la enfermedad es más leve.';BIO.marcarSeccion('inmune');};
 grafAnti();
 
 /* ═══ Homeostasis: azúcar en la sangre ═══ */
@@ -582,6 +584,9 @@ window.pasoSinapsis=function(k){kS=k;sinPinta();};
 var nef3=CARGA(B('nef3-box'),'nefrona',{etiqueta:'Nefrona en 3D',estado:{k:0,agua:1}});
 var DF=['La sangre se filtra en el glomérulo.','El agua, la glucosa y las sales vuelven a la sangre.','La orina sale por el tubo colector.'],DA=['Poca orina, oscura.','Orina normal.','Mucha orina, clara.'];
 function nefPinta(){nef3.poner({k:kN,agua:aN},DF[kN]+(kN===2?' '+DA[aN]:''));}
+var DI=['Piel sana: las bacterias chocan y no pasan.','Por una herida entran bacterias; el vaso se ensancha, salen neutrófilos y, con el macrófago, se las comen.','El linfocito B suelta anticuerpos que marcan a las bacterias; el linfocito T destruye una célula infectada con virus; queda una célula de memoria.','La vacuna deja células de memoria; cuando llega el microbio de verdad, la respuesta es rápida.'];
+var inm3=CARGA(B('inm3-box'),'inmune',{etiqueta:'Las defensas del cuerpo en 3D',estado:{k:0}});
+window.pasoInmune=function(k){inm3.poner({k:k},DI[k]);};pasoInmune(0);
 window.pasoNefrona=function(k){kN=k;nefPinta();};
 function grupo(id,fn){var b=[].slice.call(B(id).querySelectorAll('button'));b.forEach(function(x){x.onclick=function(){b.forEach(function(y){var on=y===x;y.classList.toggle('on',on);y.setAttribute('aria-pressed',on);});fn(x);};});}
 var ST={normal:'El mensaje pasa y después se apaga.',receptor:'Una sustancia ocupa los receptores, como el <b>curare</b>, veneno que pueblos indígenas de la Amazonia usan para cazar. El neurotransmisor no puede unirse y el mensaje no pasa: el músculo no se contrae. Al final, una enzima destruye el neurotransmisor.',recaptacion:'El neurotransmisor no se recoge y sigue actuando más tiempo. Algunos medicamentos contra la depresión, que receta un médico, lo hacen sobre todo con la serotonina y de forma gradual. La <b>cocaína</b> lo hace de golpe con la dopamina y otros neurotransmisores: altera el cerebro y causa adicción.'};

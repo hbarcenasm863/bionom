@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=31">
+<link rel="stylesheet" href="bio.css?v=32">
 <style>
 .grupos-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .grupos-r button{border:2px solid var(--cn-brd);background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font-weight:700;font-size:.8rem;color:var(--cn-tx)}
@@ -71,7 +71,7 @@
     <a class="nivel-chip" href="index.html">🗺️ Mapa de niveles</a>
     <a class="nivel-chip" href="division.html#meiosis">✂️ Repasa la meiosis</a>
   </header>
-  <div class="pre-claves" role="note"><b>🔑 Antes de empezar: palabras clave</b><small>Toca cada palabra para ver qué significa. Las vas a necesitar en todo el módulo.</small><div class="pc"><span class="term" data-def="Célula sexual con la mitad de los cromosomas: óvulo o espermatozoide.">gameto</span><span class="term" data-def="Unión de dos gametos que forma un cigoto.">fecundación</span><span class="term" data-def="La primera célula de un nuevo ser, resultado de la fecundación.">cigoto</span><span class="term" data-def="El nuevo ser mientras se forman sus órganos: en humanos, hasta 8 semanas después de la fecundación.">embrión</span><span class="term" data-def="El bebé en formación desde que ya tiene sus órganos hasta el parto.">feto</span><span class="term" data-def="Reproducción con un solo progenitor y sin gametos: los hijos son clones.">asexual</span></div></div>
+  <div class="pre-claves" role="note"><b>🔑 Antes de empezar: palabras clave</b><small>Toca cada palabra para ver qué significa. Las vas a necesitar en todo el módulo.</small><div class="pc"><span class="term" data-def="Célula sexual con la mitad de los cromosomas: óvulo o espermatozoide en los animales; en las flores, el femenino es la oosfera.">gameto</span><span class="term" data-def="Llegada del polen al estigma de una flor.">polinización</span><span class="term" data-def="Estructura del ovario de la flor que contiene la oosfera (el gameto femenino). Después de la fecundación se vuelve semilla.">óvulo (en plantas)</span><span class="term" data-def="Unión de dos gametos que forma un cigoto.">fecundación</span><span class="term" data-def="La primera célula de un nuevo ser, resultado de la fecundación.">cigoto</span><span class="term" data-def="El nuevo ser mientras se forman sus órganos: en humanos, hasta 8 semanas después de la fecundación.">embrión</span><span class="term" data-def="El bebé en formación desde que ya tiene sus órganos hasta el parto.">feto</span><span class="term" data-def="Reproducción con un solo progenitor y sin gametos: los hijos son clones.">asexual</span></div></div>
 
   <nav class="toc" aria-label="En esta página">
     <strong>En esta página</strong>
@@ -130,11 +130,36 @@
   </section>
 
   <section class="sec" id="flor">
-    <h2><span class="n">03</span> La flor: el órgano reproductor de las plantas</h2>
-    <p class="lead">Toca cada parte de la flor. Luego mira, con un caso real, cómo una flor de café se convierte en fruto.</p>
+    <h2><span class="n">03</span> La flor: el órgano reproductor de las plantas con flor</h2>
+    <p class="lead">Toca cada parte de la flor. Luego sigue el polen paso a paso y mira, con un caso real, cómo se forma el fruto del café.</p>
     <div class="anat" data-pantalla="La flor">
-      <div class="fig"><svg id="flor-svg" viewBox="0 0 400 320" role="group" aria-label="Partes de la flor"></svg></div>
-      <div class="det" id="flor-t" aria-live="polite"><div class="vacio">👆 Toca una parte de la flor.</div></div>
+      <div id="flor3-box" hidden></div>
+      <div class="fig" id="flor-2d"><svg id="flor-svg" viewBox="0 0 400 320" role="group" aria-label="Partes de la flor"></svg></div>
+      <div>
+        <div class="chips" id="flor-b" role="group" aria-label="Partes de la flor" style="margin-bottom:10px"></div>
+        <div class="det" id="flor-t" aria-live="polite"><div class="vacio">👆 Toca una parte de la flor o su nombre.</div></div>
+      </div>
+    </div>
+    <h3 style="margin-top:18px">🐝 La polinización, paso a paso</h3>
+    <p>En muchas plantas, el polen viaja a la flor de otra planta de la misma especie: es la <b>polinización cruzada</b>. Avanza y luego cambia quién lleva el polen.</p>
+    <div class="lado" data-pantalla="La polinización en 3D">
+      <div id="pol3-box" hidden></div>
+      <div>
+        <div class="pasos" data-titulo="Del polen al fruto" data-alcambiar="pasoPolen">
+          <div class="paso" data-t="Visita"><h3>1. La visita</h3><p>Los colores, y en muchas flores el olor, atraen al animal, que busca <b>néctar</b> (las abejas también recogen polen). Al beber, roza las anteras y se le pega el <b>polen</b>.</p></div>
+          <div class="paso" data-t="Polinización"><h3>2. La polinización</h3><p>El animal visita la flor de otra planta de la misma especie. Parte del polen queda en el <b>estigma</b>, que es pegajoso. Eso es la polinización.</p></div>
+          <div class="paso" data-t="Tubo polínico"><h3>3. Crece el tubo polínico</h3><p>Los granos de polen que germinan forman un <b>tubo polínico</b>, que baja por el estilo. Cada tubo llega a un óvulo, y por él viajan los gametos masculinos.</p></div>
+          <div class="paso" data-t="Fecundación"><h3>4. La fecundación</h3><p>Dentro del óvulo, un gameto masculino se une con la <b>oosfera</b>, el gameto femenino. Se forma el cigoto, que será el embrión de la nueva planta. El otro gameto masculino ayuda a formar la reserva de alimento de la semilla.</p></div>
+          <div class="paso" data-t="Fruto"><h3>5. El fruto y las semillas</h3><p>Los pétalos y los estambres se caen. El <b>ovario</b> crece y se vuelve <b>fruto</b>; los <b>óvulos</b> se vuelven <b>semillas</b>.</p></div>
+        </div>
+        <div class="chips" id="pol-m" role="group" aria-label="Quién lleva el polen" style="margin:12px 0 8px"><button type="button" class="chip on" aria-pressed="true" data-s="abeja">Una abeja</button><button type="button" class="chip" aria-pressed="false" data-s="colibri">Un colibrí</button><button type="button" class="chip" aria-pressed="false" data-s="nadie">Sin polinizadores</button></div>
+        <p id="pol-t" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="dato"><span class="nivel-prof">Profundización 10.°–11.°</span> En las plantas con flor hay <b>doble fecundación</b>: el segundo gameto masculino se une a otros dos núcleos del óvulo y forma el <b>endospermo</b>, la reserva de alimento de la semilla.</div>
+    <div class="chequeo" data-ok="0" data-exp="La polinización es la llegada del polen al estigma. Después crece el tubo polínico y ocurre la fecundación dentro del óvulo.">
+      <div class="q">¿Cuándo ocurre la polinización?</div>
+      <div class="ops"><button class="op">Cuando el polen llega al estigma.</button><button class="op" data-por="Eso es la fecundación, y ocurre después de la polinización.">Cuando el gameto masculino se une con la oosfera.</button><button class="op" data-por="El néctar atrae al animal, pero si el polen no llega al estigma no hay polinización.">Cuando la abeja bebe el néctar.</button></div>
     </div>
     <h3 style="margin-top:18px">De la flor al fruto: un caso real, el café</h3>
     <p>El café que se cultiva en el Eje Cafetero, Huila, Cauca, Nariño o la Sierra Nevada pasa por estos pasos. Mira la animación.</p>
@@ -142,11 +167,11 @@
       <div data-anim="cafe"></div>
       <div class="card"><ol>
         <li><b>Floración:</b> unos días después de las lluvias, el cafeto florece.</li>
-        <li><b>Polinización:</b> el polen llega al estigma; en el café arábica la misma flor se poliniza, con ayuda de abejas.</li>
-        <li><b>Fecundación:</b> el tubo polínico lleva los gametos masculinos hasta los óvulos.</li>
+        <li><b>Polinización:</b> a diferencia del caso anterior, el café arábica casi siempre se <b>autopoliniza</b>: el polen cae en el estigma de la misma flor. Las abejas ayudan a que haya más frutos.</li>
+        <li><b>Fecundación:</b> cada tubo polínico lleva los gametos masculinos hasta un óvulo.</li>
         <li><b>Fruto:</b> el ovario se transforma en la cereza, que madura en unos 8 meses.</li>
         <li><b>Semillas:</b> los óvulos fecundados son los granos de café; de ellos nacen nuevas plantas.</li></ol>
-        <div class="dato col" style="margin-bottom:0">La <b>flor</b> se vuelve <b>fruto</b> (la cereza) y los <b>óvulos</b> se vuelven <b>semillas</b> (los granos). Lo mismo pasa en el aguacate, el mango o la mazorca: cada grano de maíz es un fruto con su semilla.</div>
+        <div class="dato col" style="margin-bottom:0">El <b>ovario</b> de la flor se vuelve <b>fruto</b> (la cereza) y los <b>óvulos</b> se vuelven <b>semillas</b> (los granos). Lo mismo pasa en el aguacate, el mango o la mazorca: cada grano de maíz es un fruto con su semilla.</div>
       </div>
     </div>
       <div class="chequeo" data-ok="2" data-exp="Después de la fecundación, el ovario crece y se vuelve fruto, y los óvulos fecundados se vuelven semillas, como la cereza y los granos de café.">
@@ -317,8 +342,9 @@
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=31"></script>
+<script src="lab3d-carga.js?v=3"></script>
 <script src="cuerpo.js?v=13"></script>
-<script src="repro-anim.js?v=9"></script>
+<script src="repro-anim.js?v=10"></script>
 <script>
 /* Desarrollo embrionario 3D: carga perezosa (three.js + modelos de Blender), solo con WebGL y sin ahorro de datos */
 (function(){
@@ -389,7 +415,7 @@ var FLOR={
  estigma:['🎯 Estigma','Punta pegajosa del pistilo donde se queda pegado el polen.'],
  estilo:['📏 Estilo','Tubo que une el estigma con el ovario. Por él baja el tubo polínico.'],
  ovario:['🍐 Ovario','Base del pistilo que guarda los óvulos. Después de la fecundación se convierte en el <b>fruto</b>. Estigma + estilo + ovario = <b>pistilo</b>, el órgano femenino.'],
- ovulos:['⚪ Óvulos','Contienen la oosfera (el gameto femenino). Fecundados, se convierten en <b>semillas</b>.'],
+ ovulos:['⚪ Óvulos','Contienen la oosfera (el gameto femenino). Fecundados, se convierten en <b>semillas</b>. Ojo: en las plantas el óvulo no es el gameto; lo contiene.'],
  nectar:['🍯 Nectarios','Producen néctar, el premio dulce para colibríes, abejas y mariposas.'],
  pedunculo:['🌿 Pedúnculo y receptáculo','Tallito que sostiene la flor y base donde se insertan todas sus partes.']
 };
@@ -408,8 +434,28 @@ function dibFlor(){var s='<defs><radialGradient id="pet" cx="40%" cy="30%" r="80
   return s;}
 var fs=document.getElementById('flor-svg');fs.innerHTML=dibFlor();
 var vF={};
-fs.querySelectorAll('.zona').forEach(function(g){g.onclick=function(){var k=g.getAttribute('data-z'),f=FLOR[k];vF[k]=1;fs.querySelectorAll('.zona').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-z')===k);});
-  document.getElementById('flor-t').innerHTML='<h3>'+f[0]+'</h3><p>'+f[1]+'</p>';if(Object.keys(vF).length>=7)BIO.marcarSeccion('flor');};g.onkeydown=function(e){if(e.key==='Enter')g.onclick();};});
+var CARGA=window.LAB3D_CARGA||function(){return {poner:function(){}};},fb=document.getElementById('flor-b');
+var flor3=CARGA(document.getElementById('flor3-box'),'flor',{etiqueta:'Flor en 3D. Toca sus partes',dibujo:document.getElementById('flor-2d'),estado:{sel:''},alTocar:parteFlor});
+/* la parte se escoge en el modelo 3D, en el dibujo de respaldo o con los botones */
+function parteFlor(k){var f=FLOR[k];if(!f)return;vF[k]=1;fs.querySelectorAll('.zona').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-z')===k);});
+  fb.querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-z')===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  flor3.poner({sel:k},'Parte escogida: '+f[0].replace(/^\S+ /,'')+'.');
+  document.getElementById('flor-t').innerHTML='<h3>'+f[0]+'</h3><p>'+f[1]+'</p>';if(Object.keys(vF).length>=7)BIO.marcarSeccion('flor');}
+Object.keys(FLOR).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('data-z',k);b.setAttribute('aria-pressed','false');b.textContent=FLOR[k][0].replace(/^\S+ /,'');b.onclick=function(){parteFlor(k);};fb.appendChild(b);});
+fs.querySelectorAll('.zona').forEach(function(g){g.onclick=function(){parteFlor(g.getAttribute('data-z'));};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick();}};});
+
+/* ═══ La polinización ═══ */
+var avisoP=document.createElement('p');avisoP.className='pol-no';avisoP.style.cssText='background:#ffe3e3;border-left:4px solid #c0392b;border-radius:8px;padding:8px 12px;margin-bottom:8px';
+var kP=0,mP='abeja',pol3=CARGA(document.getElementById('pol3-box'),'polinizacion',{etiqueta:'Polinización en 3D',estado:{k:0,modo:'abeja'}});
+var TP={abeja:'Las <b>abejas</b> prefieren flores abiertas, muchas azules, amarillas o rosadas, con olor. El polen se les pega a los pelos del cuerpo. En Colombia hay cientos de especies de abejas nativas, muchas sin aguijón.',colibri:'Los <b>colibríes</b> visitan sobre todo flores en forma de tubo, muchas rojas y casi sin olor. El polen se les pega en el pico y la cabeza. Colombia es el país con más especies de colibríes: más de 160.',nadie:'En esta planta, si nadie lleva el polen, no hay fecundación: la flor se marchita y no da fruto. Muchas plantas necesitan animales; otras usan el viento, como el maíz, o se polinizan solas. Por eso cuidar a los polinizadores es cuidar la comida.'};
+var DP={si:['El animal llega a la primera flor y se le pega el polen.','El polen queda en el estigma de la segunda flor.','Los tubos polínicos bajan por el estilo; cada uno llega a un óvulo.','El gameto masculino se une con el femenino dentro del óvulo.','El ovario se vuelve fruto y los óvulos se vuelven semillas.'],no:['Ningún animal visita la flor.','El polen no llega a la segunda flor.','No hay tubo polínico.','No hay fecundación.','La flor se marchita y no da fruto.']};
+function polPinta(){pol3.poner({k:kP,modo:mP},DP[mP==='nadie'?'no':'si'][kP]);
+  /* sin polinizadores, el paso visible avisa que no ocurre lo que describe */
+  avisoP.hidden=mP!=='nadie';avisoP.innerHTML='<b>Sin polinizadores:</b> '+DP.no[kP].charAt(0).toLowerCase()+DP.no[kP].slice(1)+' En una flor polinizada pasa esto:';
+  var ps=document.querySelectorAll('.pasos[data-titulo="Del polen al fruto"] .paso')[kP];if(ps)ps.insertBefore(avisoP,ps.querySelector('p:not(.pol-no)'));}
+function polTexto(){document.getElementById('pol-t').innerHTML=TP[mP];}   /* solo al cambiar de polinizador */
+window.pasoPolen=function(k){kP=k;polPinta();};
+[].forEach.call(document.querySelectorAll('#pol-m button'),function(b,_,L){b.onclick=function(){mP=b.getAttribute('data-s');[].forEach.call(L,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});polTexto();polPinta();};});polTexto();polPinta();
 
 /* ═══ Sistema reproductor humano ═══ */
 var DEFS='<defs><radialGradient id="rp" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fbd0d8"/><stop offset="1" stop-color="#d9798d"/></radialGradient><radialGradient id="rp2" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#f6b3c2"/><stop offset="1" stop-color="#b9566e"/></radialGradient><radialGradient id="ov" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fde8d2"/><stop offset="1" stop-color="#e2a96b"/></radialGradient><radialGradient id="ve" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fbe6a2"/><stop offset="1" stop-color="#d9ad3c"/></radialGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".2"/></filter></defs>';

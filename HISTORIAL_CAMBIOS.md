@@ -6,6 +6,31 @@
 
 ---
 
+## Versión 2.129 — 23 de diciembre de 2026 · Defensas, flor y polinización en 3D (Blender)
+
+**Contexto.** El docente pidió continuar los modelos 3D con las defensas, la flor y la polinización, aplicar todas las correcciones de la auditoría y publicar en `main`.
+
+**Escenas nuevas** (`lab3d.js?v=3`, piezas en `lab3d/`, geometría en `herramientas/blender/laboratorio.py`).
+- **Defensas (`sistemas.html`, sección 06):** un corte de la piel con un vaso sanguíneo. Paso 1, las bacterias no pasan; paso 2, herida, inflamación, macrófago y neutrófilos; paso 3, linfocito B con anticuerpos, linfocito T y célula de memoria; paso 4, la vacuna y la respuesta rápida.
+- **Flor (`reproduccion.html`, sección 03):** se tocan sus 10 partes en el modelo o con botones. El dibujo plano queda de respaldo.
+- **Polinización (`reproduccion.html`, sección 03, recuadro nuevo):** cinco pasos, de la visita al fruto, con una abeja, un colibrí o sin polinizadores (la flor se marchita y no da fruto). Tiene botón «Repetir».
+- Dos chequeos nuevos: qué es la polinización y por qué protege una vacuna.
+
+**Correcciones de contenido.** Café: se vuelve fruto el ovario, no «la flor», y se nombra la autopolinización. Vacunas: la persona vacunada casi siempre no se enferma, o la enfermedad es más leve (antes era absoluto). Título: «órgano reproductor de las plantas con flor». La animación del café dibuja un tubo polínico por óvulo (`repro-anim.js?v=10`). «Polinización» y «óvulo (en plantas)» en las palabras clave.
+
+**Otros.** En todos los modelos de `lab3d.js`, si se cambia de paso en pausa se ve el resultado de ese paso. `bio.css?v=32`: las reglas de los módulos «modelo + pasos» pasaron de `sistemas.html` a este archivo, y con el celular en horizontal el menú de secciones ya no queda fijo en ninguna página. `sw.js`: `bionom-v142`.
+
+**Auditoría con agentes expertos (2).** Biología: ningún error grave, 5 hallazgos medios y 7 bajos. Didáctica, currículo y accesibilidad: 14 hallazgos (3 altos: la flor desaparecía en pantalla completa con el celular en horizontal, escena a medias al cambiar de paso en pausa, y texto que contradecía al modelo sin polinizadores). Se aplicaron todos.
+
+**Pasos manuales.** Ninguno.
+
+**Pendientes.**
+- Probar los modelos en un celular real (aquí se probaron simulados).
+- Siguen en 2D: sistema reproductor, animaciones de reproducción (incluida la del café), dogma central, respiración celular, cuadro de Punnett, red trófica y perfil del suelo, entre otras.
+- Las piezas de `lab3d/` no están en el precaché: sin conexión solo cargan si ya se abrieron.
+
+---
+
 ## Versión 2.128 — 23 de diciembre de 2026 · Neurona, sinapsis y nefrona en 3D (Blender)
 
 **Contexto.** El docente pidió continuar los modelos 3D con la neurona, la sinapsis y la nefrona. Antes la neurona solo tenía una gráfica, y la sinapsis y la nefrona eran solo texto.

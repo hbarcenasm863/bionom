@@ -464,6 +464,104 @@ def e_nefrona():
     d['globulo'] = pieza(torno([(0, -.022), (.05, -.03), (.1, -.05), (.14, -.045), (.16, 0), (.14, .045), (.1, .05), (.05, .03), (0, .022)], 16), partir=False)
     return d
 
+def cascaron(e, i, a0, a1, seg=40):
+    """Pared gruesa abierta por el frente: perfil de afuera (e) y de adentro (i), con el corte cerrado."""
+    e = [(max(0, p[0]), p[1]) for p in suave([(r, y, 0) for r, y in e], 3)]; i = [(max(0, p[0]), p[1]) for p in suave([(r, y, 0) for r, y in i], 3)]
+    m = torno(e + i[::-1] + [e[0]], seg, a0, a1)
+    for a in (a0, a1):
+        A = [[m.verts.new((r * math.cos(a), y, r * math.sin(a))) for r, y in L] for L in (e, i)]
+        for j in range(len(e) - 1): m.faces.new((A[0][j], A[0][j + 1], A[1][j + 1], A[1][j]))
+    bmesh.ops.remove_doubles(m, verts=m.verts, dist=1e-5); return m
+
+def petalo(tubo_=False, n=22, m=10):
+    """Pétalo hacia +x. Forma abierta (abejas) o en tubo (colibríes), con los mismos vértices."""
+    bm = bmesh.new(); F = []
+    for i in range(n + 1):
+        t = i / n; w = .13 + .62 * math.sin(pi * min(1, t ** .75 * .93)) ** 1.1
+        if t > .72: w *= math.sqrt(max(.004, 1 - ((t - .72) / .28) ** 2))
+        if tubo_: r = .3 + .3 * sm_(t / .35) + .55 * max(0, t - .8) / .2 * .8; y = .05 + 1.95 * t - .25 * max(0, t - .85) / .15
+        else: r = .26 + 1.6 * t ** 1.15; y = .05 + 1.25 * math.sin(t * 1.75) - .1 * t
+        F.append([])
+        for j in range(m + 1):
+            s = 2 * j / m - 1; f = s * min(.66 if tubo_ else .74, w / max(r, .3)); on = .035 * math.sin(s * 9 + 1) * t * t
+            F[-1].append(bm.verts.new((r * math.cos(f), y + (0 if tubo_ else .16 * s * s * t) + on, r * math.sin(f))))
+    for a, b in zip(F, F[1:]):
+        for k in range(m): bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+    return bm
+def sm_(x): x = max(0, min(1, x)); return x * x * (3 - 2 * x)
+
+def flor_():
+    d = {}; a0, a1 = pi / 2 + .8, pi / 2 + 2 * pi - .8
+    d['petalo'] = pieza(petalo(), petalo(True))
+    bm = bmesh.new(); F = []
+    for i in range(9):
+        t = i / 8; w = .17 * math.sin(pi * (.22 + .78 * t)) ** .8 if t < 1 else .004
+        F.append([bm.verts.new((.24 + .75 * t, .02 - .32 * t * t + .1 * math.sin(t * 3) + .25 * s * s * w, s * w)) for s in (-1, -.5, 0, .5, 1)])
+    for a, b in zip(F, F[1:]):
+        for k in range(4): bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+    d['sepalo'] = pieza(bm)
+    d['pedunculo'] = pieza(unir(tubo(suave([(.12, -1.5, 0), (.05, -1.0, 0), (0, -.5, 0), (0, -.1, 0)], 6), .075, 14, True), torno([(0, -.32), (.09, -.3), (.2, -.14), (.32, -.02), (.3, .05), (0, .07)], 28)))
+    d['ovario'] = pieza(cascaron([(0, .04), (.22, .06), (.35, .22), (.37, .42), (.28, .68), (.13, .86), (.085, .95)], [(0, .11), (.17, .13), (.28, .25), (.3, .42), (.22, .64), (.08, .82), (.045, .95)], a0, a1))
+    d['estilo'] = pieza(cascaron([(.085, .95), (.075, 1.3), (.075, 1.8), (.09, 2.1)], [(.045, .95), (.042, 1.3), (.042, 1.8), (.05, 2.1)], a0, a1, 24))
+    d['estigma'] = pieza(organico([esfera(.105, 14, 10, (1, .7, 1), (.12 * math.cos(a), 2.16, .12 * math.sin(a))) for a in (pi / 6, 5 * pi / 6, 3 * pi / 2)] + [torno([(.05, 2.06), (.1, 2.06), (.13, 2.14), (.1, 2.2), (.05, 2.18), (.05, 2.06)], 20)], .022, 3, .6))
+    d['ovulo'] = pieza(esfera(.075, 14, 10, (1, 1.25, 1)))
+    d['filamento'] = pieza(tubo(suave([(.36, .06, 0), (.42, .5, 0), (.55, 1.05, 0), (.68, 1.5, 0)], 6), .026, 10, True))
+    d['antera'] = pieza(organico([esfera(.085, 14, 10, (.8, 1.7, .8), (.69, 1.6, z)) for z in (-.055, .055)], .02, 2, .6))
+    d['nectario'] = pieza(esfera(.07, 14, 10, (1, .7, 1)))
+    return d
+def e_flor(): return flor_()
+def e_polinizacion():
+    d = flor_()
+    # abeja mirando hacia +x
+    d['ab_cuerpo'] = pieza(unir(esfera(.2, 20, 14, (1.05, .95, .95)), esfera(.25, 20, 14, (1.35, .85, .85), (-.44, -.04, 0))))
+    fr = []
+    for x, r in ((-.3, .2), (-.45, .213), (-.6, .182)):
+        t = torno([(r * .8, -.035), (r + .008, -.035), (r + .012, 0), (r + .004, .035), (r * .8, .035)], 26); t.transform(Matrix.Translation((x, -.04, 0)) @ Matrix.Rotation(pi / 2, 4, 'Z')); fr.append(t)
+    patas = [tubo(suave([(x, -.14, z * .1), (x + dx * .5, -.24, z * .24), (x + dx, -.42, z * .22)], 4), .018, 7, True) for x, dx in ((.1, .12), (0, 0), (-.1, -.12)) for z in (1, -1)]
+    ant = [tubo(suave([(.36, .06, z * .05), (.46, .17, z * .1), (.56, .14, z * .13)], 4), .012, 7, True) for z in (1, -1)]
+    d['ab_oscuro'] = pieza(unir(*fr, *patas, *ant, esfera(.135, 16, 12, (.85, 1.05, 1), (.27, 0, 0))))
+    ala = lambda L, w: mover(esfera(1, 20, 8, (L / 2, .008, w / 2)), (0, 0, L / 2), ('Y', -pi / 2))
+    d['ab_ala'] = pieza(unir(ala(.55, .2), mover(ala(.38, .15), (-.1, -.01, .0), ('Y', -.45))))
+    # colibrí mirando hacia +x
+    d['co_cuerpo'] = pieza(organico([esfera(.2, 18, 14, (1.5, 1, .95), (-.3, -.12, 0)), esfera(.155, 16, 12, (1.1, 1, 1), (.1, .12, 0)), esfera(.14, 14, 10, (1.2, 1, .9), (-.08, .02, 0)), esfera(.1, 14, 10, (1.8, .8, .8), (-.62, -.24, 0))], .028, 5, .5))
+    d['co_pico'] = pieza(tubo([(.24, .11, 0), (.5, .08, 0), (.8, .02, 0)], lambda t: .026 - .018 * t, 9, True))
+    d['co_gola'] = pieza(esfera(.115, 16, 10, (1.25, .85, .95), (.07, .035, 0)))
+    d['co_cola'] = pieza(unir(*[mover(mover(esfera(1, 14, 8, (.28, .012, .055)), (-.27, 0, 0)), (-.72, -.3, 0), ('Y', a)) for a in (-.3, -.15, 0, .15, .3)]))
+    bm = bmesh.new(); P = [(.1, 0), (.12, .3), (.05, .62), (-.1, .88), (-.2, .84), (-.24, .5), (-.2, .2), (-.12, 0)]
+    f = bm.faces.new([bm.verts.new((x, 0, z)) for x, z in P]); d['co_ala'] = pieza(bm, partir=False)
+    d['ojo'] = pieza(esfera(.028, 10, 8)); d['fruto'] = pieza(esfera(.1, 12, 10)); return d
+
+def e_inmune():
+    d = {}; R = random.Random(3)
+    # piel: capas de células aplanadas arriba y altas abajo; un bloque por cada lado de la herida
+    def bloque(s):
+        B = []
+        for f, (h, w) in enumerate(((.09, .5), (.11, .42), (.15, .34), (.19, .3), (.24, .25))):
+            y = 1.32 - sum((.09, .11, .15, .19, .24)[:f]) - h / 2; x = 0; k = 0
+            while x < 3.3:
+                c = w * R.uniform(.9, 1.1) * (.55 if k == 0 and f % 2 else 1); k += 1
+                if True:
+                    for z in (-.42, 0, .42): B.append(mover(caja(c * .95, h * .92, .4, min(h, .16) * .3, 1), (s * (x + c / 2), y + R.uniform(-.008, .008), z + R.uniform(-.02, .02))))
+                x += c
+        return unir(*B)
+    d['piel_i'] = pieza(bloque(-1)); d['piel_d'] = pieza(bloque(1))
+    a0, a1 = pi / 2 + 1.0, pi / 2 + 2 * pi - 1.0
+    v = torno([(.4, -3.4), (.4, 3.4), (.34, 3.4), (.34, -3.4), (.4, -3.4)], 36, a0, a1)
+    for a in (a0, a1): v.faces.new([v.verts.new((r * math.cos(a), y, r * math.sin(a))) for r, y in ((.4, -3.4), (.4, 3.4), (.34, 3.4), (.34, -3.4))])
+    v.transform(Matrix.Rotation(-pi / 2, 4, 'Z')); d['vaso'] = pieza(v)
+    d['bacteria'] = pieza(unir(mover(torno([(0, -.17), (.05, -.16), (.075, -.12), (.08, 0), (.075, .12), (.05, .16), (0, .17)], 14), rot=('Z', pi / 2)), *[tubo(suave([(-.15, y, z), (-.24, y * 2 + .03, z), (-.33, y * 2 - .03, z * 2), (-.43, y * 3 + .02, z * 2)], 4), .009, 5) for y, z in ((.02, .02), (-.02, -.02))]), partir=False)
+    bola = lambda r, n, a: [esfera(r, 20, 14)] + [esfera(r * a, 12, 8, pos=tuple(V((R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, 1))).normalized() * r * .86)) for _ in range(n)]
+    d['neutrofilo'] = pieza(organico(bola(.27, 26, .24), .03, 3, .5)); d['nucleo_n'] = pieza(organico([esfera(.09, 12, 10, pos=p) for p in ((-.11, .05, .02), (0, -.07, .05), (.11, .05, 0))] + [tubo([(-.11, .05, .02), (0, -.07, .05), (.11, .05, 0)], .035, 8, True)], .02, 2, .6))
+    B = bola(.4, 22, .24)
+    for a in (.5, -.5, 2.3, 3.6, -1.6): B.append(tubo(suave([(.3 * math.cos(a), .3 * math.sin(a), 0), (.5 * math.cos(a + .1), .5 * math.sin(a + .1), .05), (.66 * math.cos(a + .25), .66 * math.sin(a + .25), .1)], 4), lambda t: .13 - .08 * t, 10, True))
+    d['macrofago'] = pieza(organico(B, .035, 5, .45)); d['nucleo_m'] = pieza(modificar(esfera(.17, 16, 12, (1.25, .85, .8)), ('SMOOTH', dict(factor=.1, iterations=1))))
+    d['linfocito'] = pieza(organico(bola(.23, 34, .13), .024, 2, .5)); d['nucleo_l'] = pieza(esfera(.165, 18, 12))
+    d['celula'] = pieza(organico([caja(.8, .62, .6, .16, 3)], .045, 4, .6)); d['nucleo_c'] = pieza(esfera(.15, 16, 12))
+    d['anticuerpo'] = pieza(unir(tubo([(0, -.11, 0), (0, 0, 0)], .02, 8, True), *[tubo([(0, 0, 0), (s * .075, .095, 0)], .02, 8, True) for s in (1, -1)]))
+    d['virus'] = pieza(unir(esfera(.07, 12, 8), *[mover(esfera(.018, 7, 5), tuple(V((math.sin(b) * math.cos(a), math.cos(b), math.sin(b) * math.sin(a))) * .09)) for a, b in [(k * 2.4, math.acos(1 - 2 * (k + .5) / 16)) for k in range(16)]]))
+    d['globulo'] = pieza(torno([(0, -.022), (.05, -.03), (.1, -.05), (.14, -.045), (.16, 0), (.14, .045), (.1, .05), (.05, .03), (0, .022)], 16), partir=False)
+    return d
+
 ESCENAS = {k[2:]: f for k, f in list(globals().items()) if k.startswith('e_')}
 if __name__ == '__main__':
     arg = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [a for a in sys.argv[1:] if a in ESCENAS]
