@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=32">
+<link rel="stylesheet" href="bio.css?v=33">
 <style>
 .mol-tab{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,.8fr));gap:4px;font-size:.88rem}
 .mol-tab .h{font-weight:800;text-align:center;padding:6px 2px;color:var(--cn-brand-d)}
@@ -72,6 +72,7 @@
       <div><div class="chips" id="lab-al" role="group" aria-label="Alimento" style="margin-bottom:8px"></div><div class="chips" id="lab-re" role="group" aria-label="Reactivo"></div><p id="lab-t" aria-live="polite" style="margin-top:10px"></p></div>
       <div><div id="rea3-box" hidden></div><svg id="tubo" viewBox="0 0 120 220" aria-hidden="true"></svg></div>
     </div>
+    <div class="conclusion" data-lab="reactivos" data-titulo="Laboratorio: biomoléculas en los alimentos"></div>
     <h3 style="margin-top:18px">⚙️ Una enzima y su sustrato: ¿qué pasa con el pH y la temperatura?</h3>
     <p>Una <b>enzima</b> es una proteína que acelera una reacción sin gastarse. Su <b>sitio activo</b> es una hendidura donde encaja el <b>sustrato</b>. En la digestión, el agua parte el sustrato en dos <b>productos</b> (hidrólisis). Cambia el pH o la temperatura y mira la forma de la enzima.</p>
     <div class="card" id="e3-ctl">
@@ -82,6 +83,7 @@
     <div id="e3-wrap" hidden><div id="e3-box" data-pantalla="Enzima en 3D"></div><p class="ayuda" style="margin:8px 0 12px">Gira la enzima con el dedo. La enzima no se consume: queda lista para otra molécula. Es un modelo hecho en Blender: las formas son didácticas, no a escala real.</p></div>
     <div class="card" style="margin-bottom:12px"><p id="e3-exp" aria-live="polite"></p></div>
     <div id="e3-msg" class="ayuda" hidden></div>
+    <div class="conclusion" data-lab="enzimas" data-titulo="Experimento: la enzima, el pH y la temperatura"></div>
     <div class="chequeo" data-ok="1" data-exp="El lugol (yodo) se pone azul oscuro con el almidón, la reserva de energía de las plantas como el maíz de la arepa.">
       <div class="q">A una arepa le pones lugol y se pone azul oscuro. ¿Qué biomolécula tiene?</div>
       <div class="ops"><button class="op" data-por="Las proteínas se detectan con Biuret, que se pone violeta.">Proteína</button><button class="op">Almidón (un carbohidrato)</button><button class="op" data-por="Los lípidos dejan una mancha traslúcida en el papel o se tiñen de rojo con Sudán III.">Lípido</button></div>
@@ -232,7 +234,7 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=32"></script>
+<script src="bio.js?v=33"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){

@@ -209,10 +209,11 @@ function montarConclusiones(raiz){
   (raiz||document).querySelectorAll('.conclusion:not([data-listo])').forEach(function(C){
     C.setAttribute('data-listo','');
     var lab=C.getAttribute('data-lab')||'lab',clave='bionom_conclusion_'+lab,tit=C.getAttribute('data-titulo')||'Informe de laboratorio';
-    var CAMPOS=[['hip','🔮 Mi hipótesis','¿Qué esperabas que pasara y por qué?'],['res','📊 Mis resultados','¿Qué observaste? Escribe los datos más importantes.'],['con','✅ Mi conclusión','¿Se cumplió tu hipótesis? ¿Qué datos lo muestran?'],['mej','🔁 Lo haría distinto','¿Qué cambiarías o qué nueva pregunta te queda?']];
+    var CAMPOS=[['hip','🔮 Mi hipótesis','¿Qué esperabas que pasara y por qué?'],['var','🎯 Mis variables','¿Qué cambiaste? ¿Qué mediste? ¿Qué dejaste igual para comparar?'],['res','📊 Mis resultados','¿Qué observaste? Escribe los datos más importantes.'],['con','✅ Mi conclusión','¿Se cumplió tu hipótesis? ¿Qué datos lo muestran?'],['mej','🔁 Lo haría distinto','¿Qué cambiarías o qué nueva pregunta te queda?']];
     var g={};try{g=JSON.parse(localStorage.getItem(clave)||'{}');}catch(e){}
     var es=function(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');};
     C.innerHTML='<div class="card concl"><h3>✍️ Escribe tu conclusión</h3><p class="concl-ayuda">Comunicar lo que encontraste es parte del trabajo científico. Se guarda en este equipo mientras escribes.</p>'+
+      '<details class="concl-guia"><summary>¿Cómo se diseña un experimento?</summary><ul><li><b>Variable independiente:</b> lo único que tú cambias.</li><li><b>Variable dependiente:</b> lo que mides.</li><li><b>Variables controladas:</b> lo que dejas igual.</li><li><b>Control:</b> el caso sin el cambio, para comparar.</li><li><b>Repeticiones:</b> repite varias veces; una sola medida puede engañar.</li></ul></details>'+
       '<div class="concl-fila"><label>Nombre <input type="text" data-c="nom" value="'+es(g.nom)+'"></label><label>Curso <input type="text" data-c="cur" value="'+es(g.cur)+'" style="max-width:7em"></label></div>'+
       CAMPOS.map(function(c){return '<label class="concl-c"><b>'+c[1]+'</b><span>'+c[2]+'</span><textarea rows="3" data-c="'+c[0]+'">'+es(g[c[0]])+'</textarea></label>';}).join('')+
       '<div class="concl-bt"><button type="button" class="cn-btn cn-btn--primary" data-acc="imp">🖨️ Imprimir o guardar en PDF</button><button type="button" class="cn-btn" data-acc="bor">🗑️ Borrar</button><span class="concl-ok" aria-live="polite"></span></div></div>';

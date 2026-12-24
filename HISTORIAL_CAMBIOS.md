@@ -6,6 +6,19 @@
 
 ---
 
+## Versión 2.134 — 24 de diciembre de 2026 · Conclusiones y diseño experimental en los laboratorios
+
+**Contexto.** Segunda tanda del «haz todo»: pocos laboratorios pedían comunicar resultados.
+
+**Cambios.**
+- Recuadro «Escribe tu conclusión» en cinco laboratorios más: selección natural (`evolucion`), glóbulo rojo y sal (`celula`), fototropismo (`funciones`), reactivos y enzimas (`nutricion`).
+- El recuadro (`bio.js`) tiene un campo nuevo, «Mis variables», y una guía desplegable «¿Cómo se diseña un experimento?» (variables, control y repeticiones). Vale para todos los laboratorios; también sale en el informe impreso.
+- `bio.js` y `bio.css` `?v=33`; `sw.js`: `bionom-v147`.
+
+**Pasos manuales.** Ninguno.
+
+---
+
 ## Versión 2.133 — 24 de diciembre de 2026 · Revisión de calidad, tanda 1: preguntas, textos largos y prueba automática
 
 **Contexto.** El docente pidió una revisión como experto en control de calidad de biología y luego «haz todo». Se hace por tandas.
