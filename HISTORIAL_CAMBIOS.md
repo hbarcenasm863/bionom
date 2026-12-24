@@ -6,6 +6,26 @@
 
 ---
 
+## Versión 2.133 — 24 de diciembre de 2026 · Revisión de calidad, tanda 1: preguntas, textos largos y prueba automática
+
+**Contexto.** El docente pidió una revisión como experto en control de calidad de biología y luego «haz todo». Se hace por tandas.
+
+**Preguntas Saber.** En 71 preguntas la respuesta correcta se delataba por ser más de 30 % más larga que las demás opciones. Se emparejaron las opciones (bloque al final de `docente-datos.js`; no cambian enunciados ni etiquetas). Ya no queda ninguna así. `saber-juego.js` regenerado.
+
+**Auditoría con agentes expertos (2: biología, y evaluación Saber y currículo).** Resolvieron a ciegas y coincidieron en 70 de 71; la diferencia fue un error de cada agente en la misma pregunta, no de la clave. Se aplicaron sus ajustes: distractores absurdos o que se descartaban solos, explicaciones que citaban opciones antiguas y **un error que ya existía**: en la gráfica de glucosa la planta necesita otra fuente de energía en las primeras 4 horas, no 5.
+
+**Otros.**
+- Se partieron los párrafos de más de 80 palabras (`ambiente`, `funciones`, `sistemas`, `reproduccion`, `evolucion`).
+- Se borró `undefined/gb.png`, una captura sobrante.
+- Nuevo `herramientas/probar-paginas.js`: abre todas las páginas en computador y celular simulado y avisa de errores o desbordes (17 sin problemas).
+- `sw.js`: `bionom-v146`.
+
+**Pasos manuales.** Ninguno.
+
+**Pendientes del plan.** Auditar la película de mitosis y meiosis, los rótulos de la célula 3D y el torso; conclusiones y diseño experimental en más laboratorios; fuentes de cifras; módulos de virus y resistencia a antibióticos y de muestreo de biodiversidad; cladogramas, Hardy-Weinberg, epigenética y apoptosis; uso sin internet de los modelos 3D. Las pruebas con estudiantes, celulares reales y lector de pantalla las debe hacer el docente. Queda además que en el 33 % de las preguntas Saber la correcta sigue siendo la más larga, aunque por poco (al azar sería 25 %).
+
+---
+
 ## Versión 2.132 — 23 de diciembre de 2026 · Cruce de dos características, reproducción, red trófica y suelo en 3D (Blender)
 
 **Contexto.** El docente pidió seguir con el cruce de dos características, las animaciones de reproducción, la red trófica y el suelo.
