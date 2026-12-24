@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'bionom-v147';
+const CACHE = 'bionom-v148';
 const FONT_CACHE = 'bionom-fonts-v1';
 
 const ASSETS = [
@@ -23,7 +23,7 @@ const ASSETS = [
   './cuerpo.js',
   './repro-anim.js',
   './dogma-anim.js','./respiracion-anim.js','./nivel-bio.js','./dba-bio.js','./dba-ajustes.js',
-  './embrion-fig.js','./modelo3d.js','./microlab.js','./lab3d-carga.js','./lab3d.js',
+  './embrion-fig.js','./modelo3d.js','./microlab.js','./lab3d-carga.js','./sin-internet.js','./lab3d.js',
   './fotos.js',
   './fotos-datos.js',
   './genetica.html',
@@ -42,6 +42,8 @@ const ASSETS = [
   './saber-icfes.js',
   './icfes-datos.js',
   './docente-datos.js',
+  './virus.html',
+  './muestreo.html',
   './revision-ref.js',
   './banco-sel.js',
   './contador.js',
@@ -93,7 +95,7 @@ self.addEventListener('activate', e => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(k => k !== CACHE && k !== FONT_CACHE)
+          .filter(k => k !== CACHE && k !== FONT_CACHE && k !== 'bionom-3d')
           .map(k => caches.delete(k))
       )
     )

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=33">
+<link rel="stylesheet" href="bio.css?v=34">
 <style>
 .mapa-co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:860px){.mapa-co{grid-template-columns:1fr}}
@@ -202,13 +202,14 @@
     <p class="lead">Lee la pista y toca en el mapa de arriba la <b>región</b> correcta.</p>
     <p>Son 8 preguntas al azar. Al empezar, la pregunta aparece encima del mapa.</p>
     <button type="button" class="cn-btn cn-btn--primary" id="reto-btn">▶ Empezar reto</button>
-    <div class="sig"><a href="ecosistemas.html"><small>← Anterior</small><b>🌳 Ecosistemas</b></a><a class="der" href="ambiente.html"><small>Siguiente →</small><b>🌍 Ambiente y cambio climático</b></a></div>
+    <details class="fuentes"><summary>📚 De dónde salen las cifras de esta página</summary><ul><li><b>Primeros lugares en especies:</b> Ministerio de Ambiente y Desarrollo Sostenible. (s. f.). <i>Colombia tiene 67 000 especies de fauna y flora registradas</i>. <a href="https://www.minambiente.gov.co/colombia-tiene-67-000-especies-de-fauna-y-flora-registradas/" target="_blank" rel="noopener">www.minambiente.gov.co</a></li><li><b>Páramos (cerca del 50 % del mundo):</b> Mecanismo de intercambio de información del Convenio sobre la Diversidad Biológica e Instituto Humboldt. <i>Ecosistemas</i>. <a href="https://co.chm-cbd.net/ecosystems" target="_blank" rel="noopener">co.chm-cbd.net</a></li><li><b>Bosque seco tropical (menos del 8 %):</b> Instituto Humboldt, citado en El Heraldo. (s. f.). <i>Colombia, un país que descubre su biodiversidad</i>. <a href="https://www.elheraldo.co/ciencia/colombia-un-pais-que-descubre-su-biodiversidad-655101" target="_blank" rel="noopener">www.elheraldo.co</a></li><li><b>Amazonía (cerca del 42 % del territorio):</b> Ministerio de Ambiente y Desarrollo Sostenible. <i>Ecorregión Amazonía</i>. <a href="https://www.minambiente.gov.co/?p=75810" target="_blank" rel="noopener">www.minambiente.gov.co</a></li></ul><p>Las cifras cambian con cada inventario y según cómo se mida. Por ejemplo, para los páramos otras fuentes dan 43 %. Lo importante es la proporción, no el número exacto.</p></details>
+    <div class="sig"><a href="muestreo.html"><small>← Anterior</small><b>🔎 Muestreo de biodiversidad</b></a><a class="der" href="ambiente.html"><small>Siguiente →</small><b>🌍 Ambiente y cambio climático</b></a></div>
   </section>
 </main>
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=33"></script>
+<script src="bio.js?v=34"></script>
 <script src="mapa-colombia.js?v=13"></script>
 <script>
 (function(){
@@ -230,7 +231,7 @@ var ECO={
 /* ═══ Regiones ═══ */
 var REG={
  caribe:{n:'Región Caribe',c:'#f2b33d',cl:'Cálida; de húmeda al sur a muy seca en La Guajira.',re:'Llanuras, ciénagas y la Sierra Nevada de Santa Marta, la montaña junto al mar más alta del mundo (5775 m).',eco:['seco','desierto','manglar','humedal','arrecife','paramo','nival'],fa:'Flamenco rosado, manatí, caimán aguja, tití cabeciblanco (solo vive en Colombia), cardones y trupillos.',am:'Deforestación del bosque seco, ganadería extensiva y contaminación de las ciénagas.',lab:[-74.6,9.4]},
- andina:{n:'Región Andina',c:'#b5673d',cl:'Depende de la altura: todos los pisos térmicos, de cálido a nival.',re:'Las tres cordilleras (Occidental, Central y Oriental) y los valles del Magdalena y del Cauca.',eco:['andino','paramo','nival','seco','humedal'],fa:'Oso de anteojos, cóndor de los Andes, colibríes, frailejones, palma de cera (árbol nacional) y la orquídea Cattleya trianae (flor nacional).',am:'Es la región más poblada (cerca del 70 % de los colombianos). Expansión de cultivos y ganadería hacia los páramos, minería y crecimiento de ciudades.',lab:[-75.0,5.4]},
+ andina:{n:'Región Andina',c:'#b5673d',cl:'Depende de la altura: todos los pisos térmicos, de cálido a nival.',re:'Las tres cordilleras (Occidental, Central y Oriental) y los valles del Magdalena y del Cauca.',eco:['andino','paramo','nival','seco','humedal'],fa:'Oso de anteojos, cóndor de los Andes, colibríes, frailejones, palma de cera (árbol nacional) y la orquídea Cattleya trianae (flor nacional).',am:'Es la región más poblada: allí vive la mayoría de los colombianos. Expansión de cultivos y ganadería hacia los páramos, minería y crecimiento de ciudades.',lab:[-75.0,5.4]},
  pacifica:{n:'Región Pacífica',c:'#2f9e6e',cl:'Cálida y de las más lluviosas del mundo: en Lloró (Chocó) caen más de 10 000 mm de lluvia al año.',re:'Llanura selvática entre la cordillera Occidental y el océano Pacífico, con la serranía del Baudó.',eco:['humedo','manglar','arrecife'],fa:'Rana dorada venenosa, ballenas jorobadas (llegan entre julio y octubre a tener sus crías), tortugas marinas y miles de especies que solo viven aquí.',am:'Minería ilegal de oro con mercurio, tala de madera y cultivos ilícitos.',lab:[-77.25,5.2]},
  orinoquia:{n:'Región de la Orinoquía',c:'#e2775a',cl:'Cálida, con una temporada de lluvias que inunda las sabanas y otra seca muy marcada.',re:'Llanuras (los Llanos Orientales) atravesadas por grandes ríos que van al Orinoco; la serranía de la Macarena.',eco:['sabana','humedal','humedo'],fa:'Chigüiro, caimán del Orinoco (en peligro crítico), anaconda, garzas, palma de moriche y la planta acuática roja de Caño Cristales.',am:'Monocultivos (palma de aceite), quemas de sabana y explotación de petróleo.',lab:[-70.6,4.8]},
  amazonia:{n:'Región de la Amazonía',c:'#3c8a3c',cl:'Cálida y húmeda todo el año.',re:'Llanura selvática con ríos enormes de aguas blancas y negras, y antiguas mesetas de roca (tepuyes) como las de Chiribiquete.',eco:['humedo','humedal'],fa:'Delfín rosado, jaguar, anaconda, danta, guacamayas, victoria regia y cientos de especies de peces.',am:'Deforestación para ganadería (praderización), cultivos ilícitos y minería ilegal. Ocupa cerca del 42 % del territorio nacional.',lab:[-71.6,0.3]},

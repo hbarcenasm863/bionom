@@ -12,5 +12,11 @@ fs.readdirSync('.').forEach(f=>{
     for(const m of s.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="(?!text\/javascript)[^"]*")[^>]*>([\s\S]*?)<\/script>/g)){i++;if(m[1].trim())revisar(f+' (script '+i+')',m[1]);}
   }
 });
+// los modelos 3D deben estar en la lista de descarga sin internet
+const lista={window:{},document:{querySelector(){return null;}},navigator:{}};
+vm.runInNewContext(fs.readFileSync('sin-internet.js','utf8'),lista);
+const tiene=lista.window.BIO_3D_ARCHIVOS,hay=fs.readdirSync('.').filter(f=>/3d(-datos|-carga)?\.js$/.test(f)).concat(fs.readdirSync('lab3d').filter(f=>f.endsWith('.js')).map(f=>'lab3d/'+f),'vendor/three.min.js');
+hay.filter(f=>!tiene.includes(f)).forEach(f=>{malos++;console.log('✗ falta en sin-internet.js:',f);});
+tiene.filter(f=>!fs.existsSync(f)).forEach(f=>{malos++;console.log('✗ sin-internet.js pide un archivo que no existe:',f);});
 console.log(malos?('✗ '+malos+' con errores de '+n+' revisados'):('✓ '+n+' scripts revisados, sin errores de sintaxis'));
 process.exit(malos?1:0);

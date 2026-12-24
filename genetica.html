@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=33">
+<link rel="stylesheet" href="bio.css?v=34">
 <style>
 .fig svg[width]{width:auto;display:inline-block}
 .alelos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:center}
@@ -169,6 +169,7 @@
     <a href="#proteinas">🏭 Del gen a la proteína</a>
     <a href="#arn">📜 Tipos de ARN</a>
     <a href="#mutaciones">⚠️ Mutaciones</a>
+    <a href="#epigenetica">🔒 Epigenética</a>
     <a href="#biotecnologia">🧪 Biotecnología</a>
   </nav>
 
@@ -446,6 +447,23 @@
   </section>
 
   <!-- ═══ BIOTECNOLOGÍA ═══ -->
+  <section class="sec" id="epigenetica">
+    <h2><span class="n">11b</span> Epigenética: el mismo ADN, distinto uso <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h2>
+    <p class="lead">Una neurona y una célula de tu piel tienen casi el mismo ADN. ¿Por qué son tan distintas? Porque usan genes diferentes. La <b>epigenética</b> estudia las marcas que cambian el uso de los genes <b>sin cambiar las letras</b> del ADN.</p>
+    <div class="pasos" data-titulo="Cómo se enciende o se apaga un gen">
+      <div class="paso" data-t="Metilación"><h3>🔒 Marcas sobre el ADN</h3><p>Unas enzimas agregan grupos metilo a ciertas citosinas. Cuando hay muchos al comienzo de un gen, casi siempre queda <b>apagado</b>.</p></div>
+      <div class="paso" data-t="Histonas"><h3>🧵 ADN apretado o suelto</h3><p>El ADN se enrolla en proteínas llamadas <b>histonas</b>. Si queda muy apretado, el gen no se puede leer; si se afloja, sí.</p></div>
+      <div class="paso" data-t="Memoria"><h3>👯 Las células hijas recuerdan</h3><p>Muchas marcas se copian cuando la célula se divide. Por eso una célula del hígado produce más células del hígado.</p></div>
+      <div class="paso" data-t="Ambiente"><h3>🐝 El caso de las abejas</h3><p>Una larva de abeja se vuelve reina u obrera según cómo la alimenten, aunque su ADN podría dar cualquiera de las dos. En ese cambio participan marcas epigenéticas.</p></div>
+    </div>
+    <div class="clave">Una <b>mutación</b> cambia la secuencia del ADN. Una <b>marca epigenética</b> no la cambia, y muchas veces se puede quitar.</div>
+    <div class="dato">Cuidado con los titulares: en los seres humanos la mayoría de las marcas se borran en dos momentos: en las células que formarán los óvulos y espermatozoides, y en los primeros días del embrión. Todavía se investiga cuánto puede pasar de una generación a otra.</div>
+    <div class="chequeo" data-ok="0" data-exp="La secuencia es la misma, así que la diferencia está en cómo se usa el gen: por ejemplo, más metilación en uno de ellos.">
+      <div class="q">Dos gemelos idénticos tienen un gen con las mismas letras de ADN, pero en uno está activo y en el otro casi apagado. ¿Qué lo explica mejor?</div>
+      <div class="ops"><button class="op">Marcas epigenéticas diferentes en ese gen</button><button class="op" data-por="Una mutación cambiaría la secuencia, y aquí es la misma.">Una mutación en el gen de uno de los dos</button><button class="op" data-por="Los gemelos idénticos vienen del mismo cigoto y tienen los mismos cromosomas.">Que uno heredó más cromosomas que el otro</button></div>
+    </div>
+  </section>
+
   <section class="sec" id="biotecnologia">
     <h2><span class="n">12</span> Biotecnología: ¿hasta dónde debemos llegar?</h2>
     <p class="lead">La <b>biotecnología</b> usa seres vivos o sus moléculas para producir algo útil. Hacer pan o yogur ya es biotecnología; hoy además podemos <b>leer, cortar y pegar genes</b>. Eso trae grandes beneficios y preguntas éticas difíciles. Lee cada técnica, piensa tu posición y luego mira los argumentos de los dos lados.</p>
@@ -471,7 +489,7 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=33"></script>
+<script src="bio.js?v=34"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){

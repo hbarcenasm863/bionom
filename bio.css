@@ -367,3 +367,5 @@ html.sin-scroll,html.sin-scroll body{overflow:hidden}
 .con-pantalla.en-pantalla.anat{display:grid;align-content:start}
 .con-pantalla.en-pantalla.anat>.btn-pantalla{grid-column:1/-1}
 @media(orientation:landscape){.con-pantalla.en-pantalla.anat{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media(pointer:coarse){.chip,.cn-btn{min-height:44px}.ctrl input[type=range]{min-height:44px}}
+.fuentes{margin:14px 0;border:1px solid var(--cn-brd);border-radius:12px;padding:4px 14px;background:#fff;font-size:.88rem}.fuentes summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.fuentes li{margin:6px 0}.fuentes a{overflow-wrap:anywhere}

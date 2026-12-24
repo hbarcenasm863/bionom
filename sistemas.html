@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=33">
+<link rel="stylesheet" href="bio.css?v=34">
 <style>
 #neurona .fig{max-width:520px}
 .escalon{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -107,12 +107,14 @@
     <p class="ayuda" id="tor3-carga" role="status" hidden>Cargando 3D…</p>
     <div id="tor3-wrap" hidden>
       <h3>El torso en 3D, sistema por sistema</h3>
-      <p class="ayuda" style="margin:4px 0 8px">Escoge un sistema: se muestra opaco y los demás se atenúan (o desaparecen con <b>Solo este</b>). Toca cualquier órgano para leer su función (también los atenuados) o búscalo en la lista de órganos. Gira el cuerpo con un dedo, acerca o aleja con la rueda, el pellizco o los botones Acercar y Alejar, y desplázalo con dos dedos (o con el botón derecho del ratón). La cámara se queda donde la dejes; «Encuadrar» la lleva al órgano elegido y «Ver por dentro» vuelve transparente lo que lo tapa.</p>
+      <p class="ayuda" style="margin:4px 0 8px">Escoge un sistema: se muestra opaco y los demás se atenúan (o desaparecen con <b>Solo este</b>). Toca cualquier órgano, o búscalo en la lista, para leer su función.</p>
 <p class="ayuda" style="margin:4px 0 8px">La figura se ve de frente: el <b>hígado</b> queda a la derecha del paciente (a tu izquierda) y el <b>estómago</b>, el <b>bazo</b> y la punta del <b>corazón</b>, a su izquierda.</p>
       <div id="tor3-box" data-pantalla="El torso humano en 3D"></div>
+      <details class="ayuda" style="margin:8px 0 0"><summary style="cursor:pointer;font-weight:700;padding:6px 0">Cómo manejarlo (gestos y teclado)</summary><p>Gira el cuerpo con un dedo, acerca o aleja con la rueda, el pellizco o los botones, y desplázalo con dos dedos (o el botón derecho del ratón). «Encuadrar» lleva la cámara al órgano elegido y «Ver por dentro» vuelve transparente lo que lo tapa.</p>
+<p class="ayuda" style="margin:8px 0 12px">Haz clic en la figura o pulsa Tab para activar el teclado: flechas para girar, Mayús con las flechas para desplazar, + y − para acercar o alejar, E para encuadrar el órgano elegido, 0 a 9 para elegir el sistema, [ y ] para cambiar de órgano, S para «Solo este», P para pausar, R para la vista inicial, Esc para quitar la selección.</p></details>
       <p class="ayuda" style="margin:8px 0 12px">Ficha viva en 3D hecha en Blender; las formas y los tamaños son didácticos, no a escala clínica. Los órganos reproductores son un esquema: se muestran juntos los femeninos y los masculinos, y los testículos en realidad cuelgan fuera del abdomen, en el escroto. El dibujo 2D solo muestra las gónadas (sistema endocrino); la reproducción, el ciclo menstrual y la prevención se estudian en el módulo de Reproducción.</p>
 <p class="ayuda" style="margin:8px 0 12px">En el 3D, «Esquelético» muestra solo los huesos (en el dibujo 2D, Locomotor, se agregan los músculos).</p>
-<p class="ayuda" style="margin:8px 0 12px">Haz clic en la figura o pulsa Tab para activar el teclado: flechas para girar, Mayús con las flechas para desplazar, + y − para acercar o alejar, E para encuadrar el órgano elegido, 0 a 9 para elegir el sistema, [ y ] para cambiar de órgano, S para «Solo este», P para pausar, R para la vista inicial, Esc para quitar la selección.</p>
+
       <p class="ayuda" style="margin:0 0 12px"><b>Código de color:</b> las arterias se pintan de rojo y las venas de azul por convención; no es el color real de la sangre. La arteria pulmonar (azul) lleva sangre pobre en O₂ y las venas pulmonares (rojas) la llevan rica en O₂.</p>
     </div>
     <h3 id="esq2d">Esquema plano (2D)</h3>
@@ -312,13 +314,14 @@
       <div class="ops"><button class="op">Tomar suficiente agua y comer poca sal.</button><button class="op" data-por="Los analgésicos sin control médico pueden dañar los riñones.">Tomar analgésicos todos los días sin que lo recete un médico.</button><button class="op" data-por="El exceso de sal obliga a los riñones a trabajar más.">Comer mucha sal para que el cuerpo la elimine.</button></div>
     </div>
     <p><b>Reflexiona:</b> ¿qué hábito tuyo cuida a tus sistemas? ¿Cuál podrías mejorar con ayuda de tu familia?</p>
+    <details class="fuentes"><summary>📚 De dónde salen las cifras de esta página</summary><ul><li><b>Latidos por día y sangre filtrada por los riñones:</b> Betts, J. G. y otros. (2022). <i>Anatomy and Physiology 2e</i>. OpenStax. <a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">openstax.org</a></li></ul><p>Son valores típicos de una persona adulta en reposo; cambian con la edad, el tamaño y la actividad.</p></details>
     <div class="sig"><a href="ambiente.html"><small>← Anterior</small><b>🌍 Ambiente</b></a><a class="der" href="funciones.html"><small>Siguiente →</small><b>🐙 Funciones vitales comparadas</b></a></div>
   </section>
 </main>
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=33"></script>
+<script src="bio.js?v=34"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script src="cuerpo.js?v=14"></script>
 <script>
@@ -546,7 +549,7 @@ grafG();document.getElementById('h-t').textContent='Empieza en 90 mg/dL, en ayun
     cargando=true;
     var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
     var car=document.getElementById('tor3-carga');if(car)car.hidden=false;
-    pre.then(function(){return cargarJS('torso3d-datos.js?v=3');}).then(function(){return cargarJS('torso3d.js?v=3');}).then(function(){
+    pre.then(function(){return cargarJS('torso3d-datos.js?v=3');}).then(function(){return cargarJS('torso3d.js?v=4');}).then(function(){
       if(!window.TORSO3D){cargando=false;return;}
       var wrap=document.getElementById('tor3-wrap');
       t3=window.TORSO3D.montar(document.getElementById('tor3-box'),{sistema:'todos',alCambiar:function(s){if(s!=='todos'&&window.__verSis&&document.querySelector('#sist-btns [data-s="'+s+'"]'))window.__verSis(s);},alFallar:function(){wrap.hidden=true;}});

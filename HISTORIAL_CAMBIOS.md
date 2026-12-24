@@ -6,6 +6,42 @@
 
 ---
 
+## Versión 2.135 — 24 de diciembre de 2026 · Virus, muestreo, cladogramas y profundización; modelos 3D sin internet
+
+**Contexto.** Resto del plan de la revisión de calidad («haz todo»). El docente pidió además que las correcciones quedaran lo mejor posible.
+
+**Páginas nuevas.**
+- `virus.html` (subpágina de Reinos): qué es un virus, ciclo, vacunas, simulación de resistencia a los antibióticos con tres casos y tabla comparativa, plásmidos (profundización) y cuándo sirve un antibiótico. En el recorrido, la resistencia va en 9.°.
+- `muestreo.html` (subpágina de Ecosistemas): cuadrantes, transecto, captura-recaptura (profundización), otras técnicas y bitácora.
+
+**Secciones nuevas.** Cladograma para leer y construir (`evolucion` §09b, 9.°). Como profundización 10.°–11.°: Hardy-Weinberg (`evolucion` §13b), epigenética (`genetica` §11b) y apoptosis (`division` §06b).
+
+**Correcciones de los modelos 3D.**
+- Mitosis y meiosis: solo dos de las cuatro cromátidas se recombinan, telofase II del óvulo y rótulos de alelos.
+- Célula: los nombres van a los lados, con flechas, y ya no se tapan.
+- Torso: el punto amarillo cae sobre el órgano también cuando son dos (nervios, riñones, uréteres…).
+- En los tres: uso con teclado y con lector de pantalla.
+
+**Sin internet.** Botón en el pie de la portada para guardar los modelos 3D en el equipo (unos 15 MB, opcional; `sin-internet.js`, caché `bionom-3d`). Probado sin conexión. `revisar-sintaxis.js` avisa si un modelo nuevo no está en la lista.
+
+**Fuentes de las cifras.** Desplegable «De dónde salen las cifras» en Ecosistemas de Colombia, Ambiente, Sistemas y Nutrición, y la fuente del citocromo c en Evolución. Se quitó el «70 % de los colombianos» de la región Andina porque no se encontró una fuente oficial.
+
+**Conclusiones.** `bio.js`: guía propia para muestreos, aviso de que la tabla no se guarda, y aviso si no se pudo guardar. Las fichas y cajas también se activan con la barra espaciadora.
+
+**Auditoría con agentes expertos (6).** Modelos 3D: biología, y didáctica y accesibilidad. Virus y muestreo: biología, y evaluación Saber, currículo y didáctica. Secciones nuevas: los mismos dos perfiles. Resolvieron a ciegas los chequeos y todas las claves coincidieron. Hallazgos principales, ya corregidos: la respuesta correcta era casi siempre la primera opción; una explicación contradecía la tabla de la simulación de resistencia; la simulación de la gripa eliminaba todas las bacterias sensibles; el árbol no se podía leer con lector de pantalla.
+
+**Archivos.** `bio.css?v=34`, `bio.js?v=34`, `division3d.js?v=3`, `celula3d.js?v=6`, `torso3d.js?v=4`; `sw.js`: `bionom-v148`. Matrices DBA y MEN actualizadas.
+
+**Pasos manuales.** Ninguno en Apps Script.
+
+**Pendiente.**
+- Abrir los enlaces de las fuentes: desde el entorno de Claude esas páginas oficiales están bloqueadas y solo se confirmaron en el buscador (por eso llevan «s. f.»). Falta también revisar en su norma el permiso de recolección que menciona `muestreo.html`.
+- Fotos reales con cita APA para virus y muestreo (los bancos limitaron las consultas).
+- Preguntas del juego y Saber sobre los temas nuevos.
+- Las hace el docente: pruebas con estudiantes, celulares reales y lector de pantalla.
+
+---
+
 ## Versión 2.134 — 24 de diciembre de 2026 · Conclusiones y diseño experimental en los laboratorios
 
 **Contexto.** Segunda tanda del «haz todo»: pocos laboratorios pedían comunicar resultados.

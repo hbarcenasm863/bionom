@@ -36,7 +36,9 @@ var MODULOS=[
   {id:'microscopio',padre:'celula',href:'microscopio.html',ico:'🔬',txt:'Microscopio',full:'Laboratorio de microscopía',niveles:['organelo','celula']},
   {id:'division',href:'division.html',ico:'✂️',txt:'División',full:'División celular: mitosis y meiosis',niveles:['celula','organismo']},
   {id:'reinos',href:'reinos.html',ico:'🍄',txt:'Reinos',full:'Reinos y clasificación',niveles:['organismo']},
+  {id:'virus',padre:'reinos',href:'virus.html',ico:'🦠',txt:'Virus',full:'Virus y antibióticos',niveles:['molecula','celula','poblacion']},
   {id:'ecosistemas',href:'ecosistemas.html',ico:'🌳',txt:'Ecosistemas',full:'Ecosistemas',niveles:['poblacion','comunidad','ecosistema','bioma','biosfera']},
+  {id:'muestreo',padre:'ecosistemas',href:'muestreo.html',ico:'🔎',txt:'Muestreo',full:'Muestreo de biodiversidad',niveles:['poblacion','comunidad','ecosistema']},
   {id:'regiones',href:'regiones.html',ico:'<span class="co" role="img" aria-label="Colombia"></span>',txt:'Colombia',full:'Ecosistemas de Colombia',niveles:['ecosistema','bioma']},
   {id:'ambiente',href:'ambiente.html',ico:'🌍',txt:'Ambiente',full:'Ambiente y cambio climático',niveles:['ecosistema','biosfera']},
   {id:'sistemas',href:'sistemas.html',ico:'❤️',txt:'Sistemas',full:'Sistemas del cuerpo',niveles:['tejido','organo','sistema','organismo']},
@@ -209,17 +211,18 @@ function montarConclusiones(raiz){
   (raiz||document).querySelectorAll('.conclusion:not([data-listo])').forEach(function(C){
     C.setAttribute('data-listo','');
     var lab=C.getAttribute('data-lab')||'lab',clave='bionom_conclusion_'+lab,tit=C.getAttribute('data-titulo')||'Informe de laboratorio';
-    var CAMPOS=[['hip','🔮 Mi hipótesis','¿Qué esperabas que pasara y por qué?'],['var','🎯 Mis variables','¿Qué cambiaste? ¿Qué mediste? ¿Qué dejaste igual para comparar?'],['res','📊 Mis resultados','¿Qué observaste? Escribe los datos más importantes.'],['con','✅ Mi conclusión','¿Se cumplió tu hipótesis? ¿Qué datos lo muestran?'],['mej','🔁 Lo haría distinto','¿Qué cambiarías o qué nueva pregunta te queda?']];
+    var mu=C.getAttribute('data-tipo')==='muestreo';
+    var CAMPOS=[['hip','🔮 Mi hipótesis','¿Qué esperabas que pasara y por qué?'],mu?['var','🎯 Mi muestreo','¿Qué contaste? ¿En qué área? ¿Cuántos cuadrantes y cómo los ubicaste?']:['var','🎯 Mis variables','¿Qué cambiaste? ¿Qué mediste? ¿Qué dejaste igual para comparar?'],['res','📊 Mis resultados','¿Qué observaste? Escribe los datos más importantes.'],['con','✅ Mi conclusión','¿Se cumplió tu hipótesis? ¿Qué datos lo muestran?'],['mej','🔁 Lo haría distinto','¿Qué cambiarías o qué nueva pregunta te queda?']];
     var g={};try{g=JSON.parse(localStorage.getItem(clave)||'{}');}catch(e){}
     var es=function(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');};
-    C.innerHTML='<div class="card concl"><h3>✍️ Escribe tu conclusión</h3><p class="concl-ayuda">Comunicar lo que encontraste es parte del trabajo científico. Se guarda en este equipo mientras escribes.</p>'+
-      '<details class="concl-guia"><summary>¿Cómo se diseña un experimento?</summary><ul><li><b>Variable independiente:</b> lo único que tú cambias.</li><li><b>Variable dependiente:</b> lo que mides.</li><li><b>Variables controladas:</b> lo que dejas igual.</li><li><b>Control:</b> el caso sin el cambio, para comparar.</li><li><b>Repeticiones:</b> repite varias veces; una sola medida puede engañar.</li></ul></details>'+
+    C.innerHTML='<div class="card concl"><h3>✍️ Escribe tu conclusión</h3><p class="concl-ayuda">Comunicar lo que encontraste es parte del trabajo científico. Se guarda en este equipo mientras escribes'+(C.getAttribute('data-tabla')?'; la tabla no, así que imprime antes de cerrar la página':'')+'. Si el equipo es compartido, borra al terminar.</p>'+
+      (mu?'<details class="concl-guia"><summary>¿Cómo se diseña un muestreo?</summary><ul><li><b>Pregunta:</b> qué quieres saber y de qué especie.</li><li><b>Área total:</b> cuánto mide el lugar.</li><li><b>Tamaño del cuadrante:</b> igual en todas las muestras.</li><li><b>Ubicación al azar:</b> no escojas los sitios.</li><li><b>Repeticiones:</b> varios cuadrantes; uno solo puede engañar.</li></ul></details>':'<details class="concl-guia"><summary>¿Cómo se diseña un experimento?</summary><ul><li><b>Variable independiente:</b> lo único que tú cambias.</li><li><b>Variable dependiente:</b> lo que mides.</li><li><b>Variables controladas:</b> lo que dejas igual.</li><li><b>Control:</b> el caso sin el cambio, para comparar.</li><li><b>Repeticiones:</b> repite varias veces; una sola medida puede engañar.</li></ul></details>')+
       '<div class="concl-fila"><label>Nombre <input type="text" data-c="nom" value="'+es(g.nom)+'"></label><label>Curso <input type="text" data-c="cur" value="'+es(g.cur)+'" style="max-width:7em"></label></div>'+
       CAMPOS.map(function(c){return '<label class="concl-c"><b>'+c[1]+'</b><span>'+c[2]+'</span><textarea rows="3" data-c="'+c[0]+'">'+es(g[c[0]])+'</textarea></label>';}).join('')+
       '<div class="concl-bt"><button type="button" class="cn-btn cn-btn--primary" data-acc="imp">🖨️ Imprimir o guardar en PDF</button><button type="button" class="cn-btn" data-acc="bor">🗑️ Borrar</button><span class="concl-ok" aria-live="polite"></span></div></div>';
     var ok=C.querySelector('.concl-ok'),tm=null;
-    C.addEventListener('input',function(e){var c=e.target.getAttribute('data-c');if(!c)return;g[c]=e.target.value;try{localStorage.setItem(clave,JSON.stringify(g));}catch(x){}
-      clearTimeout(tm);ok.textContent='Guardado ✓';tm=setTimeout(function(){ok.textContent='';},1500);});
+    C.addEventListener('input',function(e){var c=e.target.getAttribute('data-c');if(!c)return;g[c]=e.target.value;var bien=true;try{localStorage.setItem(clave,JSON.stringify(g));}catch(x){bien=false;}
+      clearTimeout(tm);tm=setTimeout(function(){ok.textContent=bien?'Guardado ✓':'No se pudo guardar: imprime antes de salir.';if(bien)tm=setTimeout(function(){ok.textContent='';},2500);},900);});
     C.querySelector('[data-acc="bor"]').onclick=function(){if(!confirm('¿Borrar lo que escribiste en este informe?'))return;g={};try{localStorage.removeItem(clave);}catch(x){}C.querySelectorAll('[data-c]').forEach(function(x){x.value='';});};
     C.querySelector('[data-acc="imp"]').onclick=function(){
       var tb=C.getAttribute('data-tabla')&&document.getElementById(C.getAttribute('data-tabla'));
@@ -336,7 +339,7 @@ function clasificar(cont,op){
   fichas.forEach(function(f,i){
     var el=document.createElement('span');el.className='ficha';el.textContent=f.t;el.tabIndex=0;el.setAttribute('role','button');el.draggable=true;el._f=f;
     el.addEventListener('click',function(){if(el.classList.contains('ok'))return;if(sel)sel.classList.remove('sel');sel=el===sel?null:el;if(sel)sel.classList.add('sel');});
-    el.addEventListener('keydown',function(e){if(e.key==='Enter')el.click();});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}});
     el.addEventListener('dragstart',function(e){sel=el;e.dataTransfer.setData('text','x');});
     pool.appendChild(el);
   });
@@ -355,7 +358,7 @@ function clasificar(cont,op){
   }
   cont.querySelectorAll('.caja').forEach(function(c){
     c.addEventListener('click',function(e){if(e.target.closest('.ficha.ok'))return;soltar(c);});
-    c.addEventListener('keydown',function(e){if(e.key==='Enter')soltar(c);});
+    c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();soltar(c);}});
     c.addEventListener('dragover',function(e){e.preventDefault();c.classList.add('over');});
     c.addEventListener('dragleave',function(){c.classList.remove('over');});
     c.addEventListener('drop',function(e){e.preventDefault();c.classList.remove('over');soltar(c);});
@@ -380,7 +383,7 @@ if(!document.getElementById('bio-bg')){var bg=document.createElement('div');bg.i
 armarMenu();
 /* ── hojas de referencia del tema, al final de cada página de contenido ── */
 (function(){
-  var HT={celula:['celula','microscopio','metodo'],microscopio:['microscopio','celula','metodo'],division:['division'],reinos:['clasificacion'],ecosistemas:['ecosistemas','niveles'],regiones:['ecosistemas'],ambiente:['ecosistemas','metodo'],sistemas:['sistemas','niveles'],funciones:['sistemas'],nutricion:['biomoleculas','sistemas'],reproduccion:['division','sistemas'],genetica:['mendel','codigo'],evolucion:['clasificacion','metodo']};
+  var HT={virus:['clasificacion'],muestreo:['ecosistemas','metodo'],celula:['celula','microscopio','metodo'],microscopio:['microscopio','celula','metodo'],division:['division'],reinos:['clasificacion'],ecosistemas:['ecosistemas','niveles'],regiones:['ecosistemas'],ambiente:['ecosistemas','metodo'],sistemas:['sistemas','niveles'],funciones:['sistemas'],nutricion:['biomoleculas','sistemas'],reproduccion:['division','sistemas'],genetica:['mendel','codigo'],evolucion:['clasificacion','metodo']};
   var NOM={niveles:'🗺️ Niveles de organización',metodo:'🧪 Método científico',microscopio:'🔬 El microscopio',celula:'🧫 La célula',division:'✂️ Mitosis y meiosis',clasificacion:'🍄 Clasificación',sistemas:'❤️ Sistemas del cuerpo',biomoleculas:'🍎 Biomoléculas y nutrición',mendel:'🌱 Genética mendeliana',codigo:'🧬 El código genético',ecosistemas:'🌳 Ecosistemas'};
   var lista=actual&&HT[actual.id],main=document.querySelector('main');if(!lista||!main)return;
   var d=document.createElement('div');d.className='ref-tema';

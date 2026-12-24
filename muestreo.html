@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muestreo de biodiversidad — BioNom</title>
+<meta name="description" content="Cuadrantes, transectos, captura y recaptura y bitácora de campo, con simulaciones.">
+<meta name="theme-color" content="#0f2a5f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
+<link rel="stylesheet" href="bio.css?v=34">
+<style>
+#q-svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tabla-x{overflow-x:auto}@media(max-width:480px){.tabla-x #q-tab th,.tabla-x #q-tab td,.tabla-x .tb th,.tabla-x .tb td{padding:4px 5px;font-size:.8rem}}.ctrl input[type=range]{height:44px}#q-tab,.tb{margin-top:10px;border-collapse:collapse;width:100%;font-size:.9rem}#q-tab th,#q-tab td,.tb th,.tb td{border:1px solid var(--cn-brd);padding:4px 8px;text-align:right}.tb caption{font-weight:700;text-align:left;margin-bottom:4px}.tb tbody th{text-align:left}
+</style>
+</head>
+<body>
+<nav class="site-nav"></nav>
+<main class="app">
+  <header class="cn-page-head">
+    <span class="kicker">🔎 Contar lo que no se puede contar</span>
+    <h1>Muestreo de biodiversidad</h1>
+    <p>Cuadrantes, transectos y captura y recaptura: cómo estudiar en el campo los seres vivos de un lugar sin contarlos uno por uno.</p>
+    <a class="nivel-chip" href="index.html">🗺️ Niveles: población → comunidad → ecosistema</a>
+  </header>
+  <div class="pre-claves" role="note"><b>🔑 Antes de empezar: palabras clave</b><small>Toca cada palabra para ver qué significa. Las vas a necesitar en todo el módulo.</small><div class="pc"><span class="term" data-def="Individuos de la misma especie que viven en un mismo lugar al mismo tiempo.">población</span><span class="term" data-def="Conjunto de poblaciones de distintas especies que viven en un mismo lugar.">comunidad</span><span class="term" data-def="Parte pequeña que se observa para saber cómo es el todo.">muestra</span><span class="term" data-def="Número de individuos por unidad de área.">densidad</span><span class="term" data-def="Número de especies distintas que hay en un lugar.">riqueza</span><span class="term" data-def="Marco cuadrado de área conocida dentro del cual se cuenta.">cuadrante</span><span class="term" data-def="Línea recta que se recorre anotando lo que hay a lo largo de ella.">transecto</span><span class="term" data-def="Calcular un valor aproximado del total a partir de una muestra.">estimar</span></div></div>
+
+  <nav class="toc" aria-label="En esta página">
+    <strong>En esta página</strong>
+    <a href="#porque">❓ Por qué muestrear</a>
+    <a href="#cuadrantes">🟩 Cuadrantes</a>
+    <a href="#transecto">📏 Transecto</a>
+    <a href="#recaptura">🐸 Captura y recaptura</a>
+    <a href="#metodos">📷 Otras técnicas</a>
+    <a href="#bitacora">📓 La bitácora</a>
+  </nav>
+
+  <section class="sec" id="porque">
+    <h2><span class="n">01</span> ¿Por qué muestrear?</h2>
+    <p class="lead">No se pueden contar todas las plantas de un potrero ni todos los peces de una ciénaga. Se observa una <b>muestra</b> y con ella se <b>estima</b> el total.</p>
+    <div class="clave">Una buena muestra es <b>al azar</b> (no escoges los sitios que te gustan) y tiene <b>varias repeticiones</b>. Más muestras hacen más precisa la estimación, pero <b>no corrigen</b> una muestra mal escogida.</div>
+    <div class="chequeo" data-ok="1" data-exp="Escoger los sitios sesga la muestra. Por eso los cuadrantes se ubican al azar.">
+      <div class="q">Para saber cuántas plantas de una especie hay en un parque, un grupo pone todos sus cuadrantes donde más se ven. ¿Qué pasa?</div>
+      <div class="ops"><button class="op" data-por="Contar fácil no hace que la muestra represente todo el parque.">La estimación saldrá exacta, porque allí es fácil contarlas</button><button class="op">La estimación saldrá más alta de lo real</button><button class="op" data-por="En los sitios con más plantas el promedio sube, no baja.">La estimación saldrá más baja de lo real</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="cuadrantes">
+    <h2><span class="n">02</span> Laboratorio: cuadrantes en un potrero</h2>
+    <p class="lead">El potrero mide 100 m²: cada casilla es 1 m². Cada ✿ es una planta de diente de león y solo aparece cuando lanzas el cuadrante. Estima cuántas hay en total.</p>
+    <div class="card" data-pantalla="Muestreo con cuadrantes">
+      <svg id="q-svg" viewBox="0 0 300 300" role="img" aria-label="Potrero dividido en 100 casillas"></svg>
+      <div class="ctrls"><button type="button" class="cn-btn cn-btn--primary" id="q-lan">Lanzar un cuadrante de 1 m²</button><button type="button" class="cn-btn" id="q-ver">Contar todo el potrero</button><button type="button" class="cn-btn" id="q-rei">Potrero nuevo</button></div>
+      <p id="q-msg" aria-live="polite"></p>
+      <div class="tabla-x" tabindex="0" role="region" aria-label="Tabla de cuadrantes"><table id="q-tab"><thead><tr><th style="white-space:nowrap">N.°</th><th>Plantas</th><th>Prom. por m²</th><th>Total est. (×100)</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="clave"><b>Densidad</b> = plantas contadas ÷ área muestreada. <b>Total estimado</b> = densidad × área total. En el campo, sortea las coordenadas: lanzar el marco a ojo introduce sesgo.</div>
+    <div class="conclusion" data-tipo="muestreo" data-lab="cuadrantes" data-tabla="q-tab" data-titulo="Laboratorio: muestreo con cuadrantes"></div>
+    <div class="chequeo" data-ok="2" data-exp="El promedio es 12 ÷ 4 = 3 plantas por m²; 3 × 100 = 300.">
+      <div class="q">En 4 cuadrantes de 1 m² se cuentan 2, 5, 3 y 2 plantas. ¿Cuántas se estiman en 100 m²?</div>
+      <div class="ops"><button class="op" data-por="12 es lo contado en los 4 m², no en los 100 m².">12</button><button class="op" data-por="Multiplicaste el total contado por 100 sin sacar el promedio por m².">1200</button><button class="op">300</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="transecto">
+    <h2><span class="n">03</span> Transecto: seguir un cambio</h2>
+    <p class="lead">Cuando el ambiente cambia de un sitio a otro, se tiende una cuerda y se pone un cuadrante cada cierta distancia. Así se ve <b>dónde</b> vive cada especie. Aquí los puntos no van al azar, sino a distancias fijas, porque interesa ver el cambio.</p>
+    <div class="tabla-x" tabindex="0" role="region" aria-label="Tabla del transecto"><table class="tb"><caption>Datos de ejemplo: transecto desde la orilla de un humedal</caption><thead><tr><th>Distancia a la orilla (m)</th><th>0</th><th>5</th><th>10</th><th>15</th><th>20</th></tr></thead><tbody><tr><th>Junco (individuos/m²)</th><td>18</td><td>11</td><td>3</td><td>0</td><td>0</td></tr><tr><th>Pasto (% del suelo cubierto)</th><td>0</td><td>10</td><td>35</td><td>70</td><td>85</td></tr><tr><th>Humedad del suelo (%)</th><td>85</td><td>70</td><td>52</td><td>35</td><td>30</td></tr></tbody></table></div>
+    <p>La <b>riqueza</b> también cambia: a 0 m hay una sola especie de planta (junco) y a 5 m hay dos (junco y pasto).</p>
+    <div class="chequeo" data-ok="0" data-exp="El junco disminuye al alejarse de la orilla, junto con la humedad. Para probar que la humedad es la causa haría falta un experimento.">
+      <div class="q">¿Qué se puede concluir de la tabla?</div>
+      <div class="ops"><button class="op">El junco abunda donde el suelo está más húmedo</button><button class="op" data-por="La tabla muestra que coinciden, no que el pasto seque el suelo.">El pasto es la causa de que el suelo se seque</button><button class="op" data-por="A 5 y 10 metros hay de las dos especies.">El junco y el pasto no pueden vivir juntos</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="recaptura">
+    <h2><span class="n">04</span> Captura, marca y recaptura <span class="nivel-prof">Profundización 10.°–11.°</span></h2>
+    <p class="lead">Para animales que se mueven: se capturan algunos, se marcan sin hacerles daño y se sueltan. Días después se captura otra muestra y se cuentan los marcados.</p>
+    <div class="card" data-pantalla="Captura y recaptura"><p><b>N ≈ (M × C) ÷ R</b>: M, marcados la primera vez; C, capturados la segunda; R, marcados que volvieron a aparecer.</p>
+      <div class="ctrl"><label for="cr-m">Ranas marcadas (M)</label><input type="range" id="cr-m" min="10" max="60" step="5" value="30"><b id="cr-mt">30</b></div>
+      <div class="ctrl"><label for="cr-c">Ranas capturadas después (C)</label><input type="range" id="cr-c" min="10" max="60" step="5" value="30"><b id="cr-ct">30</b></div>
+      <button type="button" class="cn-btn cn-btn--primary" id="cr-go">Capturar la segunda muestra</button>
+      <p id="cr-msg" aria-live="polite"></p></div>
+    <div class="clave">El método supone que las marcas no se caen, que las ranas marcadas se mezclan con las demás y que entre las dos capturas casi no nacen, mueren, llegan ni se van, y que todas tienen la misma probabilidad de ser capturadas.</div>
+    <div class="chequeo" data-ok="1" data-exp="N ≈ (20 × 30) ÷ 5 = 120.">
+      <div class="q">Se marcan 20 peces. Después se capturan 30 y 5 tienen marca. ¿Cuántos peces se estiman?</div>
+      <div class="ops"><button class="op" data-por="Sumaste marcados y capturados; hay que usar la proporción.">50</button><button class="op">120</button><button class="op" data-por="Falta dividir por los recapturados.">600</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="metodos">
+    <h2><span class="n">05</span> Otras técnicas, según el ser vivo</h2>
+    <div class="pasos" data-titulo="Cómo se muestrea cada grupo">
+      <div class="paso" data-t="Aves"><h3>🐦 Puntos de conteo</h3><p>Se espera quieto en un punto un tiempo fijo y se anotan las aves que se ven y se oyen.</p></div>
+      <div class="paso" data-t="Mamíferos"><h3>📷 Cámaras trampa</h3><p>Se activan con el movimiento y registran animales nocturnos o esquivos sin tocarlos.</p></div>
+      <div class="paso" data-t="Insectos"><h3>🕸️ Redes y trampas</h3><p>Se pasa una red entomológica un número fijo de veces o se usan trampas de caída y de luz.</p></div>
+      <div class="paso" data-t="Agua"><h3>💧 Redes de fondo</h3><p>Se remueven piedras y se recogen en una red los invertebrados que indican la calidad del agua.</p></div>
+    </div>
+    <div class="dato col">Respeta a los seres vivos: observa sin arrancar ni llevarte nada, devuelve cada piedra a su sitio y ve acompañado por tu docente. En Colombia, recolectar animales, plantas u otros seres vivos silvestres para investigar requiere permiso de la autoridad ambiental. En clase, practica la recaptura con fríjoles o tapas, no con ranas.</div>
+    <div class="chequeo" data-ok="2" data-exp="Un felino esquivo y nocturno se registra mejor con cámaras que se activan solas.">
+      <div class="q">¿Qué técnica conviene para saber si hay ocelotes (también llamados tigrillos en Colombia) en un bosque?</div>
+      <div class="ops"><button class="op" data-por="Los cuadrantes sirven para seres que no se mueven o se mueven muy poco.">Cuadrantes de 1 m² lanzados al azar</button><button class="op" data-por="El ocelote es nocturno y esquivo: casi nunca se deja ver.">Un recorrido corto de día, buscándolos a simple vista</button><button class="op">Cámaras trampa dejadas varios días</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="bitacora">
+    <h2><span class="n">06</span> La bitácora de campo</h2>
+    <p class="lead">Lo que no se anota se pierde. Anota en el momento, con letra clara y sin borrar: tacha y corrige al lado.</p>
+    <div class="card"><ul><li>Fecha, hora, lugar y estado del tiempo.</li><li>Tu pregunta y el método (tamaño y número de muestras).</li><li>Datos en tablas con unidades.</li><li>Dibujos con escala y fotos.</li><li>Lo que te sorprendió y las dudas que quedaron.</li></ul></div>
+    <div class="dato">Con aplicaciones de ciencia ciudadana como <b>iNaturalist</b> o <b>eBird</b> tus observaciones pueden ayudar a investigadores. Pide permiso antes de publicar fotos o ubicaciones, y no compartas la ubicación exacta de especies amenazadas.</div>
+    <div class="chequeo" data-ok="1" data-exp="Método, cantidad, área, fecha y lugar permiten que otra persona repita y compare.">
+      <div class="q">¿Cuál registro sobre el diente de león permite repetir el estudio?</div>
+      <div class="ops"><button class="op" data-por="Faltan cuántos cuadrantes, de qué tamaño y cómo se ubicaron.">Varios cuadrantes en el potrero, 14 de marzo: 3 plantas por m²</button><button class="op">10 cuadrantes de 1 m² al azar, potrero del colegio, 14 de marzo</button><button class="op" data-por="Faltan el tamaño y la fecha, y escoger los sitios sesga la muestra.">10 cuadrantes donde había más plantas, potrero del colegio</button></div>
+    </div>
+  </section>
+
+  <div class="sig"><a href="ecosistemas.html"><small>← Anterior</small><b>🌳 Ecosistemas</b></a><a class="der" href="regiones.html"><small>Siguiente →</small><b><span class="co" role="img" aria-label="Colombia"></span> Ecosistemas de Colombia</b></a></div>
+</main>
+<script src="bio.js?v=34"></script>
+<script>
+(function(){
+var svg=document.getElementById('q-svg'),tb=document.querySelector('#q-tab tbody'),msg=document.getElementById('q-msg'),lan=document.getElementById('q-lan'),P,usadas,n,suma,todo;
+function nuevo(){P=[];var i;for(i=0;i<100;i++){var humedo=(i%10)<4;P.push(Math.floor(Math.random()*(humedo?7:4)));}usadas={};n=0;suma=0;todo=false;tb.innerHTML='';lan.disabled=false;msg.textContent='Lanza al menos 5 cuadrantes antes de contar todo.';dibuja(-1);}
+function dibuja(u){var o='',i,j;for(i=0;i<100;i++){var x=(i%10)*30,y=Math.floor(i/10)*30,v=usadas[i];
+ o+='<rect x="'+x+'" y="'+y+'" width="30" height="30" fill="'+(v?'#fde68a':'#dcfce7')+'" stroke="'+(i===u?'#b45309':'#86a98f')+'" stroke-width="'+(i===u?3:1)+'"/>';
+ if(v||todo)for(j=0;j<P[i];j++)o+='<text x="'+(x+3+(j%3)*9)+'" y="'+(y+10+Math.floor(j/3)*9)+'" font-size="9" fill="#365314">✿</text>';}
+ svg.innerHTML=o;svg.setAttribute('aria-label','Potrero dividido en 100 casillas; '+n+(n===1?' cuadrante lanzado':' cuadrantes lanzados'));}
+function pl(k){return k+(k===1?' planta':' plantas');}
+lan.onclick=function(){var k;do{k=Math.floor(Math.random()*100);}while(usadas[k]);usadas[k]=1;n++;suma+=P[k];var m=suma/n;
+ tb.insertAdjacentHTML('beforeend','<tr><td>'+n+'</td><td>'+P[k]+'</td><td>'+m.toFixed(1).replace('.',',')+'</td><td>'+Math.round(m*100)+'</td></tr>');dibuja(k);
+ msg.textContent='Cuadrante '+n+': '+pl(P[k])+'. Estimación actual: '+Math.round(m*100)+'.';if(n>=20){if(document.activeElement===lan)document.getElementById('q-ver').focus();lan.disabled=true;msg.textContent+=' Ya muestreaste el 20 % del potrero.';}};
+document.getElementById('q-ver').onclick=function(){if(n<5){msg.textContent='Primero lanza al menos 5 cuadrantes: te faltan '+(5-n)+'.';return;}var t=P.reduce(function(a,b){return a+b;},0),e=Math.round(suma/n*100);todo=true;lan.disabled=true;dibuja(-1);
+ msg.textContent='En todo el potrero hay '+t+' plantas. Tu estimación con '+n+' cuadrantes fue '+e+' (diferencia: '+Math.abs(t-e)+'). Es normal que no coincidan: prueba con más cuadrantes en un potrero nuevo. Fíjate en que las plantas no están repartidas igual: a la izquierda, más húmeda, suele haber más.';};
+document.getElementById('q-rei').onclick=nuevo;nuevo();
+var m=document.getElementById('cr-m'),c=document.getElementById('cr-c'),N=200;
+m.oninput=function(){document.getElementById('cr-mt').textContent=m.value;};c.oninput=function(){document.getElementById('cr-ct').textContent=c.value;};
+document.getElementById('cr-go').onclick=function(){var M=+m.value,C=+c.value,R=0,quedan=N,marc=M,i;for(i=0;i<C;i++){if(Math.random()<marc/quedan){R++;marc--;}quedan--;}
+ document.getElementById('cr-msg').textContent='Recapturadas con marca (R): '+R+'. '+(R?'Estimación: ('+M+' × '+C+') ÷ '+R+' = '+Math.round(M*C/R)+' ranas. '+(R<7?'Con tan pocas recapturas la estimación es poco confiable: aumenta M y C. ':''):'Sin recapturas no se puede calcular: aumenta M o C y vuelve a capturar. ')+'En esta charca simulada hay '+N+'.';};
+})();
+</script>
+<script src="tarjetas.js?v=2"></script>
+<script src="text-zoom.js?v=13"></script>
+<script src="narracion.js?v=14"></script>
+<script src="pwa-install.js?v=14"></script>
+</body>
+</html>

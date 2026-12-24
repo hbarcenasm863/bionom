@@ -45,14 +45,14 @@ var ORG={
  pulmon_der:[['respiratorio'],'Pulmón derecho (3 lóbulos)','El O₂ pasa a la sangre y sale el CO₂.','#e89aab'],
  pulmon_izq:[['respiratorio'],'Pulmón izquierdo (2 lóbulos)','Más pequeño: deja sitio al corazón. Intercambia gases.','#e89aab'],
  diafragma:[['respiratorio'],'Diafragma','Músculo que baja al inspirar y sube al espirar.','#c2574f',0.3],
- corazon:[['circulatorio'],'Corazón','Bomba de 4 cavidades: derecha a los pulmones, izquierda al cuerpo.','#b8282c'],
+ corazon:[['circulatorio'],'Corazón','Bomba de 4 cavidades: derecha a los pulmones, izquierda al cuerpo. Incluye los vasos pulmonares que salen y llegan a él.','#b8282c'],
  arterias:[['circulatorio'],'Aorta y arterias','Llevan la sangre desde el corazón, con mucha presión.','#d23a3e'],
  venas:[['circulatorio'],'Venas cavas y venas','Devuelven la sangre al corazón.','#3f72b8'],
  rinones:[['excretor'],'Riñones','Filtran la sangre y producen la orina.','#b0443f'],
  ureteres:[['excretor'],'Uréteres','Llevan la orina de cada riñón a la vejiga.','#d9b44a'],
  vejiga:[['excretor'],'Vejiga','Guarda la orina hasta eliminarla por la uretra.','#e8c460'],
  cerebro:[['nervioso'],'Cerebro','Centro de control: interpreta, decide y guarda la memoria.','#e8a4b6'],
- cerebelo:[['nervioso'],'Cerebelo y bulbo raquídeo','El cerebelo coordina el equilibrio y el bulbo raquídeo controla la respiración y los latidos.','#d68aa0'],
+ cerebelo:[['nervioso'],'Cerebelo','Coordina el equilibrio y los movimientos.','#d68aa0'],
  medula:[['nervioso'],'Médula espinal','Lleva mensajes entre el cerebro y el cuerpo; controla reflejos.','#e8c240'],
  nervios:[['nervioso'],'Nervios del brazo','Cables que llevan órdenes a los músculos y traen información.','#f0c43c'],
  craneo:[['oseo'],'Cráneo y mandíbula','Protegen el encéfalo y forman la cara.','#e7dcc4',0.28],
@@ -199,12 +199,14 @@ function montar(cont,op){
     SIS.forEach(function(s){var on=s[0]===sis;bSis[s[0]].setAttribute('aria-pressed',on?'true':'false');});
     bSolo.setAttribute('aria-pressed',soloOn?'true':'false');
     bSolo.disabled=sis==='todos';
+    var ae=document.activeElement,foco=ae&&lista.contains(ae)?ae.getAttribute('data-o'):null;
     lista.innerHTML='';
     if(sis==='todos'){var s0=document.createElement('span');s0.className='tor3-lista-t';s0.textContent='Elige un sistema para ver la lista de sus órganos.';lista.appendChild(s0);}
     else{
       var t=document.createElement('span');t.className='tor3-lista-t';t.textContent='Órganos:';lista.appendChild(t);
       porSis(sis).forEach(function(i){var b=document.createElement('button');b.type='button';b.className='tor3-o';b.setAttribute('data-o',i);b.setAttribute('aria-pressed',sel===i?'true':'false');b.textContent=ORG[i][1];
         b.addEventListener('click',function(){organo(sel===i?null:i);});lista.appendChild(b);});}
+    if(foco){var bf=lista.querySelector('[data-o="'+foco+'"]');if(bf)bf.focus();}
     cEst.textContent=sis==='todos'?'Todos los sistemas':'Sistema '+nombreSis(sis).toLowerCase();
   }
   function textoVivo(){
@@ -214,13 +216,24 @@ function montar(cont,op){
   }
   /* chip flotante del órgano elegido: se mide una vez y se ancla a su centro */
   var chW=0,chH=0,baseH=40,anc=new T.Vector3();
+  /* órganos de a dos: el punto señala uno de los dos lados, no el espacio que queda en medio */
+  var PARES={extremidades:1,ureteres:1,nervios:1,paratiroides:1,suprarrenales:1,ovarios:1,testiculos:1,rinones:1};
+  function unLado(o,a){
+    var cx=a.x,sx=0,sy=0,sz=0,n=0,vs=[];
+    porOrg[o].forEach(function(e){var p=e.m.geometry.attributes.position;for(var i=0;i<p.count;i++)if(p.getX(i)>cx){vs.push([p.getX(i),p.getY(i),p.getZ(i)]);sx+=p.getX(i);sy+=p.getY(i);sz+=p.getZ(i);n++;}});
+    if(!n)return;sx/=n;sy/=n;sz/=n;var m=1e9,b=vs[0];
+    vs.forEach(function(v){var d=(v[0]-sx)*(v[0]-sx)+(v[1]-sy)*(v[1]-sy)+(v[2]-sz)*(v[2]-sz);if(d<m){m=d;b=v;}});
+    a.set(b[0],b[1],b[2]);
+  }
   function pintaChip(){
     if(!sel){chip.hidden=true;dot.hidden=true;return;}
     var o=ORG[sel];
     chip.innerHTML='<b>'+o[1]+'</b><small>'+listaSis(o)+'</small><span>'+o[2]+'</span>';
     chip.hidden=false;dot.hidden=false;chip.style.visibility='hidden';chip.style.transform='translate(0,0)';
     chW=chip.offsetWidth;chH=chip.offsetHeight;baseH=base.offsetHeight+10;chip.style.visibility='';
-    cajaOrg[sel].getCenter(anc);ubica();
+    cajaOrg[sel].getCenter(anc);
+    if(PARES[sel])unLado(sel,anc);
+    ubica();
   }
   function aplica(){sucio=150;objetivos();pintaBotones();textoVivo();pintaChip();selOrg.value=sel||'';bDentro.setAttribute('aria-pressed',dentro?'true':'false');
     if(op.alCambiar)op.alCambiar(sis,sel,soloOn);}

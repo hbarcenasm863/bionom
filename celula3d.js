@@ -28,6 +28,7 @@ var MODELO={mitocondria:'mitocondria',nucleo:'nucleo',nucleolo:'nucleo',rer:'rer
 /* ── nombre corto (para el rótulo) y función de cada parte, que se muestran al tocar ── */
 var INFO={
  'Membrana externa':['Membrana externa','Envoltura lisa que rodea al organelo y lo separa del citoplasma; deja pasar moléculas pequeñas.'],
+ 'Membrana interna':['Membrana interna','Segunda membrana de la envoltura del cloroplasto. Con sus transportadores controla qué entra y sale del estroma; no forma crestas.'],
  'Membrana interna y crestas':['Membrana interna y crestas','Se pliega en crestas que aumentan su superficie. Allí están la cadena respiratoria y la ATP sintasa, que fabrican la mayor parte del ATP.'],
  'Matriz mitocondrial':['Matriz','Interior de la mitocondria. Allí ocurre el ciclo de Krebs, que libera CO₂ y energía de los restos de la glucosa.'],
  'Ribosomas y gránulos de la matriz':['Ribosomas y gránulos','Ribosomas propios, parecidos a los de las bacterias, que fabrican algunas proteínas de la mitocondria. Los gránulos guardan iones como el calcio.'],
@@ -48,9 +49,9 @@ var INFO={
  'Enzimas digestivas':['Enzimas digestivas','Digieren alimentos, microorganismos y organelos viejos. Funcionan en medio ácido, por eso trabajan dentro del lisosoma.'],
  'Tripletes de microtúbulos (centriolo 1)':['Centriolo 1','Cilindro de nueve grupos de tres microtúbulos. El par de centriolos organiza el huso que reparte los cromosomas en la división celular.'],
  'Tripletes de microtúbulos (centriolo 2)':['Centriolo 2','El otro centriolo del par; juntos forman el centrosoma y suelen quedar en ángulo recto.'],
- 'Rueda de carreta (base de cada centriolo)':['Rueda de carreta','Estructura de nueve rayos, como una rueda de carreta, en la base del centriolo. Da la simetría de nueve y sostiene los tripletes.'],
- 'Tonoplasto (membrana de la vacuola)':['Tonoplasto','Membrana de la vacuola. Controla el paso de agua e iones entre la vacuola y el citoplasma.'],
- 'Agua, sales y nutrientes disueltos':['Contenido de la vacuola','Almacena agua, sales, azúcares y pigmentos. Al llenarse empuja contra la pared y mantiene firme (turgente) a la célula vegetal.'],
+ 'Rueda de carreta (base de cada centriolo)':['Rueda de carreta','Estructura de nueve radios en la base de un centriolo que se está formando. Le da la simetría de nueve; en el centriolo maduro de las células humanas ya no está.'],
+ 'Tonoplasto (membrana de la vacuola)':['Membrana de la vacuola','En las plantas se llama tonoplasto. Controla el paso de agua e iones entre la vacuola y el citoplasma.'],
+ 'Agua, sales y nutrientes disueltos':['Contenido de la vacuola','Almacena agua, sales y otras sustancias. En las plantas la vacuola central es muy grande y, llena, empuja contra la pared y mantiene firme la célula; en las animales las vacuolas son pequeñas y no hay pared.'],
  'Grana: pilas de tilacoides (aquí está la clorofila)':['Grana (tilacoides)','Pilas de sacos con clorofila. Captan la luz y realizan las reacciones luminosas, que producen ATP, NADPH y oxígeno.'],
  'Lamelas del estroma':['Lamelas','Membranas que conectan las pilas de grana a través del estroma.'],
  'ADN del cloroplasto':['ADN del cloroplasto','ADN circular propio, con genes de proteínas de la fotosíntesis. También apoya la teoría endosimbiótica.'],
@@ -195,11 +196,11 @@ function montar(el,op){
   flechas.innerHTML='<defs><marker id="c3-pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker></defs>';
   cont.appendChild(flechas);
   var rots=[];      // rótulos de las partes del organelo: {n,el,lin,cand,k}
-  var partes=document.createElement('div');partes.className='c3-card';partes.hidden=true;cont.appendChild(partes);
+  var partes=document.createElement('div');partes.className='c3-card';partes.setAttribute('aria-live','polite');partes.hidden=true;cont.appendChild(partes);
   var tip=document.createElement('div');tip.className='c3-tip';tip.hidden=true;cont.appendChild(tip);
   var pie=document.createElement('div');pie.className='c3-pie';cont.appendChild(pie);
   function sync(){
-    bCorte.classList.toggle('on',estado.corte);bAuto.classList.toggle('on',estado.auto);
+    bCorte.classList.toggle('on',estado.corte);bAuto.classList.toggle('on',estado.auto);bCorte.setAttribute('aria-pressed',estado.corte);bAuto.setAttribute('aria-pressed',estado.auto);
     bAisl.hidden=estado.modo!=='celula'||!estado.sel||!MODELO[estado.sel]||(estado.sel==='pared'&&estado.tipo==='procariota');
     bVolver.hidden=estado.modo==='celula';
     bCorte.hidden=estado.modo!=='celula'&&!aisladoTieneCorte();sel.hidden=estado.modo!=='celula';if(estado.sel&&sel.value!==estado.sel&&estado.modo==='celula')sel.value=estado.sel;
@@ -212,7 +213,7 @@ function montar(el,op){
   function limpiar(){
     while(raiz.children.length){var o=raiz.children[0];raiz.remove(o);
       o.traverse(function(x){if(x.material){(Array.isArray(x.material)?x.material:[x.material]).forEach(function(m){m.dispose();});}});}
-    pick=[];orgs={};etiquetas.forEach(function(e){e.el.remove();});etiquetas=[];instRib=null;
+    pick=[];orgs={};etiquetas.forEach(function(e){e.el.remove();e.lin.remove();});etiquetas=[];instRib=null;
   }
   function cuerpoGeo(c){
     if(c.tipo==='capsula')return new T.CapsuleGeometry(c.rad,c.largo,10,40);
@@ -269,7 +270,7 @@ function montar(el,op){
       orgs.pili=pl;}
     // rótulos HTML
     Object.keys(orgs).forEach(function(id){if(id==='ribosoma')return;
-      var d=document.createElement('span');d.className='c3-etq';d.textContent=nombre(id);d.hidden=!estado.etq;cont.appendChild(d);etiquetas.push({el:d,g:orgs[id][0],id:id});});
+      var d=document.createElement('span');d.className='c3-etq';d.textContent=nombre(id);d.hidden=!estado.etq;cont.appendChild(d);var ln=document.createElementNS(NS,'line');ln.setAttribute('class','c3-lin');ln.setAttribute('marker-end','url(#c3-pt)');ln.style.display='none';flechas.appendChild(ln);etiquetas.push({el:d,lin:ln,g:orgs[id][0],id:id});});
     aplicarCorte();llenarSel();
     vista.tx=vista.ty=vista.tz=0;vista.R=Rbase();vista.th=0.75;vista.ph=1.18;
     if(estado.tipo==='procariota'){vista.th=0.55;}
@@ -309,9 +310,10 @@ function montar(el,op){
     }
     sync();
   }
+  function cerrarFlota(){var x=document.querySelector('.flota-exp:not([hidden]) .fe-x');if(x)x.click();}
   function aislar(id){
     var m=MODELO[id];if(!m||!D[m])return;
-    estado.modo='organelo';estado.aisl=id;estado.sel=id;estado.corte=true;estado.auto=false;
+    var foco=document.activeElement===bAisl;cerrarFlota();estado.modo='organelo';estado.aisl=id;estado.sel=id;estado.corte=true;estado.auto=false;
     raiz.visible=false;
     if(aisl)scene.remove(aisl);
     aisl=grupoOrg(id,{corte:planosCorte(ALARGADOS[m])});aisl.scale.setScalar(m==='flagelo'?3.2:m==='pared'||m==='membrana'?3.4:3.6);scene.add(aisl);
@@ -320,7 +322,7 @@ function montar(el,op){
     partes.hidden=true;partes.innerHTML='';
     armarRotulos(m);estado.parte=null;
     pie.textContent='Toca un rótulo (o la parte en el modelo) para ver qué hace.';pie.hidden=false;
-    sync();if(op.alAislar)op.alAislar(id);
+    sync();if(foco)bVolver.focus();if(op.alAislar)op.alAislar(id);
   }
 
   /* ── rótulos con flecha alrededor del organelo aislado ── */
@@ -343,6 +345,7 @@ function montar(el,op){
     });
   }
   function elegirParte(n){
+    cerrarFlota();
     if(estado.parte===n){estado.parte=null;resaltarAisl(null);}
     else{estado.parte=n;resaltarAisl(n);}
     rots.forEach(function(r){r.el.classList.toggle('on',r.n===estado.parte);});
@@ -352,6 +355,26 @@ function montar(el,op){
       partes.appendChild(x);partes.appendChild(h);partes.appendChild(p);pie.hidden=true;}
     else{partes.hidden=true;pie.hidden=estado.modo!=='organelo'&&estado.modo!=='celula';}
     sucio=true;
+  }
+  /* nombres de todos los organelos: a los lados, sin pisarse, con flecha al ejemplar más cercano a la cámara */
+  function colocarNombres(){
+    var W=cont.clientWidth,H=cont.clientHeight,v=new T.Vector3(),arr=[];cam.updateMatrixWorld();
+    etiquetas.forEach(function(e){
+      var g=null,dm=1e9;(orgs[e.id]||[e.g]).forEach(function(x){var d=x.position.distanceTo(cam.position);if(d<dm){dm=d;g=x;}});
+      v.copy(g.position);
+      // la vacuola vegetal es enorme y tiene organelos delante: se señala una zona despejada
+      if(e.id==='vacuola'&&estado.tipo==='vegetal'){var rr=g.scale.x*.5;v.addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrixWorld,0),rr*.55).addScaledVector(new T.Vector3().setFromMatrixColumn(cam.matrixWorld,1),-rr*.75);}
+      v.project(cam);var ok=v.z<1;e.el.hidden=!ok;e.lin.style.display=ok?'':'none';
+      if(ok)arr.push({e:e,ax:(v.x+1)/2*W,ay:(1-v.y)/2*H});});
+    arr.sort(function(a,b){return a.ax-b.ax;});
+    var mit=Math.ceil(arr.length/2),top=barra.offsetHeight+barra.offsetTop+8,bajo=H-14-(pie.hidden?0:pie.offsetHeight);
+    [arr.slice(0,mit),arr.slice(mit)].forEach(function(g,li){
+      g.sort(function(a,b){return a.ay-b.ay;});var y=top,lim=bajo,i;
+      g.forEach(function(r){r.h=r.e.el.offsetHeight||22;r.y=Math.max(r.ay-r.h/2,y);y=r.y+r.h+6;});
+      for(i=g.length-1;i>=0;i--){if(g[i].y+g[i].h>lim)g[i].y=lim-g[i].h;lim=g[i].y-6;}
+      g.forEach(function(r){var el=r.e.el,w=el.offsetWidth,l=r.e.lin;el.style.top=r.y+'px';el.style.left=(li?W-6-w:6)+'px';
+        l.setAttribute('x1',li?W-6-w:6+w);l.setAttribute('y1',r.y+r.h/2);l.setAttribute('x2',r.ax);l.setAttribute('y2',r.ay);});
+    });
   }
   function colocarRotulos(){
     if(estado.modo!=='organelo'||!rots.length)return;
@@ -395,11 +418,12 @@ function montar(el,op){
       m.opacity=n?(on?Math.max(m.userData.a,0.9):Math.min(m.userData.a,0.25)):m.userData.a;});
     sucio=true;
   }
-  function volver(){
+  function volver(){var foco=document.activeElement===bVolver;
     if(aisl){scene.remove(aisl);aisl=null;}
     estado.modo='celula';estado.aisl=null;raiz.visible=true;partes.hidden=true;pie.hidden=true;estado.parte=null;quitarRotulos();
     vista.th=0.75;vista.ph=1.18;vista.tx=vista.ty=vista.tz=0;vista.R=Rbase();objetivo=null;
     aplicarCorte();resaltar(estado.sel);sync();
+    if(foco&&!sel.hidden)sel.focus();
   }
   function setTipo(t){estado.tipo=t;estado.sel=null;if(estado.modo!=='celula'){if(aisl){scene.remove(aisl);aisl=null;}estado.modo='celula';raiz.visible=true;partes.hidden=true;pie.hidden=true;quitarRotulos();}construir();sync();}
 
@@ -479,9 +503,8 @@ function montar(el,op){
     if(!sucio)return;sucio=false;
     pos();
     if(estado.etq&&estado.modo==='celula'){
-      var W=cont.clientWidth,H=cont.clientHeight,v=new T.Vector3();
-      etiquetas.forEach(function(e){v.copy(e.g.position).project(cam);var ok=v.z<1;e.el.hidden=!ok;if(ok){e.el.style.left=((v.x+1)/2*W)+'px';e.el.style.top=((1-v.y)/2*H)+'px';}});
-    }else etiquetas.forEach(function(e){e.el.hidden=true;});
+      colocarNombres();
+    }else etiquetas.forEach(function(e){e.el.hidden=true;e.lin.style.display='none';});
     colocarRotulos();
     rend.render(scene,cam);
   }
@@ -517,7 +540,7 @@ if(!document.getElementById('c3-css')){
   '.c3-rot.on{background:#0f172a;color:#fff}.c3-rot[hidden]{display:none}'+
   '.c3-tip{position:absolute;pointer-events:none;background:#0f172a;color:#fff;font:600 12px Outfit,system-ui,sans-serif;padding:4px 8px;border-radius:6px;z-index:3}'+
   '.c3-pie{position:absolute;left:8px;bottom:8px;max-width:50%;font:500 11.5px Outfit,system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.88);border-radius:8px;padding:5px 9px;pointer-events:none}'+
-  '.c3-etq{position:absolute;transform:translate(-50%,-50%);font:700 12px Outfit,system-ui,sans-serif;color:#10261a;background:rgba(255,255,255,.85);border:1px solid #94a3b8;border-radius:6px;padding:1px 6px;pointer-events:none;white-space:nowrap}';
+  '.c3-etq[hidden]{display:none}.c3-etq{position:absolute;z-index:2;font:700 12px Outfit,system-ui,sans-serif;color:#10261a;background:rgba(255,255,255,.85);border:1px solid #94a3b8;border-radius:6px;padding:1px 6px;pointer-events:none;white-space:nowrap}';
   document.head.appendChild(st);
 }
 window.CEL3D={montar:montar,soportado:function(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){return false;}}};

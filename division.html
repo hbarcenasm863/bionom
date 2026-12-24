@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=33">
+<link rel="stylesheet" href="bio.css?v=34">
 <style>
 #mitosis,#meio,#cariot{width:100%;height:auto}
 .gam{display:inline-flex;gap:4px;font:800 1rem var(--cn-mono);background:#fff7ec;border:1.5px solid #f5c58c;border-radius:10px;padding:4px 10px;margin:3px}
@@ -50,6 +50,7 @@
     <a href="#citocinesis">🧱 Citocinesis</a>
     <a href="#meiosis">✂️ Meiosis</a>
     <a href="#comparar">⚖️ Mitosis vs. meiosis</a>
+    <a href="#apoptosis">🍂 Apoptosis</a>
     <a href="#errores">⚠️ Cuando algo falla</a>
   </nav>
 
@@ -160,6 +161,23 @@
     <div class="card" id="clas-div"></div>
   </section>
 
+  <section class="sec" id="apoptosis">
+    <h2><span class="n">06b</span> Apoptosis: cuando morir es necesario <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h2>
+    <p class="lead">No basta con que las células se dividan: también deben morir en el momento justo. La <b>apoptosis</b> es una muerte celular programada, ordenada y sin daño para las vecinas.</p>
+    <div class="pasos" data-titulo="Cómo ocurre la apoptosis">
+      <div class="paso" data-t="Señal"><h3>📩 Llega la orden</h3><p>La orden viene de otras células, o de la misma célula si su ADN está muy dañado y no se puede reparar.</p></div>
+      <div class="paso" data-t="Desarme"><h3>✂️ Se desarma por dentro</h3><p>Se activan unas enzimas, las <b>caspasas</b>, que cortan proteínas. El núcleo se condensa y el ADN se fragmenta.</p></div>
+      <div class="paso" data-t="Paquetes"><h3>📦 Queda en paquetes</h3><p>La célula se encoge y se fragmenta en bolsitas rodeadas de membrana. Su contenido no se derrama.</p></div>
+      <div class="paso" data-t="Limpieza"><h3>🧹 Otras la recogen</h3><p>Células como los macrófagos se comen las bolsitas y reciclan sus materiales.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px"><div class="card"><h3>✋ Tus dedos</h3><p>En el embrión, la mano empieza como una paleta. Las células que hay entre los dedos mueren por apoptosis y los dedos quedan separados. Algo parecido pasa con la cola del renacuajo.</p></div><div class="card"><h3>🔥 No es lo mismo que la necrosis</h3><p>En la <b>necrosis</b> la célula muere por un daño, como una quemadura. Se rompe, derrama su contenido y causa inflamación.</p></div></div>
+    <div class="clave">El tejido se mantiene cuando hay equilibrio entre las células que nacen por <b>mitosis</b> y las que mueren. Muchas células de cáncer evitan la apoptosis y por eso se acumulan.</div>
+    <div class="chequeo" data-ok="2" data-exp="Como la célula muere, no se divide y su daño no pasa a células nuevas. Es una de las defensas del cuerpo contra el cáncer.">
+      <div class="q">Una célula tiene el ADN muy dañado y no lo puede reparar. ¿Por qué conviene que entre en apoptosis?</div>
+      <div class="ops"><button class="op" data-por="El contenido no se derrama ni se hereda: otras células lo digieren.">Porque así su ADN dañado pasa a las células vecinas</button><button class="op" data-por="Una célula en apoptosis ya no se divide.">Porque así se divide más rápido y reemplaza el tejido</button><button class="op">Porque así no produce células hijas con ese daño</button></div>
+    </div>
+  </section>
+
   <section class="sec" id="errores">
     <h2><span class="n">07</span> Cuando la división falla</h2>
     <div class="grid g2">
@@ -168,13 +186,17 @@
     </div>
     <div class="fotos" style="margin:12px 0"><div data-foto="d_hela" data-pie="Células de cáncer (HeLa) que se siguen dividiendo sin control en el laboratorio"></div><div data-foto="d_down" data-pie="Cariotipo con tres cromosomas 21 (síndrome de Down)"></div></div>
     <div class="card" style="margin-top:12px"><b>Cariotipo con trisomía 21</b><div class="cario" id="cario21" style="margin-top:8px"></div></div>
+    <div class="chequeo" data-ok="1" data-exp="En el tumor fallan los controles del ciclo celular y las células se dividen sin parar. En la trisomía 21, casi siempre, los cromosomas 21 no se separaron bien en la meiosis.">
+      <div class="q">¿Qué tienen en común un tumor y la trisomía 21?</div>
+      <div class="ops"><button class="op" data-por="El tumor aparece por divisiones sin control de células del cuerpo, que se dividen por mitosis.">Los dos aparecen por un error en la meiosis</button><button class="op">En los dos hubo una falla en la división celular</button><button class="op" data-por="La mayoría de los tumores surge por mutaciones en células del cuerpo, y la trisomía 21 casi siempre aparece por azar al formarse un gameto.">Los dos se heredan siempre de los padres</button></div>
+    </div>
     <div class="sig"><a href="microscopio.html"><small>← Anterior</small><b>🔬 Laboratorio de microscopía</b></a><a class="der" href="reinos.html"><small>Siguiente →</small><b>🍄 Reinos</b></a></div>
   </section>
 </main>
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=33"></script>
+<script src="bio.js?v=34"></script>
 <script>
 (function(){
 /* ═══ Mitosis ═══ */
@@ -335,7 +357,7 @@ BIO.clasificar(document.getElementById('clas-div'),{cajas:[{id:'mi',titulo:'➗ 
 var cajas=document.querySelectorAll('[data-div3d]');if(!cajas.length)return;
 var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
 function js(src){return new Promise(function(ok,mal){var x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=function(){mal(new Error(src));};document.head.appendChild(x);});}
-var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=2');}).then(function(){return js('division3d.js?v=2');}));}
+var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=2');}).then(function(){return js('division3d.js?v=3');}));}
 function montar(el){if(el.getAttribute('data-listo'))return;el.setAttribute('data-listo','1');
   if(!gl){el.querySelector('[data-msg]').textContent='Tu equipo no puede mostrar 3D; usa el esquema de abajo.';return;}
   cargar().then(function(){el.innerHTML='';DIV3D.montar(el,el.getAttribute('data-div3d'));}).catch(function(){el.querySelector('[data-msg]').textContent='No se pudo cargar la película 3D; usa el esquema de abajo.';});}

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=33">
+<link rel="stylesheet" href="bio.css?v=34">
 <style>
 .hist-card{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:16px;align-items:center}
 .hist-card .ilu{font-size:4rem;text-align:center;background:var(--cn-brand-l);border-radius:16px;padding:10px 0}
@@ -255,7 +255,7 @@
     <p style="font-size:.82rem;margin:6px 0;padding:4px 10px;background:#f1f5f9;border-radius:8px;display:inline-block"><b>Nivel:</b> 6.°–7.° · funciones básicas de la célula a partir de su estructura y tipos de célula. «Ver por dentro» y las partes de cada organelo son <b>profundización 10.°–11.°</b>.</p>
     <p style="font-size:.85rem;opacity:.85;margin:6px 0">Modelos 3D de elaboración propia (Blender); no son fotografías. Los tamaños están exagerados para poder verlos: en realidad el núcleo es varias veces mayor que una mitocondria.</p>
     <div class="chequeo" data-ok="1" data-exp="Las crestas son los pliegues de la membrana interna de la mitocondria: aumentan la superficie donde se produce el ATP.">
-      <div class="q">En el modelo 3D, ¿en qué organelo se ven las <b>crestas</b>?</div>
+      <div class="q"><span class="nivel-prof">Profundización 10.°–11.°</span> En el modelo 3D, ¿en qué organelo se ven las <b>crestas</b>?</div>
       <div class="ops"><button class="op" data-por="No: el aparato de Golgi tiene sáculos apilados, no crestas.">Aparato de Golgi</button><button class="op" data-por="Correcto: las crestas son pliegues de la membrana interna de la mitocondria.">Mitocondria</button><button class="op" data-por="No: el cloroplasto tiene pilas de tilacoides (grana), no crestas.">Cloroplasto</button><button class="op" data-por="No: el núcleo tiene poros en su envoltura, no crestas.">Núcleo</button></div>
     </div>
     <div class="dato">Las mitocondrias y los cloroplastos tienen <b>su propio ADN</b> y se dividen solos, como bacterias. Lynn Margulis propuso que hace millones de años eran bacterias que entraron a otra célula y se quedaron a vivir allí: la <b>teoría endosimbiótica</b>.</div>
@@ -423,7 +423,7 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=33"></script>
+<script src="bio.js?v=34"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -596,7 +596,7 @@ function activar3d(){
   var gl=false;try{gl=!!(window.WebGLRenderingContext&&(cv.getContext('webgl2')||cv.getContext('webgl')));}catch(e){}
   if(!gl)return;                         // sin WebGL se queda el esquema 2D
   cargando3d=true;var m=document.getElementById('cel3d-msg');m.hidden=false;m.textContent='Cargando el modelo 3D… (se descarga una sola vez)';
-  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=3');}).then(function(){return cargarJS('celula3d.js?v=5');}).then(function(){
+  cargarJS('vendor/three.min.js?v=1').then(function(){return cargarJS('celula3d-datos.js?v=3');}).then(function(){return cargarJS('celula3d.js?v=6');}).then(function(){
     m.hidden=true;
     vista3d=CEL3D.montar(document.getElementById('cel3d-box'),{tipo:tipo,nombres:nombresCel(),alTocar:function(id){tocar(id);}});
     document.getElementById('cel-vista').hidden=false;

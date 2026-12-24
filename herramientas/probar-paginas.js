@@ -16,7 +16,8 @@ const srv=http.createServer((q,r)=>{
 (async()=>{
   await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));
   const base='http://127.0.0.1:'+srv.address().port+'/';
-  const paginas=fs.readdirSync(raiz).filter(f=>f.endsWith('.html')).sort();
+  const pedidas=process.argv.slice(2); // sin nombres revisa todas; con nombres, solo esas (sirve para repartir la prueba)
+const paginas=pedidas.length?pedidas:fs.readdirSync(raiz).filter(f=>f.endsWith('.html')).sort();
   const nav=await chromium.launch();let fallas=0;
   for(const [nombre,vista] of [['computador',{viewport:{width:1280,height:800}}],['celular',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}]]){
     for(const p of paginas){

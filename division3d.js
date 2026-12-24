@@ -155,7 +155,7 @@ var RM_V=[
 var RME=[
  [['Núcleo','Guarda el ADN antes de la división.',['nuc',0]],
   ['Cromosoma rojo','Viene de la madre. Su pareja homóloga (azul) es del mismo tamaño y lleva los mismos genes.',['cro',0,0]],
-  ['Alelos A y a','Versiones distintas del mismo gen, una en cada homólogo.',['cro',1,0]]],
+  ['Alelos A y a','Versiones distintas del mismo gen, una en cada homólogo (las letras se ven al condensarse los cromosomas).',['cro',1,0]]],
  [['Tétrada','Dos homólogos apareados = cuatro cromátidas juntas.',['mid',['cro',0,0],['cro',1,0]]],
   ['Homólogo materno','Cromosoma rojo con sus dos cromátidas hermanas.',['cro',0,0]],
   ['Homólogo paterno','Cromosoma azul con sus dos cromátidas hermanas.',['cro',1,0]],
@@ -190,7 +190,7 @@ function vegetal(ini,F){
     P.cel.c0.b=1;P.cel.c0.w=1;P.cel.c0.m=0;P.as=0;
     P.ani.forEach(function(a){a.o=0;});
     P.cen.forEach(function(c,i){c.v=0;c.f=(k>=2&&i<2)?1:0;});
-    if(k>=5)P.cel.c0.s=[3.8,2.5,2.5];
+    
     if(k>=5){P.cen[0].p=[-3.4,0,0];P.cen[1].p=[3.4,0,0];}
   });
   // telofase (k=5) y citocinesis (k=6): vesículas del Golgi → placa celular que crece hacia las paredes
@@ -224,7 +224,7 @@ function meiosis(ori){
   F.push({n:'Profase I: se juntan las parejas',t:'Los cromosomas se condensan y cada uno busca a su <b>pareja homóloga</b> (el rojo con el azul del mismo tamaño). Se aparean y forman una <b>tétrada</b>: cuatro cromátidas juntas.',P:clon(P),att:null});
   P=clon(P);pares(P,0.24,1);
   for(var p=0;p<2;p++){var q=PQ[p],Lr=p?1.0:1.45,off=new V3(0,0.2*Lr,0).applyQuaternion(q);P.qui[p]={p:[PC[p][0]+off.x,PC[p][1]+off.y,PC[p][2]+off.z],v:1};}
-  F.push({n:'Entrecruzamiento',t:'Las cromátidas de los dos homólogos se cruzan y <b>intercambian trozos</b> (puntos naranjas). Fíjate en los extremos: ahora cada cromátida mezcla segmentos del padre y de la madre. Por eso los gametos no son idénticos.',P:clon(P),att:null});
+  F.push({n:'Profase I: entrecruzamiento',t:'Las cromátidas de los dos homólogos se cruzan y <b>intercambian trozos</b> (puntos naranjas). Fíjate en los extremos: ahora dos de las cuatro cromátidas de cada pareja (una de cada homólogo) mezclan segmentos del padre y de la madre; las otras dos quedan iguales. Esto ayuda a que los gametos sean distintos.',P:clon(P),att:null});
   P=clon(P);P.nuc[0].o=0;P.ku=1;P.as=.35;P.qui[0].v=0;P.qui[1].v=0;att=[];
   for(i=0;i<4;i++){var py=i<2?0.95:-0.95;
     for(j=0;j<2;j++){P.cro[i*2+j]={p:[lado[i]*0.42,py,0],q:qa(qE(Math.PI/2,0,0)),a:0.2,sep:0.05,h:0,v:1,sw:1};att[i*2+j]=lado[i]<0?0:1;}}
@@ -254,7 +254,7 @@ function meiosis(ori){
   P.nuc[0]={p:[cs[0],-1.375,0],s:[.85,.85,.85],o:.4};P.nuc[1]={p:[cs[0],1.375,0],s:[.85,.85,.85],o:.4};P.nuc[2]={p:[cs[1],-1.375,0],s:[.85,.85,.85],o:.4};P.nuc[3]={p:[cs[1],1.375,0],s:[.85,.85,.85],o:.4};
   P.cen[0].p=[cs[0],1.9,0];P.cen[2].p=[cs[0],-1.9,0];P.cen[1].p=[cs[1],1.9,0];P.cen[3].p=[cs[1],-1.9,0];
   P.ani[1]={p:[cs[0],0,0],s:[1,.06,.06],r:Math.PI/2,o:0};P.ani[2]={p:[cs[1],0,0],s:[1,.06,.06],r:Math.PI/2,o:0};
-  F.push({n:'Telofase II y citocinesis II',t:'Cada célula se divide otra vez. Resultado final: <b>cuatro células con la mitad de los cromosomas</b> (n), todas <b>distintas</b> entre sí por el entrecruzamiento y por la orientación al azar. Serán gametos (óvulos o espermatozoides).',P:clon(P),att:att});
+  F.push({n:'Telofase II y citocinesis II',t:'Cada célula se divide otra vez. Resultado final: <b>cuatro células con la mitad de los cromosomas</b> (n), <b>genéticamente distintas</b> por la separación de los homólogos y el entrecruzamiento. En el hombre las cuatro forman espermatozoides; en la mujer solo una llega a ser óvulo y las demás son cuerpos polares.',P:clon(P),att:att});
   // anillos de la citocinesis: aparecen durante la telofase I y la II (la pose previa los deja en 0)
   F[4].P.ani[0].o=1;F[4].P.ani[0].s=[1,2.2,2.2];
   F[7].P.ani[1]={p:[cs[0],0,0],s:[1,1.7,1.7],r:Math.PI/2,o:1};F[7].P.ani[2]={p:[cs[1],0,0],s:[1,1.7,1.7],r:Math.PI/2,o:1};
@@ -270,9 +270,9 @@ function montar(cont,tipo){
   var dur=tipo==='meiosis'?5.6:5.4,tr=.6;      // segundos por fase y parte de la fase que dura el movimiento
   var estado={t:0,play:false,vel:1,auto:false,fin:false};
   cont.classList.add('d3');
-  cont.innerHTML=(tipo==='mitosis'?'<div class="d3-sel" role="group" aria-label="Tipo de célula"><button type="button" class="d3-chip on" data-v="0">🐾 Célula animal</button><button type="button" class="d3-chip" data-v="1">🌿 Célula vegetal</button></div>':'')+'<div class="d3-lienzo"><canvas class="d3-cv" tabindex="0" aria-label="Película 3D: arrastra para girar, pellizca o usa los botones para acercar"></canvas><svg class="d3-flechas" aria-hidden="true"><defs><marker id="d3-pt-'+(++CONT)+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker></defs></svg><div class="d3-card" hidden></div><div class="d3-fase" aria-live="polite"></div><div class="d3-herr"></div></div>'+
-   '<div class="d3-ctrl"><button type="button" class="d3-b d3-ant" aria-label="Fase anterior">⏮</button><button type="button" class="d3-b d3-pl d3-on" aria-label="Reproducir">▶ Ver película</button><button type="button" class="d3-b d3-sig" aria-label="Fase siguiente">⏭</button><input type="range" class="d3-sl" min="0" max="1000" value="0" aria-label="Avance de la película"><button type="button" class="d3-b d3-vel" aria-label="Velocidad">1×</button></div>'+
-   '<div class="d3-chips"></div><div class="d3-txt" aria-live="polite"></div><ul class="d3-pts"></ul><p class="d3-ley"></p>';
+  cont.innerHTML=(tipo==='mitosis'?'<div class="d3-sel" role="group" aria-label="Tipo de célula"><button type="button" class="d3-chip on" aria-pressed="true" data-v="0">🐾 Célula animal</button><button type="button" class="d3-chip" aria-pressed="false" data-v="1">🌿 Célula vegetal</button></div>':'')+'<div class="d3-lienzo"><canvas class="d3-cv" tabindex="0" aria-label="Película 3D: arrastra o usa las flechas para girar, pellizca o usa las teclas + y − para acercar; la barra espaciadora reproduce o pausa"></canvas><svg class="d3-flechas" aria-hidden="true"><defs><marker id="d3-pt-'+(++CONT)+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f172a"/></marker></defs></svg><div class="d3-card" hidden></div><div class="d3-fase"></div><div class="d3-herr"></div></div>'+
+   '<div class="d3-ctrl"><button type="button" class="d3-b d3-ant" aria-label="Fase anterior">⏮</button><button type="button" class="d3-b d3-pl d3-on" aria-label="Reproducir">▶ Ver película</button><button type="button" class="d3-b d3-sig" aria-label="Fase siguiente">⏭</button><input type="range" class="d3-sl" min="0" max="1000" value="0" aria-label="Avance de la película"><button type="button" class="d3-b d3-vel" aria-label="Velocidad 1×">1×</button></div>'+
+   '<div class="d3-txt" aria-live="polite"></div><div class="d3-chips"></div><ul class="d3-pts"></ul><p class="d3-ley"></p>';
   var cv=cont.querySelector('canvas'),lienzo=cont.querySelector('.d3-lienzo'),faseEl=cont.querySelector('.d3-fase'),herr=cont.querySelector('.d3-herr'),
       bPl=cont.querySelector('.d3-pl'),sl=cont.querySelector('.d3-sl'),chips=cont.querySelector('.d3-chips'),txt=cont.querySelector('.d3-txt');
   cont.querySelector('.d3-ley').textContent=peli.leyenda+(peli.ori?' Toca «Otra orientación» para ver cómo cambian los gametos.':'');
@@ -316,16 +316,16 @@ function montar(cont,tipo){
   // fases del texto
   chips.innerHTML=peli.F.map(function(f,k){return '<button type="button" class="d3-chip" data-k="'+k+'">'+(k+1)+'. '+f.n+'</button>';}).join('');
   var starts=[],total=0;peli.F.forEach(function(f){starts.push(total);total+=dur;});
-  if(peli.ori){var bo=document.createElement('button');bo.type='button';bo.className='d3-b';bo.textContent='🎲 Otra orientación';bo.title='Cambia al azar qué homólogo va a cada polo';
-    bo.addEventListener('click',function(){ori=[Math.random()<.5?1:-1,Math.random()<.5?1:-1];var p2=meiosis(ori);peli.F=p2.F;peli.ini=p2.ini;irA(3,true);});herr.appendChild(bo);}
-  var bRot=document.createElement('button');bRot.type='button';bRot.className='d3-b';bRot.textContent='⟳';bRot.title='Giro automático';bRot.setAttribute('aria-label','Giro automático');bRot.addEventListener('click',function(){estado.auto=!estado.auto;bRot.classList.toggle('d3-on',estado.auto);sucio=true;});herr.appendChild(bRot);
+  if(peli.ori){var bo=document.createElement('button');bo.type='button';bo.className='d3-b';bo.textContent='🎲 Otra orientación';bo.title='Cambia qué homólogo va a cada polo';
+    bo.addEventListener('click',function(){ori=[ori[0],-ori[1]];var p2=meiosis(ori);peli.F=p2.F;peli.ini=p2.ini;irA(3,true);});herr.appendChild(bo);}
+  var bRot=document.createElement('button');bRot.type='button';bRot.className='d3-b';bRot.textContent='⟳';bRot.title='Giro automático';bRot.setAttribute('aria-label','Giro automático');bRot.addEventListener('click',function(){estado.auto=!estado.auto;bRot.classList.toggle('d3-on',estado.auto);bRot.setAttribute('aria-pressed',estado.auto);sucio=true;});herr.appendChild(bRot);bRot.setAttribute('aria-pressed','false');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)bRot.hidden=true;
   var bm=document.createElement('button');bm.type='button';bm.className='d3-b';bm.textContent='＋';bm.setAttribute('aria-label','Acercar');bm.addEventListener('click',function(){vista.R=Math.max(6,vista.R/1.2);sucio=true;});herr.appendChild(bm);
   var bl=document.createElement('button');bl.type='button';bl.className='d3-b';bl.textContent='－';bl.setAttribute('aria-label','Alejar');bl.addEventListener('click',function(){vista.R=Math.min(36,vista.R*1.2);sucio=true;});herr.appendChild(bl);
 
   function armarChips(){chips.innerHTML=peli.F.map(function(f,k){return '<button type="button" class="d3-chip" data-k="'+k+'">'+(k+1)+'. '+f.n+'</button>';}).join('');}
   var selV=cont.querySelector('.d3-sel');
   if(selV)selV.addEventListener('click',function(e){var b=e.target.closest('.d3-chip');if(!b)return;var veg=b.getAttribute('data-v')==='1';
-    selV.querySelectorAll('.d3-chip').forEach(function(x){x.classList.toggle('on',x===b);});
+    selV.querySelectorAll('.d3-chip').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
     peli=mitosis(veg);cont.querySelector('.d3-ley').textContent=peli.leyenda;armarChips();kAct=-1;estado.fin=false;setPlay(false);estado.t=0.01;pasar();});
 
   /* ── rótulos con flecha de la fase ── */
@@ -344,7 +344,7 @@ function montar(cont,tipo){
   function elegir(i){
     selR=selR===i?-1:i;
     rots.forEach(function(r,j){r.el.classList.toggle('on',j===selR);});
-    pts.querySelectorAll('.d3-pt').forEach(function(b,j){b.classList.toggle('on',j===selR);});
+    pts.querySelectorAll('.d3-pt').forEach(function(b,j){b.classList.toggle('on',j===selR);b.setAttribute('aria-pressed',j===selR);});
     if(selR>=0){var r=peli.F[kAct].R[selR];card.hidden=false;card.innerHTML='<button type="button" class="d3-x" aria-label="Cerrar">✕</button><b>'+r[0]+'</b>'+r[1];}else card.hidden=true;
     sucio=true;
   }
@@ -428,7 +428,7 @@ function montar(cont,tipo){
     if(k===kAct)return;kAct=k;var f=peli.F[k];
     faseEl.textContent='Fase '+(k+1)+' de '+peli.F.length+' · '+f.n;
     txt.innerHTML='<h3>'+f.n+'</h3><p>'+f.t+'</p>';
-    chips.querySelectorAll('.d3-chip').forEach(function(b,i){b.classList.toggle('on',i===k);});armarRot(k);
+    chips.querySelectorAll('.d3-chip').forEach(function(b,i){b.classList.toggle('on',i===k);if(i===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});armarRot(k);
     cont.querySelector('.d3-ant').disabled=k===0;cont.querySelector('.d3-sig').disabled=k===peli.F.length-1;
   }
   function pasar(){var r=poseEn(estado.t);hold=!(estado.play&&r.u<tr);aplicar(r.P,r.att);actualizarUI(r.k);sl.value=Math.round(estado.t/total*1000);}
@@ -437,7 +437,7 @@ function montar(cont,tipo){
   bPl.addEventListener('click',function(){if(estado.play){setPlay(false);return;}if(estado.fin||estado.t>=total-.05){estado.t=0;estado.fin=false;}setPlay(true);});
   cont.querySelector('.d3-ant').addEventListener('click',function(){var k=Math.max(0,kAct-1);irA(k,false);});
   cont.querySelector('.d3-sig').addEventListener('click',function(){var k=Math.min(peli.F.length-1,kAct+1);irA(k,false);estado.t=starts[k]+dur*tr;pasar();});
-  cont.querySelector('.d3-vel').addEventListener('click',function(){estado.vel=estado.vel===1?.5:estado.vel===.5?2:1;this.textContent=(estado.vel===.5?'½':estado.vel)+'×';});
+  cont.querySelector('.d3-vel').addEventListener('click',function(){estado.vel=estado.vel===1?.5:estado.vel===.5?2:1;this.textContent=(estado.vel===.5?'½':estado.vel)+'×';this.setAttribute('aria-label','Velocidad '+this.textContent);});
   sl.addEventListener('input',function(){estado.t=sl.value/1000*total;estado.fin=false;setPlay(false);pasar();});
   chips.addEventListener('click',function(e){var b=e.target.closest('.d3-chip');if(!b)return;var k=+b.getAttribute('data-k');irA(k,false);estado.t=starts[k]+dur*tr;pasar();});
 

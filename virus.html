@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virus y antibióticos — BioNom</title>
+<meta name="description" content="Qué es un virus, cómo se multiplica, vacunas y resistencia bacteriana a los antibióticos, con una simulación.">
+<meta name="theme-color" content="#0f2a5f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
+<link rel="stylesheet" href="bio.css?v=34">
+<style>
+.r-leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;font-weight:700;margin:6px 0}
+.r-leyenda i{display:inline-block;width:12px;height:12px;vertical-align:-1px}.r-leyenda i.s{background:#2563eb;border-radius:50%}.r-leyenda i.r{background:#c2410c;border-radius:2px}
+#r-svg{width:100%;height:auto;background:#f1f5f9;border-radius:12px}.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tabla-x{overflow-x:auto}@media(max-width:480px){.tabla-x #r-tab th,.tabla-x #r-tab td{padding:4px 5px;font-size:.8rem}}#r-tab caption{font-weight:700;text-align:left;margin-bottom:4px}#r-tab{margin-top:10px}#r-tab td b{white-space:nowrap}#r-tab{border-collapse:collapse;width:100%;font-size:.9rem}#r-tab th,#r-tab td{border:1px solid var(--cn-brd);padding:4px 8px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+</head>
+<body>
+<nav class="site-nav"></nav>
+<main class="app">
+  <header class="cn-page-head">
+    <span class="kicker">🦠 Ni plantas ni animales: ni siquiera células</span>
+    <h1>Virus y antibióticos</h1>
+    <p>Qué es un virus, cómo se multiplica, cómo nos defendemos y por qué algunas bacterias ya no mueren con los antibióticos.</p>
+    <a class="nivel-chip" href="index.html">🗺️ Niveles: molécula → célula → población</a>
+  </header>
+  <div class="pre-claves" role="note"><b>🔑 Antes de empezar: palabras clave</b><small>Toca cada palabra para ver qué significa. Las vas a necesitar en todo el módulo.</small><div class="pc"><span class="term" data-def="Partícula con material genético envuelto en proteínas que solo se multiplica dentro de una célula.">virus</span><span class="term" data-def="Cubierta de proteínas que protege el material genético del virus.">cápside</span><span class="term" data-def="La célula o el organismo en el que se multiplica el virus.">huésped</span><span class="term" data-def="Medicamento que mata bacterias o frena su multiplicación. No sirve contra virus.">antibiótico</span><span class="term" data-def="Capacidad heredable de una bacteria de sobrevivir a un antibiótico.">resistencia</span><span class="term" data-def="Preparado que enseña al sistema inmune a reconocer un microbio antes de enfermarse.">vacuna</span></div></div>
+
+  <nav class="toc" aria-label="En esta página">
+    <strong>En esta página</strong>
+    <a href="#estructura">🔬 Qué es un virus</a>
+    <a href="#ciclo">🔁 Cómo se multiplica</a>
+    <a href="#vacunas">💉 Defensas y vacunas</a>
+    <a href="#resistencia">💊 Resistencia a antibióticos</a>
+    <a href="#plasmidos">🧬 Genes que se comparten</a>
+    <a href="#uso">✅ Cuándo sí y cuándo no</a>
+  </nav>
+
+  <section class="sec" id="estructura">
+    <h2><span class="n">01</span> ¿Qué es un virus?</h2>
+    <p class="lead">Un virus es <b>material genético</b> (ADN o ARN) dentro de una cubierta de proteínas llamada <b>cápside</b>. Algunos tienen además una <b>envoltura</b> que toman de la membrana de la célula.</p>
+    <div class="card" style="text-align:center"><svg viewBox="0 0 410 232" role="img" aria-label="Dos virus con sus partes. Bacteriófago: cápside, cola y fibras. Virus con envoltura: envoltura, cápside y proteínas de superficie" style="width:100%;max-width:520px;height:auto">
+ <g stroke="#1f2937" stroke-width="2" fill="none">
+  <path d="M75 22 L108 40 L108 78 L75 96 L42 78 L42 40 Z" fill="#dbeafe"/>
+  <path d="M62 48 q14 -10 22 4 t-6 18 q-16 6 -14 -8 t14 -4" stroke="#b91c1c"/>
+  <path d="M68 96 h14 v52 h-14 z" fill="#bfdbfe"/><path d="M68 108 h14 M68 120 h14 M68 132 h14"/>
+  <path d="M60 148 h30 M62 150 L34 172 L30 190 M72 150 L58 176 L60 192 M78 150 L92 176 L90 192 M88 150 L116 172 L120 190"/>
+  <g transform="translate(48 0)"><circle cx="232" cy="96" r="56" fill="#fde68a"/><circle cx="232" cy="96" r="38" fill="#fef3c7" stroke-dasharray="6 4"/>
+  <path d="M212 88 q16 -16 26 2 t18 4 M214 108 q12 12 22 0 t16 4" stroke="#b91c1c"/>
+  <g stroke="#92400e" stroke-width="4"><path d="M232 40 v-16 M272 56 l11 -11 M288 96 h16 M272 136 l11 11 M232 152 v16 M192 136 l-11 11 M176 96 h-16 M192 56 l-11 -11"/></g></g>
+ </g>
+ <g stroke="#475569" stroke-width="1.3"><path d="M128 48 L108 52 M128 122 L83 122 M134 172 L114 172 M346 28 L332 44 M350 176 L326 134 M218 184 L254 125"/></g>
+ <g font-family="Outfit,sans-serif" font-size="13" font-weight="600" fill="#1f2937">
+  <text x="131" y="52">cápside</text><text x="131" y="126">cola</text><text x="137" y="176">fibras</text>
+  <text x="338" y="22">proteínas</text><text x="340" y="190">envoltura</text><text x="190" y="198">cápside</text>
+  <text x="34" y="222" font-weight="800">Bacteriófago</text><text x="222" y="222" font-weight="800">Virus con envoltura</text>
+ </g>
+</svg><p class="ayuda">Dibujo didáctico: no está a escala. El trazo rojo es el material genético. Con sus fibras o sus proteínas de superficie, el virus se une a la célula.</p></div>
+    <div class="clave">Un virus <b>no es una célula</b>: no tiene citoplasma ni ribosomas, no produce energía y solo se multiplica dentro de una célula. Por eso no pertenece a ninguno de los reinos de los seres vivos (los virus tienen su propia clasificación), y se discute si está vivo.</div>
+    <div class="dato">Son diminutos: casi todos miden entre 20 y 300 nanómetros, mucho menos que una bacteria. Un nanómetro es la millonésima parte de un milímetro. Para verlos se necesita un microscopio electrónico.</div>
+    <div class="chequeo" data-ok="1" data-exp="Todo virus tiene material genético y una cápside de proteínas. Para multiplicarse depende de la célula que infecta: usa sus ribosomas y su energía.">
+      <div class="q">¿Cuál de estas partes tienen los virus?</div>
+      <div class="ops"><button class="op" data-por="Los virus usan los ribosomas de la célula que infectan.">Ribosomas para fabricar sus proteínas</button><button class="op">Material genético rodeado de proteínas</button><button class="op" data-por="Las mitocondrias son de las células eucariotas, no de los virus.">Mitocondrias que les dan energía</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="ciclo">
+    <h2><span class="n">02</span> ¿Cómo se multiplica un virus?</h2>
+    <p class="lead">No se divide: usa la célula como fábrica. Avanza paso a paso.</p>
+    <div class="pasos" data-titulo="Ciclo de un virus">
+      <div class="paso" data-t="Unión"><h3>🧲 Se pega</h3><p>Las proteínas del virus encajan en moléculas de la superficie de la célula. Por eso cada virus infecta solo ciertas células.</p></div>
+      <div class="paso" data-t="Entrada"><h3>🚪 Entra su información</h3><p>El virus entra, o solo inyecta su material genético, como hacen muchos bacteriófagos.</p></div>
+      <div class="paso" data-t="Copia"><h3>🏭 La célula trabaja para él</h3><p>Con los materiales, la energía y los ribosomas de la célula se fabrican las proteínas del virus y se copia su material genético. Algunos virus usan para esa copia una enzima propia.</p></div>
+      <div class="paso" data-t="Armado"><h3>🧩 Se arman nuevos virus</h3><p>Las piezas se juntan y forman muchas partículas nuevas.</p></div>
+      <div class="paso" data-t="Salida"><h3>💥 Salen a infectar</h3><p>Rompen la célula o salen envueltos en un pedazo de membrana, listos para infectar otras.</p></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Ciclo lítico y lisogénico <span class="nivel-prof">Profundización 10.°–11.°</span></h3><p>En los <b>bacteriófagos</b> hay dos ciclos. En el <b>lítico</b>, el virus se multiplica de inmediato y rompe la bacteria. En el <b>lisogénico</b>, su ADN suele integrarse al de la bacteria y se copia con ella, sin destruirla, hasta que algo activa el ciclo lítico.</p></div>
+    <div class="chequeo" data-ok="2" data-exp="La unión depende de que las proteínas del virus encajen en moléculas de la superficie de la célula.">
+      <div class="q">¿Por qué un virus del resfriado infecta las células de la nariz y no cualquier célula?</div>
+      <div class="ops"><button class="op" data-por="Todas las células del cuerpo con núcleo tienen ADN.">Porque las demás células no tienen material genético</button><button class="op" data-por="Un virus no decide nada: se mueve al azar y solo se pega donde encaja.">Porque el virus escoge a qué célula quiere ir</button><button class="op">Porque sus proteínas solo encajan en ciertas células</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="vacunas">
+    <h2><span class="n">03</span> ¿Cómo nos defendemos?</h2>
+    <p class="lead">El sistema inmune reconoce partes del virus, fabrica <b>anticuerpos</b> y guarda <b>células de memoria</b>. Una vacuna muestra esas partes sin causar la enfermedad.</p>
+    <div class="pasos" data-titulo="Cómo actúa una vacuna">
+      <div class="paso" data-t="Presentación"><h3>💉 Muestra la pista</h3><p>La vacuna lleva el microbio debilitado o inactivado, una de sus proteínas, una toxina inactivada, o las instrucciones para que la célula la fabrique un tiempo.</p></div>
+      <div class="paso" data-t="Aprendizaje"><h3>🛡️ El cuerpo aprende</h3><p>Se fabrican anticuerpos y células de memoria. A veces hay fiebre leve: es el sistema inmune trabajando.</p></div>
+      <div class="paso" data-t="Encuentro"><h3>⚡ Respuesta rápida</h3><p>Si llega el microbio real, la memoria responde antes y más fuerte: se enferma menos o no se enferma.</p></div>
+      <div class="paso" data-t="Comunidad"><h3>👥 Protege a otros</h3><p>Si muchas personas están vacunadas, el microbio tiene menos caminos para pasar y se protege a quien no puede vacunarse.</p></div>
+    </div>
+    <div class="dato col">En Colombia el <b>Programa Ampliado de Inmunizaciones</b> ofrece gratis las vacunas del esquema nacional. Pregunta en tu puesto de salud.</div>
+    <div class="chequeo" data-ok="0" data-exp="La protección duradera se debe a la memoria inmunitaria.">
+      <div class="q">¿Qué queda en el cuerpo después de una vacuna y protege en el futuro?</div>
+      <div class="ops"><button class="op">Células de memoria que reconocen el microbio</button><button class="op" data-por="Las vacunas no son antibióticos ni dejan antibióticos.">Antibióticos que circulan en la sangre</button><button class="op" data-por="La vacuna no deja una infección activa permanente.">Un virus activo que vive dentro de las células</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="resistencia">
+    <h2><span class="n">04</span> La resistencia a los antibióticos, en una simulación</h2>
+    <p class="lead">Entre millones de bacterias, unas pocas pueden tener ya una variación que las hace <b>resistentes</b>. Escoge un caso y avanza día por día. La tabla guarda los tres casos para que los compares.</p>
+    <div class="card" data-pantalla="Simulación de resistencia a antibióticos">
+      <div class="chips" role="group" aria-label="Caso"><button type="button" class="chip on" data-c="0" aria-pressed="true">Infección bacteriana sin antibiótico</button><button type="button" class="chip" data-c="1" aria-pressed="false">Infección bacteriana con antibiótico</button><button type="button" class="chip" data-c="2" aria-pressed="false">Gripa y antibiótico «por si acaso»</button></div>
+      <p id="r-caso"></p>
+      <div class="r-leyenda"><span><i class="s"></i> sensible (redonda)</span><span><i class="r"></i> resistente (cuadrada)</span></div>
+      <svg id="r-svg" viewBox="0 0 320 170" role="img" aria-label="Población de bacterias"></svg>
+      <div class="ctrls"><button type="button" class="cn-btn cn-btn--primary" id="r-dia">Pasar un día</button><button type="button" class="cn-btn" id="r-rei">Empezar de nuevo</button></div>
+      <p id="r-msg" aria-live="polite"></p>
+      <div class="tabla-x" tabindex="0" role="region" aria-label="Tabla de resultados de la simulación"><table id="r-tab"><caption>Sensibles + resistentes (% de resistentes)</caption><thead><tr><th scope="col">Día</th><th scope="col">Sin antibiótico</th><th scope="col">Con antibiótico</th><th scope="col">Gripa y antibiótico</th></tr></thead><tbody></tbody></table></div>
+      <p class="ayuda">Modelo didáctico con números inventados para ver la idea. No sirve para decidir tratamientos.</p>
+    </div>
+    <div class="clave">El antibiótico <b>no crea</b> la resistencia ni las bacterias «se acostumbran»: los cambios en sus genes surgen al azar. El antibiótico elimina sobre todo a las sensibles y deja más espacio a las resistentes. Es <b>selección natural</b>.</div>
+    <div class="conclusion" data-lab="resistencia" data-tabla="r-tab" data-titulo="Simulación: resistencia a los antibióticos"></div>
+    <div class="chequeo" data-ok="1" data-exp="Es selección natural: unas sobreviven más que otras. En la infección tratada bajan las dos, pero las sensibles mucho más rápido; en el caso de la gripa, además, las resistentes se multiplican.">
+      <div class="q">En la simulación, ¿por qué aumenta el porcentaje de bacterias resistentes con el antibiótico?</div>
+      <div class="ops"><button class="op" data-por="Las bacterias no aprenden: las resistentes ya estaban o surgen por cambios al azar en sus genes.">Porque cada bacteria aprende a defenderse del antibiótico</button><button class="op">Porque elimina más a las sensibles que a las resistentes</button><button class="op" data-por="El antibiótico no es alimento: solo deja de afectarlas.">Porque las resistentes se alimentan del antibiótico</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="plasmidos">
+    <h2><span class="n">05</span> Genes que se comparten <span class="nivel-prof">Profundización 10.°–11.°</span></h2>
+    <p class="lead">Muchos genes de resistencia están en <b>plásmidos</b>: anillos pequeños de ADN que una bacteria puede pasarle a otra, incluso de otra especie.</p>
+    <div class="pasos" data-titulo="Transferencia horizontal">
+      <div class="paso" data-t="Conjugación"><h3>🔗 Por un puente</h3><p>Dos bacterias se conectan y una pasa copia de un plásmido a la otra.</p></div>
+      <div class="paso" data-t="Transformación"><h3>🧲 ADN suelto</h3><p>Una bacteria capta ADN que quedó en el ambiente, por ejemplo de otra que murió.</p></div>
+      <div class="paso" data-t="Transducción"><h3>🦠 Con ayuda de un virus</h3><p>Un bacteriófago lleva por error genes de una bacteria a otra.</p></div>
+    </div>
+    <div class="chequeo" data-ok="2" data-exp="La herencia vertical va de la célula madre a las hijas; la horizontal, entre bacterias sin ese parentesco directo.">
+      <div class="q">¿En qué se diferencia la transferencia horizontal de la herencia de una bacteria a sus hijas?</div>
+      <div class="ops"><button class="op" data-por="Las bacterias no forman gametos.">Solo ocurre cuando las bacterias forman gametos</button><button class="op" data-por="El gen puede quedarse y copiarse en la bacteria que lo recibe.">El gen se pierde siempre al pasar de una a otra</button><button class="op">El gen pasa entre bacterias que no son madre e hija</button></div>
+    </div>
+  </section>
+
+  <section class="sec" id="uso">
+    <h2><span class="n">06</span> ¿Antibiótico sí o no?</h2>
+    <p class="lead">Solo un profesional de la salud decide. Clasifica cada caso según quién lo causa.</p>
+    <div id="clas-ab"></div>
+    <div class="dato">La resistencia es un problema de salud de las personas, de los animales y del ambiente a la vez: el enfoque se llama <b>Una sola salud</b>.</div>
+    <div class="clave">Para no alimentar la resistencia: no te automediques, no guardes sobrantes ni los compartas, sigue la dosis y los días de la receta, lávate las manos y ten las vacunas al día.</div>
+  </section>
+
+  <div class="sig"><a href="reinos.html"><small>← Anterior</small><b>🍄 Reinos y clasificación</b></a><a class="der" href="ecosistemas.html"><small>Siguiente →</small><b>🌳 Ecosistemas</b></a></div>
+</main>
+<script src="bio.js?v=34"></script>
+<script>
+(function(){
+var TXT=['Tienes una infección por bacterias y no tomas nada: solo actúan tus defensas.','Tienes una infección por bacterias y tomas el antibiótico que te recetaron. Elimina a las sensibles; con menos bacterias en total, tus defensas alcanzan a controlar también a las resistentes.','Tienes gripa, que es un virus, y tomas un antibiótico que sobró. El dibujo muestra las bacterias que viven en tu cuerpo sin enfermarte.'];
+var c=0,d,S,R,svg=document.getElementById('r-svg'),tb=document.querySelector('#r-tab tbody'),msg=document.getElementById('r-msg'),bd=document.getElementById('r-dia');
+/* cada día: [crece sensibles, crece resistentes] ya descontado lo que eliminan las defensas y el antibiótico */
+var M=[[1.15,1.1],[0.35,0.85],[0.75,1.4]],INI=[[80,4],[80,4],[95,3]],TOPE=130;
+function pl(n,p){return n+' '+p+(n===1?'':'s');}
+function dibuja(){var s=Math.round(S),r=Math.round(R),o='',i,n=s+r,col=16;
+ for(i=0;i<n;i++){var x=12+(i%col)*19.5+((i*7)%5),y=12+Math.floor(i/col)*17+((i*11)%5);
+  o+=i<s?'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#2563eb"/>':'<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" rx="2" fill="#c2410c"/>';}
+ svg.innerHTML=o;svg.setAttribute('aria-label','Día '+d+': '+s+' bacterias sensibles y '+r+' resistentes');}
+function fila(){var s=Math.round(S),r=Math.round(R);tb.rows[d].cells[c+1].innerHTML=s+' + '+r+' <b>('+(s+r?Math.round(100*r/(s+r)):0)+' %)</b>';}
+for(var z=0;z<8;z++)tb.insertAdjacentHTML('beforeend','<tr><th scope="row">'+z+'</th><td>–</td><td>–</td><td>–</td></tr>');
+function reinicia(){d=0;S=INI[c][0];R=INI[c][1];[].forEach.call(tb.rows,function(x){x.cells[c+1].textContent='–';});msg.textContent='';bd.disabled=false;document.getElementById('r-caso').textContent=TXT[c];dibuja();fila();}
+bd.onclick=function(){d++;S*=M[c][0];R*=M[c][1];var t=S+R;if(t>TOPE){S*=TOPE/t;R*=TOPE/t;}if(S<1)S=0;dibuja();fila();
+ msg.textContent='Día '+d+': '+pl(Math.round(S),'sensible')+' y '+pl(Math.round(R),'resistente')+'.';
+ if(d>=7){if(document.activeElement===bd)document.getElementById('r-rei').focus();bd.disabled=true;msg.textContent+=c===0?' En este modelo la infección sigue grande (en la vida real, algunas infecciones leves las controlan las defensas) y la proporción de resistentes casi no cambia.':c===1?' La infección casi desapareció y el antibiótico funcionó. Las poquísimas que quedan son resistentes: las defensas suelen acabarlas, pero si se multiplican o pasan a otra persona, ese antibiótico ya no servirá.':' El antibiótico no actuó sobre el virus de la gripa, pero eliminó muchas bacterias sensibles que viven en ti, y ahora la mayoría son resistentes.';}};
+document.getElementById('r-rei').onclick=reinicia;
+[].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onclick=function(){c=+b.getAttribute('data-c');[].forEach.call(document.querySelectorAll('[data-c]'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});reinicia();};});
+reinicia();
+BIO.clasificar(document.getElementById('clas-ab'),{cajas:[{id:'si',titulo:'💊 Puede necesitarlo (lo decide el médico)'},{id:'no',titulo:'🚫 El antibiótico no sirve'}],fichas:[
+ {t:'Gripa',caja:'no',pista:'Lo que la causa es un virus: no tiene pared ni ribosomas propios que el antibiótico pueda atacar.',exp:'la causa un virus.'},{t:'Resfriado común',caja:'no',pista:'Lo que la causa es un virus: no tiene pared ni ribosomas propios que el antibiótico pueda atacar.',exp:'lo causan virus.'},{t:'Dengue',caja:'no',pista:'Lo que la causa es un virus: no tiene pared ni ribosomas propios que el antibiótico pueda atacar.',exp:'lo causa un virus que transmite el mosquito.'},
+ {t:'Infección urinaria causada por una bacteria',caja:'si',pista:'La causa una bacteria, y los antibióticos actúan contra bacterias.',exp:'un antibiótico ataca a las bacterias.'},{t:'Neumonía bacteriana',caja:'si',pista:'La causa una bacteria, y los antibióticos actúan contra bacterias.',exp:'es causada por bacterias y puede ser grave.'},{t:'Tuberculosis',caja:'si',pista:'La causa una bacteria, y los antibióticos actúan contra bacterias.',exp:'la causa una bacteria y se trata con varios antibióticos durante meses.'}]});
+})();
+</script>
+<script src="tarjetas.js?v=2"></script>
+<script src="text-zoom.js?v=13"></script>
+<script src="narracion.js?v=14"></script>
+<script src="pwa-install.js?v=14"></script>
+</body>
+</html>

@@ -42,6 +42,9 @@ ajustes pregunta por pregunta de la auditoría están en `dba-ajustes.js`. **El 
 - 9.° DBA 6: definición de teoría e hipótesis, «no sobreviven los más fuertes», formación de un fósil y convergencia (Evolución).
 - 10.° DBA 4: biotecnología ambiental y energética y quién regula (Genética). 6.° DBA 5: líquenes, la mula y las especies endémicas (Reinos).
 - 11.° DBA 5: tiempo y clima, sumideros y albedo, acuerdos (Montreal y París), residuos, economía circular y microplásticos, clima y salud (Ambiente §09); dimensión económica, guardaparques, hipopótamos invasores y una investigación de especies del entorno (Regiones §06); «Mi huella y la de mi comunidad» (Ambiente §07).
+- Versión 2.135. 6.° DBA 5 (apoyo): por qué un virus no es una célula ni pertenece a los reinos (Virus §01). 8.° DBA 4: defensas, memoria y vacunas (Virus §03). 9.° DBA 6: selección de bacterias resistentes, con tabla (Virus §04), y leer y construir un cladograma (Evolución §09b). 11.° DBA 5 (apoyo): técnicas para estudiar la biodiversidad y permisos (Muestreo §05 y §06).
+- Versión 2.135, profundización 10.°–11.°: Hardy-Weinberg (Evolución §13b, amplía 9.° DBA 6), epigenética (Genética §11b, amplía 9.° DBA 5) y apoptosis (División §06b, sin DBA propio).
+- Versión 2.135, sin DBA propio: ciclo del virus, uso de antibióticos y plásmidos (Virus §02, §05, §06); cuadrantes, transecto y captura-recaptura (Muestreo §01 a §04). Se apoyan en los Estándares.
 - Siguen sin cubrirse por decisión del docente (hasta que haya política pública): consentimiento y abuso, ruta legal de la interrupción del embarazo, salud mental y conductas alimentarias, líneas de ayuda.
 
 **Sin DBA propio:** Funciones vitales comparadas y Nutrición y salud (se ligan a 7.° 3 y 8.° 4). La ficha viva 3D de enzimas con pH y temperatura (Nutrición §01) también va aquí: sin DBA propio en biología; en química se liga a 9.° 2.

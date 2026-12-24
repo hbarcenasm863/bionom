@@ -21,12 +21,12 @@ parte y se completó.
 | Verifico y explico los procesos de ósmosis y difusión. | ✅ | Célula · Transporte, Ósmosis, Laboratorio de la papa |
 | Clasifico membranas de los seres vivos de acuerdo con su permeabilidad frente a diversas sustancias. | ➕ | Célula · Transporte: nuevo clasificador permeable / semipermeable / impermeable |
 | Clasifico organismos en grupos taxonómicos de acuerdo con las características de sus células. | ✅ | Reinos · Clave dicotómica, Reto |
-| Comparo sistemas de división celular y argumento su importancia en la generación de nuevos organismos y tejidos. | ✅ | División celular |
+| Comparo sistemas de división celular y argumento su importancia en la generación de nuevos organismos y tejidos. | ✅ | División celular; Apoptosis (§06b, profundización) |
 | Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos. | ✅ | Sistemas · Trabajo en equipo, Homeostasis; §03 torso 3D por sistemas |
 | Comparo mecanismos de obtención de energía en los seres vivos. | ➕ | Célula · Fotosíntesis y respiración + nueva tabla con quimiosíntesis y fermentación |
 | Reconozco en diversos grupos taxonómicos la presencia de las mismas moléculas orgánicas. | 🆕 | **Nutrición y salud** · Las moléculas de la vida (tabla por grupos y laboratorio de reactivos) |
 | Explico el origen del universo y de la vida a partir de varias teorías. | 🆕 | Evolución · **El origen del universo y de la vida** (Big Bang, generación espontánea, panspermia, Oparin-Haldane, Miller-Urey, mundo de ARN) |
-| Caracterizo ecosistemas y analizo el equilibrio dinámico entre sus poblaciones. | ✅ | Ecosistemas · Red trófica, Poblaciones |
+| Caracterizo ecosistemas y analizo el equilibrio dinámico entre sus poblaciones. | ✅ | Ecosistemas · Red trófica, Poblaciones; Muestreo · Cuadrantes y transecto |
 | Propongo explicaciones sobre la diversidad biológica teniendo en cuenta el movimiento de placas tectónicas y las características climáticas. | 🆕 | Ecosistemas de Colombia · **Placas tectónicas y clima** |
 | Establezco las adaptaciones de algunos seres vivos en ecosistemas de Colombia. | ✅ | Ecosistemas · Adaptaciones; Ecosistemas de Colombia |
 | Formulo hipótesis sobre las causas de extinción de un grupo taxonómico. | 🆕 | Evolución · **Las grandes extinciones: formula tu hipótesis** |
@@ -44,7 +44,7 @@ parte y se completó.
 | Identifico factores de contaminación en mi entorno y sus implicaciones para la salud. | 🆕 | **Nutrición y salud** · Contaminación y salud |
 | Relaciono la dieta de algunas comunidades humanas con los recursos disponibles y determino si es balanceada. | 🆕 | **Nutrición y salud** · Dieta balanceada; La dieta depende de lo que da la región |
 | Analizo las implicaciones y responsabilidades de la sexualidad y la reproducción para el individuo y para su comunidad. | ✅ | Reproducción · Anticoncepción, ITS |
-| Establezco relaciones entre transmisión de enfermedades y medidas de prevención y control. | ➕ | **Nutrición y salud** · Enfermedades que se transmiten (vectores, agua, aire, contacto) |
+| Establezco relaciones entre transmisión de enfermedades y medidas de prevención y control. | ➕ | **Nutrición y salud** · Enfermedades que se transmiten (vectores, agua, aire, contacto); Virus · Vacunas y uso de antibióticos |
 | Reconozco los efectos nocivos del exceso en el consumo de cafeína, tabaco, drogas y licores. | 🆕 | **Nutrición y salud** · Sustancias que hacen daño |
 | Establezco relaciones entre deporte y salud física y mental. | 🆕 | **Nutrición y salud** · Deporte y salud |
 | Indago sobre un avance tecnológico en medicina y explico el uso de las ciencias naturales en su desarrollo. | ✅ | Célula · Medicina; Genética · Biotecnología; Nutrición · Antibióticos |
@@ -65,12 +65,12 @@ parte y se completó.
 | Establezco la relación entre el ciclo menstrual y la reproducción humana. | ✅ | Reproducción · Ciclo menstrual |
 | Analizo las consecuencias del control de la natalidad en las poblaciones. | 🆕 | Reproducción · **La natalidad y las poblaciones** (pirámide de población) |
 | Clasifico seres vivos en diversos grupos taxonómicos (plantas, animales, microorganismos…). | ✅ | Reinos |
-| Propongo alternativas de clasificación de algunos organismos de difícil ubicación taxonómica. | ✅ | Reinos · Modelos de 5, 6 y 7 reinos, Clave |
+| Propongo alternativas de clasificación de algunos organismos de difícil ubicación taxonómica. | ✅ | Reinos · Modelos de 5, 6 y 7 reinos, Clave; Virus · Por qué no son células |
 | Identifico criterios para clasificar individuos dentro de una misma especie. | 🆕 | Reinos · **Una especie, muchas variedades** |
 | Comparo sistemas de órganos de diferentes grupos taxonómicos. | 🆕 | **Funciones vitales comparadas** (página nueva) |
 | Explico la importancia de las hormonas en la regulación de las funciones en el ser humano. | ✅ | Sistemas · Homeostasis, Endocrino (torso 3D: hipófisis, tiroides, suprarrenales, páncreas, gónadas); Funciones · Regulación |
 | Comparo y explico los sistemas de defensa y ataque de algunos animales y plantas en el aspecto morfológico y fisiológico. | 🆕 | **Funciones vitales comparadas** · Defensa y ataque |
-| Formulo hipótesis acerca del origen y evolución de un grupo de organismos. | ✅ | Evolución · Pinzones, Evidencias |
+| Formulo hipótesis acerca del origen y evolución de un grupo de organismos. | ✅ | Evolución · Pinzones, Evidencias, Cladograma (§09b) |
 | Establezco relaciones entre el clima en las diferentes eras geológicas y las adaptaciones de los seres vivos. | ✅ | Evolución · Eras geológicas; Extinciones |
 | Comparo diferentes teorías sobre el origen de las especies. | ✅ | Evolución · Lamarck vs. Darwin |
 
@@ -95,8 +95,8 @@ parte y se completó.
 
 | Estándar | Antes | Dónde se trabaja |
 |---|---|---|
-| Explico la relación entre el ADN, el ambiente y la diversidad de los seres vivos. | ✅ | Genética · Herencia poligénica y ambiente, Mutaciones |
-| Establezco relaciones entre mutación, selección natural y herencia. | ✅ | Evolución · Variación y deriva, Simulación |
+| Explico la relación entre el ADN, el ambiente y la diversidad de los seres vivos. | ✅ | Genética · Herencia poligénica y ambiente, Mutaciones, Epigenética (§11b) |
+| Establezco relaciones entre mutación, selección natural y herencia. | ✅ | Evolución · Variación y deriva, Simulación, Hardy-Weinberg (§13b); Virus · Resistencia y plásmidos |
 | Comparo casos en especies actuales que ilustren diferentes acciones de la selección natural. | ✅ | Evolución · Polillas, Pinzones, Resistencia a antibióticos |
 | Explico las relaciones entre materia y energía en las cadenas alimentarias. | ✅ | Ecosistemas · Cadenas, Pirámide |
 | Argumento la importancia de la fotosíntesis como un proceso de conversión de energía necesaria para organismos aerobios. | ✅ | Célula · Fotosíntesis y respiración, Campana de Priestley |
@@ -105,7 +105,7 @@ parte y se completó.
 | Explico el funcionamiento de neuronas a partir de modelos químicos y eléctricos. | 🆕 | Sistemas · **La neurona y el impulso nervioso** |
 | Relaciono los ciclos del agua y de los elementos con la energía de los ecosistemas. | ✅ | Ecosistemas · Ciclos |
 | Explico diversos tipos de relaciones entre especies en los ecosistemas. | ✅ | Ecosistemas · Relaciones |
-| Establezco relaciones entre individuo, población, comunidad y ecosistema. | ✅ | Portada (niveles); Ecosistemas |
+| Establezco relaciones entre individuo, población, comunidad y ecosistema. | ✅ | Portada (niveles); Ecosistemas; Muestreo |
 | Explico y comparo algunas adaptaciones de seres vivos en ecosistemas del mundo y de Colombia. | ✅ | Ecosistemas · Adaptaciones; Ecosistemas de Colombia |
 
 ### Ciencia, tecnología y sociedad
@@ -114,7 +114,7 @@ parte y se completó.
 |---|---|---|
 | Analizo el potencial de los recursos naturales en la obtención de energía para diferentes usos. | ✅ | Ambiente · Energías |
 | Establezco relaciones entre el deporte y la salud física y mental. | 🆕 | Nutrición y salud · Deporte y salud |
-| Explico el funcionamiento de algún antibiótico y reconozco la importancia de su uso correcto. | 🆕 | **Nutrición y salud** · Los antibióticos |
+| Explico el funcionamiento de algún antibiótico y reconozco la importancia de su uso correcto. | 🆕 | **Nutrición y salud** · Los antibióticos; Virus · Resistencia y uso correcto |
 | Reconozco los efectos nocivos del exceso en el consumo de cafeína, tabaco, drogas y licores. | 🆕 | Nutrición y salud · Sustancias que hacen daño |
 | Verifico la utilidad de microorganismos en la industria alimenticia. | 🆕 | Reinos · Microorganismos que trabajan para nosotros |
 | Describo factores culturales y tecnológicos que inciden en la sexualidad y la reproducción humanas. | ✅ | Reproducción |
@@ -131,7 +131,9 @@ Estas acciones atraviesan todos los grados. BioNom las trabaja así:
   de Priestley, experimento de Pasteur, simulaciones de selección natural y deriva,
   cuadro de Punnett con simulación de cruces, laboratorio de biomoléculas
   (nutrición), fototropismo (funciones), Miller y Urey e hipótesis de extinción
-  (evolución), predicción de la curva de CO₂ (ambiente).
+  (evolución), predicción de la curva de CO₂ (ambiente), muestreo con cuadrantes, transecto,
+  captura-recaptura y bitácora (muestreo), resistencia a los antibióticos (virus)
+  y construcción de un cladograma (evolución).
 - **Utilizar las matemáticas para modelar**: regla del 10 %, ley de Poiseuille
   (r⁴), pirámide de población, curvas de crecimiento J y S.
 - **Buscar información y dar el crédito**: todas las fotos llevan cita APA.

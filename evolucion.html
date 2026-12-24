@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=33">
+<link rel="stylesheet" href="bio.css?v=34">
 <style>
 .jir{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.jir{grid-template-columns:1fr}}
@@ -59,6 +59,8 @@
 .en-pantalla #bosque,.pantalla-activa #bosque{flex:1;aspect-ratio:auto;min-height:42vh}
 .en-pantalla #bosque .pol,.pantalla-activa #bosque .pol{width:60px;height:40px}
 .en-pantalla #graf,.pantalla-activa #graf{height:120px;width:auto;max-width:100%;align-self:center;flex:none}
+.tabla-x{overflow-x:auto}.cla-t{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:8px}.cla-t th,.cla-t td{border:1px solid var(--cn-brd);padding:5px 8px;text-align:center}.cla-t tbody th{text-align:left}@media(max-width:480px){.tabla-x .cla-t th,.tabla-x .cla-t td{padding:4px;font-size:.76rem}}
+#cla-svg,#hw-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}.cla-sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.cla-sel label{font-weight:700;font-size:.9rem}.cla-sel select{display:block;width:100%;min-height:44px;margin-top:2px;font:inherit;font-weight:500;border:1.5px solid var(--cn-brd);border-radius:10px;background:#fff}
 </style>
 </head>
 <body>
@@ -70,7 +72,7 @@
     <p>Las especies no son fijas: cambian a lo largo de muchas generaciones. Aquí comparas las ideas de <b>Lamarck</b> y de <b>Darwin</b>, haces de pájaro en una <b>simulación de selección natural</b> y revisas las <b>pruebas</b> que muestran que todos los seres vivos están emparentados. Recuerda: <b>evolucionan las poblaciones, no los individuos</b>.</p>
     <a class="nivel-chip" href="index.html">🗺️ Niveles: organismo → población</a>
   </header>
-  <div class="pre-claves" role="note"><b>🔑 Antes de empezar: palabras clave</b><small>Toca cada palabra para ver qué significa. Las vas a necesitar en todo el módulo.</small><div class="pc"><span class="term" data-def="Individuos de la misma especie que viven en un mismo lugar.">población</span><span class="term" data-def="Diferencias entre los individuos de una población.">variación</span><span class="term" data-def="Característica heredada que ayuda a sobrevivir y reproducirse en un ambiente.">adaptación</span><span class="term" data-def="Los individuos con variaciones ventajosas dejan más crías, y esas variaciones se vuelven más comunes.">selección natural</span><span class="term" data-def="Resto o huella de un ser vivo del pasado conservado en las rocas.">fósil</span></div></div>
+  <div class="pre-claves" role="note"><b>🔑 Antes de empezar: palabras clave</b><small>Toca cada palabra para ver qué significa. Las vas a necesitar en todo el módulo.</small><div class="pc"><span class="term" data-def="Especie o población del pasado de la que descienden dos o más grupos.">ancestro común</span><span class="term" data-def="Individuos de la misma especie que viven en un mismo lugar.">población</span><span class="term" data-def="Diferencias entre los individuos de una población.">variación</span><span class="term" data-def="Característica heredada que ayuda a sobrevivir y reproducirse en un ambiente.">adaptación</span><span class="term" data-def="Los individuos con variaciones ventajosas dejan más crías, y esas variaciones se vuelven más comunes.">selección natural</span><span class="term" data-def="Resto o huella de un ser vivo del pasado conservado en las rocas.">fósil</span></div></div>
 
   <nav class="toc" aria-label="En esta página">
     <strong>En esta página</strong>
@@ -83,10 +85,12 @@
     <a href="#pinzones">🐦 Los pinzones</a>
     <a href="#artificial">🌽 Selección artificial</a>
     <a href="#evidencias">🔎 Evidencias</a>
+    <a href="#cladograma">🌿 Cladogramas</a>
     <a href="#ballenas">🐋 ¿De dónde vienen las ballenas?</a>
     <a href="#humana">🧑 Evolución humana</a>
     <a href="#endemicas">🐸 Endémicas e invasoras</a>
     <a href="#tipos-sel">⚖️ Tipos de selección</a>
+    <a href="#hardy">🧮 Hardy-Weinberg</a>
     <a href="#variacion">🎲 Variación y deriva</a>
   </nav>
 
@@ -301,7 +305,7 @@
       <div class="ctrl" id="anc-btns"></div>
       <svg id="anc-svg" viewBox="0 0 640 330" style="width:100%;max-width:680px;height:auto;background:#f8fbff;border-radius:12px;box-shadow:0 0 0 1px var(--cn-brd)" role="img" aria-label="Árbol de parentesco de seis organismos: humano, chimpancé, perro, pollo, atún y levadura"></svg>
       <div class="card" id="anc-res" style="margin-top:10px" aria-live="polite">Toca un organismo para compararlo con el humano.</div>
-      <p style="font-size:.84rem;color:var(--cn-dim)">Tiempos y diferencias aproximados y redondeados (tablas clásicas del citocromo c, de 104 aminoácidos; fechas de TimeTree). El orden es el que importa: más atrás en el tiempo, más diferencias acumuladas.</p>
+      <p style="font-size:.84rem;color:var(--cn-dim)">Tiempos y diferencias aproximados y redondeados (tablas clásicas del citocromo c, de 104 aminoácidos, como las de Dickerson, R. E. (1971), <i>Journal of Molecular Evolution, 1</i>, 26–45; fechas de TimeTree). El orden es el que importa: más atrás en el tiempo, más diferencias acumuladas.</p>
       <div class="chequeo" data-ok="1" data-exp="Si dos especies descienden de un ancestro común reciente, tuvieron poco tiempo para acumular mutaciones: sus proteínas casi no difieren. Por eso el chimpancé es el pariente más cercano del ser humano.">
         <div class="q">Dos especies tienen casi la misma secuencia de una proteína. ¿Qué se puede concluir?</div>
         <div class="ops"><button class="op" data-por="Dos especies pueden vivir en el mismo lugar sin ser parientes cercanas; lo que cuenta es la secuencia.">Que viven en el mismo hábitat.</button><button class="op">Que comparten un ancestro común reciente.</button><button class="op" data-por="El tamaño del cuerpo no depende de una sola proteína: un ratón y una ballena son parientes y son muy distintos.">Que tienen el mismo tamaño.</button></div>
@@ -324,6 +328,25 @@
         <div class="ops"><button class="op">Porque los anfibios no resisten el agua salada y no cruzan el mar.</button><button class="op" data-por="Las ranas viven en climas muy distintos, incluidos los tropicales de muchas islas.">Porque en las islas hace demasiado calor.</button><button class="op" data-por="Hay muchas islas con insectos de los que se alimentan las ranas.">Porque en las islas no hay insectos.</button></div>
       </div>
     </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cladograma">
+    <h2><span class="n">09b</span> Lee y construye un cladograma</h2>
+    <p class="lead">Un <b>cladograma</b> es un diagrama de parentesco. Se arma con características nuevas que un grupo heredó de su ancestro común. Primero mira los datos y luego ubica cada característica en su punto del árbol.</p>
+    <div class="tabla-x" tabindex="0" role="region" aria-label="Tabla de características"><table class="cla-t"><thead><tr><th scope="col">Animal</th><th scope="col">Vértebras</th><th scope="col">Cuatro extremidades</th><th scope="col">Amnios*</th><th scope="col">Pelo</th></tr></thead><tbody>
+    <tr><th scope="row">Lombriz</th><td>no</td><td>no</td><td>no</td><td>no</td></tr><tr><th scope="row">Trucha</th><td>sí</td><td>no</td><td>no</td><td>no</td></tr><tr><th scope="row">Rana</th><td>sí</td><td>sí</td><td>no</td><td>no</td></tr><tr><th scope="row">Iguana</th><td>sí</td><td>sí</td><td>sí</td><td>no</td></tr><tr><th scope="row">Chigüiro</th><td>sí</td><td>sí</td><td>sí</td><td>sí</td></tr></tbody></table></div>
+    <p class="ayuda">* El amnios es una bolsa con líquido que rodea y protege al embrión, dentro del huevo o del útero.</p>
+    <div class="card" data-pantalla="Construye un cladograma">
+      <svg id="cla-svg" viewBox="0 0 420 270" role="img" aria-label="Cladograma de cinco animales con cuatro marcas por completar"></svg>
+      <div class="cla-sel" id="cla-sel"></div>
+      <div class="sim-bar" style="margin-top:8px"><button type="button" class="cn-btn cn-btn--primary" id="cla-ok">Revisar</button> <button type="button" class="cn-btn" id="cla-gira" aria-pressed="false">Girar una rama</button></div>
+      <p id="cla-msg" aria-live="polite"></p>
+    </div>
+    <div class="clave">Para saber quién es pariente más cercano, busca el <b>ancestro común más reciente</b>, no quién está al lado en el dibujo. Ningún animal actual es «más evolucionado» que otro: todos llevan el mismo tiempo evolucionando.</div>
+    <div class="chequeo" data-ok="1" data-exp="La iguana y el chigüiro se unen en el punto del amnios, que es más reciente que el punto que los une con la rana.">
+      <div class="q">Según el cladograma, ¿quién es pariente más cercano de la iguana?</div>
+      <div class="ops"><button class="op" data-por="Poner huevos es una característica antigua que muchos grupos comparten: no muestra el parentesco más cercano.">La rana, porque las dos ponen huevos</button><button class="op">El chigüiro, porque comparten un ancestro más reciente</button><button class="op" data-por="El orden de las puntas puede cambiar al girar una rama; lo que cuenta es dónde se unen.">La rana, porque en el dibujo del comienzo está a su lado</button></div>
     </div>
   </section>
 
@@ -404,6 +427,25 @@
     </div>
   </section>
 
+  <section class="sec" id="hardy">
+    <h2><span class="n">13b</span> El equilibrio de Hardy-Weinberg <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h2>
+    <p class="lead">¿Cómo saber si una población está evolucionando? Se compara con una población imaginaria en la que las <b>frecuencias de los alelos no cambian</b> de una generación a otra. Con dos alelos, <i>A</i> (frecuencia p) y <i>a</i> (frecuencia q), siempre p + q = 1.</p>
+    <p>Cada individuo recibe un alelo de cada padre. Por eso se espera p² de AA (p × p), 2pq de Aa (<i>A</i> del padre y <i>a</i> de la madre, o al revés) y q² de aa (q × q): <b>p² + 2pq + q² = 1</b>. Ejemplo: si el 16 % es aa, q² = 0,16; entonces q = 0,4, p = 0,6 y 2pq = 0,48.</p>
+    <div class="card" data-pantalla="Equilibrio de Hardy-Weinberg">
+      <div class="ctrl"><label for="hw-p">Frecuencia del alelo A (p)</label><input type="range" id="hw-p" min="0" max="100" step="5" value="60"><b id="hw-pt"></b></div>
+      <svg id="hw-svg" viewBox="0 0 420 200" role="img" aria-label="Frecuencias esperadas de los genotipos"></svg>
+      <p id="hw-t" aria-live="polite"></p>
+      <h3 style="margin-top:12px">Compara con una población observada (datos de ejemplo, 100 individuos)</h3>
+      <div class="chips" role="group" aria-label="Población observada"><button type="button" class="chip" data-hw="36,48,16" aria-pressed="false">Población 1: 36 AA, 48 Aa, 16 aa</button> <button type="button" class="chip" data-hw="50,20,30" aria-pressed="false">Población 2: 50 AA, 20 Aa, 30 aa</button></div>
+      <p id="hw-c" aria-live="polite"></p>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>Las cinco condiciones del equilibrio</h3><ul><li>No hay mutaciones.</li><li>No entran ni salen individuos.</li><li>La población es muy grande.</li><li>Las parejas se forman al azar.</li><li>No hay selección natural.</li></ul><p>En la naturaleza casi nunca se cumplen todas. Por eso el modelo sirve de <b>punto de comparación</b>: si los datos se alejan mucho de lo esperado, es probable que alguna condición no se cumpla. Para confirmar que la población evoluciona, hay que ver si p y q cambian con las generaciones.</p></div>
+    <div class="chequeo" data-ok="2" data-exp="Si q² = 0,09, entonces q = 0,3 y p = 0,7. Los portadores son 2pq = 2 × 0,7 × 0,3 = 0,42, es decir, 42 %.">
+      <div class="q">En una población en equilibrio, el 9 % muestra el fenotipo recesivo (aa). ¿Qué porcentaje es portador (Aa)?</div>
+      <div class="ops"><button class="op" data-por="9 % es q², la proporción de individuos aa.">9 %</button><button class="op" data-por="30 % es q, la frecuencia del alelo a; todavía falta calcular 2pq.">30 %</button><button class="op">42 %</button></div>
+    </div>
+  </section>
+
   <section class="sec" id="variacion">
     <h2><span class="n">14</span> ¿De dónde sale la variación? Y el papel del azar <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h2>
     <p class="lead">La selección natural solo puede escoger entre variantes que ya existen. Esa <b>variabilidad genética</b> viene de tres fuentes: las <b>mutaciones</b> (cambios nuevos en el ADN), el <b>entrecruzamiento</b> en la meiosis y la <b>fecundación</b>, que junta al azar los genes de dos padres. Por eso los hermanos no son idénticos.</p>
@@ -421,7 +463,7 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=33"></script>
+<script src="bio.js?v=34"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -600,6 +642,50 @@ var an=document.getElementById('anio');
 function verAnio(){var e=EV[+an.value];document.getElementById('anio-ev').innerHTML='<div class="e">'+e[0]+'</div><div><div class="f">'+e[1]+'</div><p>'+e[2]+'</p></div>';if(+an.value===11)BIO.marcarSeccion('tiempo');}
 an.oninput=verAnio;verAnio();
 
+/* ═══ Cladograma ═══ */
+(function(){
+var CAR=['Vértebras','Cuatro extremidades','Amnios','Pelo'],COR=[0,1,2,3],OPC=[2,0,3,1],ele=['','','',''],bien=[],gira=false;
+var svg=document.getElementById('cla-svg'),caja=document.getElementById('cla-sel'),msg=document.getElementById('cla-msg');
+function dibuja(){
+  var X=[36,122,208,294,380],N=['Lombriz','Trucha','Rana','Iguana','Chigüiro'],xi=gira?X[4]:X[3],xc=gira?X[3]:X[4],o='<g stroke="#14532d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">',yb=250,xr=208;
+  // nudos: raíz, vertebrados, tetrápodos, amniotas (de abajo hacia arriba)
+  var nx=[208,251,294,337],ny=[232,182,132,82];
+  o+='<path d="M208 256 V232"/><path d="M208 232 H36 V40"/><path d="M208 232 H251 V182"/><path d="M251 182 H122 V40"/><path d="M251 182 H294 V132"/><path d="M294 132 H208 V40"/><path d="M294 132 H337 V82"/><path d="M337 82 H294 V40"/><path d="M337 82 H380 V40"/></g>';
+  var tx={0:36,1:122,2:208};[0,1,2].forEach(function(i){o+='<text x="'+tx[i]+'" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">'+N[i]+'</text>';});
+  o+='<text x="'+xi+'" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Iguana</text><text x="'+xc+'" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">Chigüiro</text>';
+  var mx=[251,294,337,xc],my=[207,157,107,60];
+  mx.forEach(function(x,i){var b=bien[i];o+='<circle cx="'+x+'" cy="'+my[i]+'" r="12" fill="'+(b?'#166534':'#fff7ec')+'" stroke="'+(b?'#166534':'#b45309')+'" stroke-width="2.5"/><text x="'+x+'" y="'+(my[i]+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="'+(b?'#fff':'#7c2d12')+'">'+(i+1)+'</text>';});
+  svg.innerHTML=o;
+  svg.setAttribute('aria-label','Cladograma. De abajo hacia arriba: primero se separa la lombriz; marca 1; se separa la trucha; marca 2; se separa la rana; marca 3; al final se separan la iguana y el chigüiro; la marca 4 está solo en la rama del chigüiro.'+(bien.length?' Marcas correctas: '+(bien.map(function(b,i){return b?i+1:0;}).filter(Boolean).join(', ')||'ninguna')+'.':''));}
+caja.innerHTML=COR.map(function(k){return '<label>Marca '+(k+1)+'<select data-k="'+k+'"><option value="">Escoge…</option>'+OPC.map(function(c){return '<option value="'+c+'">'+CAR[c]+'</option>';}).join('')+'</select></label>';}).join('');
+caja.addEventListener('change',function(e){ele[+e.target.getAttribute('data-k')]=e.target.value;bien=[];msg.textContent='';dibuja();});
+document.getElementById('cla-ok').onclick=function(){
+  if(ele.some(function(v){return v==='';})){msg.textContent='Completa las cuatro marcas antes de revisar.';return;}
+  bien=ele.map(function(v,i){return +v===COR[i];});dibuja();var n=bien.filter(Boolean).length;
+  if(n===4){msg.textContent='¡Correcto! Cada marca indica dónde apareció la característica: la heredaron todos los que están de ahí hacia arriba. Prueba «Girar una rama» y fíjate en qué cambia y qué no.';return;}
+  var i=bien.indexOf(false),D=['la trucha, la rana, la iguana y el chigüiro','la rana, la iguana y el chigüiro','la iguana y el chigüiro','solo el chigüiro'];
+  msg.textContent='Tienes '+n+' de 4. Pista para la marca '+(i+1)+': de ahí hacia arriba está'+(i===3?' ':'n ')+D[i]+'. ¿Qué característica de la tabla tiene'+(i===3?' solo ese animal':'n todos ellos y no los demás')+'?';};
+document.getElementById('cla-gira').onclick=function(){gira=!gira;this.setAttribute('aria-pressed',gira);dibuja();msg.textContent='Cambió el orden de la iguana y el chigüiro en el dibujo, pero siguen unidos en el mismo punto: el parentesco es el mismo.';};
+dibuja();
+})();
+/* ═══ Hardy-Weinberg ═══ */
+(function(){
+var r=document.getElementById('hw-p'),svg=document.getElementById('hw-svg'),t=document.getElementById('hw-t'),c=document.getElementById('hw-c'),obs=null;
+function n(x,d){return x.toFixed(d).replace('.',',');}
+function pinta(){var p=r.value/100,q=1-p,E=[p*p,2*p*q,q*q],G=['AA (p²)','Aa (2pq)','aa (q²)'],C=['#1d4ed8','#7c3aed','#b45309'],o='<line x1="20" y1="165" x2="400" y2="165" stroke="#475569"/>';
+ E.forEach(function(e,i){var x=50+i*125,h=e*130;
+  o+='<rect x="'+x+'" y="'+(165-h)+'" width="'+(obs?34:70)+'" height="'+h+'" rx="3" fill="'+C[i]+'"/><text x="'+(x+(obs?17:35))+'" y="'+(159-h)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">'+(e>0&&e<0.005?'&lt;1':Math.round(e*100))+' %</text>';
+  if(obs){var k=obs[i]/100*130;o+='<rect x="'+(x+40)+'" y="'+(165-k)+'" width="34" height="'+k+'" rx="3" fill="#fff" stroke="'+C[i]+'" stroke-width="3"/><text x="'+(x+57)+'" y="'+(159-k)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2937">'+obs[i]+' %</text>';}
+  o+='<text x="'+(x+35)+'" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">'+G[i]+'</text>';});
+ svg.innerHTML=o;svg.setAttribute('aria-label','Esperado: AA '+Math.round(E[0]*100)+' %, Aa '+Math.round(E[1]*100)+' %, aa '+Math.round(E[2]*100)+' %'+(obs?'. Observado: AA '+obs[0]+' %, Aa '+obs[1]+' %, aa '+obs[2]+' %':''));r.setAttribute('aria-valuetext','p = '+n(p,2)+', q = '+n(q,2));
+ document.getElementById('hw-pt').textContent='p = '+n(p,2)+' · q = '+n(q,2);
+ t.innerHTML='Esperado: p² = '+n(E[0],4)+' (AA) · 2pq = '+n(E[1],4)+' (Aa) · q² = '+n(E[2],4)+' (aa). Suma: 1.'+(obs?' <b>Barra llena:</b> esperado. <b>Barra con borde:</b> observado.':'');}
+function chips(b){[].forEach.call(document.querySelectorAll('[data-hw]'),function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});}
+r.addEventListener('input',function(){obs=null;chips(null);c.textContent='';pinta();});
+[].forEach.call(document.querySelectorAll('[data-hw]'),function(b){b.onclick=function(){obs=b.getAttribute('data-hw').split(',').map(Number);chips(b);var p=(2*obs[0]+obs[1])/200;r.value=Math.round(p*100);pinta();
+ c.innerHTML='p = (2 × '+obs[0]+' + '+obs[1]+') ÷ 200 = '+n(p,2)+'. '+(obs[1]===48?'Lo observado coincide con lo esperado: con estos datos no hay señales de que alguna condición falle.':'Los alelos tienen la misma frecuencia que en la población 1, pero hay muchos menos Aa de lo esperado (20 en vez de 48). Alguna condición no se cumple: por ejemplo, se cruzan entre parientes, hay selección contra los Aa o se mezclaron dos poblaciones separadas.');};});
+pinta();
+})();
 /* ═══ Deriva genética ═══ */
 function deriva(){var N=+document.getElementById('dz-n').value,cv=document.getElementById('dz'),c=cv.getContext('2d'),W=900,H=220,pad=34,G=60,cols=['#e5484d','#3e8ed0','#2e9a5a','#f0a020','#7b4bb7'],fij=0;
   c.clearRect(0,0,W,H);c.font='12px Outfit';c.strokeStyle='#d6e8dc';c.fillStyle='#3c5446';
