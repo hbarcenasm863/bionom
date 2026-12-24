@@ -1,0 +1,20 @@
+# Revisa el sitio en cada cambio. Si algo falla, GitHub avisa por correo y marca el cambio con una ✗ roja.
+name: Revisar el sitio
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Banco de preguntas (id, clave, explicación, afirmación del Icfes, archivos generados al día)
+        run: node herramientas/datos.js revisar
+      - name: Páginas y programas (sintaxis y archivos que faltan)
+        run: node herramientas/revisar-sintaxis.js

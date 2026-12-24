@@ -1,0 +1,27 @@
+{
+ "lista": "t",
+ "globales": [
+  "DETECTIVE"
+ ],
+ "otros": [
+  "TEMAS",
+  "ABIERTAS",
+  "MAPAS_EXTRA",
+  "DETECTIVE"
+ ],
+ "saber": [
+  "celula",
+  "reinos",
+  "sistemas",
+  "reproduccion",
+  "genetica",
+  "evolucion",
+  "ecosistemas",
+  "colombia",
+  "ambiente",
+  "division",
+  "funciones",
+  "nutricion"
+ ],
+ "derivados": []
+}

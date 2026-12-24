@@ -6,6 +6,24 @@
 
 ---
 
+## Versión 2.137 — 24 de diciembre de 2026 · El banco por temas, con identificador fijo y revisión automática
+
+**Contexto.** El docente pidió que se arreglara todo lo que un programador y un probador de software sénior corregirían, pensando en que el banco crece constantemente.
+
+**Cambios.**
+- **Banco por temas:** `docente-datos.js` era un archivo de parches sobre parches. Ahora la fuente es `datos/` (un archivo por tema, una pregunta por línea, con `id` fijo) y `herramientas/datos.js` genera lo que carga la página. Se comprobó con programa que el sitio recibe exactamente las mismas preguntas, temas, abiertas y las historias del detective, en los siete modelos de reinos. El archivo pasó de 2,54 MB a 1,60 MB.
+- **Revisión automática en GitHub** (`.github/workflows/revisar.yml`) en cada cambio.
+- **36 preguntas** tenían una competencia (`c`) que contradecía su afirmación (`af`): se dejó la de la afirmación, que ya tenía segunda lectura.
+- **87 preguntas** tenían la correcta bastante más larga que las demás: opciones equilibradas y revisadas por otro experto, que además completó 15 explicaciones y cambió un distractor defendible y uno absurdo.
+- **Reinos:** el paramecio, en el modelo de siete reinos, traía la explicación del tripanosoma; ya tiene la suya. Las dos preguntas «en el modelo de cinco reinos» ya no salen cuando el docente escoge siete.
+- `CLAUDE.md`: cómo agregar preguntas desde ahora. `?v=` y `CACHE` actualizados.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** La correcta sigue siendo la más larga en 1 de cada 4 preguntas, que es lo esperado por azar.
+
+---
+
 ## Versión 2.136 — 24 de diciembre de 2026 · Las páginas nuevas en todos los menús
 
 **Contexto.** El docente pidió que las páginas nuevas estén en los menús ya dispuestos. Ya salían en «Más» (celular), en la barra de cada tema y en la portada (ruta de estudio y mapa); faltaban el menú de arriba en computador y la página docente.
