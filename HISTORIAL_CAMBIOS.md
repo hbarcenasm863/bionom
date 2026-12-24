@@ -6,6 +6,21 @@
 
 ---
 
+## Versión 2.136 — 24 de diciembre de 2026 · Las páginas nuevas en todos los menús
+
+**Contexto.** El docente pidió que las páginas nuevas estén en los menús ya dispuestos. Ya salían en «Más» (celular), en la barra de cada tema y en la portada (ruta de estudio y mapa); faltaban el menú de arriba en computador y la página docente.
+
+**Cambios.**
+- Menú de arriba (`bio.js`, `bio.css`): los temas con subpáginas tienen una flecha que despliega la lista (La célula, Reinos, Ecosistemas y Sistemas). Se abre con el mouse, con el dedo o con el teclado, y se cierra con Esc. No se agregaron temas al menú: sigue la regla de las subpáginas.
+- Los nombres junto a los íconos del menú salen en pantallas de más de 1880 px, para que quepa en una fila.
+- `docente.html`, recorrido por grado: virus (6.°, 8.° y 9.°), muestreo (7.°), cladogramas (9.°) y las secciones de profundización (10.°–11.°), con enlaces.
+- `README.md`: las dos páginas en la tabla de módulos.
+- `bio.css?v=35`, `bio.js?v=35`; `sw.js`: `bionom-v149`.
+
+**Pasos manuales.** Ninguno.
+
+---
+
 ## Versión 2.135 — 24 de diciembre de 2026 · Virus, muestreo, cladogramas y profundización; modelos 3D sin internet
 
 **Contexto.** Resto del plan de la revisión de calidad («haz todo»). El docente pidió además que las correcciones quedaran lo mejor posible.

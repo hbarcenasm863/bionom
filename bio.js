@@ -85,7 +85,23 @@ function armarMenu(){
   var nav=document.querySelector('.site-nav');
   if(nav&&!nav.children.length){
     nav.innerHTML='<a class="nav-brand" href="index.html"><img src="icons/icon-192.png" alt="" width="32" height="32"><span><span class="bio">Bio</span><b>Nom</b></span></a><div class="nav-links">'+
-      MODULOS.filter(function(m){return !m.padre;}).map(function(m){return '<a href="'+m.href+'"'+(actual&&m.id===(actual.padre||actual.id)?' class="active" aria-current="page"':'')+' title="'+m.full+'"><span aria-hidden="true">'+m.ico+'</span><span class="full">'+m.txt+'</span></a>';}).join('')+'</div>';
+      MODULOS.filter(function(m){return !m.padre;}).map(function(m){
+        var a='<a href="'+m.href+'"'+(actual&&m.id===(actual.padre||actual.id)?' class="active"'+(actual.id===m.id?' aria-current="page"':''):'')+' title="'+m.full+'"><span aria-hidden="true">'+m.ico+'</span><span class="full">'+m.txt+'</span></a>';
+        var h=MODULOS.filter(function(x){return x.padre===m.id;});if(!h.length)return a;
+        /* un tema con subpáginas: flecha que despliega la lista (también al pasar el mouse) */
+        return '<div class="nav-fam">'+a+'<button type="button" class="nav-ab" aria-expanded="false" aria-label="Páginas de '+m.full+'"><span aria-hidden="true">▾</span></button><div class="nav-sub">'+[m].concat(h).map(function(x){return '<a href="'+x.href+'"'+(actual&&x.id===actual.id?' class="on" aria-current="page"':'')+'><span aria-hidden="true">'+x.ico+'</span>'+x.full+'</a>';}).join('')+'</div></div>';
+      }).join('')+'</div>';
+    var fams=[].slice.call(nav.querySelectorAll('.nav-fam'));
+    var abre=function(f){fams.forEach(function(x){var si=x===f;x.classList.toggle('ab',si);x.querySelector('.nav-ab').setAttribute('aria-expanded',si);});
+      if(f){var l=f.querySelector('.nav-sub');l.style.left=l.style.right='';if(l.getBoundingClientRect().left<6){l.style.left='0';l.style.right='auto';}}};
+    fams.forEach(function(f){var bt=f.querySelector('.nav-ab'),raton=false;
+      f.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){raton=true;abre(f);}});
+      f.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){raton=false;abre(null);}});
+      /* con el mouse ya está abierta al pasar por encima: el clic no la cierra */
+      bt.addEventListener('click',function(e){abre(f.classList.contains('ab')&&!(raton&&e.detail)?null:f);});
+      f.addEventListener('focusout',function(e){if(e.relatedTarget&&!f.contains(e.relatedTarget)&&f.classList.contains('ab'))abre(null);});
+      f.addEventListener('keydown',function(e){if(e.key==='Escape'&&f.classList.contains('ab')){abre(null);bt.focus();}});});
+    document.addEventListener('click',function(e){if(!e.target.closest('.nav-fam'))abre(null);});
   }
   if(!document.querySelector('.bot-nav')){
     var princ=['inicio','celula','ecosistemas','juego'];
