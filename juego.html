@@ -143,10 +143,10 @@
 <footer class="site-foot"></footer>
 <script src="bio.js?v=36"></script>
 <script src="nivel-bio.js?v=36"></script>
-<script src="banco.js?v=31"></script>
-<script src="saber-icfes.js?v=5"></script>
+<script src="banco.js?v=32"></script>
+<script src="saber-icfes.js?v=6"></script>
 <script src="icfes-datos.js?v=1"></script>
-<script src="saber-juego.js?v=28"></script>
+<script src="saber-juego.js?v=29"></script>
 <script>/* Preguntas oficiales del Icfes (cuadernillo Saber 11.º, 2026) dentro del
    Juego, en su tema. Solo las que tienen opciones escritas: las de opciones
    dibujadas (gráficas o carteleras A–D) quedan para las evaluaciones del
@@ -159,7 +159,7 @@
     exp:['Relaciona la situación con el concepto del tema: ¿qué causa explica lo que pasa?','Descarta las opciones que solo describen o que inventan una causa que la situación no menciona.'],
     uso:['Recuerda la definición o la idea principal del tema que usa esta pregunta.','Compara cada opción con esa idea y descarta las que la contradicen.']};
   (window.SABER_JUEGO||[]).forEach(function(x){
-    BANCO_BIO.push({t:x.t,k:'mc',q:x.q,ctx:x.ctx,ops:x.o,a:x.r||0,c:x.c,af:x.af,niv:x.niv,saber:1,tabla:x.tabla,graf:x.graf,esq:x.esq,opsGraf:x.opsGraf,
+    BANCO_BIO.push({t:x.t,k:'mc',q:x.q,ctx:x.ctx,ops:x.o,a:x.r||0,c:x.c,af:x.af,niv:x.niv,sub:x.sub,saber:1,tabla:x.tabla,graf:x.graf,esq:x.esq,opsGraf:x.opsGraf,
       p:PIS[x.c]||PIS.uso,
       exp:x.exp||'Esta es una pregunta tipo Saber 11 de la competencia de '+(NOMC[x.c]||NOMC.uso)+'. La respuesta correcta es «'+x.o[x.r||0]+'»: es la que se apoya en la situación y en lo que estudiaste de «'+x.t+'»; las otras opciones no se desprenden de ella.'});});
   SABER_ICFES.preguntas().forEach(function(x){if(x.imgOps)return;
@@ -189,7 +189,12 @@ var NOM_NIV={1:'Básico (6.° y 7.°)',2:'Medio (8.° y 9.°)',3:'Completo (10.�
 function avisoTema(){var p=document.getElementById('nota-tema');if(!p)return;var k=tema==='todos'?NIVEL:NIV_TEMA[tema];
   p.innerHTML=tema!=='todos'&&k>NIVEL?'ℹ️ «'+NOM_T[tema]+'» se trabaja sobre todo desde '+(k===2?'8.° y 9.°':'10.° y 11.°')+': se usan sus preguntas de nivel <b>'+NOM_CORTO[k]+'</b>.':'';}
 var NOM_T={};TEMAS.forEach(function(t){NOM_T[t[0]]=t[1];});
-var PAG_T={celula:'celula.html',division:'division.html',reinos:'reinos.html',sistemas:'sistemas.html',reproduccion:'reproduccion.html',genetica:'genetica.html',evolucion:'evolucion.html',ecosistemas:'ecosistemas.html',colombia:'regiones.html',ambiente:'ambiente.html'};
+var PAG_T={celula:'celula.html',division:'division.html',reinos:'reinos.html',sistemas:'sistemas.html',reproduccion:'reproduccion.html',genetica:'genetica.html',evolucion:'evolucion.html',ecosistemas:'ecosistemas.html',colombia:'regiones.html',ambiente:'ambiente.html',virus:'virus.html'};
+/* «Virus y antibióticos» no es un tema del banco: reúne las preguntas marcadas con sub:'virus', que siguen contando en su tema
+   curricular (Sistemas, Evolución…). No tiene palabras propias para crucigrama, sopa ni ahorcado. */
+var COLEC=[['virus','Virus y antibióticos','🦠']],BOTONES=[];TEMAS.forEach(function(t){BOTONES.push(t);if(t[0]==='reinos')BOTONES=BOTONES.concat(COLEC);});COLEC.forEach(function(t){NOM_T[t[0]]=t[1];});
+function esDe(q,t){return t==='virus'?q.sub==='virus':q.t===t;}
+function delTema(t){return BANCO_TODO.filter(function(q){return esDe(q,t)&&q.niv<=NIV_TEMA[t];});}
 var BUCKET={mc:'mc',vf:'id',ord:'drag',esc:'write',cruci:'write',sopa:'id',ah:'write'};
 var $=function(i){return document.getElementById(i);};
 var MODO='libre',EST={cod:'',nom:'',cur:'',ok:false},tema='todos',cant=20,ST=null,enviado=false;
@@ -228,11 +233,11 @@ var tbox=$('temas');
 function pintarTemas(){
   // Cada tema se puede jugar siempre: si tiene pocas preguntas del nivel escogido,
   // se usan las del nivel siguiente que alcance (y se avisa).
-  NIV_TEMA={};TEMAS.forEach(function(t){var k=NIVEL;while(k<3&&BANCO_TODO.filter(function(q){return q.t===t[0]&&q.niv<=k;}).length<8)k++;NIV_TEMA[t[0]]=k;});
+  NIV_TEMA={};BOTONES.forEach(function(t){var k=NIVEL;while(k<3&&BANCO_TODO.filter(function(q){return esDe(q,t[0])&&q.niv<=k;}).length<8)k++;NIV_TEMA[t[0]]=k;});
   BANCO=BANCO_TODO.filter(function(q){return q.niv<=NIV_TEMA[q.t];});
   BANCO_PAL=PAL_TODO.filter(function(w){var k=NIV_TEMA[w[1]]||NIVEL;return w.niv<=k;});
   var BTODOS=BANCO.filter(function(q){return NIV_TEMA[q.t]===NIVEL;}); // «Todos los temas» usa solo los temas de ese nivel
-  tbox.innerHTML='<button type="button" class="tema'+(tema==='todos'?' on':'')+'" data-t="todos"><span class="e">🌍</span>Todos los temas<small>'+BTODOS.length+' preguntas</small></button>'+TEMAS.map(function(t){var n=BANCO.filter(function(q){return q.t===t[0];}).length,k=NIV_TEMA[t[0]];
+  tbox.innerHTML='<button type="button" class="tema'+(tema==='todos'?' on':'')+'" data-t="todos"><span class="e">🌍</span>Todos los temas<small>'+BTODOS.length+' preguntas</small></button>'+BOTONES.map(function(t){var n=delTema(t[0]).length,k=NIV_TEMA[t[0]];
     return '<button type="button" class="tema'+(tema===t[0]?' on':'')+'" data-t="'+t[0]+'"><span class="e">'+t[2]+'</span>'+t[1]+'<small>'+n+' preguntas'+(k>NIVEL?' · nivel '+NOM_CORTO[k]:'')+'</small></button>';}).join('');
   tbox.querySelectorAll('.tema').forEach(function(b){b.onclick=function(){tema=b.getAttribute('data-t');tbox.querySelectorAll('.tema').forEach(function(x){x.classList.toggle('on',x===b);});avisoTema();};});
   avisoTema();
@@ -261,9 +266,10 @@ function gruposTema(){return tema==='todos'?TEMAS.map(function(t){return t[0];})
 $('jugar').onclick=function(){
   $('jugar-err').textContent='';
   if(MODO==='est'&&!EST.ok){$('jugar-err').textContent='Primero escribe tu código de estudiante (o cambia a Modo libre).';return;}
+  if(SEC!=='preg'&&tema==='virus'){$('jugar-err').textContent='«Virus y antibióticos» solo tiene preguntas. Escoge «Preguntas», o juega con las palabras de otro tema, como «Sistemas del cuerpo».';return;}
   var qs;
   if(SEC==='preg'){
-    var n=MODO==='est'?20:cant,pool=tema==='todos'?BANCO.filter(function(q){return NIV_TEMA[q.t]===NIVEL;}):BANCO.filter(function(q){return q.t===tema;});
+    var n=MODO==='est'?20:cant,pool=tema==='todos'?BANCO.filter(function(q){return NIV_TEMA[q.t]===NIVEL;}):delTema(tema);
     qs=BIO.barajar(pool);
     if(tema==='todos'){ // reparte los temas de forma pareja
       var porT={};qs.forEach(function(q){(porT[q.t]=porT[q.t]||[]).push(q);});var ks=Object.keys(porT),out=[],i=0;
@@ -392,7 +398,7 @@ function fin(){
   $('r-txt').innerHTML='Acertaste <b>'+ST.ok+' de '+ST.reg.length+'</b> '+NOM_SEC[ST.sec]+' · '+ST.pts+' puntos · Nivel: <b>'+nivel(p)+'</b>';
   var ts={};ST.reg.forEach(function(r){var t=NOM_T[r.t]||r.t;ts[t]=ts[t]||[0,0];ts[t][1]++;if(r.ok)ts[t][0]++;});
   $('r-temas').innerHTML='<div class="barras" style="display:grid;gap:6px">'+Object.keys(ts).map(function(t){var v=ts[t][0]/ts[t][1];return '<div style="display:grid;grid-template-columns:150px 1fr 50px;gap:8px;align-items:center;font-size:.88rem"><span>'+t+'</span><span style="height:14px;background:#eef3ef;border-radius:999px;overflow:hidden"><i style="display:block;height:100%;width:'+v*100+'%;background:'+(v>=.7?'#2e7d4f':v>=.5?'#e0a024':'#c0392b')+'"></i></span><b>'+ts[t][0]+'/'+ts[t][1]+'</b></div>';}).join('')+'</div>';
-  $('r-fallos').innerHTML=ST.fallos.length?ST.fallos.map(function(q){return '<li><b>'+BIO.esc(q.q)+'</b><br><small>'+q.exp+(PAG_T[q.t]?' <a href="'+PAG_T[q.t]+'">Repasar en '+NOM_T[q.t]+' →</a>':'')+'</small></li>';}).join(''):'<li>¡No fallaste ninguna! 🎉</li>';
+  $('r-fallos').innerHTML=ST.fallos.length?ST.fallos.map(function(q){return '<li><b>'+BIO.esc(q.q)+'</b><br><small>'+q.exp+(PAG_T[q.sub||q.t]?' <a href="'+PAG_T[q.sub||q.t]+'">Repasar en '+NOM_T[q.sub||q.t]+' →</a>':'')+'</small></li>';}).join(''):'<li>¡No fallaste ninguna! 🎉</li>';
   ST.i=ST.qs.length;pant('p-res');enviar('fin');
 }
 var NOM_SEC_HOJA={preg:'',cruci:' · Crucigrama',sopa:' · Sopa de letras',ah:' · Ahorcado'};
