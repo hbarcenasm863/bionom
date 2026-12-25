@@ -6,6 +6,35 @@
 
 ---
 
+## Versión 2.139 — 25 de diciembre de 2026 · Revisión de todas las simulaciones, controles dentro de los modelos 3D y sonidos
+
+**Contexto.** El docente pidió revisar que las demás simulaciones no tuvieran fallos y, si era posible, ponerles sonidos. Durante la sesión avisó con una captura que las tarjetas de «Endocitosis, exocitosis y bomba de sodio y potasio» salían cortadas, que en pantalla completa no se podía cambiar la sal del glóbulo rojo, y preguntó si el control podía ir dentro del modelo.
+
+**Lo que avisó el docente.**
+- **Tarjetas cortadas** (`celula.html` y `nutricion.html`): el estilo del modelo 3D usaba el mismo nombre (`.g3`) que la cuadrícula de tarjetas y las encerraba en un recuadro oscuro. Ahora es `.g3-caja`. Había otro choque igual (`.c3`) que agrandaba un punto de la respiración celular hasta tapar la explicación: ahora es `.cap3`.
+- **Controles dentro del modelo** en las siete fichas 3D (glóbulo rojo, fotosíntesis, invernadero, corazón, selección natural, enzima y pirámide trófica): van en el mismo marco oscuro, en la página y en pantalla completa. Lo hace `BIO.mando(caja, control)` y el recuadro lleva la clase `ficha-p`.
+
+**Fallos corregidos.**
+- **Mitosis y meiosis en 3D:** la película borraba su botón de pantalla completa al cargar.
+- **Reto de las regiones y juego de los organelos:** tocar rápido saltaba preguntas o sumaba puntos de más; salir a mitad daba error.
+- **Polillas:** cambiar el tronco a mitad de una ronda revivía a las comidas y contaba mal; reiniciar dejaba una generación pendiente. Las polillas y las mazorcas compartían por error el contador de generaciones.
+- **Mutaciones:** perder el codón de inicio o el de parada se llamaba «cambio de sentido», y quitar o agregar 3 letras decía que se corría el marco de lectura. Cada caso tiene su mensaje.
+- **Efecto invernadero:** el control de CO₂ saltaba solo (500 pasaba a 550) y dos textos no correspondían al nivel («1970», «el doble»).
+- **Pantalla completa en el celular horizontal:** varios dibujos se encogían hasta casi desaparecer (pisos térmicos, corazones, pirámide de energía, bacterias). Ahora el dibujo va al lado de sus controles.
+- Menores: «Animar» de la mitosis se detiene si se escoge una fase; «Otra vez» en la cadena del páramo; «No se detecta almidón»; «1 error» y «2 errores»; la barra espaciadora funciona en genealogías, ciclo celular, cromosomas y anticonceptivos.
+
+**Sonidos (`sonidos.js`, nuevo).** Se fabrican en el momento, sin descargas: toque, acierto, error, logro y propios de cada simulación (perillas, vidrio roto y cámara en el microscopio; latido al ritmo del corazón; burbujas, gotas, chispas, picotazo, rana). Suenan bajito y solo tras una acción. Cada simulación tiene un botón 🔊/🔇 y la elección se recuerda. Se callan durante la narración. Empiezan encendidos. El torso 3D no lleva botón propio.
+
+**Archivos.** `bio.js` y `bio.css` `?v=36`; `sw.js`: `bionom-v152`; quien guardó los modelos 3D sin internet verá «Actualizar los modelos 3D guardados».
+
+**Prueba.** 15 páginas en computador y celular simulado moviendo todos los controles y tocando todos los botones, sin errores; capturas de las simulaciones en pantalla completa; cada fallo se repitió para confirmar que ya no ocurre. No se agregaron preguntas ni contenido nuevo de estudio: no hubo auditoría con agentes.
+
+**Pendiente.** Oír los sonidos en celulares reales (aquí solo se midió que salen y su volumen).
+
+**Pasos manuales.** Ninguno.
+
+---
+
 ## Versión 2.138 — 25 de diciembre de 2026 · Laboratorio de microscopía: los retos se cumplen y la foto real aparece
 
 **Contexto.** El docente avisó, con una captura del celular, que la mejilla ya se veía enfocada pero no se marcaba el reto ni salía la comparación con la foto real.

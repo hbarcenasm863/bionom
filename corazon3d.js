@@ -134,7 +134,7 @@ function montar(cont,op){
       vista.R=Math.max(8.4,2.5/(0.325*(W/H)));}return true;}
 
   function bump(u){return u<=0||u>=1?0:Math.sin(Math.PI*u);}
-  var vp=new T.Vector3(),cp=new T.Vector3(),estMostrado=-1,tEst=0,ARTS=['aorta','pulmTronco','pulmIzq','pulmDer'].map(function(c){return M[c];}).filter(Boolean);
+  var vp=new T.Vector3(),cp=new T.Vector3(),estMostrado=-1,sonS=false,tEst=0,ARTS=['aorta','pulmTronco','pulmIzq','pulmDer'].map(function(c){return M[c];}).filter(Boolean);
   function marco(t){
     if(!cont.isConnected)return;
     requestAnimationFrame(marco);
@@ -157,6 +157,8 @@ function montar(cont,op){
       var corto=act.lpm>=140;
       cFase.textContent=est===2?(corto?'Sístole':'Sístole: los ventrículos expulsan la sangre'):est===1?(corto?'Diástole tardía':'Diástole tardía: las aurículas se contraen y terminan de llenar los ventrículos'):(corto?'Diástole':'Diástole: el corazón se relaja y se llena');
       cFase.className='c3-chip c3-s '+(est===2?'c3-sis':'c3-dia');}
+    /* sonido: primer ruido al empezar la sístole, segundo al terminar */
+    if((uv>0.02)!==sonS){sonS=uv>0.02;if(window.SON&&!pausa)SON.corazon(sonS?2:0);}
 
     if(auto&&!reducir&&!pausa)vista.th=0.55*Math.sin(t0*0.35);
     posCam();

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=35">
+<link rel="stylesheet" href="bio.css?v=36">
 <style>
 .mapa-co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:860px){.mapa-co{grid-template-columns:1fr}}
@@ -209,7 +209,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=35"></script>
+<script src="bio.js?v=36"></script>
+<script src="sonidos.js?v=1"></script>
 <script src="mapa-colombia.js?v=13"></script>
 <script>
 (function(){
@@ -371,19 +372,20 @@ var PREG=[
  ['¿Dónde están los tepuyes de Chiribiquete?','amazonia'],
  ['¿Dónde vive el tití cabeciblanco, que solo existe en Colombia?','caribe']
 ];
-var reto=null;
-function sigReto(){if(reto.i>=reto.q.length){document.getElementById('reto-q').innerHTML='🎉 ¡Terminaste! Obtuviste '+reto.pts+' de '+reto.q.length+'.';document.getElementById('reto-btn').textContent='🔄 Otra vez';if(reto.pts>=6)BIO.marcarSeccion('reto');reto=null;return;}
+var reto=null,retoT=0;
+function sigReto(){retoT=0;if(!reto)return;if(reto.i>=reto.q.length){document.getElementById('reto-q').innerHTML='🎉 ¡Terminaste! Obtuviste '+reto.pts+' de '+reto.q.length+'.';document.getElementById('reto-btn').textContent='🔄 Otra vez';if(reto.pts>=6)BIO.marcarSeccion('reto');reto=null;return;}
   document.getElementById('reto-q').innerHTML='🎯 '+reto.q[reto.i][0];}
 function responder(r){
+  if(!reto||retoT)return;   /* mientras cambia la pregunta no se cuentan toques */
   var q=reto.q[reto.i],fb=document.getElementById('reto-fb');
   if(r===q[1]){reto.pts++;fb.innerHTML='✅ ¡Sí! Es la '+REG[r].n+'.';}
   else fb.innerHTML='❌ No es la '+REG[r].n+'. Era la <b>'+REG[q[1]].n+'</b>.';
   svg.querySelectorAll('.reg').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-r')===q[1]);});
-  reto.i++;document.getElementById('reto-pts').textContent=reto.pts;setTimeout(sigReto,700);
+  reto.i++;document.getElementById('reto-pts').textContent=reto.pts;retoT=setTimeout(sigReto,1600);
 }
-document.getElementById('reto-btn').onclick=function(){reto={q:BIO.barajar(PREG).slice(0,8),i:0,pts:0};document.getElementById('reto-pts').textContent=0;document.getElementById('reto-tot').textContent=8;document.getElementById('reto-fb').textContent='Toca la región en el mapa.';document.getElementById('reto-bar').hidden=false;
+document.getElementById('reto-btn').onclick=function(){clearTimeout(retoT);retoT=0;reto={q:BIO.barajar(PREG).slice(0,8),i:0,pts:0};document.getElementById('reto-pts').textContent=0;document.getElementById('reto-tot').textContent=8;document.getElementById('reto-fb').textContent='Toca la región en el mapa.';document.getElementById('reto-bar').hidden=false;
   document.getElementById('mapa').scrollIntoView({behavior:'smooth'});sigReto();};
-document.getElementById('reto-salir').onclick=function(){reto=null;document.getElementById('reto-bar').hidden=true;};
+document.getElementById('reto-salir').onclick=function(){clearTimeout(retoT);retoT=0;reto=null;document.getElementById('reto-bar').hidden=true;};
 
 /* ═══ Especies amenazadas ═══ */
 /* [sigla, nombre, fondo, color del texto]: el texto oscuro va sobre los fondos claros para que se lea bien (contraste WCAG AA). */

@@ -226,7 +226,7 @@ raiz.innerHTML='<div class="rc-caps">'+CAPS.map(function(c,i){return '<button ty
   '<div id="rc3-box" hidden></div><div class="rc-hud" hidden></div><div class="rc-puntos"></div><div class="rc-info" aria-live="polite"><div class="rc-num"></div><h4></h4><p></p></div>'+
   '<div class="ctrl rc-ctrl"><button type="button" class="cn-btn" data-d="ant" aria-label="Paso anterior">⏮<span class="t"> Anterior</span></button><button type="button" class="cn-btn cn-btn--primary" data-d="play">▶ Reproducir todo</button><button type="button" class="cn-btn" data-d="sig" aria-label="Siguiente paso"><span class="t">Siguiente paso </span>⏭</button><button type="button" class="cn-btn" data-d="reini" aria-label="Desde el inicio">🔄<span class="t"> Desde el inicio</span></button></div>';
 var S=raiz.querySelector('svg'),PUN=raiz.querySelector('.rc-puntos'),bPlay=raiz.querySelector('[data-d=play]');
-PUN.innerHTML=PASOS.map(function(p,i){return '<button type="button" class="rc-pt c'+p[0]+'" data-p="'+i+'" aria-label="Paso '+(i+1)+': '+p[3]+'"></button>';}).join('');
+PUN.innerHTML=PASOS.map(function(p,i){return '<button type="button" class="rc-pt cap'+p[0]+'" data-p="'+i+'" aria-label="Paso '+(i+1)+': '+p[3]+'"></button>';}).join('');
 
 var si=0,u=1,corre=false,todo=false,vis=true,bucle=false,ult=null,espera=null;
 /* escenario en 3D (lab3d.js, escena «respiracion»): recibe el paso y su avance; el dibujo de arriba queda de respaldo */

@@ -3,7 +3,7 @@
    Los archivos van en la caché 'bionom-3d', que sw.js conserva al actualizar.
    Si se agrega un modelo 3D, sumarlo a la lista (lo comprueba herramientas/revisar-sintaxis.js) y subir V. */
 (function(){
-  var V='1',CAJA='bionom-3d',LL='bionom_3d_guardado';
+  var V='2',CAJA='bionom-3d',LL='bionom_3d_guardado';
   var F=['vendor/three.min.js','lab3d.js','lab3d-carga.js','craneo3d.js','modelo3d.js']
     .concat(['celula','corazon','division','embrion','enzima','fotosintesis','globulo','homi','invernadero','seleccion','torso','trofica'].reduce(function(a,n){return a.concat([n+'3d.js',n+'3d-datos.js']);},[]))
     .concat(['arteria','cafe','cosecha','desarrollo','dihibrido','dogma','embrion','flor','fototropismo','inmune','levadura','microscopio','miller','nefrona','neurona','papa','pasteur','polinizacion','priestley','punnett','reactivos','red','reproductor','respiracion','sinapsis','suelo'].map(function(n){return 'lab3d/'+n+'.js';}));

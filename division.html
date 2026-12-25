@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=35">
+<link rel="stylesheet" href="bio.css?v=36">
 <style>
 #mitosis,#meio,#cariot{width:100%;height:auto}
 .gam{display:inline-flex;gap:4px;font:800 1rem var(--cn-mono);background:#fff7ec;border:1.5px solid #f5c58c;border-radius:10px;padding:4px 10px;margin:3px}
@@ -196,7 +196,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=35"></script>
+<script src="bio.js?v=36"></script>
+<script src="sonidos.js?v=1"></script>
 <script>
 (function(){
 /* ═══ Mitosis ═══ */
@@ -235,6 +236,9 @@ function verFase(k){fk=k;document.getElementById('mitosis').innerHTML=dibMit(k);
   fz.querySelectorAll('.chip').forEach(function(b,i){b.classList.toggle('on',i===k);});document.getElementById('fa-ant').disabled=k===0;document.getElementById('fa-sig').disabled=k===5;if(k===5)BIO.marcarSeccion('division');}
 fz.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){verFase(+b.getAttribute('data-f'));};});
 document.getElementById('fa-sig').onclick=function(){verFase(fk+1);};document.getElementById('fa-ant').onclick=function(){verFase(fk-1);};
+function paraF(){if(playF){clearInterval(playF);playF=null;document.getElementById('fa-play').textContent='▶ Animar';}}
+/* si el estudiante escoge una fase a mano, la animación se detiene */
+['fases','fa-ant','fa-sig'].forEach(function(i){document.getElementById(i).addEventListener('click',paraF,true);});
 document.getElementById('fa-play').onclick=function(){var b=this;if(playF){clearInterval(playF);playF=null;b.textContent='▶ Animar';return;}b.textContent='⏸ Pausar';verFase(0);playF=setInterval(function(){if(fk>=5){clearInterval(playF);playF=null;b.textContent='▶ Animar';return;}verFase(fk+1);},1800);};
 verFase(0);
 
@@ -309,7 +313,7 @@ crs+=cz('gen','<rect x="62" y="58" width="22" height="10" rx="3" fill="#f5c542" 
 crs+=cz('brazos','<path d="M40 40 L40 100 M40 144 L40 205" stroke="#2e7d4f" stroke-width="3" stroke-linecap="round"/><text x="30" y="75" style="font:700 10px Outfit" fill="#2e7d4f" transform="rotate(-90 30 75)">brazo corto</text><text x="30" y="178" style="font:700 10px Outfit" fill="#2e7d4f" transform="rotate(-90 30 178)">brazo largo</text>');
 crs+=cz('adn','<path d="M170 170 q12 -6 18 4 q6 10 18 4 q12 -6 18 4" fill="none" stroke="#7b4bb7" stroke-width="2.5"/><path d="M170 186 q12 -6 18 4 q6 10 18 4" fill="none" stroke="#3e8ed0" stroke-width="2.5"/>');
 var csv=document.getElementById('crom-svg');csv.innerHTML=crs;var vC={};
-csv.querySelectorAll('.zona').forEach(function(z){z.onclick=function(){var k=z.getAttribute('data-c');vC[k]=1;csv.querySelectorAll('.zona').forEach(function(x){x.classList.toggle('on',x===z);});document.getElementById('crom-t').innerHTML='<h3>'+CP[k][0]+'</h3><p>'+CP[k][1]+'</p>';if(Object.keys(vC).length>=4)BIO.marcarSeccion('cromosomas');};z.onkeydown=function(e){if(e.key==='Enter')z.onclick();};});
+csv.querySelectorAll('.zona').forEach(function(z){z.onclick=function(){var k=z.getAttribute('data-c');vC[k]=1;csv.querySelectorAll('.zona').forEach(function(x){x.classList.toggle('on',x===z);});document.getElementById('crom-t').innerHTML='<h3>'+CP[k][0]+'</h3><p>'+CP[k][1]+'</p>';if(Object.keys(vC).length>=4)BIO.marcarSeccion('cromosomas');};z.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();z.onclick();}};});
 /* cariotipo */
 var LARGO=[100,96,82,78,74,70,64,58,56,54,54,52,46,44,42,38,36,34,28,28,22,24];
 function cario(id,sexo,tri){var h='';for(var i=0;i<22;i++){var n=(tri&&i===20)?3:2,l=LARGO[i]*.55;h+='<div'+(n===3?' class="extra"':'')+'><span>'+Array(n+1).join('<i style="height:'+l.toFixed(0)+'px"></i>')+'</span>'+(i+1)+'</div>';}
@@ -331,7 +335,7 @@ cs+='</g><text x="150" y="146" text-anchor="middle" style="font:800 13px Outfit"
 [[150,'G1'],[310,'G2'],[335,'M']].forEach(function(q){var t=(q[0]-90)*Math.PI/180;cs+='<circle cx="'+(150+135*Math.cos(t)).toFixed(1)+'" cy="'+(150+135*Math.sin(t)).toFixed(1)+'" r="7" fill="#d64535" stroke="#fff" stroke-width="2"/>';});
 var cg=document.getElementById('ciclo-svg');cg.innerHTML=cs;var vCi={};
 function verC(i){var c=CICLO[i];vCi[i]=1;cg.querySelectorAll('.sec-c').forEach(function(g){g.classList.toggle('on',+g.getAttribute('data-i')===i);});document.getElementById('ciclo-t').innerHTML='<h3 style="color:'+c[2]+'">'+c[0]+' · '+c[1]+'</h3><p>'+c[5]+'</p><p style="margin-top:8px;font-size:.88rem;color:var(--cn-dim)">🔴 Los puntos rojos son los <b>puntos de control</b> del ciclo.</p>';if(Object.keys(vCi).length>=4)BIO.marcarSeccion('ciclo');}
-cg.querySelectorAll('.sec-c').forEach(function(g){g.onclick=function(){verC(+g.getAttribute('data-i'));};g.onkeydown=function(e){if(e.key==='Enter')verC(+g.getAttribute('data-i'));};});verC(0);
+cg.querySelectorAll('.sec-c').forEach(function(g){g.onclick=function(){verC(+g.getAttribute('data-i'));};g.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();verC(+g.getAttribute('data-i'));}};});verC(0);
 /* citocinesis animada */
 var t0=performance.now();
 function cito(){var k=((performance.now()-t0)/3000)%1.4,p=Math.min(1,k),w=p*34;
@@ -360,10 +364,12 @@ function js(src){return new Promise(function(ok,mal){var x=document.createElemen
 var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=2');}).then(function(){return js('division3d.js?v=3');}));}
 function montar(el){if(el.getAttribute('data-listo'))return;el.setAttribute('data-listo','1');
   if(!gl){el.querySelector('[data-msg]').textContent='Tu equipo no puede mostrar 3D; usa el esquema de abajo.';return;}
-  cargar().then(function(){el.innerHTML='';DIV3D.montar(el,el.getAttribute('data-div3d'));}).catch(function(){el.querySelector('[data-msg]').textContent='No se pudo cargar la película 3D; usa el esquema de abajo.';});}
+  /* la película va en su propio recuadro: si se monta sobre la tarjeta, borra el botón de pantalla completa */
+  var m=el.querySelector('[data-msg]');
+  cargar().then(function(){var d=document.createElement('div');el.appendChild(d);try{DIV3D.montar(d,el.getAttribute('data-div3d'));m.hidden=true;}catch(e){d.remove();throw e;}}).catch(function(){m.textContent='No se pudo cargar la película 3D; usa el esquema de abajo.';});}
 var ahorro=navigator.connection&&navigator.connection.saveData;
 cajas.forEach(function(el){
-  if(ahorro){el.querySelector('[data-msg]').innerHTML='<button type="button" class="cn-btn">▶ Cargar la película 3D</button>';el.querySelector('button').onclick=function(){montar(el);};return;}
+  if(ahorro){el.querySelector('[data-msg]').innerHTML='<button type="button" class="cn-btn">▶ Cargar la película 3D</button>';el.querySelector('[data-msg] button').onclick=function(){montar(el);};return;}
   if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();montar(el);}},{rootMargin:'300px'});io.observe(el);}else montar(el);
 });
 })();
