@@ -6,7 +6,7 @@
 
 ---
 
-## Versión 2.137 — 25 de diciembre de 2026 · Laboratorio de microscopía: los retos se cumplen y la foto real aparece
+## Versión 2.138 — 25 de diciembre de 2026 · Laboratorio de microscopía: los retos se cumplen y la foto real aparece
 
 **Contexto.** El docente avisó, con una captura del celular, que la mejilla ya se veía enfocada pero no se marcaba el reto ni salía la comparación con la foto real.
 
@@ -16,11 +16,29 @@
 - Los retos de cebolla, mejilla y Elodea valen a 400× **o más**. La sangre sigue en 400×: a 1000× el campo es tan pequeño que no queda ningún glóbulo blanco a la vista, y ahora se explica.
 - Con la imagen enfocada, el mensaje dice qué falta para cumplir el reto (objetivo, colorante o aceite) o avisa «¡Reto cumplido!».
 - Botón «Comparar con la foto real» y aviso del reto arriba del ocular, porque en el celular la foto quedaba más abajo.
-- `microlab.js?v=8`; `sw.js`: `bionom-v150`.
+- `microlab.js?v=8`; `sw.js`: `bionom-v151`.
 
 **Prueba.** Los cinco retos, uno por uno, en celular horizontal simulado: reto, fila en la tabla y foto real.
 
 **Pasos manuales.** Ninguno.
+
+---
+
+## Versión 2.137 — 24 de diciembre de 2026 · El banco por temas, con identificador fijo y revisión automática
+
+**Contexto.** El docente pidió que se arreglara todo lo que un programador y un probador de software sénior corregirían, pensando en que el banco crece constantemente.
+
+**Cambios.**
+- **Banco por temas:** `docente-datos.js` era un archivo de parches sobre parches. Ahora la fuente es `datos/` (un archivo por tema, una pregunta por línea, con `id` fijo) y `herramientas/datos.js` genera lo que carga la página. Se comprobó con programa que el sitio recibe exactamente las mismas preguntas, temas, abiertas y las historias del detective, en los siete modelos de reinos. El archivo pasó de 2,54 MB a 1,60 MB.
+- **Revisión automática en GitHub** (`.github/workflows/revisar.yml`) en cada cambio.
+- **36 preguntas** tenían una competencia (`c`) que contradecía su afirmación (`af`): se dejó la de la afirmación, que ya tenía segunda lectura.
+- **87 preguntas** tenían la correcta bastante más larga que las demás: opciones equilibradas y revisadas por otro experto, que además completó 15 explicaciones y cambió un distractor defendible y uno absurdo.
+- **Reinos:** el paramecio, en el modelo de siete reinos, traía la explicación del tripanosoma; ya tiene la suya. Las dos preguntas «en el modelo de cinco reinos» ya no salen cuando el docente escoge siete.
+- `CLAUDE.md`: cómo agregar preguntas desde ahora. `?v=` y `CACHE` actualizados.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** La correcta sigue siendo la más larga en 1 de cada 4 preguntas, que es lo esperado por azar.
 
 ---
 
