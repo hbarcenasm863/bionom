@@ -6,6 +6,30 @@
 
 ---
 
+## Versión 2.140 — 25 de diciembre de 2026 · Laboratorio virtual de biología: 15 prácticas guiadas por tema
+
+**Contexto.** El docente pidió laboratorios en BioNom, **específicos por tema**, como los que ya tienen ChromaNom e IonNom.
+
+**Qué se hizo.**
+- **Página nueva `laboratorio.html`** con **15 prácticas guiadas**, una o más por cada tema del sitio: ósmosis en papa (Célula), mitosis en raíz de cebolla (División), clasificar cinco láminas por sus células (Reinos), antibiograma (Virus y antibióticos), burbujas de Elodea según la luz y azul de bromotimol con planta y semillas (Energía y células), amilasa y temperatura y nutrientes en los alimentos (Nutrición), pulso y ejercicio (Sistemas y Funciones), esquejes (Reproducción), extracción de ADN de fresa y cruces de maíz (Genética), polillas en dos bosques (Evolución), bioindicadores de una quebrada (Ecosistemas, Muestreo y Regiones) y retención de agua en tres suelos (Ambiente).
+- En cada práctica el estudiante monta el experimento en 3D, **toma sus propios datos**, **decide los resultados** (nunca se los da la página), hace los cálculos y entrega el informe con la rúbrica. Cada una trae pregunta de investigación, fundamento, materiales, seguridad, residuos, hipótesis, vista de partículas (7 de ellas) y 4 preguntas de análisis.
+- El **motor es el mismo archivo** de ChromaNom e IonNom (`laboratorio/lab3d.js`, `lab3d-mas.js`, `lab3d-sonido.js` y `lab3d.glb` de Blender), en su propia carpeta para no chocar con el `lab3d.js` de la raíz (las fichas 3D de las páginas). Se modelaron 10 piezas nuevas en `herramientas/blender/laboratorio_glb.py`: microscopio, portaobjetos, Elodea, lámpara LED, cilindro de papa, disco de antibiótico, halo, embudo con filtro, columna de suelo y fresa.
+- **Enlaces desde los módulos**: cada página de contenido con práctica propia tiene un botón «Práctica de laboratorio» al final; la portada lo suma a «Para practicar y consultar» y el menú principal lo incluye.
+- **Panel docente**: pestaña nueva «🥽 Laboratorio» que comprueba los datos del informe de un estudiante por el número de muestra y muestra la rúbrica.
+- Guion técnico en `GUIONES_LABORATORIO.md` (generado). Portadas en `laboratorio/lab/`.
+
+**Auditoría con agentes expertos** (regla del 22-11-2026). Participaron **3 agentes independientes**: biología, currículo MEN/Icfes y química inorgánica (este último para el lote hermano de IonNom). Hallazgos aplicados, entre otros: el **índice mitótico** simulado daba del 23 % al 50 % (en la raíz de cebolla es del 8 % al 15 %), así que la mitosis «duraba» de 4,5 a 10 horas; ahora hay más células por campo y menos en mitosis, y el cálculo da unas 2 a 3 horas; la **ósmosis** ganaba un 20 % de masa en dos horas (es de 2 a 12 %) y las cinco réplicas salían casi idénticas; en la vista de partículas del **ADN** la sal de cocina aparecía como NaOH (ahora Na⁺ y Cl⁻); la amilasa de la saliva **corta por dentro** de la cadena, no de dos en dos; la **frecuencia cardíaca** de la clave no coincidía con la de la tabla del estudiante y el cálculo del porcentaje salía mal; la casilla de **agua retenida** rechazaba una resta bien hecha; el **antibiograma** exigía leer el halo con ±1 mm pero clasificaba con el valor exacto; el dibujo de los **bioindicadores** no dejaba distinguir plecóptero, efemeróptero y tricóptero (ahora se ven las dos o tres colas y la casita) y sus conteos ya aparecen en la tabla; **pulso, cruces de maíz y polillas** ya no exigen bata y gafas, porque no hay riesgo, y se explica que el equipo se escoge según el riesgo; la hoja sola no forma planta **en la menta**, pero en la violeta africana sí; se agregó al antibiograma la explicación de la **resistencia** (la población cambia, la persona no se vuelve resistente); y: el antibiograma se ancla en el estándar CTS de 10.°–11.° sobre antibióticos y en el DBA 9.6, no en el 10.4 de biotecnología; `amilasa` y `nutrientes` quedan como profundización con su DBA real (las pruebas de Benedict, Biuret y Sudán III están en el DBA 11.4); `adn` cita la estructura del ADN y no la expresión génica; el índice de bioindicadores se declara como **adaptación escolar** inspirada en el BMWP/Col (Roldán, 2003) y no como el índice original; se avisa que en 6.° la molaridad solo sirve para ordenar las soluciones; se cambió un distractor inverosímil en amilasa; tres preguntas de análisis que solo pedían recordar se convirtieron en preguntas de explicación o de indagación; y los aprendizajes priorizados de la SED se citan ahora como «relacionados», no «resumidos» (licencia CC BY-NC-ND).
+
+**Pruebas.** Las 15 prácticas, de principio a fin, con el programa `herramientas/probar-laboratorio.js` (100 puntos cada una); `herramientas/probar-particulas.js` (7 prácticas, 14 etapas, 0 errores); `herramientas/revisar-sintaxis.js`; `herramientas/probar-paginas.js` (20 páginas, computador y celular); y a mano la página en celular vertical, celular horizontal y la pestaña del panel docente.
+
+**Service worker.** `CACHE` sube a `bionom-v153` y las páginas a `?v=37`; `sin-internet.js` suma el modelo del laboratorio y sube su versión.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** Las prácticas todavía no alimentan el Modo Estudiante (el informe se descarga o se imprime).
+
+---
+
 ## Versión 2.139 — 25 de diciembre de 2026 · Revisión de todas las simulaciones, controles dentro de los modelos 3D y sonidos
 
 **Contexto.** El docente pidió revisar que las demás simulaciones no tuvieran fallos y, si era posible, ponerles sonidos. Durante la sesión avisó con una captura que las tarjetas de «Endocitosis, exocitosis y bomba de sodio y potasio» salían cortadas, que en pantalla completa no se podía cambiar la sal del glóbulo rojo, y preguntó si el control podía ir dentro del modelo.

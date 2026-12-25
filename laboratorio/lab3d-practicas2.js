@@ -2,7 +2,7 @@
    evolución, ecosistemas y ambiente. Mismo formato que lab3d-practicas.js. */
 (function(){
 'use strict';
-var U=LAB3D.util,P=U.P,az=U.az,ent=U.ent,red=U.red,al=U.al,EPP=U.EPP,calculo=U.calculo,gradilla=U.gradilla,hueco=U.hueco,baraja=U.baraja,campo=U.campo,barra=U.barra,c=LAB3D.coma;
+var U=LAB3D.util,P=U.P,az=U.az,ent=U.ent,red=U.red,al=U.al,EPP=U.EPP,SIN_EPP=U.SIN_EPP,calculo=U.calculo,gradilla=U.gradilla,hueco=U.hueco,baraja=U.baraja,campo=U.campo,barra=U.barra,c=LAB3D.coma;
 Object.assign(U.REF,{nutrientes:['Profundización de 7.°','sin DBA directo en biología; las pruebas de Benedict, Biuret y Sudán III están en el DBA 11.4 (química); apoya 7.3','reconozco en diversos grupos taxonómicos la presencia de las mismas moléculas orgánicas (6.°–7.°)','7.°, alimentación: alimentos locales y menos ultraprocesados'],
  pulso:['','8.4','hormonas y regulación; sistemas de órganos','8.°, regulación de las funciones'],
  esquejes:['','8.5','sistemas de reproducción; reproducción asexual','8.°, reproducción y preservación'],
@@ -26,7 +26,7 @@ P({id:'nutrientes',res:1,titulo:'¿Qué nutrientes tiene cada alimento?',tema:'N
  seguridad:['El Biuret tiene NaOH, que quema la piel: guantes y gafas.','El Lugol mancha la piel y la ropa.','El Sudán III está disuelto en alcohol, que es inflamable: aléjalo de la plancha.','No pruebes los alimentos del laboratorio.'],
  residuos:'Los residuos con cobre (Benedict y Biuret) van a su contenedor, no al desagüe.',
  enlaces:[['nutricion.html','Nutrición y salud'],['celula.html','La célula']],
- nota:'Un alimento oscuro o amarillo, como la yema, puede tapar el violeta del Biuret: por eso se diluye.',
+ nota:'Un alimento oscuro o amarillo, como la yema, puede tapar el violeta del Biuret: por eso se diluye. La arepa tiene algo de proteína, pero tan diluida que el Biuret casi no cambia: las pruebas de color detectan cantidades, no trazas.',
  hipotesis:'escribe qué nutriente esperas encontrar en cada alimento.',
  tabla:[['m','Muestra'],['Lugol','Lugol'],['Benedict','Benedict'],['Biuret','Biuret'],['Sudan','Sudán III'],['b','¿Qué nutrientes tiene?']],camara:{d:9.8,t:[.2,.85,.4]},eppPos:[2,2.1],
  escena:function(L,s){s.h={};s.x=al([['leche','#f4f3ec',['Benedict','Biuret','Sudan']],['papa cocida','#efe9da',['Lugol']],['fríjol cocido','#d8c3a0',['Lugol','Biuret']],['jugo de maracuyá','#e9d9a0',['Benedict']]]);AL[5]=['X','Alimento X',s.x[1]];
@@ -60,17 +60,17 @@ P({id:'pulso',res:'Los latidos por minuto son los latidos de 15 segundos multipl
  objetivo:'Medir la frecuencia cardíaca en reposo, en actividad y en recuperación, y explicar el cambio como una respuesta de regulación del cuerpo.',
  fundamento:'<p>Al hacer ejercicio, los músculos necesitan más <b>oxígeno</b> y <b>glucosa</b>, y producen más <b>CO₂</b>. El cuerpo responde: el corazón late más rápido y la respiración se acelera para llevar más sangre a los músculos y sacar el CO₂.</p><p>Esa respuesta es parte de la <b>homeostasis</b>: el cuerpo mantiene estables sus condiciones internas. Al parar, el pulso baja poco a poco; cuanto mejor es el estado físico, más rápido se recupera.</p><p>El pulso se cuenta durante <b>15 segundos</b> y se multiplica por <b>4</b> para tener los latidos por minuto.</p>',
  materiales:'Un voluntario, cronómetro y espacio seguro para moverse.',
- seguridad:['Pregunta siempre si la persona puede hacer ejercicio: nadie participa con asma en crisis, lesión o malestar.','Si siente mareo, dolor en el pecho o le falta el aire, se detiene de inmediato.','No presiones el cuello con fuerza para buscar el pulso: toma el de la muñeca.','Participar es voluntario y los datos de cada quien son privados.'],
+ seguridad:['Lávate las manos antes y después de tomarle el pulso a otra persona.','Pregunta siempre si la persona puede hacer ejercicio: nadie participa con asma en crisis, lesión o malestar.','Si siente mareo, dolor en el pecho o le falta el aire, se detiene de inmediato.','No presiones el cuello con fuerza para buscar el pulso: toma el de la muñeca.','Participar es voluntario y los datos de cada quien son privados.'],
  residuos:'No hay residuos: guarda el cronómetro y anota los datos.',
  enlaces:[['sistemas.html','Sistemas del cuerpo'],['funciones.html','Funciones vitales comparadas']],
  nota:'Datos simulados de un estudiante. En el salón, cada persona da valores distintos y eso también es un resultado.',
  hipotesis:'¿cuántos latidos por minuto tendrá el voluntario al saltar? ¿Cuánto tardará en recuperarse?',
  tabla:[['m','Momento'],['q','Latidos en 15 s',0],['lpm','Latidos por minuto',0]],grafica:{t:'Frecuencia cardíaca en cada momento',x:function(f,i){return i;},y:function(f){return f.lpm==null?NaN:f.lpm;},rx:'Momento (en orden)',ry:'Latidos por minuto',y0:0},camara:{d:8.2,t:[0,.9,.2]},
- escena:function(L,s){s.h={};var b=ent(68,80);s.V={reposo:b,camina:b+ent(22,30),salta:b+ent(62,78),rec1:b+ent(16,26),rec3:b+ent(2,8)};
+ escena:function(L,s){s.h={};var b=4*ent(17,20);s.V={reposo:b,camina:b+4*ent(6,7),salta:b+4*ent(16,19),rec1:b+4*ent(4,6),rec3:b+4*ent(1,2)};
   L.pon('Voluntario','EPP_Bata',-1.6,.6,{n:'Voluntario',fijo:1,e:1.2,adorno:1});L.toque('Voluntario','Voluntario');L.pon('Reloj','Voltimetro',.6,.4,{n:'Cronómetro de 15 segundos',fijo:1,e:.8});L.pantalla('Reloj','15 s');
   MO.forEach(function(q,i){L.pon('A_'+q[0],'Lamina_Plastico',-2.6+i*1.1,1.8,{n:q[1],tinte:['#bfe0f5','#ffe3a8','#ffc3a0','#d7e8c4','#cfe6f5'][i],e:1.6});});},
  eppPos:[2.2,1.1],
- pasos:[EPP,
+ pasos:[SIN_EPP,
   {id:'STATE_02_MEDIR',t:'Toca cada <b>tarjeta</b> en orden: reposo, caminar, saltar y las dos de recuperación. En cada una cuenta el pulso durante 15 segundos.',ev:'El contador muestra los latidos de 15 segundos.',er:'Contar un minuto entero mientras la persona ya está descansando: el pulso cambia mientras cuentas.',haz:MO.map(function(q){return 'A_'+q[0];}),ok:function(s){return Object.keys(s.h).length>=5;}},
   calculo(1)],
  acc:(function(){var a={};MO.forEach(function(q,i){a['A_'+q[0]]={p:'STATE_02_MEDIR',f:async function(s,L){if(s.h[q[0]]){L.aviso('Ese momento ya está en la tabla.','info');return;}
@@ -89,7 +89,7 @@ P({id:'esquejes',res:'Una planta nueva sin semilla viene de reproducción asexua
  resumen:'Siembra cuatro esquejes en condiciones distintas y descubre cuáles forman una planta nueva.',
  pregunta:'¿Puede nacer una planta nueva sin semilla y sin dos progenitores?',
  objetivo:'Comparar cuatro esquejes de una misma planta y explicar la reproducción asexual y la variabilidad que produce.',
- fundamento:'<p>En la <b>reproducción asexual</b>, un solo organismo produce descendientes con el <b>mismo material genético</b>: son un clon. En las plantas ocurre con estolones, bulbos, tubérculos o, como aquí, con <b>esquejes</b>.</p><p>Un esqueje es un trozo de tallo con uno o más <b>nudos</b>. En el nudo hay células que pueden dividirse y formar raíces. Una hoja sola, sin nudo, casi nunca forma una planta.</p><p>En la <b>reproducción sexual</b> se unen dos gametos: los hijos combinan dos juegos de información y hay <b>variabilidad</b>, que es la base de la adaptación.</p>',
+ fundamento:'<p>En la <b>reproducción asexual</b>, un solo organismo produce descendientes con el <b>mismo material genético</b>: son un clon. En las plantas ocurre con estolones, bulbos, tubérculos o, como aquí, con <b>esquejes</b>.</p><p>Un esqueje es un trozo de tallo con uno o más <b>nudos</b>. En el nudo hay células que pueden dividirse y formar raíces. En la menta y el geranio, una hoja sola, sin nudo, no forma una planta nueva; en otras plantas (violeta africana, sansevieria, begonia) la hoja sí sirve de esqueje.</p><p>En la <b>reproducción sexual</b> se unen dos gametos: los hijos combinan dos juegos de información y hay <b>variabilidad</b>, que es la base de la adaptación.</p>',
  materiales:'Una planta madre (por ejemplo, de menta o de geranio), tijeras limpias, cuatro vasos: uno con agua, uno con tierra húmeda, uno con tierra seca y uno para la hoja.',
  seguridad:['Las tijeras se usan con la punta hacia abajo y lejos de los dedos.','No cortes plantas de un parque, un humedal o una zona protegida.','Lávate las manos después de tocar tierra.','No siembres en el campo especies que no son de la región.'],
  residuos:'La tierra usada vuelve a la huerta; los esquejes que no prendieron van al compostaje.',
@@ -113,7 +113,7 @@ P({id:'esquejes',res:'Una planta nueva sin semilla viene de reproducción asexua
    a['V_'+q[0]]={p:'STATE_05_REVISAR',f:async function(s,L){if(s.h[q[0]]){L.aviso('Ese montaje ya está en la tabla.','info');return;}var n=s.N[q[0]];
     await L.medir({t:q[1],foco:'V_'+q[0],dist:4.2,dy:.7,mas:Object.assign({m:q[1]},{_r:{t:{rot:q[1]+': si se formó una planta nueva, fue por…',op:['reproducción sexual','reproducción asexual','no se formó una planta nueva'],real:n?'reproducción asexual':'no se formó una planta nueva',mal:'¿Hubo unión de dos gametos? ¿Hubo planta nueva?'}}}),campos:[{c:'r',rot:'¿Echó raíces?',op:['sí','no'],real:q[2]},{c:'n',rot:'Raíces contadas',real:n,tol:.1,dec:0,inc:0}]});s.h[q[0]]=1;}};});return a;})(),
  clave:function(s){return TR.map(function(q){return [q[1],s.N[q[0]]?s.N[q[0]]+' raíces':'sin raíces'];});},
- analisis:['¿Qué condiciones necesitó el esqueje para formar raíces? Usa tus datos.','¿Por qué la hoja sola no formó una planta?','Las plantas nuevas, ¿son idénticas a la madre o distintas? ¿Qué ventaja y qué riesgo tiene eso?','Un cultivo entero sembrado con esquejes de una sola planta, ¿por qué es más vulnerable a una plaga?']});
+ analisis:['¿Qué condiciones necesitó el esqueje para formar raíces? Usa tus datos.','¿Por qué la hoja de menta no formó una planta, si en la violeta africana una hoja sí sirve para sembrar? ¿Qué parte le faltaba a tu montaje?','Las plantas nuevas, ¿son idénticas a la madre o distintas? ¿Qué ventaja y qué riesgo tiene eso?','Un cultivo entero sembrado con esquejes de una sola planta, ¿por qué es más vulnerable a una plaga?']});
 
 /* ───────────── 11. Extracción de ADN de fresa ───────────── */
 P({id:'adn',res:1,titulo:'Sacar el ADN de una fresa',tema:'Genética',min:20,
@@ -150,8 +150,8 @@ P({id:'adn',res:1,titulo:'Sacar el ADN de una fresa',tema:'Genética',min:20,
    L.campo(campo('<rect x="130" y="40" width="140" height="320" rx="16" fill="#eef7fb" stroke="#9db4c7" stroke-width="3"/><rect x="133" y="235" width="134" height="122" fill="#f2b9c4"/><path d="M150 232h100" stroke="#cbd5dc" stroke-width="2"/>'+[0,1,2,3,4,5].map(function(i){return '<path d="M'+(152+i*18)+' 236q'+(i%2?9:-9)+' -26 '+(i%2?4:-4)+' -52" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".95"/>';}).join('')+'<text x="200" y="40" text-anchor="middle" font-size="15" font-weight="700" font-family="Outfit,Arial" fill="#0b2233">alcohol</text><text x="200" y="378" text-anchor="middle" font-size="15" font-weight="700" font-family="Outfit,Arial" fill="#0b2233">filtrado con ADN</text>','#dbe7ee'),'Hebras blancas de ADN en el límite entre el alcohol y el filtrado');
    await nota(s,L,'Agregar alcohol frío','hebras blancas entre las dos capas','el ADN no se disuelve en alcohol y por eso se separa');L.campo(null);s.ac=1;}},
   Varilla:{p:'STATE_07_RECOGER',f:async function(s,L){await L.sobre('Varilla','Tubo',{dy:-.6});await L.gira('Varilla',1.4);await L.casa('Varilla');
-   await L.medir({t:'ADN recogido',campos:[{c:'x',rot:'¿Qué aspecto tiene?',op:['hebras blancas, como moco','un polvo rojo','un líquido aceitoso','cristales duros'],real:'hebras blancas, como moco'}],fila:false});s.re=1;L.aviso('Pesado en una balanza de precisión: '+c(s.mg,1)+' mg de ADN.','bien');L.fila({p:'Recoger el ADN',o:c(s.mg,1)+' mg de hebras blancas',q:'enrollarlo para verlo y pesarlo'});}}},
- clave:function(s){return [['ADN recogido',c(s.mg,1)+' mg']];},
+   await L.medir({t:'ADN recogido',campos:[{c:'x',rot:'¿Qué aspecto tiene?',op:['hebras blancas, como moco','un polvo rojo','un líquido aceitoso','cristales duros'],real:'hebras blancas, como moco'}],fila:false});s.re=1;L.aviso('Pesado con la varilla escurrida: '+c(s.mg,1)+' mg de hebras húmedas (ADN con algo de proteína y agua).','bien');L.fila({p:'Recoger el ADN',o:c(s.mg,1)+' mg de hebras húmedas',_r:{q:{rot:'«Recoger el ADN» sirve para…',op:['romper las paredes y separar las células','el jabón deshace las membranas y la sal junta el ADN','dejar atrás los trozos de fruta y quedarse con lo disuelto','sacarlo de la solución para verlo y pesarlo'],real:'sacarlo de la solución para verlo y pesarlo',mal:'¿Qué te permitió hacer con el ADN enrollarlo en la varilla?'}}});}}},
+ clave:function(s){return [['Hebras recogidas (húmedas)',c(s.mg,1)+' mg']];},
  analisis:['¿Qué habría pasado si no usas jabón? ¿Y si no machacas la fresa?','¿Por qué el ADN aparece justo entre las dos capas?','Las hebras que viste, ¿son una sola molécula de ADN? Explica.','En una prueba de paternidad y en la identificación de una madera incautada se empieza por extraer ADN. ¿Qué información aporta el ADN en cada caso y por qué no bastaría con mirar la muestra?']});
 async function nota(s,L,p,o,q){await L.medir({t:p,fila:false,campos:[{c:'o',rot:'¿Qué observas?',op:baraja(['queda un puré rojo','el agua queda transparente','pasa un líquido rosado y claro','hebras blancas entre las dos capas']),real:o}],mas:{}});L.fila({p:p,o:o,_r:{q:{rot:'«'+p+'» sirve para…',op:['romper las paredes y separar las células','el jabón deshace las membranas y la sal junta el ADN','dejar atrás los trozos de fruta y quedarse con lo disuelto','el ADN no se disuelve en alcohol y por eso se separa'],real:q,mal:'Lee en la guía qué hace cada reactivo.'}}});L.refresca();}
 
@@ -172,7 +172,7 @@ P({id:'punnett',res:'La proporción se escribe como «3 : 1» o «1 : 2 : 1», c
  escena:function(L,s){s.h={};s.M=[{n:'Mazorca A (Pp × Pp)',p:.75},{n:'Mazorca B (Pp × pp)',p:.5}].map(function(q){var t=ent(96,120),mo=0;for(var i=0;i<t;i++)if(LAB3D.azar()<q.p)mo++;return {n:q.n,t:t,mo:mo,am:t-mo};});
   s.M.forEach(function(q,i){L.pon('Maz_'+i,'Cilindro_Papa',-1.1+i*2.2,.2,{n:q.n,tinte:'#b07cc6',e:2.6,rz:1.5708});});L.pon('Lupa','Vidrio_Reloj',1.9,1.4,{n:'Lupa',adorno:1,e:.8});},
  eppPos:[-2.6,1.6],
- pasos:[EPP,
+ pasos:[SIN_EPP,
   {id:'STATE_02_CONTAR',t:'Toca cada <b>mazorca</b> y cuenta sus granos morados y amarillos.',ev:'Se ve la mazorca ampliada con sus granos.',er:'Contar solo una fila: las filas no tienen la misma proporción.',haz:['Maz_0','Maz_1'],ok:function(s){return Object.keys(s.h).length>=2;}},
   calculo(2)],
  acc:(function(){var a={};[0,1].forEach(function(i){a['Maz_'+i]={p:'STATE_02_CONTAR',f:async function(s,L){if(s.h[i]){L.aviso('Esa mazorca ya está en la tabla.','info');return;}var q=s.M[i],g=[],j,fil=14,y;
@@ -192,8 +192,8 @@ P({id:'seleccion',res:'Compara el porcentaje de polillas oscuras al principio y 
  resumen:'Haz de depredador en un bosque claro y en uno con hollín, y mira cómo cambia la población.',
  pregunta:'¿Cómo cambia una población cuando el ambiente cambia?',
  objetivo:'Simular tres generaciones de depredación sobre polillas claras y oscuras en dos ambientes y explicar el cambio con la selección natural.',
- fundamento:'<p>En una población hay <b>variabilidad</b>: aquí, polillas claras y oscuras. El color se hereda.</p><p>Un <b>depredador</b> encuentra con más facilidad a las que contrastan con el tronco. Las que sobreviven dejan más descendientes y, generación tras generación, cambia la proporción de la población. Eso es la <b>selección natural</b>.</p><p>Es la población la que cambia: <b>ninguna polilla cambia de color</b> para esconderse. En Inglaterra, el hollín de las fábricas oscureció los troncos y la polilla <i>Biston betularia</i> oscura pasó a ser la más común; al bajar la contaminación volvió a dominar la clara.</p>',
- materiales:'Dos fondos (corteza clara y corteza con hollín), 40 polillas de papel de cada color, cronómetro.',
+ fundamento:'<p>En una población hay <b>variabilidad</b>: aquí, polillas claras y oscuras. El color se hereda.</p><p>Un <b>depredador</b> encuentra con más facilidad a las que contrastan con el tronco. Las que sobreviven dejan más descendientes y, generación tras generación, cambia la proporción de la población. Eso es la <b>selección natural</b>.</p><p>Es la población la que cambia: <b>ninguna polilla cambia de color</b> para esconderse. En Inglaterra, el hollín y los gases de las fábricas mataron los líquenes claros que cubrían los troncos y los dejaron oscuros; entonces la forma oscura (<i>carbonaria</i>) de la polilla <i>Biston betularia</i> pasó a ser la más común. Al bajar la contaminación volvieron los líquenes y volvió a dominar la clara.</p>',
+ materiales:'Dos fondos (corteza clara y corteza con hollín), 40 polillas de papel de cada color (20 de cada color para cada bosque), cronómetro.',
  seguridad:['No hay riesgo químico: cuida las tijeras y recoge el papel al terminar.'],
  residuos:'Guarda las polillas de papel para el siguiente curso.',
  enlaces:[['evolucion.html','Evolución'],['ambiente.html','Ambiente y cambio climático']],
@@ -205,7 +205,7 @@ P({id:'seleccion',res:'Compara el porcentaje de polillas oscuras al principio y 
   ['claro','hollin'].forEach(function(k,i){L.pon('B_'+k,'Lamina_Plastico',-1.5+i*3,.2,{n:k==='claro'?'Bosque de corteza clara':'Bosque con hollín',tinte:k==='claro'?'#d8cfc0':'#4a4540',fijo:1,e:7});});
   L.pon('Tiempo','Voltimetro',0,2,{n:'Pasar a la siguiente generación',fijo:1,e:.7});L.pantalla('Tiempo','gen 0');},
  eppPos:[2.8,2.2],
- pasos:[EPP,
+ pasos:[SIN_EPP,
   {id:'STATE_02_GENERACIONES',t:'Toca cada <b>bosque</b> para cazar durante 10 segundos. Hazlo en las <b>tres generaciones</b>: anota lo que queda y toca el reloj para la siguiente.',ev:'Desaparecen sobre todo las polillas que contrastan con el tronco.',er:'Cazar dos veces el mismo bosque en la misma generación.',haz:(function(){var h=[];for(var g=1;g<=3;g++){h.push('B_claro','B_hollin');if(g<3)h.push('Tiempo');}return h;})(),ok:function(s){return Object.keys(s.h).length>=6;}},
   calculo(1)],
  acc:(function(){var a={Tiempo:{p:'STATE_02_GENERACIONES',f:async function(s,L){var g=s.b.claro.g;if(!s.h[g+1+'claro']||!s.h[g+1+'hollin']){L.aviso('Caza primero en los dos bosques de esta generación.','info');return;}
@@ -224,7 +224,7 @@ P({id:'seleccion',res:'Compara el porcentaje de polillas oscuras al principio y 
  analisis:['Compara los dos bosques al final. ¿Qué cambió y por qué?','¿Alguna polilla cambió de color durante la práctica? Corrige la frase «las polillas se adaptaron oscureciéndose».','¿Qué pasaría en el bosque con hollín si se limpia el aire y los troncos vuelven a aclararse?','¿Qué papel cumple la variabilidad inicial? ¿Qué pasaría si todas fueran claras?']});
 
 /* ───────────── 14. Calidad del agua con bioindicadores ───────────── */
-var BI=[['Plecóptero (mosca de las piedras)',10,'n'],['Efemeróptero (mosca de mayo)',8,'n'],['Tricóptero con casita',7,'n'],['Caracol de agua',5,'m'],['Larva de mosquito',2,'s'],['Tubifex (gusano rojo)',1,'s']];
+var BI=[['Plecóptero (mosca de las piedras): dos colas',10,'n'],['Efemeróptero (mosca de mayo): tres colas',8,'n'],['Tricóptero: dentro de una casita de arena o palitos',7,'n'],['Caracol de agua',5,'m'],['Larva de mosquito: sin patas, cuelga de la superficie',2,'s'],['Tubifex (gusano rojo)',1,'s']];
 var QA=['muy buena','aceptable','dudosa','crítica'];
 function clase(p){return p>100?QA[0]:p>60?QA[1]:p>35?QA[2]:QA[3];}
 P({id:'agua',res:'Suma los puntajes y busca el rango en la tabla de la guía.',titulo:'¿Está sana esta quebrada? Bioindicadores',tema:'Ecosistemas y ambiente',min:20,
@@ -232,16 +232,16 @@ P({id:'agua',res:'Suma los puntajes y busca el rango en la tabla de la guía.',t
  resumen:'Revisa muestras de tres puntos de una quebrada, identifica los invertebrados y califica el agua.',
  pregunta:'¿Qué dicen los animales pequeños de una quebrada sobre la calidad de su agua?',
  objetivo:'Identificar invertebrados acuáticos en tres puntos de una quebrada, calcular un índice biótico y relacionarlo con la contaminación.',
- fundamento:'<p>Algunos invertebrados solo viven en agua con <b>mucho oxígeno</b> y sin contaminación; otros aguantan aguas muy sucias. Por eso sirven de <b>bioindicadores</b>.</p><table class="l3-t"><tr><th>Grupo</th><th>Puntaje</th><th>Vive en</th></tr>'+BI.map(function(q){return '<tr><td>'+q[0]+'</td><td>'+q[1]+'</td><td>'+({n:'agua limpia',m:'agua regular',s:'agua contaminada'})[q[2]]+'</td></tr>';}).join('')+'</table><p>El <b>índice</b> suma el puntaje de cada grupo presente, multiplicado por los individuos encontrados. Según el total:</p><table class="l3-t"><tr><th>Más de 100</th><th>61 a 100</th><th>36 a 60</th><th>35 o menos</th></tr><tr><td>muy buena</td><td>aceptable</td><td>dudosa</td><td>crítica</td></tr></table><p>Este índice es una <b>adaptación escolar</b> inspirada en el BMWP/Col (Roldán, 2003): a diferencia del índice original, aquí el puntaje de cada grupo se multiplica por los individuos encontrados, y los rangos de calidad son propios de esta práctica.</p>',
+ fundamento:'<p>Algunos invertebrados solo viven en agua con <b>mucho oxígeno</b> y sin contaminación; otros aguantan aguas muy sucias. Por eso sirven de <b>bioindicadores</b>.</p><table class="l3-t"><tr><th>Grupo</th><th>Puntaje</th><th>Vive en</th></tr>'+BI.map(function(q){return '<tr><td>'+q[0]+'</td><td>'+q[1]+'</td><td>'+({n:'agua limpia',m:'agua regular',s:'agua contaminada'})[q[2]]+'</td></tr>';}).join('')+'</table><p>En este laboratorio usamos un <b>índice de abundancia</b>: se multiplica el puntaje de cada grupo por los individuos que encontraste y se suman todos los productos. Según el total:</p><table class="l3-t"><tr><th>Más de 100</th><th>61 a 100</th><th>36 a 60</th><th>35 o menos</th></tr><tr><td>muy buena</td><td>aceptable</td><td>dudosa</td><td>crítica</td></tr></table><p>Los puntajes de la primera tabla son los del índice <b>BMWP/Col</b> (Roldán, 2003), pero el BMWP verdadero <b>no cuenta los individuos</b>: suma una sola vez el puntaje de cada familia presente. Por eso los rangos de la segunda tabla son los de esta práctica y no los del BMWP/Col, en el que una quebrada sana pasa de 150 puntos y de 61 a 100 ya es «dudosa».</p>',
  materiales:'Tres bandejas con muestras del fondo de la quebrada (punto 1: arriba del pueblo; punto 2: frente al pueblo; punto 3: abajo del vertimiento), pinzas, lupa y clave de grupos.',
  seguridad:['Nunca entres solo a una quebrada ni con creciente; ve con un adulto.','Usa botas y guantes: el agua puede tener bacterias o vidrios.','Devuelve los animales vivos al agua después de contarlos.','No tomes agua de la quebrada ni te lleves las manos a la cara.'],
  residuos:'El agua y el sedimento vuelven a la quebrada, en el mismo punto de donde salieron.',
  enlaces:[['ecosistemas.html','Ecosistemas'],['ambiente.html','Ambiente'],['muestreo.html','Muestreo de biodiversidad']],
  nota:'Muestras simuladas con proporciones típicas de una quebrada de montaña antes y después de un vertimiento de aguas residuales.',
  hipotesis:'¿en qué punto esperas encontrar más grupos distintos?',
- tabla:[['pt','Punto'],['g','Grupos distintos',0],['n','Individuos',0],['ix','Índice',0],['q','Calidad del agua']],
+ tabla:[['pt','Punto'],['b0','Plecóptero',0],['b1','Efemeróptero',0],['b2','Tricóptero',0],['b3','Caracol',0],['b4','Larva de mosquito',0],['b5','Tubifex',0],['n','Individuos',0],['g','Grupos distintos',0],['ix','Índice',0],['q','Calidad del agua']],
  grafica:{t:'Índice en cada punto',x:function(f){return typeof f.pt==='string'?+f.pt.replace(/\D/g,''):NaN;},y:function(f){return f.ix==null?NaN:f.ix;},rx:'Punto de la quebrada',ry:'Índice',x0:0,y0:0},camara:{d:8.6,el:.72,t:[0,.4,.2]},
- escena:function(L,s){s.h={};s.M=[[[0,3],[1,4],[2,3],[3,2],[4,1],[5,0]],[[0,0],[1,1],[2,2],[3,4],[4,4],[5,2]],[[0,0],[1,0],[2,0],[3,1],[4,5],[5,9]]].map(function(m){return m.map(function(q){return [q[0],q[1]?Math.max(0,q[1]+ent(-1,1)):0];});});
+ escena:function(L,s){s.h={};s.M=[[[0,5],[1,6],[2,5],[3,3],[4,1],[5,0]],[[0,0],[1,1],[2,2],[3,4],[4,4],[5,2]],[[0,0],[1,0],[2,0],[3,1],[4,5],[5,9]]].map(function(m){return m.map(function(q){return [q[0],q[1]?Math.max(0,q[1]+ent(-1,1)):0];});});
   s.M.forEach(function(m,i){L.pon('P_'+i,'Caja_Petri',-2.4+i*2.4,.2,{n:'Punto '+(i+1),vol:16,col:'#cfe0e4',alfa:.5,e:2.1,fijo:1});});L.pon('Pinza','Pinzas_Madera',1.9,1.6,{n:'Pinzas',e:1,adorno:1});L.pon('Lupa','Vidrio_Reloj',2.7,1.5,{n:'Lupa',adorno:1,e:.8});},
  eppPos:[-2.8,1.7],
  pasos:[EPP,
@@ -251,17 +251,20 @@ P({id:'agua',res:'Suma los puntajes y busca el rango en la tabla de la guía.',t
    var m=s.M[i],tot=m.reduce(function(x,q){return x+q[1];},0),ix=m.reduce(function(x,q){return x+q[1]*BI[q[0]][1];},0),gr=m.filter(function(q){return q[1];}).length;
    var pos=U.reparte(tot,150,32),k=0,h='';m.forEach(function(q){for(var j=0;j<q[1];j++){var p=pos[k++];if(!p)continue;h+='<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') rotate('+ent(0,360)+')">'+bicho(q[0])+'</g>';}});
    L.campo(campo('<circle cx="200" cy="200" r="178" fill="#e3eef0" stroke="#9db4c7" stroke-width="4"/>'+h,'#cfdde2'),'Bandeja del punto '+(i+1)+' con '+tot+' invertebrados');
-   await L.medir({t:'Punto '+(i+1)+': ¿cuántos hay de cada grupo?',mas:Object.assign({pt:'Punto '+(i+1),g:gr},{_r:{ix:{rot:'Punto '+(i+1)+': índice',real:ix,dec:0,tol:.5,mal:'Multiplica los individuos de cada grupo por su puntaje y suma todo.'},q:{rot:'Punto '+(i+1)+': calidad del agua',op:QA,real:clase(ix),mal:'Busca tu índice en la tabla de rangos de la guía.'}}}),campos:BI.map(function(q,j){return {c:'b'+j,rot:q[0],real:m[j][1],tol:.1,dec:0,inc:0};}).concat([{c:'n',rot:'Total de individuos',real:tot,tol:.1,dec:0,inc:0}])});
+   await L.medir({t:'Punto '+(i+1)+': ¿cuántos hay de cada grupo?',mas:Object.assign({pt:'Punto '+(i+1)},{_r:{g:{rot:'Punto '+(i+1)+': grupos distintos',real:gr,dec:0,tol:.1,mal:'Cuenta cuántos grupos tienen al menos un individuo en esa fila.'},ix:{rot:'Punto '+(i+1)+': índice',real:ix,dec:0,tol:.5,mal:'Multiplica los individuos de cada grupo por su puntaje y suma todo.'},q:{rot:'Punto '+(i+1)+': calidad del agua',op:QA,real:clase(ix),mal:'Busca tu índice en la tabla de rangos de la guía.'}}}),campos:BI.map(function(q,j){return {c:'b'+j,rot:q[0],real:m[j][1],tol:.1,dec:0,inc:0};}).concat([{c:'n',rot:'Total de individuos',real:tot,tol:.1,dec:0,inc:0}])});
    L.campo(null);s.h[i]=1;s.ix=s.ix||{};s.ix[i]=ix;}};});return a;})(),
  clave:function(s){return [0,1,2].map(function(i){var ix=s.M[i].reduce(function(x,q){return x+q[1]*BI[q[0]][1];},0);return ['Punto '+(i+1),'índice '+ix+': '+clase(ix)];});},
  calculos:[{cs:[2,3],q:function(s){return 'El índice pasó de <b>'+s.ix[0]+'</b> en el punto 1 a <b>'+s.ix[2]+'</b> en el punto 3. ¿En qué <b>porcentaje</b> disminuyó?';},r:function(s){return (s.ix[0]-s.ix[2])/s.ix[0]*100;},u:'%',tol:.03,pista:'Resta los dos índices, divide entre el del punto 1 y multiplica por 100.',sol:function(s){return '('+s.ix[0]+' − '+s.ix[2]+') ÷ '+s.ix[0]+' × 100 = '+c(red((s.ix[0]-s.ix[2])/s.ix[0]*100,0))+' %.';}}],
- analisis:['¿En qué punto está más sana la quebrada? Justifica con el índice y con los grupos encontrados.','El punto 3 tenía muchos individuos pero de pocos grupos. ¿Por qué un número alto de animales no significa agua limpia?','¿Qué le pasa al oxígeno del agua cuando llegan aguas residuales?','Propón dos acciones para el pueblo del punto 2 y di qué esperarías ver en la quebrada después.']});
+ analisis:['¿En qué punto está más sana la quebrada? Justifica con el índice y con los grupos encontrados.','El punto 3 tenía muchos individuos pero de pocos grupos. ¿Por qué un número alto de animales no significa agua limpia?','¿Qué le pasa al oxígeno del agua cuando llegan aguas residuales?','Propón dos acciones para el pueblo del punto 2 y di qué esperarías ver en la quebrada después.','¿Qué le pasaría a tu índice si en el punto 1 hubiera un solo plecóptero en lugar de cinco? El BMWP verdadero solo mira qué grupos hay, no cuántos: ¿qué ventaja y qué desventaja tiene cada forma de contar?']});
 function bicho(k){var C=['#4a6b8a','#6b8f4e','#8a6d34','#9a7b3a','#7a7f92','#b2443c'][k];
  if(k===3)return '<path d="M0 0a12 12 0 1 0 .1 0M4 4q10 2 12 10" fill="'+C+'" stroke="#2c3a46" stroke-width="1.4"/>';
  if(k===5)return '<path d="M-14 0q7 -8 14 0t14 0" stroke="'+C+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ if(k===4)return '<path d="M-14 0q4 -7 12 -5t14 3" stroke="'+C+'" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-15" cy="1" r="5" fill="#2c3a46"/><path d="M16 -2l7 -8" stroke="#2c3a46" stroke-width="1.6"/>';
+ if(k===2)return '<path d="M-16 -6h22l8 6-8 6h-22z" fill="#9a7b3a" stroke="#2c3a46" stroke-width="1.4"/><path d="M-16 -6l-5 1v10l5 1z" fill="'+C+'"/><path d="M-6 6l-2 6M1 6l-2 6M8 6l-2 6" stroke="#2c3a46" stroke-width="1.4"/>';
  var h='<rect x="-13" y="-4.5" width="26" height="9" rx="4.5" fill="'+C+'" stroke="#2c3a46" stroke-width="1.2"/>',i;
  for(i=0;i<3;i++)h+='<path d="M'+(-7+i*7)+' -4l-3 -7M'+(-7+i*7)+' 4l-3 7" stroke="#2c3a46" stroke-width="1.4"/>';
- if(k<3)h+='<path d="M13 0l8 -4M13 0l8 4" stroke="#2c3a46" stroke-width="1.4" fill="none"/>';
+ if(k===0)h+='<path d="M13 0l9 -5M13 0l9 5" stroke="#2c3a46" stroke-width="1.4" fill="none"/>';
+ if(k===1)h+='<path d="M13 0l9 -6M13 0h10M13 0l9 6" stroke="#2c3a46" stroke-width="1.3" fill="none"/>';
  return h;}
 
 /* ───────────── 15. El suelo y el agua ───────────── */
@@ -276,24 +279,24 @@ P({id:'suelo',res:'El agua retenida es la que entró menos la que salió.',titul
  seguridad:['No uses tierra de un sitio contaminado ni con vidrios.','Lávate las manos después de tocar el suelo.','Seca lo que se derrame: el piso mojado resbala.'],
  residuos:'El suelo usado se seca y vuelve a la huerta; el agua va al desagüe.',
  enlaces:[['ambiente.html','Ambiente y cambio climático'],['ecosistemas.html','Ecosistemas'],['regiones.html','Ecosistemas de Colombia']],
- nota:'Datos simulados con 100 mL de agua en cada columna y 200 g de suelo seco.',
+ nota:'Datos simulados con 100 mL de agua en cada columna y 200 g de suelo seco. El tiempo de la arcilla se abrevió: en el laboratorio real puede pasar de media hora.',
  hipotesis:'¿por cuál columna pasará más agua? ¿Por cuál pasará más rápido?',
  tabla:[['s','Suelo'],['v','Agua recogida (mL)',0],['t','Tiempo en salir (s)',0],['r','Agua retenida (mL)',0]],
  grafica:{t:'Agua recogida en cada suelo',x:function(f,i){return i;},y:function(f){return f.v;},rx:'Suelo (en orden)',ry:'Agua recogida (mL)',y0:0},camara:{d:9.2,t:[0,1.05,.2]},
- escena:function(L,s){s.h={};s.V={};SU.forEach(function(q,i){s.V[q[0]]=[Math.round(q[2]+az(-4,4)),Math.round(q[3]*10*az(.85,1.2))];
+ escena:function(L,s){s.h={};s.V={};SU.forEach(function(q,i){s.V[q[0]]=[Math.round(q[2]+az(-4,4)),Math.round(q[3]*q[3]*12*az(.85,1.2))];
   L.pon('C_'+q[0],'Columna_Suelo',-2.4+i*2.4,0,{n:q[1],vol:0,col:'#dfeaf2',alfa:.4,e:1,tinte:['#e0cf9e','#b4705a','#5a4530'][i]});
   L.pon('R_'+q[0],'Vaso_250mL',-2.4+i*2.4,1.35,{n:'Vaso del '+q[1].toLowerCase(),vol:0,col:'#dfeaf2',alfa:.4,e:.8});});
   L.pon('Probeta','Probeta_100mL',2.6,1.1,{n:'Probeta con 100 mL de agua',vol:100,col:'#cfe6f5',alfa:.45,e:.85});},
  eppPos:[-2.9,1.9],
  pasos:[EPP,
   {id:'STATE_02_VASOS',t:'Pon un <b>vaso</b> debajo de cada <b>columna</b>.',ev:'Cada columna queda con su vaso.',er:'—',haz:SU.map(function(q){return 'R_'+q[0]+'>C_'+q[0];}),ok:function(s){return SU.every(function(q){return s['v'+q[0]];});}},
-  {id:'STATE_03_AGUA',t:'Echa los <b>100 mL de agua</b> en cada <b>columna</b> y mide lo que sale y el tiempo.',ev:'En la arena el agua sale pronto; en la arcilla casi no sale.',er:'Echar el agua de golpe: se desborda por los lados y no atraviesa el suelo.',haz:SU.map(function(q){return 'Probeta>C_'+q[0];}),ok:function(s){return Object.keys(s.h).length>=3;}},
+  {id:'STATE_03_AGUA',t:'Echa los <b>100 mL de agua</b> en cada <b>columna</b>, pasa a la probeta lo que recojas y mide el volumen y el tiempo.',ev:'En la arena el agua sale pronto; en la arcilla casi no sale.',er:'Echar el agua de golpe: se desborda por los lados y no atraviesa el suelo.',haz:SU.map(function(q){return 'Probeta>C_'+q[0];}),ok:function(s){return Object.keys(s.h).length>=3;}},
   calculo(1)],
  acc:(function(){var a={};SU.forEach(function(q){a['R_'+q[0]+'>*']={p:'STATE_02_VASOS',f:async function(s,L,x,b){if(b!=='C_'+q[0]){L.aviso('Ese vaso va debajo de «'+q[1]+'».','info');return L.casa(x);}var o=L.O[b];await L.lleva(x,[o.g.position.x,0,o.g.position.z+.02],{t:.7});L.O[x].fijo=true;L.fijaCasa(x);s['v'+q[0]]=1;}};
    a['Probeta>C_'+q[0]]={p:'STATE_03_AGUA',f:async function(s,L){if(s.h[q[0]]){L.aviso('Ese suelo ya está en la tabla.','info');return L.casa('Probeta');}var V=s.V[q[0]],seg=V[1];
     await L.verter('Probeta','C_'+q[0],100,{seg:1.4,col:'#cfe6f5',lleno:1});L.vol('Probeta',100);
     var cr=L.cronometro(seg,Math.min(4,seg/9+1.2),q[1]);L.emite('C_'+q[0],'burbujas',4);await L.vol('R_'+q[0],V[0],Math.min(3.6,seg/10+1));L.emite('C_'+q[0],'burbujas',0);await cr;
-    await L.medir({t:q[1],foco:'R_'+q[0],dist:4.4,dy:.5,mas:Object.assign({s:q[1]},{_r:{r:{rot:q[1]+': agua retenida',real:100-V[0],dec:0,tol:.6,u:'mL',mal:'Entraron 100 mL. ¿Cuántos no salieron?'}}}),campos:[{c:'v',rot:'Agua recogida en el vaso',u:'mL',real:V[0],tol:1.1,dec:0,inc:1,ins:'Vaso graduado'},{c:'t',rot:'Tiempo hasta que dejó de gotear',u:'s',real:seg,tol:.6,dec:0,inc:1,ins:'Cronómetro'}]});
+    await L.medir({t:q[1],foco:'R_'+q[0],dist:4.4,dy:.5,mas:Object.assign({s:q[1]},{_r:{r:{rot:q[1]+': agua retenida',real:100-V[0],dec:0,tol:1.6,u:'mL',mal:'Entraron 100 mL. ¿Cuántos no salieron?'}}}),campos:[{c:'v',rot:'Agua recogida, medida en la probeta',u:'mL',real:V[0],tol:1.1,dec:0,inc:1,ins:'Probeta de 100 mL'},{c:'t',rot:'Tiempo hasta que dejó de gotear',u:'s',real:seg,tol:.6,dec:0,inc:1,ins:'Cronómetro'}]});
     await L.casa('Probeta');s.h[q[0]]=1;}};});return a;})(),
  clave:function(s){return SU.map(function(q){return [q[1],s.V[q[0]][0]+' mL en '+s.V[q[0]][1]+' s'];});},
  calculos:[{cs:[2,3],q:function(s){return 'En el <b>suelo franco</b> se recogieron '+s.V.franco[0]+' mL de los 100 mL. ¿Qué <b>porcentaje</b> del agua retuvo el suelo?';},r:function(s){return 100-s.V.franco[0];},u:'%',tol:.03,pista:'Primero halla los mL que se quedaron; de 100 mL, esos mililitros son directamente el porcentaje.',sol:function(s){return '100 − '+s.V.franco[0]+' = '+(100-s.V.franco[0])+' mL retenidos, es decir el '+(100-s.V.franco[0])+' % del agua.';}}],

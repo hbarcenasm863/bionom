@@ -35,7 +35,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 **Tabla de datos:** Sacarosa (mol/L) · Masa inicial (g) · Masa final (g) · Cambio de masa (%) · El agua, en balance…
 
-**Cálculos:** 1, con tolerancia de 16 %.
+**Cálculos:** 1, con tolerancia de 25 %.
 
 **Partículas:**
 - *Al comienzo:* A la izquierda, el interior de la célula de papa; a la derecha, la solución del vaso. La pared del dibujo representa la membrana: el agua la cruza, el azúcar casi no.
@@ -160,7 +160,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 1. ¿Qué antibiótico podría recomendar un médico y cuál no? Usa tus datos.
 2. ¿Por qué no basta con escoger el halo más grande?
 3. Una persona con gripa pide un antibiótico. Explica por qué no le sirve.
-4. ¿Qué puede pasar con las bacterias si una persona suspende el antibiótico antes de tiempo?
+4. ¿Qué puede pasar con la población de bacterias si una persona suspende el antibiótico antes de tiempo? Explícalo con la selección natural, sin decir que «la bacteria se acostumbra».
 
 ---
 
@@ -278,7 +278,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 **Partículas:**
 - *Antes de la enzima:* El almidón es una cadena larga de unidades de glucosa. El dibujo muestra ocho unidades unidas.
-- *Con amilasa a 37 °C:* La amilasa corta la cadena de dos en dos y cada corte usa una molécula de agua: se forma maltosa, que ya no se tiñe con lugol. La enzima no se gasta.
+- *Con amilasa a 37 °C:* La amilasa de la saliva corta la cadena por dentro, en trozos cada vez más cortos, y al final deja sobre todo maltosa (dos glucosas); cada corte usa una molécula de agua. El lugol ya no se pone azul porque se acabaron las cadenas largas que atrapan el yodo. La enzima no se gasta.
 
 **Preguntas de análisis:**
 1. ¿A cuál temperatura fue más rápida la enzima? Compárala con la de tu cuerpo.
@@ -342,6 +342,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 **Materiales:** Un voluntario, cronómetro y espacio seguro para moverse.
 
 **Seguridad:**
+- Lávate las manos antes y después de tomarle el pulso a otra persona.
 - Pregunta siempre si la persona puede hacer ejercicio: nadie participa con asma en crisis, lesión o malestar.
 - Si siente mareo, dolor en el pecho o le falta el aire, se detiene de inmediato.
 - No presiones el cuello con fuerza para buscar el pulso: toma el de la muñeca.
@@ -352,7 +353,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 | Estado | Acción del estudiante | Evento en la escena | Error y aviso |
 |---|---|---|---|
-| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los materiales. | Tocar cualquier material sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_01_SEGURIDAD` | Esta práctica no usa sustancias ni calor: no necesitas bata ni gafas. Tócalas para guardarlas y empezar. El equipo de protección se escoge según el riesgo, no por costumbre. | Se guardan la bata y las gafas y se habilitan los materiales. | — |
 | `STATE_02_MEDIR` | Toca cada tarjeta en orden: reposo, caminar, saltar y las dos de recuperación. En cada una cuenta el pulso durante 15 segundos. | El contador muestra los latidos de 15 segundos. | Contar un minuto entero mientras la persona ya está descansando: el pulso cambia mientras cuentas. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
@@ -403,7 +404,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 **Preguntas de análisis:**
 1. ¿Qué condiciones necesitó el esqueje para formar raíces? Usa tus datos.
-2. ¿Por qué la hoja sola no formó una planta?
+2. ¿Por qué la hoja de menta no formó una planta, si en la violeta africana una hoja sí sirve para sembrar? ¿Qué parte le faltaba a tu montaje?
 3. Las plantas nuevas, ¿son idénticas a la madre o distintas? ¿Qué ventaja y qué riesgo tiene eso?
 4. Un cultivo entero sembrado con esquejes de una sola planta, ¿por qué es más vulnerable a una plaga?
 
@@ -472,7 +473,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 | Estado | Acción del estudiante | Evento en la escena | Error y aviso |
 |---|---|---|---|
-| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los materiales. | Tocar cualquier material sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_01_SEGURIDAD` | Esta práctica no usa sustancias ni calor: no necesitas bata ni gafas. Tócalas para guardarlas y empezar. El equipo de protección se escoge según el riesgo, no por costumbre. | Se guardan la bata y las gafas y se habilitan los materiales. | — |
 | `STATE_02_CONTAR` | Toca cada mazorca y cuenta sus granos morados y amarillos. | Se ve la mazorca ampliada con sus granos. | Contar solo una fila: las filas no tienen la misma proporción. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
@@ -498,7 +499,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 **Objetivo:** Simular tres generaciones de depredación sobre polillas claras y oscuras en dos ambientes y explicar el cambio con la selección natural.
 
-**Materiales:** Dos fondos (corteza clara y corteza con hollín), 40 polillas de papel de cada color, cronómetro.
+**Materiales:** Dos fondos (corteza clara y corteza con hollín), 40 polillas de papel de cada color (20 de cada color para cada bosque), cronómetro.
 
 **Seguridad:**
 - No hay riesgo químico: cuida las tijeras y recoge el papel al terminar.
@@ -508,7 +509,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 | Estado | Acción del estudiante | Evento en la escena | Error y aviso |
 |---|---|---|---|
-| `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los materiales. | Tocar cualquier material sin protección: «Equipa primero tu bata y gafas de seguridad». |
+| `STATE_01_SEGURIDAD` | Esta práctica no usa sustancias ni calor: no necesitas bata ni gafas. Tócalas para guardarlas y empezar. El equipo de protección se escoge según el riesgo, no por costumbre. | Se guardan la bata y las gafas y se habilitan los materiales. | — |
 | `STATE_02_GENERACIONES` | Toca cada bosque para cazar durante 10 segundos. Hazlo en las tres generaciones: anota lo que queda y toca el reloj para la siguiente. | Desaparecen sobre todo las polillas que contrastan con el tronco. | Cazar dos veces el mismo bosque en la misma generación. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
@@ -553,7 +554,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 
 Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
 
-**Tabla de datos:** Punto · Grupos distintos · Individuos · Índice · Calidad del agua
+**Tabla de datos:** Punto · Plecóptero · Efemeróptero · Tricóptero · Caracol · Larva de mosquito · Tubifex · Individuos · Grupos distintos · Índice · Calidad del agua
 
 **Cálculos:** 1, con tolerancia de 3 %.
 
@@ -562,6 +563,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 2. El punto 3 tenía muchos individuos pero de pocos grupos. ¿Por qué un número alto de animales no significa agua limpia?
 3. ¿Qué le pasa al oxígeno del agua cuando llegan aguas residuales?
 4. Propón dos acciones para el pueblo del punto 2 y di qué esperarías ver en la quebrada después.
+5. ¿Qué le pasaría a tu índice si en el punto 1 hubiera un solo plecóptero en lugar de cinco? El BMWP verdadero solo mira qué grupos hay, no cuántos: ¿qué ventaja y qué desventaja tiene cada forma de contar?
 
 ---
 
@@ -587,7 +589,7 @@ Los resultados de la tabla no salen solos: el estudiante los elige o los calcula
 |---|---|---|---|
 | `STATE_01_SEGURIDAD` | Ponte la bata y las gafas: tócalas en el mesón. En el laboratorio real usa también guantes. | EPP_Bata y EPP_Gafas se equipan y se habilitan los materiales. | Tocar cualquier material sin protección: «Equipa primero tu bata y gafas de seguridad». |
 | `STATE_02_VASOS` | Pon un vaso debajo de cada columna. | Cada columna queda con su vaso. | — |
-| `STATE_03_AGUA` | Echa los 100 mL de agua en cada columna y mide lo que sale y el tiempo. | En la arena el agua sale pronto; en la arcilla casi no sale. | Echar el agua de golpe: se desborda por los lados y no atraviesa el suelo. |
+| `STATE_03_AGUA` | Echa los 100 mL de agua en cada columna, pasa a la probeta lo que recojas y mide el volumen y el tiempo. | En la arena el agua sale pronto; en la arcilla casi no sale. | Echar el agua de golpe: se desborda por los lados y no atraviesa el suelo. |
 | `STATE_CALCULO` | Haz los cálculos en la pestaña Informe. | Cada respuesta se compara con los datos que tomó el estudiante. | Resultado fuera de la tolerancia: se muestra una pista y se vuelve a la lectura. |
 
 Los resultados de la tabla no salen solos: el estudiante los elige o los calcula en el paso `STATE_RESULTADOS`.
