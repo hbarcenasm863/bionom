@@ -6,7 +6,7 @@
 
 ---
 
-## Versión 2.140 — 25 de diciembre de 2026 · Laboratorio virtual de biología: 15 prácticas guiadas por tema
+## Versión 2.141 — 25 de diciembre de 2026 · Laboratorio virtual de biología: 15 prácticas guiadas por tema
 
 **Contexto.** El docente pidió laboratorios en BioNom, **específicos por tema**, como los que ya tienen ChromaNom e IonNom.
 
@@ -27,6 +27,24 @@
 **Pasos manuales.** Ninguno.
 
 **Pendiente.** Las prácticas todavía no alimentan el Modo Estudiante (el informe se descarga o se imprime).
+## Versión 2.140 — 25 de diciembre de 2026 · Fotos reales en Virus y Muestreo
+
+**Contexto.** El docente pidió agregar las fotos reales que faltaban en las dos páginas más nuevas.
+
+**Cambios.** 18 fotos de bancos libres, cada una con su cita APA (`fotos-datos.js`, `img/fotos/v_*` y `q_*`).
+- **`virus.html` (7):** bacteriófagos sobre una bacteria, coronavirus y virus del mosaico del tabaco al microscopio electrónico, junto al dibujo; VIH saliendo de un linfocito, en el paso «Salida»; una vacuna; y dos antibiogramas (bacteria sensible y resistente) con un apartado corto, «¿Cómo se sabe en el laboratorio si una bacteria es resistente?».
+- **`muestreo.html` (11):** cuadrante de 1 m², diente de león de Tocancipá, transecto con cuadrante, junco de Bogotá, rana con su lector de chip, ave en red de niebla, danta de montaña con cría y guagua en cámaras trampa de Colombia, red de barrido, red de fondo y huella de ocelote medida en Puerto Boyacá.
+- `fotos-datos.js?v=12` en todas las páginas; `sw.js`: `bionom-v153`.
+
+**Auditoría.** Dos agentes expertos (biología; licencias, citas y privacidad) miraron las 18 fotos. Hallaron dos pies equivocados, ya corregidos: la rana está sobre un lector de chips y no sobre una balanza, y el calibrador mide el largo de la huella y no el ancho. También se completaron cuatro citas y se precisó el texto del antibiograma. Ninguna licencia es NC ni ND.
+
+**Notas.** La observación de la huella en iNaturalist es CC BY-NC, pero la foto es CC BY: por eso se puede usar. La danta de montaña está en peligro: no agregar el municipio ni el parque. Se descartaron fotos con rostros de niños.
+
+**Prueba.** Las dos páginas en computador y celular simulado: todas las fotos cargan y nada se desborda.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El paso «Aves» (puntos de conteo) quedó sin foto: no se encontró una adecuada.
 
 ---
 

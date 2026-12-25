@@ -12,10 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=37">
+<link rel="stylesheet" href="bio.css?v=38">
 <style>
 #q-svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tabla-x{overflow-x:auto}@media(max-width:480px){.tabla-x #q-tab th,.tabla-x #q-tab td,.tabla-x .tb th,.tabla-x .tb td{padding:4px 5px;font-size:.8rem}}.ctrl input[type=range]{height:44px}#q-tab,.tb{margin-top:10px;border-collapse:collapse;width:100%;font-size:.9rem}#q-tab th,#q-tab td,.tb th,.tb td{border:1px solid var(--cn-brd);padding:4px 8px;text-align:right}.tb caption{font-weight:700;text-align:left;margin-bottom:4px}.tb tbody th{text-align:left}
+.paso>.foto,.foto.sola{max-width:520px;margin:12px auto 0}
+.paso>.fotos{margin-top:12px}
+.fotos+.ayuda{margin-top:10px}
 </style>
 </head>
 <body>
@@ -59,6 +62,7 @@
       <div class="tabla-x" tabindex="0" role="region" aria-label="Tabla de cuadrantes"><table id="q-tab"><thead><tr><th style="white-space:nowrap">N.°</th><th>Plantas</th><th>Prom. por m²</th><th>Total est. (×100)</th></tr></thead><tbody></tbody></table></div>
     </div>
     <div class="clave"><b>Densidad</b> = plantas contadas ÷ área muestreada. <b>Total estimado</b> = densidad × área total. En el campo, sortea las coordenadas: lanzar el marco a ojo introduce sesgo.</div>
+    <div class="fotos"><div data-foto="q_marco" data-cls="cont" data-pie="Un cuadrante real de 1 m², hecho con tubos de PVC."></div><div data-foto="q_diente" data-cls="cont" data-pie="Diente de león en un pastizal de Tocancipá, Cundinamarca. En el cuadrante se cuentan plantas, no flores."></div></div>
     <div class="conclusion" data-tipo="muestreo" data-lab="cuadrantes" data-tabla="q-tab" data-titulo="Laboratorio: muestreo con cuadrantes"></div>
     <div class="chequeo" data-ok="2" data-exp="El promedio es 12 ÷ 4 = 3 plantas por m²; 3 × 100 = 300.">
       <div class="q">En 4 cuadrantes de 1 m² se cuentan 2, 5, 3 y 2 plantas. ¿Cuántas se estiman en 100 m²?</div>
@@ -71,6 +75,7 @@
     <p class="lead">Cuando el ambiente cambia de un sitio a otro, se tiende una cuerda y se pone un cuadrante cada cierta distancia. Así se ve <b>dónde</b> vive cada especie. Aquí los puntos no van al azar, sino a distancias fijas, porque interesa ver el cambio.</p>
     <div class="tabla-x" tabindex="0" role="region" aria-label="Tabla del transecto"><table class="tb"><caption>Datos de ejemplo: transecto desde la orilla de un humedal</caption><thead><tr><th>Distancia a la orilla (m)</th><th>0</th><th>5</th><th>10</th><th>15</th><th>20</th></tr></thead><tbody><tr><th>Junco (individuos/m²)</th><td>18</td><td>11</td><td>3</td><td>0</td><td>0</td></tr><tr><th>Pasto (% del suelo cubierto)</th><td>0</td><td>10</td><td>35</td><td>70</td><td>85</td></tr><tr><th>Humedad del suelo (%)</th><td>85</td><td>70</td><td>52</td><td>35</td><td>30</td></tr></tbody></table></div>
     <p>La <b>riqueza</b> también cambia: a 0 m hay una sola especie de planta (junco) y a 5 m hay dos (junco y pasto).</p>
+    <div class="fotos"><div data-foto="q_transecto" data-pie="Investigadores cuentan los seres vivos de un cuadrante, en un punto de un transecto en la costa de California."></div><div data-foto="q_junco" data-pie="Junco (<i>Juncus effusus</i>) en Bogotá: crece en suelos húmedos."></div></div>
     <div class="chequeo" data-ok="0" data-exp="El junco disminuye al alejarse de la orilla, junto con la humedad. Para probar que la humedad es la causa haría falta un experimento.">
       <div class="q">¿Qué se puede concluir de la tabla?</div>
       <div class="ops"><button class="op">El junco abunda donde el suelo está más húmedo</button><button class="op" data-por="La tabla muestra que coinciden, no que el pasto seque el suelo.">El pasto es la causa de que el suelo se seque</button><button class="op" data-por="A 5 y 10 metros hay de las dos especies.">El junco y el pasto no pueden vivir juntos</button></div>
@@ -86,6 +91,7 @@
       <button type="button" class="cn-btn cn-btn--primary" id="cr-go">Capturar la segunda muestra</button>
       <p id="cr-msg" aria-live="polite"></p></div>
     <div class="clave">El método supone que las marcas no se caen, que las ranas marcadas se mezclan con las demás y que entre las dos capturas casi no nacen, mueren, llegan ni se van, y que todas tienen la misma probabilidad de ser capturadas.</div>
+    <div class="fotos"><div data-foto="q_rana" data-pie="De cada rana se anotan la longitud, el sexo, el lugar y el número de su marca: un chip diminuto bajo la piel, que se lee con el aparato gris. Después se suelta."></div><div data-foto="q_niebla" data-pie="Las aves se capturan en redes de niebla, de hilos muy finos. Se les pone un anillo numerado en la pata y se sueltan. Solo lo hace personal entrenado y con permiso."></div></div>
     <div class="chequeo" data-ok="1" data-exp="N ≈ (20 × 30) ÷ 5 = 120.">
       <div class="q">Se marcan 20 peces. Después se capturan 30 y 5 tienen marca. ¿Cuántos peces se estiman?</div>
       <div class="ops"><button class="op" data-por="Sumaste marcados y capturados; hay que usar la proporción.">50</button><button class="op">120</button><button class="op" data-por="Falta dividir por los recapturados.">600</button></div>
@@ -96,9 +102,9 @@
     <h2><span class="n">05</span> Otras técnicas, según el ser vivo</h2>
     <div class="pasos" data-titulo="Cómo se muestrea cada grupo">
       <div class="paso" data-t="Aves"><h3>🐦 Puntos de conteo</h3><p>Se espera quieto en un punto un tiempo fijo y se anotan las aves que se ven y se oyen.</p></div>
-      <div class="paso" data-t="Mamíferos"><h3>📷 Cámaras trampa</h3><p>Se activan con el movimiento y registran animales nocturnos o esquivos sin tocarlos.</p></div>
-      <div class="paso" data-t="Insectos"><h3>🕸️ Redes y trampas</h3><p>Se pasa una red entomológica un número fijo de veces o se usan trampas de caída y de luz.</p></div>
-      <div class="paso" data-t="Agua"><h3>💧 Redes de fondo</h3><p>Se remueven piedras y se recogen en una red los invertebrados que indican la calidad del agua.</p></div>
+      <div class="paso" data-t="Mamíferos"><h3>📷 Cámaras trampa</h3><p>Se activan con el movimiento y registran animales nocturnos o esquivos sin tocarlos.</p><div class="fotos"><div data-foto="q_danta" data-cls="cont" data-pie="Danta de montaña con su cría en un bosque de Colombia. La cámara guarda la fecha, la hora y la temperatura (15 °C)."></div><div data-foto="q_guagua" data-cls="cont" data-pie="Guagua o lapa en Trinidad, Casanare, a las 12:31 de la noche. La cámara usa luz infrarroja, que nuestros ojos no ven, para registrarla en la oscuridad."></div></div></div>
+      <div class="paso" data-t="Insectos"><h3>🕸️ Redes y trampas</h3><p>Se pasa una red entomológica un número fijo de veces o se usan trampas de caída y de luz.</p><div data-foto="q_red" data-pie="Red de barrido: se pasa sobre el pasto alto y los insectos quedan en la bolsa."></div></div>
+      <div class="paso" data-t="Agua"><h3>💧 Redes de fondo</h3><p>Se remueven piedras y se recogen en una red los invertebrados que indican la calidad del agua.</p><div data-foto="q_rio" data-pie="Una estudiante remueve el fondo con los pies y pone la red aguas abajo. La corriente arrastra los invertebrados hacia ella."></div></div>
     </div>
     <div class="dato col">Respeta a los seres vivos: observa sin arrancar ni llevarte nada, devuelve cada piedra a su sitio y ve acompañado por tu docente. En Colombia, recolectar animales, plantas u otros seres vivos silvestres para investigar requiere permiso de la autoridad ambiental. En clase, practica la recaptura con fríjoles o tapas, no con ranas.</div>
     <div class="chequeo" data-ok="2" data-exp="Un felino esquivo y nocturno se registra mejor con cámaras que se activan solas.">
@@ -111,6 +117,7 @@
     <h2><span class="n">06</span> La bitácora de campo</h2>
     <p class="lead">Lo que no se anota se pierde. Anota en el momento, con letra clara y sin borrar: tacha y corrige al lado.</p>
     <div class="card"><ul><li>Fecha, hora, lugar y estado del tiempo.</li><li>Tu pregunta y el método (tamaño y número de muestras).</li><li>Datos en tablas con unidades.</li><li>Dibujos con escala y fotos.</li><li>Lo que te sorprendió y las dudas que quedaron.</li></ul></div>
+    <div data-foto="q_huella" data-cls="cont sola" data-pie="Una foto con escala vale más: esta huella de ocelote, en Puerto Boyacá, mide 51,2 mm de largo, de la almohadilla a la punta de los dedos."></div>
     <div class="dato">Con aplicaciones de ciencia ciudadana como <b>iNaturalist</b> o <b>eBird</b> tus observaciones pueden ayudar a investigadores. Pide permiso antes de publicar fotos o ubicaciones, y no compartas la ubicación exacta de especies amenazadas.</div>
     <div class="chequeo" data-ok="1" data-exp="Método, cantidad, área, fecha y lugar permiten que otra persona repita y compare.">
       <div class="q">¿Cuál registro sobre el diente de león permite repetir el estudio?</div>
@@ -121,7 +128,10 @@
   <p class="lab-lab" style="margin:18px 0"><a class="lab-cta" href="laboratorio.html#agua"><span class="e" aria-hidden="true">🥽</span><span><b>Práctica de laboratorio: ¿Está sana esta quebrada? Bioindicadores</b><small>En el laboratorio virtual: montas el experimento, tomas tus datos y entregas el informe.</small></span></a></p>
   <div class="sig"><a href="ecosistemas.html"><small>← Anterior</small><b>🌳 Ecosistemas</b></a><a class="der" href="regiones.html"><small>Siguiente →</small><b><span class="co" role="img" aria-label="Colombia"></span> Ecosistemas de Colombia</b></a></div>
 </main>
-<script src="bio.js?v=37"></script>
+<script src="bio.js?v=38"></script>
+<script src="fotos-datos.js?v=12"></script>
+<script src="fotos.js?v=2"></script>
+<script src="bio.js?v=36"></script>
 <script src="sonidos.js?v=1"></script>
 <script>
 (function(){
