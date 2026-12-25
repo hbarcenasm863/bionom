@@ -110,9 +110,16 @@ docente sepa de quién es cada informe. El botón «No soy yo» borra esa identi
 (equipo compartido) y devuelve las casillas de nombre y curso.
 
 **Lo que todavía NO hace:** el informe del laboratorio no se registra solo en la
-hoja de cálculo; se entrega impreso, en Word o compartido desde el celular. Para
-registrarlo haría falta un endpoint nuevo en `*-analytics.gs` y volver a
-implementar la Web App a mano.
+hoja de cálculo; se entrega impreso, en Word o compartido desde el celular.
+
+**Decidido para enero de 2027 (25-12-2026).** Cuando el docente vuelva a
+implementar los Apps Script, el botón «📤 Enviar al docente» debe **guardar el
+informe en una carpeta de Google Drive**. Eso necesita un endpoint nuevo en
+`*-analytics.gs` (recibe el informe y lo escribe en la carpeta con
+`DriveApp`), el envío desde `lab3d.js` y el redespliegue manual de la Web App
+de los tres sitios. Antes de programarlo, acordar con el docente cómo se
+organiza la carpeta (por curso, por práctica o por fecha), el nombre de cada
+archivo y el formato (Word o PDF).
 
 ## Convenciones
 
