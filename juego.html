@@ -200,7 +200,12 @@ function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ
 function curso(c){return parseInt(c.slice(0,2),10)+'°'+c.slice(2,4);}
 
 /* ── modos ── */
-$('m-libre').onclick=function(){MODO='libre';$('m-libre').classList.add('on');$('m-est').classList.remove('on');$('login').hidden=true;$('bienv').hidden=true;};
+/* El laboratorio virtual (laboratorio.html) lee a este estudiante para llenar
+   su informe: así no escribe otra vez su nombre y el docente ve el código.
+   Dura 12 horas y se borra al volver a Modo libre. */
+function guardarEstudianteLab(){try{localStorage.setItem('bionom_estudiante',JSON.stringify({cod:EST.cod,nom:EST.nom,cur:EST.cur,t:Date.now()}));}catch(e){}}
+function borrarEstudianteLab(){try{localStorage.removeItem('bionom_estudiante');}catch(e){}}
+$('m-libre').onclick=function(){MODO='libre';borrarEstudianteLab();$('m-libre').classList.add('on');$('m-est').classList.remove('on');$('login').hidden=true;$('bienv').hidden=true;};
 $('m-est').onclick=function(){MODO='est';$('m-est').classList.add('on');$('m-libre').classList.remove('on');if(EST.ok)$('bienv').hidden=false;else $('login').hidden=false;
   if(!APPS_SCRIPT_URL)$('cod-err').textContent='⚠️ Tu docente todavía no ha conectado el registro de resultados. Por ahora juega en Modo libre.';};
 $('cod').addEventListener('keydown',function(e){if(e.key==='Enter')$('cod-btn').click();});
@@ -213,6 +218,7 @@ $('cod-btn').onclick=function(){
     b.disabled=false;b.textContent='Entrar →';
     if(!d||!d.ok||!d.existe){err.textContent='Código no encontrado. Verifica con tu docente.';return;}
     EST={cod:c,nom:d.nombre,cur:curso(c),ok:true};
+    guardarEstudianteLab();
     $('login').hidden=true;$('bienv').hidden=false;$('b-nom').textContent=EST.nom;$('b-cur').textContent='Curso '+EST.cur+' · Código '+c;
     cargarStats();
   }).catch(function(){b.disabled=false;b.textContent='Entrar →';err.textContent='No se pudo verificar el código. Revisa tu conexión e intenta de nuevo.';});

@@ -98,6 +98,22 @@ las baraja. Avisa si un tema baja de 30 preguntas o si la correcta es bastante m
 GitHub corre lo mismo en cada cambio (`.github/workflows/revisar.yml`): si sale una ✗ roja, hay que arreglarlo.
 `herramientas/datos.js` es el mismo archivo en los tres sitios: si se cambia en uno, copiarlo a los otros dos.
 
+## El laboratorio y el Modo Estudiante comparten quién entró (25-12-2026)
+
+Cuando el estudiante valida su código en `juego.html`, la página guarda
+`<sitio>_estudiante` en el navegador (`{cod, nom, cur, t}`, válido 12 horas) y lo
+borra al cambiar de estudiante o volver a Modo libre. El laboratorio virtual
+(`lab3d.js`, el mismo archivo en los tres sitios) lo lee: el informe no vuelve a
+pedir el nombre, muestra el aviso «🏫 Modo Estudiante» con nombre, curso y código,
+y la hoja impresa o el Word llevan el **código** en el encabezado, para que el
+docente sepa de quién es cada informe. El botón «No soy yo» borra esa identidad
+(equipo compartido) y devuelve las casillas de nombre y curso.
+
+**Lo que todavía NO hace:** el informe del laboratorio no se registra solo en la
+hoja de cálculo; se entrega impreso, en Word o compartido desde el celular. Para
+registrarlo haría falta un endpoint nuevo en `*-analytics.gs` y volver a
+implementar la Web App a mano.
+
 ## Convenciones
 
 - El usuario es docente de biología/química en Colombia, no necesariamente
