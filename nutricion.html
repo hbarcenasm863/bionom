@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=36">
+<link rel="stylesheet" href="bio.css?v=37">
 <style>
 .mol-tab{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,.8fr));gap:4px;font-size:.88rem}
 .mol-tab .h{font-weight:800;text-align:center;padding:6px 2px;color:var(--cn-brand-d)}
@@ -75,14 +75,16 @@
     <div class="conclusion" data-lab="reactivos" data-titulo="Laboratorio: biomoléculas en los alimentos"></div>
     <h3 style="margin-top:18px">⚙️ Una enzima y su sustrato: ¿qué pasa con el pH y la temperatura?</h3>
     <p>Una <b>enzima</b> es una proteína que acelera una reacción sin gastarse. Su <b>sitio activo</b> es una hendidura donde encaja el <b>sustrato</b>. En la digestión, el agua parte el sustrato en dos <b>productos</b> (hidrólisis). Cambia el pH o la temperatura y mira la forma de la enzima.</p>
+    <div class="ficha-p" data-pantalla="Enzima en 3D">
     <div class="card" id="e3-ctl">
       <div class="chips" id="e3-modo" role="group" aria-label="Condición que cambias"><button type="button" class="chip on" data-m="ph">pH</button><button type="button" class="chip" data-m="temp">Temperatura</button></div>
       <div class="chips" id="e3-enz" role="group" aria-label="Enzima" style="margin-top:8px"><button type="button" class="chip on" data-e="pepsina">Pepsina (estómago)</button><button type="button" class="chip" data-e="amilasa">Amilasa (boca)</button><button type="button" class="chip" data-e="tripsina">Tripsina (intestino)</button></div>
       <div class="ctrl" style="margin-top:10px"><label for="e3-val" id="e3-lab">pH</label><input type="range" id="e3-val" min="1" max="9" step="0.1" value="2"><b id="e3-txt"></b></div>
     </div>
-    <div id="e3-wrap" hidden><div id="e3-box" data-pantalla="Enzima en 3D"></div><p class="ayuda" style="margin:8px 0 12px">Gira la enzima con el dedo. La enzima no se consume: queda lista para otra molécula. Es un modelo hecho en Blender: las formas son didácticas, no a escala real.</p></div>
+    <div id="e3-wrap" class="f-cont" hidden><div id="e3-box" class="f-esc"></div><p class="ayuda" style="margin:8px 0 12px">Gira la enzima con el dedo. La enzima no se consume: queda lista para otra molécula. Es un modelo hecho en Blender: las formas son didácticas, no a escala real.</p></div>
     <div class="card" style="margin-bottom:12px"><p id="e3-exp" aria-live="polite"></p></div>
     <div id="e3-msg" class="ayuda" hidden></div>
+    </div>
     <div class="conclusion" data-lab="enzimas" data-titulo="Experimento: la enzima, el pH y la temperatura"></div>
     <div class="chequeo" data-ok="1" data-exp="El lugol (yodo) se pone azul oscuro con el almidón, la reserva de energía de las plantas como el maíz de la arepa.">
       <div class="q">A una arepa le pones lugol y se pone azul oscuro. ¿Qué biomolécula tiene?</div>
@@ -237,7 +239,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=36"></script>
+<script src="bio.js?v=37"></script>
+<script src="sonidos.js?v=1"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -268,7 +271,7 @@ var rea3=LAB3D_CARGA(document.getElementById('rea3-box'),'reactivos',{etiqueta:'
 function verLab(){var a=AL[sa],r=RE[sr],pos=a[2][sr];vistL[sa+sr]=1;
   var K=Object.keys(RE);rea3.poner({al:a[1],act:K.indexOf(sr),tubos:K.map(function(k){var v=vistL[sa+k];return {n:RE[k][0],pos:!!a[2][k],capa:k==='sudan'&&!!a[2][k],col:v?RE[k][a[2][k]?3:5]:null};})});
   document.getElementById('tubo').innerHTML=tubo(pos?r[3]:r[5],pos);
-  document.getElementById('lab-t').innerHTML=(pos?'✅ <b>Positivo:</b> el resultado es '+r[2]+'. '+a[1]+': tiene <b>'+r[1]+'</b>.':'➖ <b>Negativo:</b> quedó '+r[4]+'. No se detectan '+r[1]+' (o hay muy pocos).');
+  document.getElementById('lab-t').innerHTML=(pos?'✅ <b>Positivo:</b> el resultado es '+r[2]+'. '+a[1]+': tiene <b>'+r[1]+'</b>.':'➖ <b>Negativo:</b> quedó '+r[4]+'. '+(sr==='lugol'?'No se detecta almidón (o hay muy poco).':'No se detectan '+r[1]+' (o hay '+(sr==='biuret'?'muy pocas':'muy pocos')+').'));
   if(Object.keys(vistL).length>=6)BIO.marcarSeccion('moleculas');}
 la.querySelectorAll('button').forEach(function(b){b.onclick=function(){sa=+b.dataset.a;la.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});verLab();};});
 lr.querySelectorAll('button').forEach(function(b){b.onclick=function(){sr=b.dataset.r;lr.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});verLab();};});
@@ -317,9 +320,9 @@ function activar(){
   if(!gl)return;
   carga=true;
   var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
-  pre.then(function(){return cargarJS('enzima3d-datos.js?v=1');}).then(function(){return cargarJS('enzima3d.js?v=1');}).then(function(){
+  pre.then(function(){return cargarJS('enzima3d-datos.js?v=1');}).then(function(){return cargarJS('enzima3d.js?v=2');}).then(function(){
     if(!window.ENZIMA3D){carga=false;return;}
-    document.getElementById('e3-wrap').hidden=false;
+    document.getElementById('e3-wrap').hidden=false;BIO.mando('e3-box','e3-ctl');
     e3=ENZIMA3D.montar(document.getElementById('e3-box'),{modo:modo,enz:enz,valor:+val.value});
     if(window.BIO&&BIO.detectarPantalla)BIO.detectarPantalla();
   }).catch(function(){carga=false;});

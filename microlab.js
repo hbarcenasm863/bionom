@@ -177,7 +177,7 @@ function estado(){var q=nitido()?falta():null,t=q===null?'':q?'<span class="ml-f
 function nitido(){return E.lam&&!E.rota&&E.luz&&desenfoque()<=1;}
 function revisar(){
   var listo=nitido();
-  RETOS.forEach(function(r){if(listo&&!E.hechos[r.id]&&r.ok()){E.hechos[r.id]=1;
+  RETOS.forEach(function(r){if(listo&&!E.hechos[r.id]&&r.ok()){E.hechos[r.id]=1;son('logro');
     var f=[MUESTRAS[E.m].n,TIN[E.t],(10*E.ob)+'×',r.obs];FILAS.push(f);fila(f);guardar();}});
   $('ml-retos').innerHTML=RETOS.map(function(r){return '<li class="'+(E.hechos[r.id]?'ok':'')+'">'+(E.hechos[r.id]?'✅ ':'⬜ ')+r.t+'</li>';}).join('')+(E.errores?'<li class="mal">Láminas rotas: '+E.errores+'</li>':'');
   if(Object.keys(E.hechos).length>=3&&window.BIO&&BIO.marcarSeccion)BIO.marcarSeccion('microscopio');
@@ -193,27 +193,31 @@ function todo(){dibujar();revisar();mensaje();estado();real();
   if(m3)m3.poner({ob:E.ob,z:E.z,luz:E.luz,d:E.d,lam:E.lam,rota:E.rota,aceite:E.aceite,m:E.m,t:E.t,gMacro:E.gMacro,gMicro:E.gMicro});}
 function pronto(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;todo();});}
 /* gira un tornillo: mueve la platina dz unidades (en los topes la perilla se detiene) */
+var dientes=0;
+function son(n){if(window.SON)SON.toca(n);}
 function girar(k,dz){
   var z=Math.max(ZMIN,Math.min(ZMAX,E.z+dz)),tope=FOCO[E.ob]+HOLG;
   if(E.rota&&z>E.z)return;
-  if(E.lam&&!E.rota&&E.ob>=40&&z>tope){z=tope;E.rota=true;porMicro=k==='micro';E.errores++;guardar();}
+  if(E.lam&&!E.rota&&E.ob>=40&&z>tope){z=tope;E.rota=true;porMicro=k==='micro';E.errores++;guardar();son('vidrio');}
+  else if(z!==E.z&&(dientes+=Math.abs(z-E.z)/VUELTA[k]*24)>=1){dientes=0;son('perilla');}
   E[k==='macro'?'gMacro':'gMicro']+=(z-E.z)/VUELTA[k]*2*Math.PI;E.z=z;pronto();}
 function objetivo(o){
   if(o>=40&&E.lam&&!E.rota&&E.z>FOCO[o]+HOLG){msg('⚠️ El objetivo de '+o+'× es más largo y chocaría con la lámina: baja primero la platina con el macrométrico.','mal');return;}
+  if(o!==E.ob)son('objetivo');
   E.ob=o;document.querySelectorAll('#ml-ob .chip').forEach(function(x){x.classList.toggle('on',+x.getAttribute('data-o')===o);});todo();}
 /* deja el microscopio listo: platina abajo, objetivo de 4× y sin aceite */
 function aparato(){E.rota=false;E.ob=4;E.z=430;E.gMacro=E.gMicro=0;E.aceite=false;$('ml-ac').checked=false;dicho='';var rr=$('ml-real');rr.removeAttribute('data-m');objetivo(4);}
-function luz(){E.luz=!E.luz;$('ml-luz').textContent=E.luz?'💡 Apagar':'💡 Encender';todo();}
+function luz(){E.luz=!E.luz;son('interruptor');$('ml-luz').textContent=E.luz?'💡 Apagar':'💡 Encender';todo();}
 
 /* ── Controles ── */
 function tinciones(){var m=MUESTRAS[$('ml-m').value];$('ml-t').innerHTML=m.tin.map(function(t){return '<option value="'+t+'">'+(t==='ninguna'?(m.tin.length>1?'Sin teñir':'No necesita colorante'):TIN[t])+'</option>';}).join('');if(m.tin.indexOf('lugol')>=0)$('ml-t').value='lugol';else if(m.tin.indexOf('azul')>=0)$('ml-t').value='azul';}
 $('ml-m').onchange=tinciones;tinciones();
 $('ml-prep').onclick=function(){E.m=$('ml-m').value;E.t=$('ml-t').value;E.lam=true;aparato();};
 info.addEventListener('click',function(ev){if(ev.target.id==='ml-otra'){aparato();$('ml-macro').focus({preventScroll:true});}});
-$('ml-estado').addEventListener('click',function(ev){if(ev.target.id==='ml-verfoto'){var f=$('ml-real');f.tabIndex=-1;f.focus({preventScroll:true});f.scrollIntoView({block:'center'});}});
+$('ml-estado').addEventListener('click',function(ev){if(ev.target.id==='ml-verfoto'){son('foto');var f=$('ml-real');f.tabIndex=-1;f.focus({preventScroll:true});f.scrollIntoView({block:'center'});}});
 $('ml-luz').onclick=luz;
 $('ml-d').oninput=function(){E.d=+this.value;todo();};
-$('ml-ac').onchange=function(){E.aceite=this.checked;todo();if(E.aceite&&E.ob!==100&&!E.rota)msg('El aceite solo se usa con el objetivo de 100×.');};
+$('ml-ac').onchange=function(){E.aceite=this.checked;if(E.aceite)son('gota');todo();if(E.aceite&&E.ob!==100&&!E.rota)msg('El aceite solo se usa con el objetivo de 100×.');};
 document.querySelectorAll('#ml-ob .chip').forEach(function(b){b.onclick=function(){objetivo(+b.getAttribute('data-o'));};});
 document.querySelectorAll('[data-dz]').forEach(function(b){b.onclick=function(){girar(b.getAttribute('data-k'),+b.getAttribute('data-dz'));};});
 ['macro','micro'].forEach(function(k){var d=$('ml-'+k),a0=null,paso=k==='macro'?10:1;
@@ -223,6 +227,7 @@ document.querySelectorAll('[data-dz]').forEach(function(b){b.onclick=function(){
   ['pointerup','pointercancel'].forEach(function(n){d.addEventListener(n,function(){a0=null;});});
   d.addEventListener('keydown',function(e){var n={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:3,PageDown:-3}[e.key];if(!n)return;e.preventDefault();girar(k,n*paso);});});
 $('ml-cambia').onclick=function(){var on=raiz.classList.toggle('ml-ver3d');this.textContent=on?'👁️ Ver por el ocular':'🔬 Ver el microscopio';};
+if(window.SON)SON.boton($('ml-rs').parentNode,$('ml-rs'),true);
 $('ml-calc').onclick=function(){var n=+$('ml-n').value,r=$('ml-res');
   if(!n){r.textContent='Escribe cuántas células contaste.';return;}
   var t=Math.round(1800/n);r.innerHTML='Tamaño de cada célula ≈ 1800 µm ÷ '+n+' = <b>'+t+' µm</b> ('+(t/1000).toFixed(2).replace('.',',')+' mm). '+

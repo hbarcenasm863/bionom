@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=36">
+<link rel="stylesheet" href="bio.css?v=37">
 <style>
 .hist-card{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:16px;align-items:center}
 .hist-card .ilu{font-size:4rem;text-align:center;background:var(--cn-brand-l);border-radius:16px;padding:10px 0}
@@ -48,7 +48,7 @@
 .rc-caps small{font-weight:600;opacity:.75}
 #rc-anim svg{background:#fff;box-shadow:0 0 0 1px var(--cn-brd)}
 .rc-puntos{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 4px}
-.rc-pt{padding:0;cursor:pointer}.rc-pt.c0{--pc:#c2410c}.rc-pt.c1{--pc:#7c3aed}.rc-pt.c2{--pc:#0ea5e9}.rc-pt.c3{--pc:#dc2626}
+.rc-pt{padding:0;cursor:pointer}.rc-pt.cap0{--pc:#c2410c}.rc-pt.cap1{--pc:#7c3aed}.rc-pt.cap2{--pc:#0ea5e9}.rc-pt.cap3{--pc:#dc2626}
 .rc-info{min-height:7.5em;margin:6px 0 8px}
 .rc-num{font-size:.78rem;font-weight:700;color:var(--cn-dim);text-transform:uppercase;letter-spacing:.03em}
 .rc-info h4{margin:2px 0 4px;font-size:1.08rem;color:var(--cn-brand-d)}
@@ -296,9 +296,9 @@
     <h2><span class="n">08</span> La ósmosis: el viaje del agua</h2>
     <p class="lead">La membrana es <b>semipermeable</b>: deja pasar el agua con facilidad, pero no todas las sustancias. En la <b>ósmosis</b> el agua pasa de donde hay <b>menos</b> sal (o azúcar) disuelta hacia donde hay <b>más</b>. Mueve el control y observa qué les pasa a un glóbulo rojo y a una célula de planta.</p>
     <div class="fotos" style="margin:12px 0"><div data-foto="k_eritro" data-pie="Glóbulos rojos en agua muy salada (se arrugan), normal y sin sal (se hinchan)"></div><div data-foto="k_plasmo" data-pie="Plasmólisis: en agua salada la célula de cebolla pierde agua y se separa de la pared"></div></div>
-    <div class="card">
-      <div class="ctrl"><label for="sal">Sal en el agua de afuera</label><input type="range" id="sal" min="0" max="4" step="1" value="2"><b id="sal-txt"></b></div>
-      <div id="g3-wrap" hidden><div id="g3-box" data-pantalla="Glóbulo rojo en 3D"></div><p class="ayuda" style="margin:8px 0 12px">🔴 <b>Ficha viva en 3D:</b> gira la célula con el dedo y mueve el control de la sal. El modelo se hizo en Blender; las formas son didácticas, no a escala real.</p></div>
+    <div class="card ficha-p" data-pantalla="La ósmosis">
+      <div class="ctrl" id="sal-ctl"><label for="sal">Sal en el agua de afuera</label><input type="range" id="sal" min="0" max="4" step="1" value="2"><b id="sal-txt"></b></div>
+      <div id="g3-wrap" class="f-cont" hidden><div id="g3-box" class="f-esc"></div><p class="ayuda" style="margin:8px 0 12px">🔴 <b>Ficha viva en 3D:</b> gira la célula con el dedo y mueve el control de la sal. El modelo se hizo en Blender; las formas son didácticas, no a escala real.</p></div>
       <div id="g3-msg" class="ayuda" hidden></div>
       <div class="osmo">
         <div class="vaso"><b>🔴 Glóbulo rojo</b><svg id="os-gr" viewBox="0 0 260 180"></svg><div class="est" id="os-gr-t"></div></div>
@@ -338,9 +338,9 @@
       <div class="card" style="border-top:6px solid #e07a3f"><h3>🔋 Respiración celular · en la mitocondria</h3><p style="font-family:var(--cn-mono);font-weight:700;background:#fdf1e8;border-radius:10px;padding:8px 10px;margin:8px 0">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energía (ATP)</p><p>Usa glucosa y oxígeno; libera energía, agua y CO₂. En casi todos los seres vivos, de día y de noche.</p></div>
     </div>
     <div class="dato">⚠️ <b>Respirar no es lo mismo que la respiración celular.</b> Respirar es tomar aire con los pulmones (o branquias, o poros) para llevar oxígeno a las células. La respiración celular ocurre dentro de las células, sobre todo en las mitocondrias, y es la que libera la energía de la glucosa. ¡Las plantas y las bacterias no tienen pulmones, pero también hacen respiración celular!</div>
-    <div id="f3-wrap" hidden><h3 style="margin-top:14px">Ficha viva en 3D: el cloroplasto trabajando</h3>
-      <div id="f3-box" data-pantalla="Fotosíntesis en 3D"></div>
-      <div class="ctrl" style="margin:8px 0"><label>☀️ Luz: <b id="f3-lt">luz media</b> <input type="range" id="f3-luz" min="0" max="4" value="2" aria-label="Cantidad de luz" aria-valuetext="Luz 2 de 4: media"></label><label>CO₂: <b id="f3-ct">CO₂ medio</b> <input type="range" id="f3-co2" min="0" max="4" value="3" aria-label="Cantidad de CO2" aria-valuetext="CO₂ 3 de 4: mucho"></label></div>
+    <div id="f3-wrap" class="ficha-p" data-pantalla="Fotosíntesis en 3D" hidden><h3 style="margin-top:14px">Ficha viva en 3D: el cloroplasto trabajando</h3>
+      <div id="f3-box" class="f-esc"></div>
+      <div class="ctrl" id="f3-ctl" style="margin:8px 0"><label>☀️ Luz: <b id="f3-lt">luz media</b> <input type="range" id="f3-luz" min="0" max="4" value="2" aria-label="Cantidad de luz" aria-valuetext="Luz 2 de 4: media"></label><label>CO₂: <b id="f3-ct">CO₂ medio</b> <input type="range" id="f3-co2" min="0" max="4" value="3" aria-label="Cantidad de CO2" aria-valuetext="CO₂ 3 de 4: mucho"></label></div>
       <p id="f3-acum" aria-live="polite" style="margin:6px 0;font-weight:600">Todavía no se ha formado glucosa.</p>
       <p class="ayuda" style="margin:8px 0 4px">🌿 <b>Ficha viva en 3D:</b> sube o baja la luz y el CO₂ y mira qué pasa. Por cada glucosa entran 6 CO₂ y 6 H₂O (balance neto) y salen 6 O₂. La luz aporta la energía que queda guardada en la glucosa. Con luz muy fuerte la planta real alcanza un tope; aquí es una simplificación. Gira el cloroplasto con el dedo. Las formas son didácticas, no a escala real.</p>
       <p class="ayuda" style="margin:0 0 12px">Con el teclado: flechas giran; + y − cambian la luz; P pausa.</p></div>
@@ -424,7 +424,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=36"></script>
+<script src="bio.js?v=37"></script>
+<script src="sonidos.js?v=1"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -626,12 +627,15 @@ function verOrg(id){
   if(vista3d&&en3d)vista3d.seleccionar(id);
   vistos[id]=1;if(Object.keys(vistos).length>=10)BIO.marcarSeccion('partes');
 }
+var juegoT=0;
 function tocar(id){
   if(!juego){verOrg(id);return;}
-  if(id===juego.obj){juego.pts++;document.getElementById('jc-pts').textContent=juego.pts;verOrg(id);detC.insertAdjacentHTML('afterbegin','<p style="color:var(--cn-ok);font-weight:800">✅ ¡Correcto!</p>');setTimeout(sigJuego,1200);}
+  if(juegoT)return;   /* ya acertó: se espera la pregunta siguiente */
+  if(id===juego.obj){juego.pts++;document.getElementById('jc-pts').textContent=juego.pts;verOrg(id);detC.insertAdjacentHTML('afterbegin','<p style="color:var(--cn-ok);font-weight:800">✅ ¡Correcto!</p>');juegoT=setTimeout(sigJuego,1600);}
   else{document.getElementById('jc-preg').innerHTML='❌ Eso es <b>'+ORG[id].n+'</b>. Intenta otra vez: '+juego.txt;}
 }
 function sigJuego(){
+  clearTimeout(juegoT);juegoT=0;if(!juego)return;
   var ids=Object.keys(ORG).filter(function(i){return ORG[i].en.indexOf(tipo)>=0&&i!==juego.obj;});
   juego.obj=ids[Math.floor(Math.random()*ids.length)];
   var f=ORG[juego.obj].a;
@@ -639,7 +643,7 @@ function sigJuego(){
   document.getElementById('jc-preg').innerHTML='🎯 '+juego.txt;
 }
 document.getElementById('btn-juego').addEventListener('click',function(){juego={pts:0};document.getElementById('jc-pts').textContent=0;document.getElementById('juego-cel').hidden=false;sigJuego();});
-document.getElementById('jc-salir').addEventListener('click',function(){juego=null;document.getElementById('juego-cel').hidden=true;});
+document.getElementById('jc-salir').addEventListener('click',function(){juego=null;clearTimeout(juegoT);juegoT=0;document.getElementById('juego-cel').hidden=true;});
 document.querySelectorAll('[data-cel]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('[data-cel]').forEach(function(x){x.classList.toggle('on',x===b);});
   tipo=b.getAttribute('data-cel');pintarCel();if(vista3d)vista3d.setTipo(tipo);
@@ -681,9 +685,9 @@ function activarG3(){
   if(!gl)return;                         // sin WebGL se quedan los dibujos 2D
   g3carga=true;
   var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
-  pre.then(function(){return cargarJS('globulo3d-datos.js?v=1');}).then(function(){return cargarJS('globulo3d.js?v=1');}).then(function(){
+  pre.then(function(){return cargarJS('globulo3d-datos.js?v=1');}).then(function(){return cargarJS('globulo3d.js?v=2');}).then(function(){
     if(!window.GLOBULO3D){g3carga=false;return;}
-    document.getElementById('g3-wrap').hidden=false;
+    document.getElementById('g3-wrap').hidden=false;BIO.mando('g3-box','sal-ctl');
     g3=GLOBULO3D.montar(document.getElementById('g3-box'),{textos:SAL,nivel:+sal.value});
     sal.addEventListener('input',function(){g3.nivel(+sal.value);});
   }).catch(function(){g3carga=false;});
@@ -703,7 +707,7 @@ function activarF3(){
   var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
   pre.then(function(){return cargarJS('fotosintesis3d-datos.js?v=1');}).then(function(){return cargarJS('fotosintesis3d.js?v=1');}).then(function(){
     if(!window.FOTOSINTESIS3D){f3carga=false;return;}
-    document.getElementById('f3-ahorro').hidden=true;document.getElementById('f3-wrap').hidden=false;
+    document.getElementById('f3-ahorro').hidden=true;document.getElementById('f3-wrap').hidden=false;BIO.mando('f3-box','f3-ctl');
     var L=document.getElementById('f3-luz'),C=document.getElementById('f3-co2'),LT=document.getElementById('f3-lt'),CT=document.getElementById('f3-ct');
     var NL=['sin luz','luz muy débil','luz media','luz fuerte','luz muy fuerte'],NC=['sin CO₂','poco CO₂','CO₂ medio','mucho CO₂','CO₂ al máximo'];
     function et(){LT.textContent=NL[+L.value];CT.textContent=NC[+C.value];L.setAttribute('aria-valuetext','Luz '+L.value+' de 4: '+NL[+L.value]);C.setAttribute('aria-valuetext','CO₂ '+C.value+' de 4: '+NC[+C.value]);}
@@ -867,6 +871,6 @@ document.querySelectorAll('#mic-obj .chip').forEach(function(b){b.onclick=functi
 </script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>
-<script src="respiracion-anim.js?v=2"></script>
+<script src="respiracion-anim.js?v=3"></script>
 </body>
 </html>

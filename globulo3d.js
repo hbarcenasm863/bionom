@@ -25,7 +25,7 @@ var COLOR={'hipotónico':'#8fd3ff','isotónico':'#b6f08a','hipertónico':'#ffb3c
 function montar(cont,op){
   op=op||{};
   var textos=op.textos||window.SAL||null;
-  cont.classList.add('g3');
+  cont.classList.add('g3-caja');
   var cv=document.createElement('canvas');cv.className='g3-cv';cv.tabIndex=0;
   cv.setAttribute('role','img');cv.setAttribute('aria-label','Glóbulo rojo en 3D. Arrastra para girarlo; cambia la sal del agua para ver cómo reacciona.');
   cont.appendChild(cv);
@@ -129,18 +129,18 @@ function montar(cont,op){
 if(!document.getElementById('g3-css')){
   var st=document.createElement('style');st.id='g3-css';
   st.textContent=
-  '.g3{position:relative;width:100%;height:min(62vh,500px);min-height:340px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;box-shadow:5px 5px 0 #0f172a;'+
+  '.g3-caja{position:relative;width:100%;height:min(62vh,500px);min-height:340px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;box-shadow:5px 5px 0 #0f172a;'+
   'background:radial-gradient(circle at 50% 42%,#1f6b52 0,#124434 48%,#0a2a22 100%)}'+
   '.g3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.g3-cv:active{cursor:grabbing}.g3-cv:focus-visible{outline:3px solid #fff;outline-offset:-4px}'+
   '.g3-chip{position:absolute;font:700 clamp(11px,1.9vw,14px) Outfit,system-ui,sans-serif;padding:5px 11px;border-radius:9px;pointer-events:none;max-width:70%;line-height:1.25}'+
-  '.g3 .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
+  '.g3-caja .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
   '.g3-a{left:10px;top:12px;max-width:calc(100% - 190px);background:#0f2f27;color:#e8fff6;border:1.5px solid #5bd1a8}'+
   '.g3-c{left:10px;bottom:44px;background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
   '.g3-t{right:10px;top:64px;color:#0f172a;border:2px solid #0f172a;box-shadow:3px 3px 0 #0f172a;text-transform:uppercase;letter-spacing:.04em}'+
   '.g3-y{right:10px;bottom:10px;background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
   '.g3-leyenda{position:absolute;left:10px;bottom:10px;display:flex;gap:12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
   '.g3-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
-  '@media(max-width:520px){.g3{height:min(58vh,420px);min-height:300px}}';
+  '@media(max-width:520px){.g3-caja{height:min(58vh,420px);min-height:300px}}';
   document.head.appendChild(st);
 }
 

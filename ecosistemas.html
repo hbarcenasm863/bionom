@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=36">
+<link rel="stylesheet" href="bio.css?v=37">
 <style>
 #red{width:100%;height:auto;background:linear-gradient(180deg,#eef7fb,#f3faf1);border-radius:14px}
 #red .nd{cursor:pointer}
@@ -101,6 +101,7 @@
       <div class="slot" id="cad-ok" style="display:flex;gap:6px;flex-wrap:wrap;min-height:46px;padding:8px;border:2px dashed var(--cn-brd);border-radius:12px;margin-bottom:10px;align-items:center"></div>
       <div class="pool" id="cad-pool"></div>
       <p id="cad-fb" style="margin-top:8px;font-weight:600" aria-live="polite"></p>
+      <button type="button" class="cn-btn" id="cad-otra" hidden>🔄 Otra vez</button>
     </div>
   </section>
 
@@ -129,7 +130,7 @@
         <div id="ene-info" aria-live="polite" style="margin-top:10px"></div>
       </div>
     </div>
-    <div id="t3-wrap">
+    <div id="t3-wrap" class="ficha-p" data-pantalla="Pirámide trófica en 3D">
       <h3 style="margin:18px 0 6px">Ficha viva: ¿qué pasa si quitamos una pieza?</h3>
       <p class="ayuda" style="margin:0 0 10px">Escoge una perturbación y gira la pirámide con el dedo. Es una cadena <b>ilustrativa y un modelo simplificado</b>: muestra qué sube o baja, no cifras reales. Cada capa del terreno es un nivel trófico. Valores didácticos, en kJ por m² por año.</p>
       <div id="t3-btns" role="group" aria-label="Perturbación" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
@@ -139,7 +140,7 @@
         <button class="cn-btn" type="button" data-p="3" aria-pressed="false">Añadir un contaminante</button>
         <button class="cn-btn" type="button" id="t3-ver3d" hidden>Ver en 3D</button>
       </div>
-      <div id="t3-box" data-pantalla="Pirámide trófica en 3D" hidden></div>
+      <div id="t3-box" class="f-esc" hidden></div>
       <div id="t3-info" class="card" aria-live="polite" style="margin-top:12px"></div>
     </div>
     <div class="chequeo" data-ok="1" data-exp="Como en cada nivel se pierde cerca del 90 % de la energía, a los superdepredadores les llega muy poca: por eso hay pocos jaguares y necesitan territorios enormes.">
@@ -301,7 +302,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=36"></script>
+<script src="bio.js?v=37"></script>
+<script src="sonidos.js?v=1"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -316,11 +318,13 @@ BIO.clasificar(document.getElementById('clas-bio'),{
 /* ═══ 2. Cadena del páramo ═══ */
 var CAD=[['🌼','Frailejón','productor'],['🐛','Oruga','consumidor primario'],['🐦','Copetón','consumidor secundario'],['🦅','Águila de páramo','consumidor terciario']];
 var pool=document.getElementById('cad-pool'),okc=document.getElementById('cad-ok'),fb=document.getElementById('cad-fb'),k=0;
+function armaCad(){k=0;pool.innerHTML='';okc.innerHTML='';fb.textContent='';document.getElementById('cad-otra').hidden=true;
 BIO.barajar(CAD).forEach(function(c){var b=document.createElement('button');b.type='button';b.className='ficha';b.textContent=c[0]+' '+c[1];
   b.onclick=function(){if(CAD.indexOf(c)===k){b.classList.add('ok');b.disabled=true;if(k)okc.insertAdjacentHTML('beforeend','<b style="color:var(--cn-dim)">→</b>');okc.appendChild(b);k++;
-    fb.textContent=k===CAD.length?'🎉 ¡Cadena completa! Frailejón → oruga → copetón → águila. La flecha indica hacia dónde va la energía.':'✅ '+c[1]+': '+c[2]+'. ¿Quién sigue?';if(k===CAD.length)BIO.marcarSeccion('cadenas');}
+    fb.textContent=k===CAD.length?'🎉 ¡Cadena completa! Frailejón → oruga → copetón → águila. La flecha indica hacia dónde va la energía.':'✅ '+c[1]+': '+c[2]+'. ¿Quién sigue?';if(k===CAD.length){BIO.marcarSeccion('cadenas');document.getElementById('cad-otra').hidden=false;}}
     else{b.classList.remove('mal');void b.offsetWidth;b.classList.add('mal');fb.textContent='❌ Todavía no. '+(k===0?'Empieza por el que fabrica su propio alimento con la luz del Sol.':'¿Quién se come a «'+CAD[k-1][1]+'»?');}};
-  pool.appendChild(b);});
+  pool.appendChild(b);});}
+document.getElementById('cad-otra').onclick=armaCad;armaCad();
 
 /* ═══ 3. Red trófica ═══ */
 var N={
@@ -430,7 +434,7 @@ function activarT3(){
   var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
   pre.then(function(){return cargarJS('trofica3d-datos.js?v=2');}).then(function(){return cargarJS('trofica3d.js?v=2');}).then(function(){
     if(!window.TROFICA3D){t3carga=false;return;}
-    document.getElementById('t3-box').hidden=false;
+    document.getElementById('t3-box').hidden=false;BIO.mando('t3-box','t3-btns');
     t3=TROFICA3D.montar(document.getElementById('t3-box'),{alCambiar:t3Info,perturbacion:t3k});
   }).catch(function(){t3carga=false;});
 }

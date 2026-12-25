@@ -348,8 +348,6 @@ input[type=range]{touch-action:none}
 .btn-pantalla{display:flex;margin:0 0 8px auto;font-size:.85rem;padding:6px 12px;min-height:44px;align-items:center;grid-column:1/-1;justify-self:end}
 .con-pantalla.en-pantalla{display:flex;flex-direction:column;background:#fff;padding:14px 18px;overflow:auto;border-radius:0;max-width:none;width:100%;height:100%}
 .con-pantalla.pantalla-activa{position:fixed;inset:0;z-index:2000;height:100dvh}
-/* Fichas vivas 3D: en pantalla completa conservan su fondo oscuro (si no, las leyendas claras quedan invisibles) */
-.con-pantalla.g3.en-pantalla,.con-pantalla.f3.en-pantalla,.con-pantalla.c3.en-pantalla,.g3.con-pantalla.en-pantalla,.f3.con-pantalla.en-pantalla,.c3.con-pantalla.en-pantalla{background:radial-gradient(circle at 50% 42%,#1f6b52 0,#124434 48%,#0a2a22 100%);padding:0;display:block}
 html.sin-scroll .site-nav,html.sin-scroll .toc,html.sin-scroll .sub-nav,html.sin-scroll .bot-nav,html.sin-scroll .flota-exp{visibility:hidden}
 /* Dentro de la pantalla completa, las figuras crecen sin salirse de la pantalla */
 .btn-pantalla .gira-aviso{display:block;font-weight:400;font-size:.75rem;margin-left:8px}
@@ -383,3 +381,51 @@ html.sin-scroll,html.sin-scroll body{overflow:hidden}
 .lab-cta{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#14532d,#0f2a5f);color:#fff;text-decoration:none;box-shadow:var(--cn-sh)}
 .lab-cta .e{font-size:2.4rem}.lab-cta b{display:block;font-size:1.1rem}.lab-cta small{display:block;color:#dbeafe;margin-top:2px}.lab-cta .ir{margin-left:auto;font-size:1.6rem}
 .lab-cta:hover{filter:brightness(1.1)}
+/* ── Versión 2.139 ── */
+/* en pantalla completa los dibujos no se encogen: si no caben, se desliza */
+.con-pantalla.en-pantalla>*{flex-shrink:0}
+/* simulaciones «dibujo + controles»: en horizontal van lado a lado también en pantalla completa */
+@media(orientation:landscape){
+  .con-pantalla.en-pantalla:is(.cor,.nino,.pisos,.piram,.escala,.mil-lado,.lab-n,.inv,.lev,.crom-fig,.plato){display:grid;align-content:start;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 16px}
+  .con-pantalla.en-pantalla:is(.cor,.nino,.pisos,.piram,.escala,.mil-lado,.lab-n,.inv,.lev,.crom-fig,.plato)>.btn-pantalla{grid-column:1/-1}
+  .con-pantalla.en-pantalla:is(.cor,.nino,.pisos,.piram,.escala,.mil-lado,.lab-n,.inv,.lev,.crom-fig,.plato):has(>svg[style*="display: none"]):not(:has(>div[id$="3-box"])){grid-template-columns:minmax(0,1fr)}
+}
+/* celular en horizontal: dibujo a media altura, para que sus controles se vean sin deslizar */
+@media(orientation:landscape) and (max-height:500px){
+  .con-pantalla.en-pantalla>svg,.con-pantalla.en-pantalla>canvas{max-height:50dvh}
+  .con-pantalla.en-pantalla>canvas{object-fit:contain}
+  .con-pantalla.en-pantalla #dif{max-height:46dvh;object-fit:contain}
+  .con-pantalla.en-pantalla:is(.cor,.nino,.pisos,.piram,.escala,.mil-lado,.lab-n,.inv,.lev,.crom-fig,.plato)>svg{max-height:calc(100dvh - 76px)}
+}
+/* fichas vivas 3D: los controles van dentro del marco del modelo (BIO.mando) */
+.f-esc.con-mando{border-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;box-shadow:5px 0 0 #0f172a!important;margin-bottom:0!important}
+.mando{margin:-1px 0 12px!important;padding:12px 14px!important;background:#0a2a22!important;color:#e8fff6;border:2.5px solid #0f172a!important;border-top:1px solid #2f7a63!important;border-radius:0 0 18px 18px!important;box-shadow:5px 5px 0 #0f172a!important}
+.mando label,.mando b{color:#e8fff6}
+.mando.ctrl>label{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.mando.ctrl>label>b{white-space:nowrap}
+.mando input[type=range]{accent-color:#5bd1a8;min-height:36px;flex:1 1 140px;max-width:100%}
+/* en pantalla completa, todo el recuadro es el modelo: controles y explicación van encima del mismo fondo */
+.ficha-v.con-pantalla.en-pantalla{background:radial-gradient(circle at 35% 45%,#1f6b52 0,#124434 48%,#0a2a22 100%);border:0}
+.ficha-v.en-pantalla>.f-cont:not([hidden]){display:contents}
+.ficha-v.en-pantalla>h3,.ficha-v.en-pantalla>.f-cont>h3,.ficha-v.en-pantalla>.clave,.ficha-v.en-pantalla>p:not([aria-live]),.ficha-v.en-pantalla .ayuda:not([aria-live]),.ficha-v.en-pantalla .osmo{display:none}
+.ficha-v.en-pantalla>p[aria-live],.ficha-v.en-pantalla>p[aria-live] b{color:#e8fff6}
+.ficha-v.en-pantalla .f-esc{height:calc(100dvh - 90px);min-height:0;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important}
+.ficha-v.en-pantalla .mando{margin:0!important;border:1.5px solid #2f7a63!important;border-radius:14px!important;box-shadow:none!important;background:rgba(10,42,34,.72)!important}
+.ficha-v.en-pantalla .card:not(.mando){margin:0!important}
+@media(orientation:landscape){
+  .ficha-v.con-pantalla.en-pantalla{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:repeat(10,auto) 1fr;gap:8px 14px;align-content:start}
+  .ficha-v.en-pantalla>*,.ficha-v.en-pantalla>.f-cont>*{grid-column:2}
+  .ficha-v.en-pantalla>.btn-pantalla{grid-column:2;grid-row:1}
+  .ficha-v.en-pantalla .f-esc{grid-column:1;grid-row:1/-1;height:calc(100dvh - 28px)}
+  .ficha-v.en-pantalla>.btn-son{left:auto}
+}
+@media(orientation:portrait){.ficha-v.en-pantalla .f-esc{height:54dvh}}
+@media(orientation:landscape){.btn-pantalla .gira-aviso{display:none}}
+@media(max-height:500px){.ficha-v .sl-her,.ficha-v .c3-rot small,.ficha-v .c3-m{display:none}.ficha-v.con-pantalla.en-pantalla .f-esc{height:calc(100dvh - 16px)}.ficha-v.en-pantalla .mando{padding:8px 10px!important}}
+/* botón de sonido (sonidos.js): ocupa el lado libre de la fila de «Pantalla completa», sin mover nada */
+.btn-son{min-width:44px;min-height:44px;padding:6px;justify-content:center;font-size:1.05rem;line-height:1}
+.con-pantalla>.btn-son,.ficha-v.en-pantalla>.btn-son{position:absolute;z-index:3;align-self:start;justify-self:start;grid-column:auto}
+@media(orientation:landscape){.ficha-v.con-pantalla.en-pantalla>.btn-son{position:static;grid-column:2;grid-row:1}}
+.btn-son+.btn-pantalla{max-width:calc(100% - 54px)}
+.btn-son.con-texto{padding:6px 14px;font-size:.9rem}
+@media print{.btn-son{display:none}}

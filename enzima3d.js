@@ -33,7 +33,7 @@ function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
 
 function montar(cont,op){
   op=op||{};
-  cont.classList.add('g3');
+  cont.classList.add('g3-caja');
   var cv=document.createElement('canvas');cv.className='g3-cv';cv.tabIndex=0;
   cv.setAttribute('role','group');cv.setAttribute('aria-roledescription','modelo 3D interactivo');cv.setAttribute('aria-label','Enzima en 3D con su sitio activo y su sustrato. Arrastra para girarla; cambia el pH o la temperatura para ver cómo pierde su forma.');
   cont.appendChild(cv);
@@ -180,11 +180,11 @@ function montar(cont,op){
 if(!document.getElementById('e3g-css')){
   var st=document.createElement('style');st.id='e3g-css';
   st.textContent=
-  '.g3{position:relative;width:100%;height:min(62vh,500px);min-height:340px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;box-shadow:5px 5px 0 #0f172a;'+
+  '.g3-caja{position:relative;width:100%;height:min(62vh,500px);min-height:340px;border-radius:18px;overflow:hidden;border:2.5px solid #0f172a;box-shadow:5px 5px 0 #0f172a;'+
   'background:radial-gradient(circle at 50% 42%,#1f6b52 0,#124434 48%,#0a2a22 100%)}'+
   '.g3-cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.g3-cv:active{cursor:grabbing}.g3-cv:focus-visible{outline:3px solid #fff;outline-offset:-4px}'+
   '.g3-chip{position:absolute;font:700 clamp(11px,1.9vw,14px) Outfit,system-ui,sans-serif;padding:5px 11px;border-radius:9px;pointer-events:none;max-width:70%;line-height:1.25}'+
-  '.g3 .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
+  '.g3-caja .btn-pantalla{position:absolute;right:10px;top:10px;margin:0;z-index:3;min-height:40px;padding:4px 10px;font-size:.78rem}'+
   '.g3-c{left:10px;background:#0f2f27;color:#fff3c4;border:1.5px solid #ffd45c}'+
   '.g3-y{right:12px;bottom:52px;background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
   '.g3-leyenda{position:absolute;left:10px;bottom:8px;display:flex;flex-wrap:wrap;gap:2px 12px;max-width:calc(100% - 120px);font:600 11px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
@@ -193,8 +193,8 @@ if(!document.getElementById('e3g-css')){
   '.e3-pausa:focus-visible{outline:3px solid #fff}'+
   '.e3-an{position:absolute;display:none;transform:translate(-50%,-50%);font:700 clamp(11px,1.9vw,13px) Outfit,system-ui,sans-serif;padding:3px 9px;border-radius:9px;pointer-events:none;white-space:nowrap;border:2px solid #0f172a;color:#0f172a}'+
   '.e3-enz{background:#c3c8ff}.e3-sit{background:#fff3c4}.e3-sus{background:#ffd58a}.e3-pro{background:#f2f06a}.e3-des{background:#ffb3c7}.e3-h,.e3-oh{background:#bfeaff}'+
-  '.g3 .e3-info{max-width:calc(100% - 175px);top:12px;bottom:auto}'+
-  '@media(max-width:520px){.g3{height:min(50vh,340px);min-height:280px}.g3-y{display:none}}';
+  '.g3-caja .e3-info{max-width:calc(100% - 175px);top:12px;bottom:auto}'+
+  '@media(max-width:520px){.g3-caja{height:min(50vh,340px);min-height:280px}.g3-y{display:none}}';
   document.head.appendChild(st);
 }
 window.ENZIMA3D={montar:montar};

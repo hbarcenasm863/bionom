@@ -366,7 +366,7 @@ function clasificar(cont,op){
     if(f.caja===caja.getAttribute('data-caja')){
       el.classList.add('ok');el.draggable=false;caja.appendChild(el);hechas++;
       fb.innerHTML='✅ <b>'+esc(f.t)+'</b>: '+(f.exp||'¡bien ubicada!');
-      if(hechas===fichas.length){fb.innerHTML='🎉 <b>¡Completaste la clasificación!</b> '+(errores?'Tuviste '+errores+' error(es); revisa por qué.':'¡Sin errores!');if(op.alTerminar)op.alTerminar(errores);var sec=cont.closest('.sec');if(sec)marcarSeccion(sec.id);}
+      if(hechas===fichas.length){fb.innerHTML='🎉 <b>¡Completaste la clasificación!</b> '+(errores?'Tuviste '+errores+(errores===1?' error':' errores')+'; revisa por qué.':'¡Sin errores!');if(op.alTerminar)op.alTerminar(errores);var sec=cont.closest('.sec');if(sec)marcarSeccion(sec.id);}
     }else{
       errores++;el.classList.remove('mal');void el.offsetWidth;el.classList.add('mal');
       fb.innerHTML='❌ <b>'+esc(f.t)+'</b> no va en «'+caja.querySelector('h4').textContent+'». '+(f.pista||'Piensa en sus características principales.');
@@ -393,8 +393,12 @@ function deslizables(){
 }
 function montarTodo(raiz){montarChequeos(raiz);montarPasos(raiz);montarFlips(raiz);montarTabs(raiz);montarTerms(raiz);montarConclusiones(raiz);montarPantallas(raiz);}
 
+/* pone los controles de una ficha viva 3D dentro del marco del modelo (se llama cuando el modelo ya cargó) */
+function mando(caja,ctl){caja=document.getElementById(caja);ctl=document.getElementById(ctl);if(!caja||!ctl)return;
+  caja.classList.add('con-mando');ctl.classList.add('mando');var f=caja.closest('.ficha-p');if(f)f.classList.add('ficha-v');if(caja.nextSibling!==ctl)caja.parentNode.insertBefore(ctl,caja.nextSibling);}
+
 window.BIO={MODULOS:MODULOS,actual:actual,visitas:visitas,secciones:secciones,leer:leer,guardar:guardar,marcarSeccion:marcarSeccion,
-  montar:montarTodo,clasificar:clasificar,barajar:barajar,esc:esc};
+  montar:montarTodo,clasificar:clasificar,barajar:barajar,esc:esc,mando:mando};
 
 if(!document.getElementById('bio-bg')){var bg=document.createElement('div');bg.id='bio-bg';bg.setAttribute('aria-hidden','true');document.body.insertBefore(bg,document.body.firstChild);}
 armarMenu();

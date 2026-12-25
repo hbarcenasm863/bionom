@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=36">
+<link rel="stylesheet" href="bio.css?v=37">
 <style>
 .grupos-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .grupos-r button{border:2px solid var(--cn-brd);background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font-weight:700;font-size:.8rem;color:var(--cn-tx)}
@@ -352,7 +352,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=11"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=36"></script>
+<script src="bio.js?v=37"></script>
+<script src="sonidos.js?v=1"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script src="cuerpo.js?v=13"></script>
 <script src="repro-anim.js?v=11"></script>
@@ -584,7 +585,7 @@ ef.innerHTML='<div class="f" style="cursor:default;font-weight:800;color:var(--c
   return '<div class="f" data-i="'+i+'" tabindex="0" role="button"><span><b>'+m[0]+'</b><br><small style="color:var(--cn-dim)">'+m[1]+'</small></span><span class="t"><i style="width:'+m[2]+'%;background:'+col+'"></i></span><b>'+String(m[2]).replace('.',',')+' %</b><span title="¿Protege de ITS?">'+(m[3]?'🛡️':'—')+'</span></div>';}).join('');
 var vM={};
 ef.querySelectorAll('.f[data-i]').forEach(function(f){f.onclick=function(){var m=MET[+f.getAttribute('data-i')];vM[m[0]]=1;ef.querySelectorAll('.f').forEach(function(x){x.classList.toggle('on',x===f);});
-  document.getElementById('efi-t').innerHTML='<h3>'+m[0]+'</h3><p>'+m[4]+'</p><p style="margin-top:6px;font-size:.9rem">'+(m[0]==='Pastilla de emergencia'?'Evita cerca de 85 de cada 100 embarazos que habrían ocurrido en esa relación. No sirve como método para todo el año.':'De cada 100 personas que lo usan durante un año, cerca de <b>'+Math.round(100-m[2])+'</b> quedan en embarazo.')+'</p>';if(Object.keys(vM).length>=4)BIO.marcarSeccion('anticoncepcion');};f.onkeydown=function(e){if(e.key==='Enter')f.onclick();};});
+  document.getElementById('efi-t').innerHTML='<h3>'+m[0]+'</h3><p>'+m[4]+'</p><p style="margin-top:6px;font-size:.9rem">'+(m[0]==='Pastilla de emergencia'?'Evita cerca de 85 de cada 100 embarazos que habrían ocurrido en esa relación. No sirve como método para todo el año.':'De cada 100 personas que lo usan durante un año, cerca de <b>'+Math.round(100-m[2])+'</b> quedan en embarazo.')+'</p>';if(Object.keys(vM).length>=4)BIO.marcarSeccion('anticoncepcion');};f.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.onclick();}};});
 
 /* ═══ ITS ═══ */
 var ITS=[

@@ -43,7 +43,7 @@ var COLOR_CHIP={dis:'#c9b6ff',her:'#ffd45c',pre:'#ff9aa2',cam:'#5bd1a8'};
 
 function montar(cont,op){
   op=op||{};
-  cont.classList.add('g3','sel3');
+  cont.classList.add('sel3');
   var cv=document.createElement('canvas');cv.className='g3-cv';cv.tabIndex=0;
   cv.setAttribute('role','group');cv.setAttribute('aria-roledescription','modelo 3D interactivo');cv.setAttribute('aria-label','Tronco de abedul en 3D con polillas claras y oscuras y un ave que las caza. Arrastra o usa las flechas del teclado para girarlo; cambia el tronco y las generaciones para ver cómo cambia la población.');
   cont.appendChild(cv);
