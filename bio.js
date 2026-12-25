@@ -47,6 +47,7 @@ var MODULOS=[
   {id:'reproduccion',href:'reproduccion.html',ico:'👶',txt:'Reproducción',full:'Reproducción',niveles:['celula','organo','sistema','organismo','poblacion']},
   {id:'genetica',href:'genetica.html',ico:'🧬',txt:'Genética',full:'Genética mendeliana y molecular',niveles:['molecula','celula','organismo']},
   {id:'evolucion',href:'evolucion.html',ico:'🦎',txt:'Evolución',full:'Evolución',niveles:['poblacion','organismo']},
+  {id:'laboratorio',href:'laboratorio.html',ico:'🥽',txt:'Laboratorio',full:'Laboratorio virtual',niveles:['molecula','celula','organismo','poblacion','ecosistema']},
   {id:'referencias',href:'referencias.html',ico:'📋',txt:'Referencia',full:'Hojas de referencia'},
   {id:'juego',href:'juego.html',ico:'🎮',txt:'Juego',full:'Juego'},
   {id:'docente',href:'docente.html',ico:'📘',txt:'Docente',full:'Docente'}

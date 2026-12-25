@@ -378,3 +378,8 @@ html.sin-scroll,html.sin-scroll body{overflow:hidden}
 @media(orientation:landscape){.con-pantalla.en-pantalla.anat{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 @media(pointer:coarse){.chip,.cn-btn{min-height:44px}.ctrl input[type=range]{min-height:44px}}
 .fuentes{margin:14px 0;border:1px solid var(--cn-brd);border-radius:12px;padding:4px 14px;background:#fff;font-size:.88rem}.fuentes summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.fuentes li{margin:6px 0}.fuentes a{overflow-wrap:anywhere}
+
+/* Enlace a una práctica del laboratorio virtual (en las páginas de contenido) */
+.lab-cta{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#14532d,#0f2a5f);color:#fff;text-decoration:none;box-shadow:var(--cn-sh)}
+.lab-cta .e{font-size:2.4rem}.lab-cta b{display:block;font-size:1.1rem}.lab-cta small{display:block;color:#dbeafe;margin-top:2px}.lab-cta .ir{margin-left:auto;font-size:1.6rem}
+.lab-cta:hover{filter:brightness(1.1)}

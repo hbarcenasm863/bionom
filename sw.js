@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'bionom-v151';
+const CACHE = 'bionom-v152';
 const FONT_CACHE = 'bionom-fonts-v1';
 
 const ASSETS = [
@@ -16,6 +16,9 @@ const ASSETS = [
   './funciones.html',
   './nutricion.html',
   './referencias.html','./referencias.css','./referencias.js',
+  './laboratorio.html',
+  './laboratorio/lab3d.js','./laboratorio/lab3d-mas.js','./laboratorio/lab3d-sonido.js',
+  './laboratorio/lab3d-practicas.js','./laboratorio/lab3d-practicas2.js','./laboratorio/lab3d-particulas.js',
   './icons/logo.png',
   './bio.css',
   './bio.js',
