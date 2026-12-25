@@ -6,6 +6,24 @@
 
 ---
 
+## Versión 2.137 — 25 de diciembre de 2026 · Laboratorio de microscopía: los retos se cumplen y la foto real aparece
+
+**Contexto.** El docente avisó, con una captura del celular, que la mejilla ya se veía enfocada pero no se marcaba el reto ni salía la comparación con la foto real.
+
+**Causa.** La muestra estaba a 1000× y el reto solo se cumplía a 400× exactos, aunque el núcleo se veía bien. El laboratorio tampoco decía qué faltaba.
+
+**Cambios (`microlab.js`).**
+- Los retos de cebolla, mejilla y Elodea valen a 400× **o más**. La sangre sigue en 400×: a 1000× el campo es tan pequeño que no queda ningún glóbulo blanco a la vista, y ahora se explica.
+- Con la imagen enfocada, el mensaje dice qué falta para cumplir el reto (objetivo, colorante o aceite) o avisa «¡Reto cumplido!».
+- Botón «Comparar con la foto real» y aviso del reto arriba del ocular, porque en el celular la foto quedaba más abajo.
+- `microlab.js?v=8`; `sw.js`: `bionom-v150`.
+
+**Prueba.** Los cinco retos, uno por uno, en celular horizontal simulado: reto, fila en la tabla y foto real.
+
+**Pasos manuales.** Ninguno.
+
+---
+
 ## Versión 2.136 — 24 de diciembre de 2026 · Las páginas nuevas en todos los menús
 
 **Contexto.** El docente pidió que las páginas nuevas estén en los menús ya dispuestos. Ya salían en «Más» (celular), en la barra de cada tema y en la portada (ruta de estudio y mapa); faltaban el menú de arriba en computador y la página docente.

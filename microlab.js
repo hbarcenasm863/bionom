@@ -40,7 +40,7 @@ function perilla(k,n,q,paso){return '<div class="ml-per ml-per-'+k+'"><span clas
   '<span class="ml-per-b"><button type="button" class="cn-btn" data-k="'+k+'" data-dz="-'+paso+'" aria-label="'+n+': bajar la platina">▼</button><button type="button" class="cn-btn" data-k="'+k+'" data-dz="'+paso+'" aria-label="'+n+': subir la platina">▲</button></span></div>';}
 raiz.innerHTML=
  '<div class="ml">'+
-  '<div class="ml-vista"><button type="button" class="cn-btn ml-cambia" id="ml-cambia">🔬 Ver el microscopio</button><div class="ml-escena"><div class="ml-mic" id="ml-mic" hidden></div><div class="ml-oc"><div class="ml-ocular"><canvas id="ml-cv" width="640" height="640" aria-label="Lo que se ve por el ocular"></canvas></div><p class="ml-pie">Lo que ves por el ocular</p></div></div>'+
+  '<div class="ml-vista"><div class="ml-arriba"><button type="button" class="cn-btn ml-cambia" id="ml-cambia">🔬 Ver el microscopio</button><div class="ml-estado" id="ml-estado" aria-live="polite"></div></div><div class="ml-escena"><div class="ml-mic" id="ml-mic" hidden></div><div class="ml-oc"><div class="ml-ocular"><canvas id="ml-cv" width="640" height="640" aria-label="Lo que se ve por el ocular"></canvas></div><p class="ml-pie">Lo que ves por el ocular</p></div></div>'+
    '<div class="ml-info" id="ml-info" aria-live="polite"></div></div>'+
   '<div class="ml-ctrl">'+
    '<div class="ml-grp"><b>1. Muestra</b><select id="ml-m">'+Object.keys(MUESTRAS).map(function(k){return '<option value="'+k+'">'+MUESTRAS[k].n+'</option>';}).join('')+'</select>'+
@@ -132,39 +132,63 @@ function mensaje(){
   else if(b>6)t+='Muy borroso: '+(E.ob<=10?'gira el tornillo macrométrico.':'gira despacio el micrométrico.');
   else if(b>1)t+='Casi: termina de enfocar con el micrométrico.';
   else{t+='✅ Enfocado. ';
-    if(E.t==='ninguna'&&(E.m==='cebolla'||E.m==='mejilla'))t+=E.d>45?'Las células sin teñir son casi transparentes: <b>cierra un poco el diafragma</b> para ver los bordes, o tiñe la muestra.':'Cerrando el diafragma se ven mejor los bordes. Con un colorante verías el núcleo.';
+    if(E.t==='ninguna'&&(E.m==='cebolla'||E.m==='mejilla'))t+=E.d>45?'Las células sin teñir son casi transparentes: <b>cierra un poco el diafragma</b> para ver los bordes, o tiñe la muestra.':'Cerrando el diafragma se ven mejor los bordes. Con un colorante se ve mejor el núcleo.';
     else t+=queSeVe();}
   msg(t,b<=1&&!(E.ob===100&&!E.aceite)?'bien':'');
 }
 function queSeVe(){
   var M=E.m,o=E.ob;
   if(M==='yogur')return o<100?'A este aumento las bacterias son solo puntitos: necesitas 100× con aceite.':'Se ven bastones azules: son lactobacilos, células procariotas sin núcleo.';
-  if(M==='sangre')return o<40?'Se ve una mancha rosada: sube a 40×.':'Glóbulos rojos en forma de disco, sin núcleo, y algún glóbulo blanco con el núcleo morado.';
+  if(M==='sangre')return o<40?'Se ve una mancha rosada: sube a 40×.':o>40?'Glóbulos rojos en forma de disco, sin núcleo.':'Glóbulos rojos en forma de disco, sin núcleo, y algún glóbulo blanco con el núcleo morado.';
   if(M==='elodea')return o<40?'Se ven filas de células verdes.':'Cada célula está llena de cloroplastos verdes, pegados a la pared.';
   if(M==='mejilla')return o<40?'Células sueltas y planas: sube a 40× para ver el núcleo.':'Células planas e irregulares, sin pared, con el núcleo azul en el centro.';
   return o<10?'Muchas células pequeñas en filas.':o<40?'Células en forma de ladrillo, una junto a otra.':'Se ven la pared celular y el núcleo de cada célula.';
 }
 var RETOS=[
- {id:'ceb',t:'Observa los núcleos de la cebolla teñida con lugol a 400×.',ok:function(){return E.m==='cebolla'&&E.t==='lugol'&&E.ob===40;},obs:'Células en ladrillo con pared celular y núcleo café.'},
- {id:'mej',t:'Observa tus células de la mejilla con azul de metileno a 400×.',ok:function(){return E.m==='mejilla'&&E.t==='azul'&&E.ob===40;},obs:'Células planas e irregulares, sin pared, con núcleo azul.'},
- {id:'elo',t:'Encuentra los cloroplastos de la Elodea a 400×.',ok:function(){return E.m==='elodea'&&E.ob===40;},obs:'Células vegetales vivas llenas de cloroplastos.'},
+ {id:'ceb',t:'Observa los núcleos de la cebolla teñida con lugol a 400× o más.',ok:function(){return E.m==='cebolla'&&E.t==='lugol'&&E.ob>=40;},obs:'Células en ladrillo con pared celular y núcleo café.'},
+ {id:'mej',t:'Observa tus células de la mejilla con azul de metileno a 400× o más.',ok:function(){return E.m==='mejilla'&&E.t==='azul'&&E.ob>=40;},obs:'Células planas e irregulares, sin pared, con núcleo azul.'},
+ {id:'elo',t:'Encuentra los cloroplastos de la Elodea a 400× o más.',ok:function(){return E.m==='elodea'&&E.ob>=40;},obs:'Células vegetales vivas llenas de cloroplastos.'},
  {id:'san',t:'Distingue un glóbulo blanco entre los rojos a 400×.',ok:function(){return E.m==='sangre'&&E.ob===40;},obs:'Glóbulos rojos sin núcleo y glóbulos blancos con núcleo.'},
  {id:'yog',t:'Ve las bacterias del yogur a 1000× con aceite de inmersión.',ok:function(){return E.m==='yogur'&&E.t==='azul'&&E.ob===100&&E.aceite;},obs:'Bastones azules: bacterias sin núcleo.'}
 ];
+/* Con la imagen enfocada, dice qué falta para cumplir el reto de esta muestra ('' si ya está cumplido).
+   La sangre pide 400× porque a 1000× el campo es tan pequeño que no queda ningún glóbulo blanco a la vista. */
+function falta(){
+  if(E.hechos[RETO_DE[E.m]])return '';
+  var tin={cebolla:'lugol',mejilla:'azul',yogur:'azul'}[E.m],q=[];
+  if(tin&&E.t!==tin)q.push('prepara la lámina con '+(tin==='lugol'?'lugol':'azul de metileno'));
+  if(E.m==='yogur'){if(E.ob<100)q.push('pasa al objetivo de 100× con aceite de inmersión');}
+  else if(E.m==='sangre'){if(E.ob!==40)q.push(E.ob>40?'vuelve al objetivo de 40×: a 1000× se ve una zona tan pequeña que no aparece ningún glóbulo blanco':'pasa al objetivo de 40×');}
+  else if(E.ob<40)q.push('pasa al objetivo de 40×');
+  return q.join(' y ');
+}
+function pasosFoto(){var q=[],f=falta();
+  if(E.rota)return 'pon una lámina nueva y vuelve a enfocar';
+  if(!E.luz)q.push('enciende la luz');
+  if(f)q.push(f);
+  if(E.ob===100&&!E.aceite&&f.indexOf('vuelve')<0)q.push('pon una gota de aceite de inmersión');
+  else if(E.luz&&!nitido())q.push('enfoca la muestra');
+  return q.join('; ');}
+/* Va arriba del ocular: en el celular horizontal lo de abajo queda fuera de la pantalla */
+var est='';
+function estado(){var q=nitido()?falta():null,t=q===null?'':q?'<span class="ml-falta">🎯 Para cumplir el reto: '+q+'.</span>':
+  '<span class="ml-listo">🎯 ¡Reto cumplido!</span> <button type="button" class="cn-btn" id="ml-verfoto">📷 Comparar con la foto real</button>';
+  if(t!==est){est=t;$('ml-estado').innerHTML=t;}}
+function nitido(){return E.lam&&!E.rota&&E.luz&&desenfoque()<=1;}
 function revisar(){
-  var listo=E.lam&&!E.rota&&E.luz&&desenfoque()<=1;
+  var listo=nitido();
   RETOS.forEach(function(r){if(listo&&!E.hechos[r.id]&&r.ok()){E.hechos[r.id]=1;
     var f=[MUESTRAS[E.m].n,TIN[E.t],(10*E.ob)+'×',r.obs];FILAS.push(f);fila(f);guardar();}});
   $('ml-retos').innerHTML=RETOS.map(function(r){return '<li class="'+(E.hechos[r.id]?'ok':'')+'">'+(E.hechos[r.id]?'✅ ':'⬜ ')+r.t+'</li>';}).join('')+(E.errores?'<li class="mal">Láminas rotas: '+E.errores+'</li>':'');
   if(Object.keys(E.hechos).length>=3&&window.BIO&&BIO.marcarSeccion)BIO.marcarSeccion('microscopio');
 }
 function real(){var r=document.getElementById('ml-real');if(!r)return;
-  if(!E.lam||!E.hechos[RETO_DE[E.m]]||!window.FOTO){r.innerHTML=E.lam?'<p class="ml-real-ayuda">📷 Cumple el reto de esta muestra para compararla con una foto real.</p>':'';return;}
+  if(!E.lam||!E.hechos[RETO_DE[E.m]]||!window.FOTO){r.innerHTML=E.lam?'<p class="ml-real-ayuda">📷 Para ver la foto real: '+pasosFoto()+'.</p>':'';return;}
   var f=REAL[E.m];if(r.getAttribute('data-m')===E.m)return;r.setAttribute('data-m',E.m);
   r.innerHTML='<h4>📷 Así se ve en un microscopio real</h4>'+FOTO(f[0],f[1]);}
 function fila(f){var tr=document.createElement('tr');tr.innerHTML=f.map(function(x){return '<td>'+x+'</td>';}).join('');$('ml-tab').appendChild(tr);}
 var m3=null,pend=false;
-function todo(){dibujar();mensaje();revisar();real();
+function todo(){dibujar();revisar();mensaje();estado();real();
   ['macro','micro'].forEach(function(k){var d=$('ml-'+k),a=E[k==='macro'?'gMacro':'gMicro'];d.firstChild.style.transform='rotate('+a+'rad)';d.setAttribute('aria-valuenow',Math.round(E.z));d.setAttribute('aria-valuetext','Platina a '+Math.round(E.z)+(E.lam&&E.luz&&!E.rota?(desenfoque()<=1?', enfocado':', borroso'):''));});
   if(m3)m3.poner({ob:E.ob,z:E.z,luz:E.luz,d:E.d,lam:E.lam,rota:E.rota,aceite:E.aceite,m:E.m,t:E.t,gMacro:E.gMacro,gMicro:E.gMicro});}
 function pronto(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;todo();});}
@@ -186,6 +210,7 @@ function tinciones(){var m=MUESTRAS[$('ml-m').value];$('ml-t').innerHTML=m.tin.m
 $('ml-m').onchange=tinciones;tinciones();
 $('ml-prep').onclick=function(){E.m=$('ml-m').value;E.t=$('ml-t').value;E.lam=true;aparato();};
 info.addEventListener('click',function(ev){if(ev.target.id==='ml-otra'){aparato();$('ml-macro').focus({preventScroll:true});}});
+$('ml-estado').addEventListener('click',function(ev){if(ev.target.id==='ml-verfoto'){var f=$('ml-real');f.tabIndex=-1;f.focus({preventScroll:true});f.scrollIntoView({block:'center'});}});
 $('ml-luz').onclick=luz;
 $('ml-d').oninput=function(){E.d=+this.value;todo();};
 $('ml-ac').onchange=function(){E.aceite=this.checked;todo();if(E.aceite&&E.ob!==100&&!E.rota)msg('El aceite solo se usa con el objetivo de 100×.');};
