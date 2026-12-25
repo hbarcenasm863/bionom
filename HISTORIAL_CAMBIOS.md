@@ -6,7 +6,7 @@
 
 ---
 
-## Versión 2.142 — 25 de diciembre de 2026 · El laboratorio reconoce al estudiante del Modo Estudiante
+## Versión 2.143 — 25 de diciembre de 2026 · El laboratorio reconoce al estudiante del Modo Estudiante
 
 **Contexto.** El docente pidió revisar que el Modo Estudiante funcione con los laboratorios. **No funcionaba**: el juego y el laboratorio no se conocían entre sí. Un estudiante que entraba con su código en `juego.html` tenía que volver a escribir su nombre en el informe del laboratorio, y en el informe no quedaba ningún dato que permitiera saber de quién era.
 
@@ -20,6 +20,29 @@
 
 **Pasos manuales.** Ninguno.
 
+## Versión 2.142 — 25 de diciembre de 2026 · Preguntas del juego y Saber de virus
+
+**Contexto.** El docente pidió agregar las preguntas del juego y tipo Saber de la página de Virus.
+
+**Cambios.**
+- **41 preguntas nuevas del juego** (`banco.js`), con dos pistas y explicación: partes y tamaño, cómo se multiplica, defensas y vacunas, resistencia, uso de antibióticos y genes que se comparten.
+- **34 preguntas nuevas tipo Saber** (`datos/saber/`): 8 de uso del conocimiento, 12 de explicación y 14 de indagación; 11 tienen tabla o gráfica.
+- **Botón «🦠 Virus y antibióticos» en el juego**, con 107 preguntas: las 75 nuevas y 32 que ya existían. Se abre directo con `juego.html?tema=virus`, y `virus.html` tiene al final un botón que lleva allí.
+- No es un tema nuevo: cada pregunta sigue en su tema (Reinos, Célula, Sistemas, Evolución, Nutrición o Genética) y lleva la marca `sub:'virus'`. En el panel docente salen en esos temas. El crucigrama, la sopa y el ahorcado avisan que ahí solo hay preguntas.
+- **Tablas en el celular** (`saber-icfes.js`): los encabezados ya no se parten a mitad de palabra. El título del eje de la gráfica de anticuerpos salía cortado: corregido.
+- `MATRIZ_DBA.md`: conteo de preguntas al día. Cinco preguntas anteriores de antibióticos pasaron a «sin DBA propio», como ya decía la matriz.
+- **Arreglo:** `virus.html`, `muestreo.html` y `referencias.html` cargaban `bio.js` dos veces desde la 2.141; ahora una sola.
+- `banco.js?v=32`, `saber-juego.js?v=29`, `docente-datos.js?v=53`, `saber-icfes.js?v=6`; `sw.js`: `bionom-v155`.
+
+**Auditoría.** Cuatro agentes expertos. **Biología** resolvió a ciegas las 75 y coincidió en todas; pidió 14 mejoras (pistas que daban la respuesta, grupos al azar en el ensayo de la vacuna). **Icfes**: las 34 claves son únicas (las revisó con la clave a la vista); se cambiaron distractores poco creíbles, claves que copiaban la situación y 10 etiquetas de evidencia o nivel. **Currículo MEN**: 24 preguntas nuevas usaban el DBA 6.5 u 8.4 sin que las nombrara; se corrigieron. **Tablas y gráficas**: 4 arreglos. Se aplicó todo, salvo un distractor de S28 (granja de pollos), que se redactó distinto porque el propuesto podía ser cierto en parte.
+
+**Prueba.** Partidas completas de 30 preguntas en los tres niveles, en computador y celular simulado, sin errores ni desbordes; juego, panel docente y Virus revisados.
+
+**Pasos manuales.** Ninguno en BioNom. El arreglo de las tablas está en `saber-icfes.js`, que es el mismo archivo en ChromaNom e IonNom: falta copiarlo allá.
+
+**Pendiente.** Preguntas de Muestreo; palabras propias de virus para crucigrama, sopa y ahorcado.
+
+---
 
 ## Versión 2.141 — 25 de diciembre de 2026 · Laboratorio virtual de biología: 15 prácticas guiadas por tema
 
@@ -42,6 +65,9 @@
 **Pasos manuales.** Ninguno.
 
 **Pendiente.** Las prácticas todavía no alimentan el Modo Estudiante (el informe se descarga o se imprime).
+
+---
+
 ## Versión 2.140 — 25 de diciembre de 2026 · Fotos reales en Virus y Muestreo
 
 **Contexto.** El docente pidió agregar las fotos reales que faltaban en las dos páginas más nuevas.
