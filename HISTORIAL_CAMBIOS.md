@@ -6,6 +6,27 @@
 
 ---
 
+## Versión 2.140 — 25 de diciembre de 2026 · Fotos reales en Virus y Muestreo
+
+**Contexto.** El docente pidió agregar las fotos reales que faltaban en las dos páginas más nuevas.
+
+**Cambios.** 18 fotos de bancos libres, cada una con su cita APA (`fotos-datos.js`, `img/fotos/v_*` y `q_*`).
+- **`virus.html` (7):** bacteriófagos sobre una bacteria, coronavirus y virus del mosaico del tabaco al microscopio electrónico, junto al dibujo; VIH saliendo de un linfocito, en el paso «Salida»; una vacuna; y dos antibiogramas (bacteria sensible y resistente) con un apartado corto, «¿Cómo se sabe en el laboratorio si una bacteria es resistente?».
+- **`muestreo.html` (11):** cuadrante de 1 m², diente de león de Tocancipá, transecto con cuadrante, junco de Bogotá, rana con su lector de chip, ave en red de niebla, danta de montaña con cría y guagua en cámaras trampa de Colombia, red de barrido, red de fondo y huella de ocelote medida en Puerto Boyacá.
+- `fotos-datos.js?v=12` en todas las páginas; `sw.js`: `bionom-v153`.
+
+**Auditoría.** Dos agentes expertos (biología; licencias, citas y privacidad) miraron las 18 fotos. Hallaron dos pies equivocados, ya corregidos: la rana está sobre un lector de chips y no sobre una balanza, y el calibrador mide el largo de la huella y no el ancho. También se completaron cuatro citas y se precisó el texto del antibiograma. Ninguna licencia es NC ni ND.
+
+**Notas.** La observación de la huella en iNaturalist es CC BY-NC, pero la foto es CC BY: por eso se puede usar. La danta de montaña está en peligro: no agregar el municipio ni el parque. Se descartaron fotos con rostros de niños.
+
+**Prueba.** Las dos páginas en computador y celular simulado: todas las fotos cargan y nada se desborda.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El paso «Aves» (puntos de conteo) quedó sin foto: no se encontró una adecuada.
+
+---
+
 ## Versión 2.139 — 25 de diciembre de 2026 · Revisión de todas las simulaciones, controles dentro de los modelos 3D y sonidos
 
 **Contexto.** El docente pidió revisar que las demás simulaciones no tuvieran fallos y, si era posible, ponerles sonidos. Durante la sesión avisó con una captura que las tarjetas de «Endocitosis, exocitosis y bomba de sodio y potasio» salían cortadas, que en pantalla completa no se podía cambiar la sal del glóbulo rojo, y preguntó si el control podía ir dentro del modelo.

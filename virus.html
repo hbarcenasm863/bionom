@@ -19,6 +19,9 @@
 #r-svg{width:100%;height:auto;background:#f1f5f9;border-radius:12px}.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tabla-x{overflow-x:auto}@media(max-width:480px){.tabla-x #r-tab th,.tabla-x #r-tab td{padding:4px 5px;font-size:.8rem}}#r-tab caption{font-weight:700;text-align:left;margin-bottom:4px}#r-tab{margin-top:10px}#r-tab td b{white-space:nowrap}#r-tab{border-collapse:collapse;width:100%;font-size:.9rem}#r-tab th,#r-tab td{border:1px solid var(--cn-brd);padding:4px 8px;text-align:right}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.paso>.foto,.foto.sola{max-width:520px;margin:12px auto 0}
+.paso>.fotos{margin-top:12px}
+.fotos+.ayuda{margin-top:10px}
 </style>
 </head>
 <body>
@@ -62,6 +65,8 @@
   <text x="34" y="222" font-weight="800">Bacteriófago</text><text x="222" y="222" font-weight="800">Virus con envoltura</text>
  </g>
 </svg><p class="ayuda">Dibujo didáctico: no está a escala. El trazo rojo es el material genético. Con sus fibras o sus proteínas de superficie, el virus se une a la célula.</p></div>
+    <h3 style="margin-top:14px">Así se ven al microscopio electrónico</h3>
+    <div class="fotos"><div data-foto="v_fago" data-cls="cont" data-pie="<b>Bacteriófagos</b> pegados a una bacteria: las cabezas claras quedan afuera y las colas apuntan a su pared."></div><div data-foto="v_sars" data-cls="cont" data-pie="<b>Virus con envoltura:</b> el coronavirus SARS-CoV-2. Las puntas del borde son sus proteínas de superficie. El color se agregó después."></div><div data-foto="v_tmv" data-cls="cont" data-pie="<b>Virus del mosaico del tabaco:</b> infecta plantas. Su cápside tiene forma de varilla y no lleva envoltura."></div></div>
     <div class="clave">Un virus <b>no es una célula</b>: no tiene citoplasma ni ribosomas, no produce energía y solo se multiplica dentro de una célula. Por eso no pertenece a ninguno de los reinos de los seres vivos (los virus tienen su propia clasificación), y se discute si está vivo.</div>
     <div class="dato">Son diminutos: casi todos miden entre 20 y 300 nanómetros, mucho menos que una bacteria. Un nanómetro es la millonésima parte de un milímetro. Para verlos se necesita un microscopio electrónico.</div>
     <div class="chequeo" data-ok="1" data-exp="Todo virus tiene material genético y una cápside de proteínas. Para multiplicarse depende de la célula que infecta: usa sus ribosomas y su energía.">
@@ -78,7 +83,7 @@
       <div class="paso" data-t="Entrada"><h3>🚪 Entra su información</h3><p>El virus entra, o solo inyecta su material genético, como hacen muchos bacteriófagos.</p></div>
       <div class="paso" data-t="Copia"><h3>🏭 La célula trabaja para él</h3><p>Con los materiales, la energía y los ribosomas de la célula se fabrican las proteínas del virus y se copia su material genético. Algunos virus usan para esa copia una enzima propia.</p></div>
       <div class="paso" data-t="Armado"><h3>🧩 Se arman nuevos virus</h3><p>Las piezas se juntan y forman muchas partículas nuevas.</p></div>
-      <div class="paso" data-t="Salida"><h3>💥 Salen a infectar</h3><p>Rompen la célula o salen envueltos en un pedazo de membrana, listos para infectar otras.</p></div>
+      <div class="paso" data-t="Salida"><h3>💥 Salen a infectar</h3><p>Rompen la célula o salen envueltos en un pedazo de membrana, listos para infectar otras.</p><div data-foto="v_vih" data-cls="cont" data-pie="Salida con envoltura: los puntos verdes son partículas del VIH que brotan de un linfocito, una célula de defensa. El color se agregó después."></div></div>
     </div>
     <div class="card" style="margin-top:14px"><h3>Ciclo lítico y lisogénico <span class="nivel-prof">Profundización 10.°–11.°</span></h3><p>En los <b>bacteriófagos</b> hay dos ciclos. En el <b>lítico</b>, el virus se multiplica de inmediato y rompe la bacteria. En el <b>lisogénico</b>, su ADN suele integrarse al de la bacteria y se copia con ella, sin destruirla, hasta que algo activa el ciclo lítico.</p></div>
     <div class="chequeo" data-ok="2" data-exp="La unión depende de que las proteínas del virus encajen en moléculas de la superficie de la célula.">
@@ -91,7 +96,7 @@
     <h2><span class="n">03</span> ¿Cómo nos defendemos?</h2>
     <p class="lead">El sistema inmune reconoce partes del virus, fabrica <b>anticuerpos</b> y guarda <b>células de memoria</b>. Una vacuna muestra esas partes sin causar la enfermedad.</p>
     <div class="pasos" data-titulo="Cómo actúa una vacuna">
-      <div class="paso" data-t="Presentación"><h3>💉 Muestra la pista</h3><p>La vacuna lleva el microbio debilitado o inactivado, una de sus proteínas, una toxina inactivada, o las instrucciones para que la célula la fabrique un tiempo.</p></div>
+      <div class="paso" data-t="Presentación"><h3>💉 Muestra la pista</h3><p>La vacuna lleva el microbio debilitado o inactivado, una de sus proteínas, una toxina inactivada, o las instrucciones para que la célula la fabrique un tiempo.</p><div data-foto="v_vacuna" data-pie="Aplicación de una vacuna en el brazo."></div></div>
       <div class="paso" data-t="Aprendizaje"><h3>🛡️ El cuerpo aprende</h3><p>Se fabrican anticuerpos y células de memoria. A veces hay fiebre leve: es el sistema inmune trabajando.</p></div>
       <div class="paso" data-t="Encuentro"><h3>⚡ Respuesta rápida</h3><p>Si llega el microbio real, la memoria responde antes y más fuerte: se enferma menos o no se enferma.</p></div>
       <div class="paso" data-t="Comunidad"><h3>👥 Protege a otros</h3><p>Si muchas personas están vacunadas, el microbio tiene menos caminos para pasar y se protege a quien no puede vacunarse.</p></div>
@@ -117,6 +122,10 @@
       <p class="ayuda">Modelo didáctico con números inventados para ver la idea. No sirve para decidir tratamientos.</p>
     </div>
     <div class="clave">El antibiótico <b>no crea</b> la resistencia ni las bacterias «se acostumbran»: los cambios en sus genes surgen al azar. El antibiótico elimina sobre todo a las sensibles y deja más espacio a las resistentes. Es <b>selección natural</b>.</div>
+    <h3 style="margin-top:14px">¿Cómo se sabe en el laboratorio si una bacteria es resistente?</h3>
+    <p>Con una prueba llamada <b>antibiograma</b>. Se extiende la bacteria sobre el medio de cultivo de una caja de Petri, se ponen discos de papel con distintos antibióticos y se espera cerca de un día. Si un antibiótico la frena, alrededor de su disco queda un <b>halo</b> sin crecimiento.</p>
+    <div class="fotos"><div data-foto="v_sensible" data-cls="cont" data-pie="<b>Sensible a todos los antibióticos probados:</b> cada disco tiene un halo amplio donde la bacteria no creció."></div><div data-foto="v_resistente" data-cls="cont" data-pie="<b>Resistente:</b> la bacteria creció hasta el borde de casi todos los discos. Solo el del centro tiene un halo, tan pequeño que también se consideró resistente."></div></div>
+    <p class="ayuda">El tamaño del halo se mide y se compara con tablas propias de cada antibiótico y cada tipo de bacteria: un halo pequeño no siempre significa que la bacteria sea sensible.</p>
     <div class="conclusion" data-lab="resistencia" data-tabla="r-tab" data-titulo="Simulación: resistencia a los antibióticos"></div>
     <div class="chequeo" data-ok="1" data-exp="Es selección natural: unas sobreviven más que otras. En la infección tratada bajan las dos, pero las sensibles mucho más rápido; en el caso de la gripa, además, las resistentes se multiplican.">
       <div class="q">En la simulación, ¿por qué aumenta el porcentaje de bacterias resistentes con el antibiótico?</div>
@@ -148,6 +157,8 @@
 
   <div class="sig"><a href="reinos.html"><small>← Anterior</small><b>🍄 Reinos y clasificación</b></a><a class="der" href="ecosistemas.html"><small>Siguiente →</small><b>🌳 Ecosistemas</b></a></div>
 </main>
+<script src="fotos-datos.js?v=12"></script>
+<script src="fotos.js?v=2"></script>
 <script src="bio.js?v=36"></script>
 <script src="sonidos.js?v=1"></script>
 <script>
