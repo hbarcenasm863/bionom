@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
 <script src="acceso-docente.js?v=3"></script>
-<link rel="stylesheet" href="bio.css?v=36">
+<link rel="stylesheet" href="bio.css?v=38">
 <link rel="stylesheet" href="actividades.css?v=13">
 <style>
 .panel[hidden]{display:none!important}
@@ -173,6 +173,7 @@
     <button class="chip" data-p="cr" role="tab">🔐 Criptograma</button>
     <button class="chip" data-p="mp" role="tab">🗺️ Mapa conceptual</button>
     <button class="chip" data-p="dt" role="tab">🕵️ Detective biológico</button>
+    <button class="chip" data-p="lb" role="tab">🥽 Laboratorio</button>
   </div>
 
   <!-- ══ GUÍAS, TALLERES Y EVALUACIONES (docente-app.js + docente-datos.js) ══ -->
@@ -392,6 +393,7 @@
   <section class="panel act-panel" id="panel-cr" hidden><div id="cr-app" class="ex-app" data-estilo="cn"></div></section>
   <section class="panel act-panel" id="panel-mp" hidden><div id="mp-app" class="ex-app" data-estilo="cn"></div></section>
   <section class="panel act-panel" id="panel-dt" hidden><div id="dt-app" class="ex-app" data-estilo="cn"></div></section>
+  <section class="panel act-panel" id="panel-lb" hidden><div id="lb-app"><p>Cargando…</p></div></section>
 </main>
 <footer class="site-foot"></footer>
 <div id="medidor" aria-hidden="true"></div>
@@ -400,8 +402,8 @@
 <div id="ah-print-root" aria-hidden="true"></div>
 <div id="sp-print-root" aria-hidden="true"></div>
 <div id="ex-print-root" aria-hidden="true"></div>
-<script src="bio.js?v=36"></script>
-<script src="dba-bio.js?v=36"></script>
+<script src="bio.js?v=38"></script>
+<script src="dba-bio.js?v=38"></script>
 <script src="dba-ajustes.js?v=2"></script>
 <script src="banco.js?v=32"></script>
 <script src="ahorcado-datos.js?v=23"></script>
@@ -429,7 +431,7 @@ window.EXTRAS_SITIO={area:'biología',adj:'biológico',cripto:'codon'};
 /* ── pestañas ── */
 (function(){
 var $=function(i){return document.getElementById(i);};
-var PANELES=['gen','bs','lab','cz','ah','sp','cr','mp','dt'];
+var PANELES=['gen','bs','lab','cz','ah','sp','cr','mp','dt','lb'];
 document.querySelectorAll('.dtabs [data-p]').forEach(function(b){b.onclick=function(){var p=b.getAttribute('data-p');
   document.querySelectorAll('.dtabs [data-p]').forEach(function(x){x.classList.toggle('on',x===b);});
   PANELES.forEach(function(k){$('panel-'+k).hidden=k!==p;});
@@ -439,7 +441,12 @@ document.querySelectorAll('.dtabs [data-p]').forEach(function(b){b.onclick=funct
   if(p==='cz'&&window.CRUCI)window.CRUCI.render();
   if(p==='ah'&&window.AHORCADO)window.AHORCADO.render();
   if(p==='sp'&&window.SOPA)window.SOPA.render();
-  if((p==='cr'||p==='mp'||p==='dt')&&window.EXTRAS)window.EXTRAS.render(p);};});
+  if((p==='cr'||p==='mp'||p==='dt')&&window.EXTRAS)window.EXTRAS.render(p);
+  if(p==='lb')lab();};});
+/* pestaña «Laboratorio»: comprueba los datos de un informe; carga el laboratorio solo cuando se abre */
+var ya=false;
+function lab(){if(ya)return;ya=true;var c=$('lb-app'),F=['laboratorio/lab3d.js?v=1','laboratorio/lab3d-mas.js?v=1','laboratorio/lab3d-practicas.js?v=1','laboratorio/lab3d-practicas2.js?v=1'],i=0;
+  (function sig(){if(i>=F.length){LAB3D.docente(c,'laboratorio.html');return;}var x=document.createElement('script');x.src=F[i++];x.onload=sig;x.onerror=function(){ya=false;c.innerHTML='<p>No se pudo cargar. Revisa la conexión y abre otra vez esta pestaña.</p>';};document.body.appendChild(x);})();}
 })();
 </script>
 <script src="text-zoom.js?v=13"></script>

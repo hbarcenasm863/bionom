@@ -1481,7 +1481,7 @@ A('reproduccion','Si nacen muy pocos niños durante años',['Envejece','Crece r�
 })();
 /* ── Versión 2.72: pregunta de especies emparentadas sin la palabra «solo» que delataba la respuesta ── */
 (function(){var L=window.BANCO_BIO||[];for(var i=0;i<L.length;i++){var q=L[i];if(q.t==='evolucion'&&q.k==='vf'&&q.q.indexOf('Dos especies emparentadas solo')===0){q.q='Dos especies emparentadas pueden vivir en continentes distintos.';q.a=true;q.exp='Verdadero. Si sus ancestros quedaron separados cuando los continentes se movieron, sus descendientes siguen siendo parientes aunque vivan lejos. Es el caso de los marsupiales de Australia y de América.';return;}}if(window.console)console.warn('Pregunta J89 no encontrada');})();
-/* ── Versión 2.141: virus, vacunas y antibióticos ──
+/* ── Versión 2.142: virus, vacunas y antibióticos ──
    Cada pregunta queda en su tema curricular y lleva sub:'virus': el juego las reúne en el botón «Virus y antibióticos». */
 (function(){var L=window.BANCO_BIO,R='reinos',C='celula',S='sistemas',E='evolucion',N='nutricion',G='genetica';
 function P(t,dba,curso,k,q,r,p,exp){var o={t:t,k:k,q:q,p:p,exp:exp,dba:dba,curso:curso,niv:curso<8?1:curso<10?2:3,sub:'virus'};

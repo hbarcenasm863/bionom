@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=36">
+<link rel="stylesheet" href="bio.css?v=38">
 <style>
 .hero-logo{display:block;width:min(360px,80%);height:auto;margin:0 0 6px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
@@ -228,7 +228,7 @@ var BANDAS={quimico:['Nivel químico','#7b4bb7','#f4eefc'],celular:['Nivel celul
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
 <script src="modelo3d.js?v=1"></script>
-<script src="bio.js?v=36"></script>
+<script src="bio.js?v=38"></script>
 <script src="sin-internet.js?v=1"></script>
 <script>
 (function(){
@@ -331,7 +331,7 @@ var RUTA=[
  {t:'El cuerpo, la herencia y el cambio',d:'Cómo funciona un organismo, cómo se reproduce, qué hereda y cómo evoluciona.',m:['sistemas','reproduccion','genetica','evolucion']}
 ];
 var DESC={celula:'Historia, tipos de célula, partes, transporte y energía.',division:'Cromosomas, mitosis y meiosis.',reinos:'Dominios, reinos y una clave para clasificar.',ecosistemas:'Cadenas tróficas, energía, ciclos y relaciones.',regiones:'Mapa interactivo de las regiones naturales.',ambiente:'Efecto invernadero, El Niño y tu huella de carbono.',sistemas:'Del tejido al sistema: el cuerpo humano.',reproduccion:'Tipos de reproducción, embarazo y desarrollo.',genetica:'Mendel, Punnett, ADN y proteínas.',evolucion:'Darwin, evidencias y selección natural.',
-  microscopio:'Laboratorio virtual',funciones:'Funciones vitales comparadas',nutricion:'Nutrición y salud'};
+  microscopio:'Laboratorio de microscopía',laboratorio:'Prácticas guiadas de los 12 temas, con datos e informe.',funciones:'Funciones vitales comparadas',nutricion:'Nutrición y salud'};
 var orden=[];RUTA.forEach(function(g){g.m.forEach(function(id){orden.push(id);});});
 function mod(id){return BIO.MODULOS.filter(function(m){return m.id===id;})[0];}
 var num=0,sigId=orden.filter(function(id){return !BIO.visitas[id];})[0];
@@ -346,7 +346,7 @@ document.getElementById('ruta').innerHTML=RUTA.map(function(g,gi){
 var rs=document.getElementById('ruta-sig');
 if(sigId){var ms=mod(sigId);rs.innerHTML='<div class="ruta-sig"><div><small>Tu siguiente paso</small><b>'+ms.ico+' '+ms.full+'</b></div><a class="cn-btn cn-btn--primary" href="'+ms.href+'">'+(Object.keys(BIO.visitas).some(function(k){return orden.indexOf(k)>=0;})?'Continuar →':'Empezar →')+'</a></div>';}
 else rs.innerHTML='<div class="ruta-sig"><div><small>¡Recorriste los 10 módulos!</small><b>🎮 Repasa todo en el Juego</b></div><a class="cn-btn cn-btn--primary" href="juego.html">Ir al Juego →</a></div>';
-document.getElementById('ruta-extra').innerHTML=[['juego','Repaso con preguntas, pistas y explicación.'],['referencias','Resúmenes de una página para repasar o imprimir.'],['docente','Guías, talleres y evaluaciones para la clase.']].map(function(x){
+document.getElementById('ruta-extra').innerHTML=[['laboratorio','15 prácticas guiadas: montas el experimento, tomas datos y entregas el informe.'],['juego','Repaso con preguntas, pistas y explicación.'],['referencias','Resúmenes de una página para repasar o imprimir.'],['docente','Guías, talleres y evaluaciones para la clase.']].map(function(x){
   var m=mod(x[0]);return '<a href="'+m.href+'"><span class="e">'+m.ico+'</span><span><b>'+m.full+'</b><small>'+x[1]+'</small></span></a>';}).join('');
 
 // reto de ordenar

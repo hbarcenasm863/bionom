@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio virtual — BioNom</title>
+<meta name="description" content="Laboratorio virtual de biología en 3D: ósmosis en papa, mitosis en cebolla, reinos al microscopio, antibiograma, fotosíntesis, enzimas, nutrientes, pulso, esquejes, ADN de fresa, cruces de Mendel, selección natural, calidad del agua y suelos, con cuaderno de datos e informe de laboratorio.">
+<meta name="theme-color" content="#0f2a5f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
+<link rel="stylesheet" href="bio.css?v=38">
+<style>#laboratorio{margin-top:10px}#lab-no{margin:18px 0}</style>
+</head>
+<body>
+<nav class="site-nav"></nav>
+<main class="app">
+  <header class="cn-page-head">
+    <span class="kicker">🥽 Prácticas guiadas, paso a paso</span>
+    <h1>Laboratorio virtual</h1>
+    <p>Quince prácticas de biología, una o más por cada tema del sitio: montas el experimento, tomas tus propios datos, decides los resultados y entregas el informe.</p>
+    <a class="nivel-chip" href="index.html">🗺️ Niveles: molécula → célula → organismo → ecosistema</a>
+  </header>
+  <div id="laboratorio"><p id="lab-no">Cargando el laboratorio…</p></div>
+</main>
+<script src="bio.js?v=38"></script>
+<script src="vendor/three.min.js?v=1"></script>
+<script src="laboratorio/lab3d.js?v=1"></script>
+<script src="laboratorio/lab3d-sonido.js?v=1"></script>
+<script src="laboratorio/lab3d-mas.js?v=1"></script>
+<script src="laboratorio/lab3d-practicas.js?v=1"></script>
+<script src="laboratorio/lab3d-practicas2.js?v=1"></script>
+<script src="laboratorio/lab3d-particulas.js?v=1"></script>
+<script>LAB3D.iniciar(document.getElementById('laboratorio'),{id:'bionom',nombre:'BioNom'});</script>
+<script src="text-zoom.js?v=13"></script>
+<script src="pwa-install.js?v=14"></script>
+</body>
+</html>
