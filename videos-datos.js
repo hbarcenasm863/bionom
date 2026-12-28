@@ -1,0 +1,60 @@
+/* Datos de los videos de BioNom (ver videos.js). En chk la primera opción es la correcta: el sitio las baraja.
+   Sin DBA propio (el 8.4 no nombra estos sistemas). Estándar de 6.°-7.°: «Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos.» */
+window.VIDEOS_DATOS={
+'recorrido-circulatorio':{tit:"¿Por qué la sangre pasa dos veces por el corazón?",src:'video/recorrido-circulatorio.mp4',sub:'video/recorrido-circulatorio.vtt',img:'video/recorrido-circulatorio.webp',seg:90.6,
+ saltos:[["Lado derecho", 9.0], ["Pulmones", 22.4], ["Lado izquierdo", 45.4], ["Capilares", 55.3], ["Los dos circuitos", 71.5]],
+ antes:{q:"¿por qué crees que la sangre pasa dos veces por el corazón en cada vuelta?",o:["Para limpiarse dos veces.", "Una vez va a los pulmones y otra al resto del cuerpo.", "Porque el corazón le pone oxígeno.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Qué lleva la arteria pulmonar?",o:[
+   ["Sangre pobre en O₂, hacia los pulmones.", "Correcto: viene del cuerpo, donde entregó oxígeno. Es arteria porque sale del corazón, no por el oxígeno que lleva."],
+   ["Sangre rica en O₂, hacia los pulmones.", "No: todavía no ha pasado por los pulmones, donde recoge el oxígeno."],
+   ["Sangre rica en O₂, hacia el cuerpo.", "No: esa es la aorta."],
+   ["Sangre pobre en O₂, hacia el corazón.", "No: esas son las venas cavas."]]},
+  {q:"¿Por qué el ventrículo izquierdo tiene la pared más gruesa que el derecho?",o:[
+   ["Porque impulsa la sangre a todo el cuerpo.", "Correcto: necesita más fuerza (más presión) que para llegar a los pulmones, que están cerca y oponen poca resistencia."],
+   ["Porque guarda más sangre.", "No: los dos impulsan casi la misma cantidad en cada latido."],
+   ["Porque allí se produce el oxígeno.", "No: el oxígeno entra en los pulmones."],
+   ["Porque recibe la sangre de las venas cavas.", "No: esa llega al lado derecho."]]},
+  {q:"Un bebé nace con un orificio en la pared que separa los dos ventrículos. ¿Qué puede ocurrir?",o:[
+   ["Que se mezcle sangre rica y pobre en O₂.", "Correcto: por el orificio, parte de la sangre de un lado pasa al otro."],
+   ["Que la sangre no llegue a los pulmones.", "No: el camino a los pulmones sigue abierto."],
+   ["Que el corazón ponga menos O₂ en la sangre.", "No: el corazón no pone oxígeno: la sangre lo recoge en los pulmones."],
+   ["Que la sangre se vuelva azul.", "No: la sangre siempre es roja. En algunas enfermedades del corazón la piel se ve azulada, pero la sangre no es azul."]]}],
+ trans:[
+  ["La pregunta", "Torso translúcido con corazón, pulmones, arterias y venas; un glóbulo rojo marcado. En pantalla: Su lado derecho está a tu izquierda.", "En una vuelta completa, la sangre pasa dos veces por el corazón. ¿Por qué? Sigamos a un glóbulo rojo."],
+  ["Del cuerpo al corazón", "Acercamiento al corazón; el glóbulo, con una sola O₂ pegada, entra por la vena cava. En pantalla: Azul: pobre en O₂; rojo: rica. La sangre siempre es roja · 1 Vena cava · 2 Aurícula derecha · 3 Ventrículo derecho.", "Viene del cuerpo, con poco oxígeno. Entra por una vena cava a la aurícula derecha, la cavidad que recibe la sangre. De ahí baja al ventrículo derecho, la cavidad que la impulsa."],
+  ["A los pulmones", "Sale por la arteria pulmonar al pulmón; recoge O₂ y cambia de azul a rojo. En pantalla: 4 Arteria pulmonar · 5 Pulmones: entra O₂, sale CO₂.", "El ventrículo derecho lo impulsa por la arteria pulmonar hasta los pulmones. Allí recoge oxígeno, y la sangre deja dióxido de carbono."],
+  ["De vuelta al corazón", "Vuelve por una vena pulmonar, sin cambiar de color ni de O₂ dentro del corazón. En pantalla: 6 Vena pulmonar · 7 Aurícula izquierda · El corazón no pone O₂ · Circuito pulmonar (circulación menor).", "Vuelve por una vena pulmonar a la aurícula izquierda. El oxígeno lo recogió en los pulmones, no en el corazón. Ese fue el primer circuito: el pulmonar."],
+  ["Al resto del cuerpo", "Ventrículo izquierdo resaltado y un corte que compara las dos paredes; el glóbulo sale por la aorta. En pantalla: 8 Ventrículo izquierdo · 9 Aorta.", "Ahora baja al ventrículo izquierdo. Su pared es más gruesa, porque impulsa la sangre a todo el cuerpo. Sale por la aorta."],
+  ["En los capilares", "La aorta en el torso; vista ampliada de un capilar en un músculo; regreso por las venas. En pantalla: 10 Capilares: el O₂ sale de la sangre y el CO₂ entra a ella · 11 Venas · Circuito sistémico (circulación mayor).", "En los capilares, entrega parte de su oxígeno a las células. La sangre recoge dióxido de carbono. Regresa por las venas a la aurícula derecha, donde empezó. Ese es el segundo circuito: el sistémico."],
+  ["Los dos circuitos", "Esquema en forma de ocho, con sangre en los dos circuitos a la vez. En pantalla: Lado derecho: a los pulmones · Lado izquierdo: al resto del cuerpo · Laten al mismo tiempo.", "Por eso pasa dos veces: una para ir a los pulmones, y otra para ir al resto del cuerpo. Los dos lados laten al mismo tiempo."],
+  ["Ahora tú", "Corazón en gris, con la arteria pulmonar resaltada en un color neutro. En pantalla: ¿Rica o pobre en O₂?", "Ahora tú: ¿la arteria pulmonar lleva sangre rica o pobre en oxígeno?"]]},
+'recorrido-respiratorio':{tit:"¿Cómo llega el oxígeno a tu sangre?",src:'video/recorrido-respiratorio.mp4',sub:'video/recorrido-respiratorio.vtt',img:'video/recorrido-respiratorio.webp',seg:85.0,
+ saltos:[["Cómo entra el aire", 5.1], ["El camino", 18.9], ["Alvéolos", 39.4], ["El intercambio", 46.9], ["Cómo sale", 63.0]],
+ antes:{q:"¿qué hace que el aire entre a los pulmones?",o:["Los pulmones se inflan con sus propios músculos.", "El diafragma baja y el tórax se agranda.", "El corazón lo aspira.", "No lo sé todavía."]},
+ chk:[
+  {q:"Si la pared de los alvéolos se vuelve gruesa, ¿qué ocurre?",o:[
+   ["Pasa menos oxígeno a la sangre.", "Correcto: la difusión es más lenta a través de una pared gruesa. Así ocurre, por ejemplo, en la fibrosis pulmonar."],
+   ["Pasa más oxígeno a la sangre.", "No: una pared gruesa dificulta el paso, no lo facilita."],
+   ["Pasan burbujas de aire a la sangre.", "No: a la sangre no pasa aire en burbujas: cada gas pasa disuelto, por difusión."],
+   ["El oxígeno pasa de la sangre al alvéolo.", "No: sigue pasando del alvéolo, donde hay más, a la sangre, donde hay menos; solo que más lento."]]},
+  {q:"¿Qué ocurre cuando el diafragma se contrae?",o:[
+   ["Baja, el tórax se agranda y entra aire.", "Correcto: la presión adentro queda menor que la de afuera."],
+   ["Sube, el tórax se encoge y sale aire.", "No: eso ocurre cuando se relaja."],
+   ["Baja, el tórax se encoge y sale aire.", "No: si baja, el tórax se agranda."],
+   ["Sube, el tórax se agranda y entra aire.", "No: al contraerse baja, no sube."]]},
+  {q:"El aire inhalado tiene cerca de 21 % de oxígeno y el exhalado, cerca de 16 %. ¿Qué se puede concluir de estos datos?",o:[
+   ["Que solo una parte del oxígeno pasó a la sangre.", "Correcto: por eso el aire exhalado todavía tiene oxígeno."],
+   ["Que todo el oxígeno pasó a la sangre.", "No: entonces el aire exhalado tendría 0 %."],
+   ["Que los pulmones produjeron oxígeno.", "No: el porcentaje bajó, no subió."],
+   ["Que el aire exhalado es solo dióxido de carbono.", "No: tiene cerca de 4 % de dióxido de carbono; la mayor parte es nitrógeno y todavía hay oxígeno."]]}],
+ trans:[
+  ["La pregunta", "Torso translúcido con pulmones y tráquea; entran puntos de aire. En pantalla: ¿Cómo llega el O₂ a tu sangre?", "Respira hondo. ¿Cómo llega el oxígeno hasta tu sangre?"],
+  ["Cómo entra el aire", "El diafragma baja, después se agrandan tórax y pulmones, y entra el aire. En pantalla: Los pulmones no tienen músculos que los inflen · Diafragma: se contrae y baja · Tórax (el pecho): se agranda · Los músculos entre las costillas las levantan · Presión adentro: disminuye.", "Primero debe entrar el aire. Los pulmones no tienen músculos que los inflen. El diafragma se contrae y baja. El tórax se agranda, la presión adentro disminuye y el aire entra."],
+  ["De la nariz a la tráquea", "Cabeza y cuello translúcidos, de lado; los puntos de aire siguen el camino. En pantalla: 1 Nariz · 2 Faringe · 3 Laringe · 4 Tráquea.", "Ahora sigamos su camino. En la nariz, el aire se filtra, se calienta y se humedece. Pasa por la faringe y la laringe, y baja por la tráquea."],
+  ["Los bronquios", "Pulmones translúcidos con el árbol bronquial que se ramifica. En pantalla: 5 Bronquios · 6 Bronquiolos.", "La tráquea se divide en dos bronquios. Dentro de los pulmones se ramifican en tubos cada vez más finos: los bronquiolos."],
+  ["Los alvéolos", "Vista ampliada: racimo de alvéolos envuelto en capilares. En pantalla: 7 Alvéolos.", "Al final están los alvéolos: cientos de millones de bolsitas rodeadas de capilares."],
+  ["El intercambio de gases", "Corte de un alvéolo junto a un capilar; primero pasa el O₂ a la sangre, después el CO₂ al alvéolo. En pantalla: O₂ → sangre · CO₂ → alvéolo · Difusión: de donde hay más a donde hay menos · Pasan gases disueltos, no burbujas de aire.", "Su pared es muy delgada. El oxígeno pasa del alvéolo a la sangre por difusión: de donde hay más a donde hay menos. El dióxido de carbono también se difunde, pero al revés: de la sangre al alvéolo."],
+  ["Cómo sale el aire", "El diafragma sube y el aire sale; dos barras comparan el aire que entra y el que sale. En pantalla: Diafragma: se relaja y sube · O₂: 21 % → 16 % · CO₂: 0,04 % → 4 % (valores aproximados).", "Al exhalar, el diafragma se relaja y sube. El aire sale con menos oxígeno y más dióxido de carbono que el que entró, pero todavía lleva oxígeno."],
+  ["Ahora tú", "Alvéolo con pared delgada y alvéolo con pared gruesa, con los glóbulos en gris, sin mostrar cuánto oxígeno pasa. En pantalla: ¿Cómo cambia el paso de O₂?", "Ahora tú: si la pared del alvéolo se vuelve gruesa, ¿cómo cambia el paso de oxígeno a la sangre?"]]}
+};

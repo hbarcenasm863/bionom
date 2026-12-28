@@ -6,6 +6,26 @@
 
 ---
 
+## Versión 2.144 — 28 de diciembre de 2026 · Videos narrados de los recorridos circulatorio y respiratorio
+
+**Contexto.** El docente pidió para BioNom dos videos cortos en 3D, con voz y subtítulos como los de IonNom y ChromaNom: el recorrido del sistema circulatorio y el del respiratorio.
+
+**Cambios.**
+- `sistemas.html` §04 abre con dos pestañas, «❤️ La sangre» y «🌬️ El aire», cada una con su video. Las paradas interactivas siguen debajo, en «Ahora, parada por parada».
+- **La sangre** (91 s): un glóbulo rojo recorre la vena cava, el lado derecho, los pulmones, el lado izquierdo, la aorta, los capilares de un músculo y vuelve. Cierra con la doble circulación.
+- **El aire** (85 s): cómo entra el aire (diafragma y costillas), el camino hasta los alvéolos, el intercambio por difusión y la salida, con los porcentajes de O₂ y CO₂.
+- Cada video trae pregunta previa, saltos por parte, tres chequeos con la explicación de cada error y transcripción. El MP4 (menos de 6 MB) solo se descarga al tocar reproducir.
+- Archivos nuevos: `videos.js` (igual al de ChromaNom), `videos-datos.js` y `video/`. Los modelos salen de `torso3d-datos.js` y `corazon3d-datos.js`. La voz es sintética y la página lo dice.
+- `MATRIZ_MEN.md` al día; `sw.js`: `bionom-v157`.
+
+**Auditoría.** Cinco agentes expertos.
+- *Guiones y preguntas* (biología, Icfes y currículo, didáctica): sin errores científicos y con claves correctas. Se cambió un distractor absurdo, se definieron términos y se aclaró que el corazón no le pone oxígeno a la sangre y que los pulmones no tienen músculos. Ningún DBA nombra estos dos sistemas (el 8.4 nombra otros): quedan con el estándar de 6.° a 7.° «Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos».
+- *Videos terminados* (anatomía y didáctica, uno por video), siete errores corregidos. En el circulatorio: el glóbulo bajaba por una pierna y volvía por la otra, «entra CO₂» parecía referirse al músculo, un rótulo con dos líneas y un glóbulo repetido en un cambio de escena. En el respiratorio: la pregunta final mostraba la respuesta, el aire entraba con el diafragma subiendo y «Capilares» señalaba un vaso grueso.
+
+**Prueba.** Computador y celular simulado: pestañas, reproducción, saltos, subtítulos y chequeos, sin errores ni desbordes. Los cuadros de cada video se contaron completos. El sonido se midió (volumen y duración), pero solo el docente puede juzgar cómo suena.
+
+**Pasos manuales.** Ninguno.
+
 ## Versión 2.143 — 25 de diciembre de 2026 · El laboratorio reconoce al estudiante del Modo Estudiante
 
 **Contexto.** El docente pidió revisar que el Modo Estudiante funcione con los laboratorios. **No funcionaba**: el juego y el laboratorio no se conocían entre sí. Un estudiante que entraba con su código en `juego.html` tenía que volver a escribir su nombre en el informe del laboratorio, y en el informe no quedaba ningún dato que permitiera saber de quién era.

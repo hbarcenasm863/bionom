@@ -129,7 +129,13 @@
 
   <section class="sec" id="recorridos">
     <h2><span class="n">04</span> Recorridos por el cuerpo</h2>
-    <p class="lead">Escoge un viaje y avanza parada por parada. Observa por qué órganos pasa y qué le ocurre en cada uno.</p>
+    <p class="lead">Primero mira un recorrido en video; después escoge un viaje y avanza parada por parada, a tu ritmo.</p>
+    <h3>🎬 Recorridos en video (minuto y medio cada uno)</h3>
+    <div class="tabs"><button class="chip on" data-tab="vr-cir">❤️ La sangre</button><button class="chip" data-tab="vr-res">🌬️ El aire</button></div>
+    <div class="tab-p on" id="vr-cir"><div data-video="recorrido-circulatorio"></div></div>
+    <div class="tab-p" id="vr-res"><div data-video="recorrido-respiratorio"></div></div>
+    <h3 style="margin-top:20px">🚂 Ahora, parada por parada</h3>
+    <p>Observa por qué órganos pasa cada viaje y qué ocurre en cada uno.</p>
     <div class="chips" id="rec-btns"></div>
     <div class="lado" style="margin-top:12px">
       <div class="fig"><svg id="rec-svg" viewBox="0 0 300 600" aria-hidden="true"></svg></div>
@@ -326,6 +332,8 @@
 <script src="sonidos.js?v=1"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script src="cuerpo.js?v=14"></script>
+<script src="videos-datos.js?v=1"></script>
+<script src="videos.js?v=1"></script>
 <script>
 window.pasoEsc=function(k){document.querySelectorAll('#esc .e').forEach(function(e,i){e.classList.toggle('on',i===k);});};
 (function(){
@@ -445,7 +453,7 @@ var REC={
      [152,298,'🌀 <b>Intestino delgado.</b> La bilis (del hígado y la vesícula) y el jugo del páncreas terminan la digestión. Los nutrientes pasan a la sangre por las vellosidades.'],
      [186,296,'🔁 <b>Intestino grueso.</b> Se absorbe el agua que queda y las bacterias de la microbiota fermentan la fibra.'],
      [150,350,'🚽 <b>Recto y ano.</b> Lo que no se digirió sale como heces. El viaje completo dura entre 24 y 72 horas.']]},
- oxigeno:{b:'🌬️ El viaje del oxígeno',col:'#2e5f9e',ver:['venas','arterias','nariz','traquea','pulmones','corazon'],
+ oxigeno:{b:'🌬️ El viaje del oxígeno',col:'#c8232c',ver:['venas','arterias','nariz','traquea','pulmones','corazon'],
   p:[[150,68,'👃 <b>Nariz.</b> Una molécula de oxígeno entra con el aire, que se calienta, se humedece y se filtra.'],
      [150,120,'🦴 <b>Faringe, laringe y tráquea.</b> Pasa por la faringe (que comparte con la comida), la laringe (donde están las cuerdas vocales) y baja por la tráquea hasta un bronquio.'],
      [120,180,'🌬️ <b>Alvéolo pulmonar.</b> Atraviesa la pared delgadísima del alvéolo y entra a la sangre, donde la atrapa la <b>hemoglobina</b> de un glóbulo rojo.'],
