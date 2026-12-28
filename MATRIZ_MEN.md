@@ -22,7 +22,7 @@ parte y se completó.
 | Clasifico membranas de los seres vivos de acuerdo con su permeabilidad frente a diversas sustancias. | ➕ | Célula · Transporte: nuevo clasificador permeable / semipermeable / impermeable |
 | Clasifico organismos en grupos taxonómicos de acuerdo con las características de sus células. | ✅ | Reinos · Clave dicotómica, Reto |
 | Comparo sistemas de división celular y argumento su importancia en la generación de nuevos organismos y tejidos. | ✅ | División celular; Apoptosis (§06b, profundización) |
-| Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos. | ✅ | Sistemas · Trabajo en equipo, Homeostasis; §03 torso 3D por sistemas; §04 videos del recorrido de la sangre y del aire |
+| Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos. | ✅ | Sistemas · Trabajo en equipo, Homeostasis; §03 torso 3D por sistemas; §04 videos del recorrido de la sangre, del aire y de la comida |
 | Comparo mecanismos de obtención de energía en los seres vivos. | ➕ | Célula · Fotosíntesis y respiración + nueva tabla con quimiosíntesis y fermentación |
 | Reconozco en diversos grupos taxonómicos la presencia de las mismas moléculas orgánicas. | 🆕 | **Nutrición y salud** · Las moléculas de la vida (tabla por grupos y laboratorio de reactivos) |
 | Explico el origen del universo y de la vida a partir de varias teorías. | 🆕 | Evolución · **El origen del universo y de la vida** (Big Bang, generación espontánea, panspermia, Oparin-Haldane, Miller-Urey, mundo de ARN) |

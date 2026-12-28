@@ -56,5 +56,33 @@ window.VIDEOS_DATOS={
   ["Los alvéolos", "Vista ampliada: racimo de alvéolos envuelto en capilares. En pantalla: 7 Alvéolos.", "Al final están los alvéolos: cientos de millones de bolsitas rodeadas de capilares."],
   ["El intercambio de gases", "Corte de un alvéolo junto a un capilar; primero pasa el O₂ a la sangre, después el CO₂ al alvéolo. En pantalla: O₂ → sangre · CO₂ → alvéolo · Difusión: de donde hay más a donde hay menos · Pasan gases disueltos, no burbujas de aire.", "Su pared es muy delgada. El oxígeno pasa del alvéolo a la sangre por difusión: de donde hay más a donde hay menos. El dióxido de carbono también se difunde, pero al revés: de la sangre al alvéolo."],
   ["Cómo sale el aire", "El diafragma sube y el aire sale; dos barras comparan el aire que entra y el que sale. En pantalla: Diafragma: se relaja y sube · O₂: 21 % → 16 % · CO₂: 0,04 % → 4 % (valores aproximados).", "Al exhalar, el diafragma se relaja y sube. El aire sale con menos oxígeno y más dióxido de carbono que el que entró, pero todavía lleva oxígeno."],
-  ["Ahora tú", "Alvéolo con pared delgada y alvéolo con pared gruesa, con los glóbulos en gris, sin mostrar cuánto oxígeno pasa. En pantalla: ¿Cómo cambia el paso de O₂?", "Ahora tú: si la pared del alvéolo se vuelve gruesa, ¿cómo cambia el paso de oxígeno a la sangre?"]]}
+  ["Ahora tú", "Alvéolo con pared delgada y alvéolo con pared gruesa, con los glóbulos en gris, sin mostrar cuánto oxígeno pasa. En pantalla: ¿Cómo cambia el paso de O₂?", "Ahora tú: si la pared del alvéolo se vuelve gruesa, ¿cómo cambia el paso de oxígeno a la sangre?"]]},
+'viaje-de-un-bocado':{tit:"¿Cómo llega un bocado hasta tus células?",src:'video/viaje-de-un-bocado.mp4',sub:'video/viaje-de-un-bocado.vtt',img:'video/viaje-de-un-bocado.webp',seg:81.0,
+ saltos:[["Boca", 5.7], ["Esófago", 13.9], ["Estómago", 21.6], ["Intestino delgado", 33.4], ["Absorción", 45.2], ["Intestino grueso", 59.0]],
+ antes:{q:"¿dónde pasan a la sangre la mayoría de los nutrientes?",o:["En el estómago.", "En el intestino delgado.", "En el hígado.", "No lo sé todavía."]},
+ chk:[
+  {q:"Si las vellosidades se aplanan, ¿qué ocurre?",o:[
+   ["Se absorben menos nutrientes, porque hay menos superficie.", "Correcto: ocurre, por ejemplo, en la enfermedad celíaca sin tratar."],
+   ["Se absorben más nutrientes, porque pasan sin obstáculos.", "No: una pared lisa tiene menos superficie."],
+   ["Se absorbe lo mismo, porque el estómago lo compensa.", "No: el estómago absorbe muy poco."],
+   ["Se absorbe lo mismo, porque las vellosidades solo mueven la comida.", "No: su función es absorber."]]},
+  {q:"¿Por qué un astronauta puede tragar sin que la comida caiga por su peso?",o:[
+   ["Porque los músculos del esófago se contraen por turnos.", "Correcto: el peristaltismo no depende del peso: funciona acostado, de cabeza o en el espacio."],
+   ["Porque la saliva lo arrastra.", "No: la saliva lo ablanda, pero no lo empuja."],
+   ["Porque el estómago lo aspira.", "No: el estómago no aspira el bolo: lo empujan los músculos de la pared del esófago."],
+   ["Porque el aire lo empuja.", "No: el aire va por la tráquea, no por el esófago."]]},
+  {q:"Se mide el almidón que queda en un trozo de arepa: antes de comer, 100 %; al salir de la boca, 90 %; al salir del estómago, 80 %; al final del intestino delgado, 5 % (datos de ejemplo). ¿Dónde se digiere la mayor parte?",o:[
+   ["En el intestino delgado.", "Correcto: allí baja de 80 % a 5 %: 75 puntos."],
+   ["En la boca.", "No: allí baja solo 10 puntos."],
+   ["En el estómago.", "No: allí baja solo 10 puntos: la enzima de la saliva sigue actuando un rato, hasta que el ácido la frena."],
+   ["En todos por igual.", "No: las bajas son 10, 10 y 75 puntos."]]}],
+ trans:[
+  ["La pregunta", "Torso translúcido con el sistema digestivo; una arepa se acerca. En pantalla: ¿Cómo llega a tus células?", "Muerdes una arepa con queso. ¿Cómo llega ese alimento hasta tus células?"],
+  ["La boca", "Boca que mastica; la saliva moja la comida y una cadena de almidón se corta. En pantalla: 1 Boca · Dientes: trituran · Saliva: empieza a digerir el almidón · Bolo.", "En la boca, los dientes la trituran y la saliva empieza a digerir el almidón. Lo que tragas se llama bolo."],
+  ["El esófago", "El bolo baja por el esófago con anillos de contracción. En pantalla: 2 Esófago · Peristaltismo: ondas de contracción.", "El esófago lo empuja con ondas de contracción, aunque estés acostado. No baja solo por su peso."],
+  ["El estómago", "Estómago cortado que mezcla; los trozos se hacen papilla y unas cadenas de proteínas se cortan. En pantalla: 3 Estómago · Ácido y enzimas: empiezan a digerir las proteínas · Quimo.", "En el estómago, el ácido y las enzimas, sustancias que parten los alimentos, empiezan a digerir las proteínas. El bolo se convierte en una papilla: el quimo."],
+  ["El intestino delgado", "Intestino delgado; bilis y jugo pancreático llegan por conductos. En pantalla: 4 Intestino delgado · Páncreas: enzimas · Hígado: bilis (se guarda en la vesícula) · La comida no pasa por ellos.", "En el intestino delgado termina la digestión. El páncreas envía enzimas. El hígado envía bilis, que separa la grasa en gotas. La comida no pasa por ellos."],
+  ["La absorción", "Vista ampliada: vellosidades y capilares; nutrientes que cruzan. En pantalla: Vellosidades · Absorción: los nutrientes pasan a la sangre · Las grasas pasan primero a la linfa.", "Su pared tiene vellosidades: salientes diminutas que aumentan la superficie. Por ellas, la mayoría de los nutrientes pasa a la sangre, que los lleva a las células. Eso es la absorción."],
+  ["El intestino grueso", "Los restos recorren el intestino grueso; sale agua hacia el cuerpo y aparecen bacterias. En pantalla: 5 Intestino grueso · Absorbe agua · Bacterias: aprovechan la fibra · Heces.", "Lo que queda pasa al intestino grueso. Allí se absorbe agua, y las bacterias aprovechan parte de la fibra. El resto sale como heces."],
+  ["Ahora tú", "Vellosidades normales y aplanadas, sin mostrar el resultado. En pantalla: ¿Qué cambia si se aplanan?", "Ahora tú: en algunas enfermedades, las vellosidades se aplanan. ¿Qué pasa con la absorción de nutrientes?"]]}
 };

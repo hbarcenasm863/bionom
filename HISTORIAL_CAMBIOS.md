@@ -6,6 +6,20 @@
 
 ---
 
+## Versión 2.145 — 28 de diciembre de 2026 · Video del viaje de un bocado
+
+**Contexto.** El docente aprobó hacer doce videos nuevos, en tandas de tres (uno por sitio). Este es el primero de BioNom.
+
+**Cambios.**
+- `sistemas.html` §04: tercera pestaña, «🍽️ La comida», con el video «¿Cómo llega un bocado hasta tus células?» (81 s, voz sintética y subtítulos): boca, esófago, estómago, intestino delgado, vellosidades e intestino grueso. Trae pregunta previa, saltos, tres chequeos y transcripción.
+- `videos-datos.js`, `video/`, `?v=2`, `MATRIZ_MEN.md` y `sw.js` (`bionom-v158`).
+
+**Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Se fortalecieron distractores débiles y se emparejó el largo de las opciones. Del video terminado: sin errores científicos; se dibujaron los conductos del hígado, la vesícula y el páncreas, los nutrientes ahora se van por la vena y no por la arteria, y las bacterias se ven dentro del intestino.
+
+Sin DBA propio: estándar de 6.° a 7.° «Explico las funciones de los seres vivos a partir de las relaciones entre diferentes sistemas de órganos».
+
+**Pasos manuales.** Ninguno.
+
 ## Versión 2.144 — 28 de diciembre de 2026 · Videos narrados de los recorridos circulatorio y respiratorio
 
 **Contexto.** El docente pidió para BioNom dos videos cortos en 3D, con voz y subtítulos como los de IonNom y ChromaNom: el recorrido del sistema circulatorio y el del respiratorio.
