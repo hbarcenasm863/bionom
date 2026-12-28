@@ -84,5 +84,33 @@ window.VIDEOS_DATOS={
   ["El intestino delgado", "Intestino delgado; bilis y jugo pancreático llegan por conductos. En pantalla: 4 Intestino delgado · Páncreas: enzimas · Hígado: bilis (se guarda en la vesícula) · La comida no pasa por ellos.", "En el intestino delgado termina la digestión. El páncreas envía enzimas. El hígado envía bilis, que separa la grasa en gotas. La comida no pasa por ellos."],
   ["La absorción", "Vista ampliada: vellosidades y capilares; nutrientes que cruzan. En pantalla: Vellosidades · Absorción: los nutrientes pasan a la sangre · Las grasas pasan primero a la linfa.", "Su pared tiene vellosidades: salientes diminutas que aumentan la superficie. Por ellas, la mayoría de los nutrientes pasa a la sangre, que los lleva a las células. Eso es la absorción."],
   ["El intestino grueso", "Los restos recorren el intestino grueso; sale agua hacia el cuerpo y aparecen bacterias. En pantalla: 5 Intestino grueso · Absorbe agua · Bacterias: aprovechan la fibra · Heces.", "Lo que queda pasa al intestino grueso. Allí se absorbe agua, y las bacterias aprovechan parte de la fibra. El resto sale como heces."],
-  ["Ahora tú", "Vellosidades normales y aplanadas, sin mostrar el resultado. En pantalla: ¿Qué cambia si se aplanan?", "Ahora tú: en algunas enfermedades, las vellosidades se aplanan. ¿Qué pasa con la absorción de nutrientes?"]]}
+  ["Ahora tú", "Vellosidades normales y aplanadas, sin mostrar el resultado. En pantalla: ¿Qué cambia si se aplanan?", "Ahora tú: en algunas enfermedades, las vellosidades se aplanan. ¿Qué pasa con la absorción de nutrientes?"]]},
+'un-virus-usa-una-celula':{tit:"¿Cómo se multiplica un virus?",src:'video/un-virus-usa-una-celula.mp4',sub:'video/un-virus-usa-una-celula.vtt',img:'video/un-virus-usa-una-celula.webp',seg:79.1,
+ saltos:[["¿Qué es?", 6.3], ["Se une", 17.1], ["Entra", 28.4], ["Se copia", 34.3], ["Se arma", 49.5], ["Sale", 57.2]],
+ antes:{q:"¿cómo se multiplica un virus?",o:["Se divide en dos.", "La célula fabrica sus partes.", "Fabrica sus copias con sus propios ribosomas.", "No lo sé todavía."]},
+ chk:[
+  {q:"¿Por qué un antibiótico que bloquea ribosomas de bacterias no sirve contra un virus?",o:[
+   ["Porque el virus no tiene ribosomas propios.", "Correcto: usa los de tus células, que son distintos de los de las bacterias: el antibiótico casi no los afecta. Los demás antibióticos atacan otras partes de las bacterias que el virus tampoco tiene."],
+   ["Porque el virus es más fuerte que la bacteria.", "No: no es cuestión de fuerza, sino de qué estructuras tiene."],
+   ["Porque los ribosomas del virus son distintos.", "No: el virus no tiene ribosomas."],
+   ["Porque el antibiótico no llega a la sangre.", "No: sí llega; lo que falta es la estructura que ataca."]]},
+  {q:"¿Cuál es el orden correcto?",o:[
+   ["Se une, entra, se fabrican las partes, se arman, salen.", "Correcto: primero debe reconocer la célula."],
+   ["Entra, se une, se fabrican las partes, se arman, salen.", "No: primero se une al receptor."],
+   ["Se une, entra, crece, se divide, sale.", "No: el virus no crece ni se divide."],
+   ["Se une, entra, se arman las partes, se fabrican, salen.", "No: antes de armar hay que fabricar."]]},
+  {q:"Se ponen virus en tres tubos y se cuentan un día después (datos de ejemplo). Agua con nutrientes: de 100 a 90. Células sin el receptor: de 100 a 95. Células con el receptor: de 100 a 50 000. ¿Qué se concluye?",o:[
+   ["Que necesita células con el receptor para multiplicarse.", "Correcto: solo en ese tubo aumentó."],
+   ["Que se alimenta de los nutrientes del agua.", "No: en ese tubo no aumentó."],
+   ["Que se multiplica en cualquier célula.", "No: en las células sin receptor no aumentó."],
+   ["Que las células sin el receptor destruyen los virus.", "No: allí quedaron 95; en el agua, 90."]]}],
+ trans:[
+  ["La pregunta", "Virus junto a una célula. En pantalla: ¿Cómo se multiplica si no es una célula?", "Un virus no come, no crece y no se divide. Entonces, ¿cómo salen miles de uno solo?"],
+  ["¿Qué es un virus?", "Corte del virus. En pantalla: Material genético (ARN o ADN) · Cápside de proteína · Algunos: envoltura.", "Por dentro es muy simple: material genético y una cubierta de proteínas. Este también tiene una envoltura. Le falta todo para fabricar copias."],
+  ["Se une", "El virus se une al receptor. En pantalla: 1 Se une · Encaja en un receptor · Solo en ciertas células.", "Uno: se une. Sus proteínas encajan en receptores: proteínas de la superficie de la célula. Por eso cada virus infecta solo ciertas células."],
+  ["Entra", "Entra y libera su material genético. En pantalla: 2 Entra · Libera su material genético.", "Dos: entra y libera su material genético."],
+  ["La célula trabaja para él", "Ribosomas fabrican proteínas; se copia el ARN. En pantalla: 3 La célula trabaja para él · Copias del material genético · Proteínas del virus.", "Tres: la célula trabaja para él. Con los ribosomas, sus fábricas de proteínas, la energía y los materiales de la célula se fabrican las proteínas del virus y las copias de su material genético."],
+  ["Se arman virus nuevos", "Piezas que se ensamblan. En pantalla: 4 Se arman virus nuevos.", "Cuatro: las piezas se juntan y arman muchos virus nuevos. No se dividió: se fabricó por partes."],
+  ["Salen", "Los virus salen envueltos en membrana. En pantalla: 5 Salen · Infectan otras células.", "Cinco: salen. Unos rompen la célula; otros, como este, se llevan un pedazo de su membrana. Cada uno puede infectar otra célula."],
+  ["Ahora tú", "Una bacteria y un virus cerrados, con un signo de pregunta. En pantalla: Un antibiótico bloquea los ribosomas de las bacterias · ¿Sirve contra un virus?", "Ahora tú: algunos antibióticos bloquean los ribosomas de las bacterias. ¿Servirían contra un virus?"]]}
 };

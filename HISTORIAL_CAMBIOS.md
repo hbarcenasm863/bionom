@@ -6,6 +6,20 @@
 
 ---
 
+## Versión 2.146 — 28 de diciembre de 2026 · Video de cómo un virus usa una célula
+
+**Contexto.** Segunda tanda de los doce videos que aprobó el docente (uno por sitio).
+
+**Cambios.**
+- `virus.html` §02: video «¿Cómo se multiplica un virus?» (79 s, voz sintética y subtítulos): unión, entrada, fabricación, armado y salida. Las cinco etapas interactivas siguen debajo. Trae pregunta previa, saltos, tres chequeos y transcripción.
+- `videos-datos.js`, `video/`, `MATRIZ_MEN.md` y `sw.js` (`bionom-v159`).
+
+**Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Del video animado (un agente): la escena en que la célula se rompe duraba muy poco y se alargó; se dibujó cómo la envoltura se une a la membrana, y los virus que rompen la célula van sin envoltura.
+
+Sin DBA propio: apoya 8.° y 9.°.
+
+**Pasos manuales.** Ninguno.
+
 ## Versión 2.145 — 28 de diciembre de 2026 · Video del viaje de un bocado
 
 **Contexto.** El docente aprobó hacer doce videos nuevos, en tandas de tres (uno por sitio). Este es el primero de BioNom.

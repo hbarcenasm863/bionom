@@ -65,7 +65,7 @@ parte y se completó.
 | Establezco la relación entre el ciclo menstrual y la reproducción humana. | ✅ | Reproducción · Ciclo menstrual |
 | Analizo las consecuencias del control de la natalidad en las poblaciones. | 🆕 | Reproducción · **La natalidad y las poblaciones** (pirámide de población) |
 | Clasifico seres vivos en diversos grupos taxonómicos (plantas, animales, microorganismos…). | ✅ | Reinos |
-| Propongo alternativas de clasificación de algunos organismos de difícil ubicación taxonómica. | ✅ | Reinos · Modelos de 5, 6 y 7 reinos, Clave; Virus · Por qué no son células |
+| Propongo alternativas de clasificación de algunos organismos de difícil ubicación taxonómica. | ✅ | Reinos · Modelos de 5, 6 y 7 reinos, Clave; Virus · Por qué no son células, y video de cómo usan una célula |
 | Identifico criterios para clasificar individuos dentro de una misma especie. | 🆕 | Reinos · **Una especie, muchas variedades** |
 | Comparo sistemas de órganos de diferentes grupos taxonómicos. | 🆕 | **Funciones vitales comparadas** (página nueva) |
 | Explico la importancia de las hormonas en la regulación de las funciones en el ser humano. | ✅ | Sistemas · Homeostasis, Endocrino (torso 3D: hipófisis, tiroides, suprarrenales, páncreas, gónadas); Funciones · Regulación |
