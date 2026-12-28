@@ -6,6 +6,22 @@
 
 ---
 
+## Versión 2.147 — 28 de diciembre de 2026 · Videos del viaje del carbono y de la biodiversidad de Colombia
+
+**Contexto.** Tercera y cuarta tandas de los doce videos que aprobó el docente.
+
+**Cambios.**
+- `ecosistemas.html` §05: «¿De dónde sacan los árboles su carbono?» (77 s): fotosíntesis, alimentación, respiración, combustibles fósiles y CO₂ del aire.
+- `regiones.html` §02: «¿Por qué Colombia tiene tantas especies?» (83 s): placas, levantamiento de los Andes, pisos térmicos, separación de poblaciones e istmo de Panamá.
+- Cada video trae pregunta previa, saltos por parte, tres chequeos y transcripción. Voz sintética y subtítulos.
+- `videos-datos.js`, `video/`, `MATRIZ_MEN.md` y `sw.js` (`bionom-v160`).
+
+**Auditoría.** Seis agentes expertos. De los guiones, cuatro: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. De las animaciones, dos (uno revisó estos videos): el mar quedaba más alto que la tierra; había nieve en casi toda la cordillera Oriental; la orquídea estaba en el páramo; las flechas de los animales iban por el mar; y se aclaró que lo que no se crea ni se acaba es el carbono, no el CO₂.
+
+DBA 7.4 (apoyo del 7.3) el del carbono; DBA 9.6 y estándar de placas tectónicas el de biodiversidad.
+
+**Pasos manuales.** Ninguno.
+
 ## Versión 2.146 — 28 de diciembre de 2026 · Video de cómo un virus usa una célula
 
 **Contexto.** Segunda tanda de los doce videos que aprobó el docente (uno por sitio).

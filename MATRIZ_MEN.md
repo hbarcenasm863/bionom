@@ -27,11 +27,11 @@ parte y se completó.
 | Reconozco en diversos grupos taxonómicos la presencia de las mismas moléculas orgánicas. | 🆕 | **Nutrición y salud** · Las moléculas de la vida (tabla por grupos y laboratorio de reactivos) |
 | Explico el origen del universo y de la vida a partir de varias teorías. | 🆕 | Evolución · **El origen del universo y de la vida** (Big Bang, generación espontánea, panspermia, Oparin-Haldane, Miller-Urey, mundo de ARN) |
 | Caracterizo ecosistemas y analizo el equilibrio dinámico entre sus poblaciones. | ✅ | Ecosistemas · Red trófica, Poblaciones; Muestreo · Cuadrantes y transecto |
-| Propongo explicaciones sobre la diversidad biológica teniendo en cuenta el movimiento de placas tectónicas y las características climáticas. | 🆕 | Ecosistemas de Colombia · **Placas tectónicas y clima** |
+| Propongo explicaciones sobre la diversidad biológica teniendo en cuenta el movimiento de placas tectónicas y las características climáticas. | 🆕 | Ecosistemas de Colombia · **Placas tectónicas y clima**, con video |
 | Establezco las adaptaciones de algunos seres vivos en ecosistemas de Colombia. | ✅ | Ecosistemas · Adaptaciones; Ecosistemas de Colombia |
 | Formulo hipótesis sobre las causas de extinción de un grupo taxonómico. | 🆕 | Evolución · **Las grandes extinciones: formula tu hipótesis** |
 | Justifico la importancia del agua en el sostenimiento de la vida. | 🆕 | **Nutrición y salud** · El agua, la molécula de la vida |
-| Describo y relaciono los ciclos del agua, de algunos elementos y de la energía en los ecosistemas. | ✅ | Ecosistemas · Ciclos, Pirámide de energía |
+| Describo y relaciono los ciclos del agua, de algunos elementos y de la energía en los ecosistemas. | ✅ | Ecosistemas · Ciclos (con video del viaje del carbono), Pirámide de energía |
 | Explico la función del suelo como depósito de nutrientes. | 🆕 | Ecosistemas · **El suelo: depósito de nutrientes** |
 
 ### Ciencia, tecnología y sociedad

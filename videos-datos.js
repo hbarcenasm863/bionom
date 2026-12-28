@@ -112,5 +112,61 @@ window.VIDEOS_DATOS={
   ["La célula trabaja para él", "Ribosomas fabrican proteínas; se copia el ARN. En pantalla: 3 La célula trabaja para él · Copias del material genético · Proteínas del virus.", "Tres: la célula trabaja para él. Con los ribosomas, sus fábricas de proteínas, la energía y los materiales de la célula se fabrican las proteínas del virus y las copias de su material genético."],
   ["Se arman virus nuevos", "Piezas que se ensamblan. En pantalla: 4 Se arman virus nuevos.", "Cuatro: las piezas se juntan y arman muchos virus nuevos. No se dividió: se fabricó por partes."],
   ["Salen", "Los virus salen envueltos en membrana. En pantalla: 5 Salen · Infectan otras células.", "Cinco: salen. Unos rompen la célula; otros, como este, se llevan un pedazo de su membrana. Cada uno puede infectar otra célula."],
-  ["Ahora tú", "Una bacteria y un virus cerrados, con un signo de pregunta. En pantalla: Un antibiótico bloquea los ribosomas de las bacterias · ¿Sirve contra un virus?", "Ahora tú: algunos antibióticos bloquean los ribosomas de las bacterias. ¿Servirían contra un virus?"]]}
+  ["Ahora tú", "Una bacteria y un virus cerrados, con un signo de pregunta. En pantalla: Un antibiótico bloquea los ribosomas de las bacterias · ¿Sirve contra un virus?", "Ahora tú: algunos antibióticos bloquean los ribosomas de las bacterias. ¿Servirían contra un virus?"]]},
+'viaje-del-carbono':{tit:"¿De dónde sacan los árboles su carbono?",src:'video/viaje-del-carbono.mp4',sub:'video/viaje-del-carbono.vtt',img:'video/viaje-del-carbono.webp',seg:77.3,
+ saltos:[["Fotosíntesis", 6.4], ["Alimentación", 18.2], ["Respiración", 23.8], ["Carbono enterrado", 37.0], ["Combustibles", 46.7], ["Los datos", 54.4]],
+ antes:{q:"¿de dónde toma un árbol la mayor parte de su carbono?",o:["Del suelo, por las raíces.", "Del aire, por las hojas.", "Del agua.", "No lo sé todavía."]},
+ chk:[
+  {q:"Si se tala y se quema un bosque, ¿qué pasa con el CO₂ del aire?",o:[
+   ["Aumenta: la quema libera CO₂ y hay menos fotosíntesis.", "Correcto: son las dos razones."],
+   ["Disminuye: hay menos árboles que respiren.", "No: los árboles en crecimiento toman más CO₂ del que liberan, y la quema libera el que guardaban."],
+   ["No cambia: el carbono se destruye con el fuego.", "No: el carbono no se destruye: sale como CO₂."],
+   ["No cambia: el carbono pasa al suelo como ceniza.", "No: una parte queda como carbón vegetal y en el suelo, pero la mayor parte pasa al aire: con el fuego o al descomponerse los restos."]]},
+  {q:"¿Cuándo respira una planta?",o:[
+   ["De día y de noche.", "Correcto: sus células necesitan energía siempre; la fotosíntesis solo ocurre con luz."],
+   ["Solo de noche.", "No: de día también respira, aunque la fotosíntesis lo disimula."],
+   ["Solo de día.", "No: de noche también respira."],
+   ["Nunca: solo hace fotosíntesis.", "No: hace las dos cosas."]]},
+  {q:"En Mauna Loa el CO₂ del aire pasó de 317 ppm (1960) a 354 ppm (1990) y a 414 ppm (2020). ¿Qué muestran los datos?",o:[
+   ["Que subió más de 1990 a 2020 que de 1960 a 1990.", "Correcto: subió 37 ppm y después 60 ppm."],
+   ["Que aumentó igual en los dos periodos.", "No: 37 ppm no es igual a 60 ppm."],
+   ["Que subió cada vez más despacio.", "No: subió 37 ppm y después 60 ppm."],
+   ["Que en 2020 había el doble que en 1960.", "No: el doble de 317 ppm sería 634 ppm."]]}],
+ trans:[
+  ["La pregunta", "Paisaje con un árbol y una vaca; un átomo de C brilla. En pantalla: ¿De dónde sacó el árbol su carbono?", "La madera de este árbol tiene mucho carbono. ¿De dónde lo sacó: del suelo o del aire?"],
+  ["Fotosíntesis", "CO₂ entra a una hoja y sale como glucosa. En pantalla: Fotosíntesis · CO₂ + agua + luz → glucosa + O₂.", "Del aire. En la fotosíntesis, la planta toma dióxido de carbono y con la luz fabrica azúcares. El átomo de carbono ahora es parte de la planta."],
+  ["Alimentación", "El átomo pasa a la vaca que come pasto. En pantalla: Alimentación: el carbono pasa de un ser vivo a otro.", "Un animal come la planta, y el carbono pasa a su cuerpo."],
+  ["Respiración celular", "Vaca, hongos y árbol liberan CO₂; luego se hace de noche. En pantalla: Respiración celular: animales, plantas y descomponedores · Devuelven CO₂ al aire.", "Las células usan azúcares para obtener energía y liberan dióxido de carbono: es la respiración celular. La hacen animales, descomponedores y plantas, de día y de noche."],
+  ["Carbono enterrado", "Dos orígenes enterrados: un pantano que se vuelve carbón y plancton del fondo del mar que se vuelve petróleo y gas. En pantalla: Suelo · Millones de años · Plantas de pantanos: carbón · Plancton marino: petróleo y gas.", "Una parte queda en el suelo. Y restos enterrados durante millones de años formaron carbón, petróleo y gas: carbono guardado."],
+  ["Quema de combustibles", "Una fábrica y dos carros sueltan mucho CO₂. En pantalla: Quema de combustibles · Millones de años de carbono, liberados en unos dos siglos.", "Al quemarlos, ese carbono vuelve al aire en unos dos siglos, muchísimo más rápido de lo que se guardó."],
+  ["Los datos", "Gráfica de CO₂ 1960–2020. En pantalla: CO₂ en el aire · 1960: 317 ppm · 1990: 354 ppm · 2020: 414 ppm (Mauna Loa, NOAA; el eje no empieza en cero) · El mar absorbe una parte.", "Por eso aumenta el dióxido de carbono, que retiene calor y calienta el planeta. El carbono no se crea ni se acaba: cambia de lugar."],
+  ["Ahora tú", "Bosque y bosque talado y quemado. En pantalla: Se tala y se quema un bosque · ¿Qué pasa con el CO₂ del aire?", "Ahora tú: si se tala y se quema un bosque, ¿qué pasa con el dióxido de carbono del aire? Piensa en dos razones."]]},
+'montanas-que-crean-especies':{tit:"¿Por qué Colombia tiene tantas especies?",src:'video/montanas-que-crean-especies.mp4',sub:'video/montanas-que-crean-especies.vtt',img:'video/montanas-que-crean-especies.webp',seg:83.0,
+ saltos:[["Las placas", 8.1], ["Los Andes", 19.0], ["Pisos térmicos", 32.0], ["Especies nuevas", 41.4], ["Panamá", 56.5]],
+ antes:{q:"¿qué tienen que ver las montañas con la cantidad de especies de Colombia?",o:["Dan más espacio a las mismas especies.", "Crean climas distintos y separan poblaciones.", "Impiden que lleguen depredadores.", "No lo sé todavía."]},
+ chk:[
+  {q:"Una montaña separa dos grupos de la misma mariposa. ¿Qué puede pasar tras muchas generaciones?",o:[
+   ["Las dos poblaciones pueden llegar a ser especies distintas.", "Correcto: aisladas, acumulan diferencias distintas y pueden llegar a no reproducirse entre sí."],
+   ["Cada mariposa cambia su cuerpo para adaptarse.", "No: cambian las poblaciones, de una generación a otra, no cada individuo."],
+   ["Siguen iguales, porque eran la misma especie.", "No: sin cruzarse, las diferencias se acumulan."],
+   ["Las dos poblaciones cambian de la misma manera.", "No: separadas, acumulan cambios diferentes."]]},
+  {q:"¿Qué causó el levantamiento de los Andes?",o:[
+   ["El choque de la placa de Nazca con la Suramericana.", "Correcto: la de Nazca se hunde por debajo y la empuja."],
+   ["La unión de las dos Américas por Panamá.", "No: esa unión no los levantó: fue el empuje entre las placas."],
+   ["La separación de las dos placas.", "No: se acercan; al separarse, la corteza no se comprime."],
+   ["La acumulación de lava de los volcanes.", "No: los volcanes son otra consecuencia de la subducción y solo formaron una parte."]]},
+  {q:"En una ladera se midió la temperatura media: 500 m, 27 °C; 1500 m, 21 °C; 2500 m, 15 °C (datos de ejemplo). ¿Qué temperatura se espera a 3500 m?",o:[
+   ["9 °C.", "Correcto: baja 6 °C por cada 1000 m."],
+   ["12 °C.", "No: eso sería bajar solo 3 °C."],
+   ["15 °C.", "No: es la de 2500 m; más arriba hace más frío."],
+   ["6 °C.", "No: eso es lo que baja cada 1000 m, no la temperatura."]]}],
+ trans:[
+  ["La pregunta", "Mapa de las regiones naturales de Colombia, un colibrí, una rana, una orquídea y una mariposa. En pantalla: Colombia: 1 de los países con más especies · ¿Por qué?", "Colombia es uno de los países con más especies del planeta. Una parte de la respuesta está bajo tus pies."],
+  ["Dos placas que chocan", "Corte de la Tierra: placa de Nazca bajo la Suramericana. En pantalla: Placa de Nazca · Placa Suramericana · Subducción · Al norte: placa del Caribe.", "La capa rígida de la Tierra está partida en placas que se mueven unos centímetros al año. La placa de Nazca se hunde debajo de la Suramericana."],
+  ["Se levantan los Andes", "La corteza se pliega, suben montañas, aparece un volcán. En pantalla: Millones de años · Los Andes se levantan · Volcanes y sismos.", "Ese empuje, durante millones de años, levantó los Andes. También causa volcanes y temblores."],
+  ["Tres cordilleras", "Tres cordilleras con los valles del Cauca y el Magdalena. En pantalla: Occidental · Central · Oriental · Valle del Cauca · Valle del Magdalena.", "En Colombia se dividen en tres cordilleras, con dos grandes valles en medio."],
+  ["Pisos térmicos", "Una montaña con sus pisos térmicos y un termómetro que baja con la altura. En pantalla: Más altura, más frío · Cálido · Templado · Frío · Páramo · Nieve.", "Al subir la montaña, baja la temperatura. En pocos kilómetros hay climas distintos, y en cada uno viven especies distintas."],
+  ["Una población separada", "Una población de ranas separada por una montaña que sube; nacen y mueren generaciones y en cada una cambia la proporción de colores; ninguna rana cambia de color. En pantalla: Población separada · Muchísimas generaciones · Ya no se reproducen entre sí: dos especies.", "Además, las montañas separaron poblaciones. En cada una nacían individuos con diferencias heredables. Tras muchísimas generaciones, ya no podían reproducirse entre sí: eran especies distintas."],
+  ["El puente de Panamá", "Puente de Panamá une las Américas. En pantalla: Hace unos 3 millones de años · Intercambio de especies.", "Hace unos tres millones de años, el istmo de Panamá unió las dos Américas. Del norte llegaron felinos y venados; hacia el norte pasaron armadillos. Colombia quedó en la puerta."],
+  ["Ahora tú", "Dos valles separados por una montaña, con la misma mariposa a ambos lados. En pantalla: ¿Qué puede pasar tras muchas generaciones?", "Ahora tú: una montaña separa dos grupos de mariposas de la misma especie. ¿Qué puede pasar después de muchas generaciones?"]]}
 };
