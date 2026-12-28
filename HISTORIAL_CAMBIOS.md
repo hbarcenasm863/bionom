@@ -6,6 +6,23 @@
 
 ---
 
+## Versión 2.149 — 28 de diciembre de 2026 · Videos del efecto invernadero y de El Niño y La Niña
+
+**Contexto.** El docente pidió videos que expliquen el efecto invernadero y los fenómenos de El Niño y La Niña.
+
+**Cambios.**
+- `ambiente.html` §01: video «¿Cómo funciona el efecto invernadero?» (93 s): qué refleja, absorbe y emite cada parte, por qué el efecto natural es necesario, por qué aumentarlo calienta el planeta y en qué se diferencia del daño a la capa de ozono.
+- `ambiente.html` §04: video «¿Qué son El Niño y La Niña?» (102 s): alisios, agua cálida, lluvias, efectos en Colombia y cada cuánto ocurren.
+- `videos-datos.js`: pregunta previa, tres chequeos y transcripción de cada uno. `sw.js`: `bionom-v161`.
+
+**Auditoría de los guiones.** Dos agentes expertos (clima; Icfes, currículo del MEN y didáctica) antes de grabar. Corregido: «casi todo el resto calienta el suelo» (el aire también absorbe una parte), por qué llueve menos en Colombia si el agua cálida se acerca (el aire que sube en el centro del Pacífico baja aquí), las regiones donde el efecto es más claro, la duración de La Niña y dos preguntas previas que se respondían solas. El chequeo de los frascos con CO₂ se cambió por una medida directa de infrarrojo: en los frascos influye que el CO₂ es más denso.
+
+**Auditoría de los videos terminados.** Otros dos agentes (clima; Icfes, MEN y didáctica): nada que impida publicar y las seis claves correctas. Se aplicaron sus observaciones: el CO₂ junto al ozono absorbe la onda que lo toca, los episodios de la gráfica quedan separados por varios años, los letreros breves duran más y el chequeo de la pesca explica el papel del plancton. En el dibujo interactivo de la §04, el rótulo «agua fría» ya no sale sobre el agua cálida en El Niño.
+
+**Currículo.** Efecto invernadero: estándar de 8.° y 9.° sobre contaminación atmosférica; causas del calentamiento global en el DBA 11.5; en 7.° a 10.° va sin DBA propio. Aprendizajes priorizados (SED Bogotá) relacionados: 6.° (gases de las energías no renovables), 7.° (causas del cambio climático), 9.° (calentamiento global) y 10.° (uso del suelo y gases de efecto invernadero). El Niño y La Niña: aprendizaje priorizado de 8.° (SED Bogotá); ningún DBA los nombra.
+
+**Pasos manuales.** Ninguno.
+
 ## Versión 2.148 — 28 de diciembre de 2026 · Auditoría final y publicación de los videos
 
 **Contexto.** El docente pidió que agentes expertos revisaran la información de los doce videos ya terminados y que, si estaba bien, se publicaran.

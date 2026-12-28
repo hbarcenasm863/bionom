@@ -66,6 +66,7 @@
 
   <section class="sec" id="invernadero">
     <h2><span class="n">01</span> El efecto invernadero</h2>
+    <div data-video="como-funciona-el-efecto-invernadero"></div>
     <p class="lead">La luz del Sol atraviesa la atmósfera y calienta el suelo y el mar. La Tierra devuelve ese calor como radiación infrarroja, pero algunos gases (<b>CO₂</b>, <b>metano</b>, <b>óxido nitroso</b> y vapor de agua) absorben parte de ella y la emiten en todas las direcciones: una parte vuelve a la superficie. Sin ese efecto natural la Tierra estaría a −18 °C. El problema es que lo estamos <b>aumentando</b>. Mueve el control del CO₂.</p>
     <div id="g3-wrap" class="ficha-p" data-pantalla="Efecto invernadero en 3D" hidden>
       <div id="g3-box" class="f-esc"></div>
@@ -121,6 +122,7 @@
 
   <section class="sec" id="nino">
     <h2><span class="n">04</span> El Niño y La Niña</h2>
+    <div data-video="el-nino-y-la-nina"></div>
     <p class="lead">Cada pocos años cambia la temperatura del océano Pacífico tropical y eso altera las lluvias en Colombia. No los causa el cambio climático, pero en un planeta más caliente sus efectos (sequías, incendios, lluvias extremas) <b>pueden ser más fuertes</b>. Cambia el estado del océano.</p>
     <div class="card nino">
       <svg id="pac" viewBox="0 0 420 240" aria-hidden="true"></svg>
@@ -337,7 +339,7 @@ function verNN(k){var n=NN[k],w=n.agua[0];
   for(var i=0;i<n.viento+1;i++)s+='<path d="M'+(330-i*10)+' '+(100-i*14)+' L'+(200-i*10)+' '+(100-i*14)+'" stroke="#555" stroke-width="'+(n.viento?2.5:1.5)+'" stroke-dasharray="'+(n.viento?'':'6 6')+'" marker-end="url(#fv)"/>';
   s+='<defs><marker id="fv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#555"/></marker></defs><text x="210" y="'+(76-n.viento*14)+'" style="font:700 11px Outfit" fill="#333">vientos alisios '+(n.viento===0?'débiles':n.viento===2?'fuertes':'')+'</text>';
   [[60,40],[120,30],[180,46]].forEach(function(c,i){var x=k==='nino'?c[0]+180:c[0];s+='<g transform="translate('+x+' '+c[1]+')"><ellipse rx="26" ry="12" fill="#fff"/><ellipse cx="14" cy="-6" rx="16" ry="10" fill="#fff"/>'+(i<2?'<path d="M-8 14 l-4 10 M4 14 l-4 10" stroke="#3b82c4" stroke-width="2"/>':'')+'</g>';});
-  s+='<text x="12" y="150" style="font:700 11px Outfit" fill="#fff">agua caliente</text><text x="'+Math.min(300,w+70)+'" y="150" style="font:700 11px Outfit" fill="#fff">agua fría</text>';
+  s+='<text x="12" y="150" style="font:700 11px Outfit" fill="#fff">agua caliente</text>'+(w<240?'<text x="'+(w+70)+'" y="150" style="font:700 11px Outfit" fill="#fff">agua fría</text>':'');
   document.getElementById('pac').innerHTML=s;
   document.getElementById('nn-t').innerHTML='<p>'+n.t+'</p>'+(n.ef?'<p style="margin-top:6px"><b>En Colombia:</b></p>'+n.ef:'');
   if(k!=='normal')BIO.marcarSeccion('nino');}
@@ -452,5 +454,7 @@ BIO.clasificar(document.getElementById('clas-acc'),{
 <script src="text-zoom.js?v=13"></script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>
+<script src="videos-datos.js?v=3"></script>
+<script src="videos.js?v=2"></script>
 </body>
 </html>

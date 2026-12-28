@@ -86,7 +86,7 @@ parte y se completó.
 | Identifico y explico medidas de prevención del embarazo y de las enfermedades de transmisión sexual. | ✅ | Reproducción |
 | Reconozco los efectos nocivos del exceso en el consumo de cafeína, tabaco, drogas y licores. | 🆕 | Nutrición y salud · Sustancias que hacen daño |
 | Establezco relaciones entre el deporte y la salud física y mental. | 🆕 | Nutrición y salud · Deporte y salud |
-| Describo procesos físicos y químicos de la contaminación atmosférica. | ➕ | Ambiente · Efecto invernadero; Nutrición · Contaminación y salud |
+| Describo procesos físicos y químicos de la contaminación atmosférica. | ➕ | Ambiente · Efecto invernadero (con video); Nutrición · Contaminación y salud |
 | Comparo información química de las etiquetas…, productos con distinto pH, ciclos termodinámicos, ondas, luz, comunicaciones | — | Química y física, fuera de BioNom |
 
 ## Décimo a undécimo
