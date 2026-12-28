@@ -66,7 +66,7 @@
 
   <section class="sec" id="invernadero">
     <h2><span class="n">01</span> El efecto invernadero</h2>
-    <p class="lead">La luz del Sol atraviesa la atmósfera y calienta el suelo y el mar. La Tierra devuelve ese calor como radiación infrarroja, pero algunos gases (<b>CO₂</b>, <b>metano</b>, <b>óxido nitroso</b> y vapor de agua) atrapan parte de él, como el vidrio de un invernadero. Sin ese efecto natural la Tierra estaría a −18 °C. El problema es que lo estamos <b>aumentando</b>. Mueve el control del CO₂.</p>
+    <p class="lead">La luz del Sol atraviesa la atmósfera y calienta el suelo y el mar. La Tierra devuelve ese calor como radiación infrarroja, pero algunos gases (<b>CO₂</b>, <b>metano</b>, <b>óxido nitroso</b> y vapor de agua) absorben parte de ella y la emiten en todas las direcciones: una parte vuelve a la superficie. Sin ese efecto natural la Tierra estaría a −18 °C. El problema es que lo estamos <b>aumentando</b>. Mueve el control del CO₂.</p>
     <div id="g3-wrap" class="ficha-p" data-pantalla="Efecto invernadero en 3D" hidden>
       <div id="g3-box" class="f-esc"></div>
       <div id="g3-mando">
@@ -121,7 +121,7 @@
 
   <section class="sec" id="nino">
     <h2><span class="n">04</span> El Niño y La Niña</h2>
-    <p class="lead">Cada pocos años cambia la temperatura del océano Pacífico tropical y eso altera las lluvias en Colombia. No los causa el cambio climático, pero en un planeta más caliente sus efectos (sequías, incendios, lluvias extremas) son <b>más fuertes</b>. Cambia el estado del océano.</p>
+    <p class="lead">Cada pocos años cambia la temperatura del océano Pacífico tropical y eso altera las lluvias en Colombia. No los causa el cambio climático, pero en un planeta más caliente sus efectos (sequías, incendios, lluvias extremas) <b>pueden ser más fuertes</b>. Cambia el estado del océano.</p>
     <div class="card nino">
       <svg id="pac" viewBox="0 0 420 240" aria-hidden="true"></svg>
       <div><div class="chips" id="nn"><button class="chip" data-n="normal">🌤️ Normal</button><button class="chip" data-n="nino">🔥 El Niño</button><button class="chip" data-n="nina">🌧️ La Niña</button></div><div id="nn-t" style="margin-top:10px" aria-live="polite"></div></div>
@@ -245,7 +245,7 @@ function dibTierra(c){var k=(c-280)/520,s='<defs><radialGradient id="esp" cx="50
   s+='<rect width="400" height="300" fill="url(#esp)"/><circle cx="40" cy="40" r="26" fill="#ffd34d"/>';
   s+='<path d="M0 300 L0 210 Q200 120 400 210 L400 300Z" fill="url(#ti)"/><path d="M40 236 C70 214 110 206 150 212 C170 222 160 240 130 248 C100 256 60 252 40 236Z M236 196 C262 184 300 186 328 200 C340 214 318 228 290 226 C262 224 240 214 236 196Z" fill="#4f9e5a" opacity=".55"/>';
   s+='<path d="M0 205 Q200 100 400 205" fill="none" stroke="rgba(255,140,60,'+(0.15+k*0.6)+')" stroke-width="'+(14+k*30)+'"/>';
-  s+='<text x="200" y="104" text-anchor="middle" style="font:700 11px Outfit" fill="#ffb27a">capa de gases de efecto invernadero</text>';
+  s+='<text x="200" y="104" text-anchor="middle" style="font:700 11px Outfit" fill="#ffb27a">gases de efecto invernadero, mezclados en el aire</text>';
   // luz solar entrante
   [90,150,210].forEach(function(x){s+='<path d="M'+(x-40)+' 40 L'+x+' 190" stroke="#ffd34d" stroke-width="3" marker-end="url(#fl)"/>';});
   // calor que sale y que rebota
@@ -326,7 +326,7 @@ rc.querySelector('[data-r]').click();
 /* ═══ El Niño y La Niña ═══ */
 var NN={
  normal:{agua:[150,'#e05a3a','#3b82c4'],viento:1,t:'<b>Condiciones normales.</b> Los vientos alisios soplan de este a oeste y empujan el agua caliente hacia Asia. Junto a Suramérica sube agua fría y rica en nutrientes: buena pesca.',ef:''},
- nino:{agua:[300,'#e05a3a','#3b82c4'],viento:0,t:'<b>El Niño.</b> Los vientos se debilitan y el agua caliente se acerca a Suramérica.',ef:'<ul><li>🏜️ Menos lluvias en las regiones Andina y Caribe: sequías.</li><li>🔥 Incendios forestales.</li><li>⚡💧 Bajan los embalses: riesgo de racionamiento de energía y agua.</li><li>🦟 Más calor: aumentan el dengue y la malaria.</li><li>🌾 Pérdidas en cultivos y ganadería.</li></ul>'},
+ nino:{agua:[300,'#e05a3a','#3b82c4'],viento:0,t:'<b>El Niño.</b> Los vientos se debilitan y el agua caliente se acerca a Suramérica.',ef:'<ul><li>🏜️ Menos lluvias, sobre todo en las regiones Caribe, Andina y Pacífica: sequías. En la Orinoquia y la Amazonia el efecto es menos claro.</li><li>🔥 Incendios forestales.</li><li>⚡💧 Bajan los embalses: riesgo de racionamiento de energía y agua.</li><li>🦟 Más calor: aumentan el dengue y la malaria.</li><li>🌾 Pérdidas en cultivos y ganadería.</li></ul>'},
  nina:{agua:[90,'#e05a3a','#3b82c4'],viento:2,t:'<b>La Niña.</b> Los vientos se refuerzan y el agua fría se extiende por el Pacífico.',ef:'<ul><li>🌧️ Muchas más lluvias en buena parte del país.</li><li>🏚️ Inundaciones y deslizamientos (en 2010-2011 afectó a más de tres millones de personas).</li><li>🌉 Daños en vías y viviendas; pérdidas de cosechas.</li></ul>'}
 };
 function verNN(k){var n=NN[k],w=n.agua[0];

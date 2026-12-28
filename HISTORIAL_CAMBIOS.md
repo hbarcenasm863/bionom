@@ -6,6 +6,24 @@
 
 ---
 
+## Versión 2.148 — 28 de diciembre de 2026 · Auditoría final y publicación de los videos
+
+**Contexto.** El docente pidió que agentes expertos revisaran la información de los doce videos ya terminados y que, si estaba bien, se publicaran.
+
+**Auditoría final.** Cinco agentes independientes sobre los videos terminados y los textos de sus páginas: datos y gráficas contra las fuentes, química general e inorgánica, química orgánica, biología, e Icfes con currículo del MEN. Ninguno encontró un error que impidiera publicar, y las 36 claves de los chequeos son correctas. Además, un programa de reconocimiento de voz transcribió el audio de los doce videos; el docente es quien da el visto bueno a la pronunciación.
+
+**Datos comprobados.** Los siete valores de CO₂ de la gráfica contra la serie de Mauna Loa (NOAA), la edad del istmo de Panamá, la velocidad de las placas y la altura de la nieve en Colombia.
+
+**Cambios.** Tres videos producidos de nuevo:
+- Viaje del carbono: los hongos descomponedores son cafés (los rojos con puntos blancos viven asociados a raíces) y las estrellas ya no salen en filas.
+- Viaje de un bocado: «salientes diminutos» y «se absorbe parte del agua que queda» (la mayor parte se absorbe antes, en el intestino delgado).
+- Virus: «Trae las instrucciones, pero le faltan las fábricas y la energía para hacer copias» (antes decía que le falta todo).
+- `videos-datos.js`: un chequeo reescrito, la NOAA como fuente y transcripciones iguales a lo que se ve.
+- `ambiente.html`: los gases «absorben y emiten» el infrarrojo (decía que lo atrapan como el vidrio), los efectos de El Niño y La Niña «pueden ser» más fuertes, y se nombran las regiones donde El Niño reduce más las lluvias. Lo señalaron los expertos que revisan los guiones de los próximos videos.
+- `virus.html` y `regiones.html`: el video va antes del texto que daba la respuesta de la pregunta previa.
+
+**Pasos manuales.** Ninguno.
+
 ## Versión 2.147 — 28 de diciembre de 2026 · Videos del viaje del carbono y de la biodiversidad de Colombia
 
 **Contexto.** Tercera y cuarta tandas de los doce videos que aprobó el docente.
@@ -27,12 +45,12 @@ DBA 7.4 (apoyo del 7.3) el del carbono; DBA 9.6 y estándar de placas tectónica
 **Contexto.** Segunda tanda de los doce videos que aprobó el docente (uno por sitio).
 
 **Cambios.**
-- `virus.html` §02: video «¿Cómo se multiplica un virus?» (79 s, voz sintética y subtítulos): unión, entrada, fabricación, armado y salida. Las cinco etapas interactivas siguen debajo. Trae pregunta previa, saltos, tres chequeos y transcripción.
+- `virus.html` §02: video «¿Cómo se multiplica un virus?» (82 s, voz sintética y subtítulos): unión, entrada, fabricación, armado y salida. Las cinco etapas interactivas siguen debajo. Trae pregunta previa, saltos, tres chequeos y transcripción.
 - `videos-datos.js`, `video/`, `MATRIZ_MEN.md` y `sw.js` (`bionom-v159`).
 
 **Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Del video animado (un agente): la escena en que la célula se rompe duraba muy poco y se alargó; se dibujó cómo la envoltura se une a la membrana, y los virus que rompen la célula van sin envoltura.
 
-Sin DBA propio: apoya 8.° y 9.°.
+Sin DBA propio: apoya el 9.5 (material genético y proteínas) y el estándar de 8.° a 9.° sobre organismos de difícil ubicación.
 
 **Pasos manuales.** Ninguno.
 
@@ -41,7 +59,7 @@ Sin DBA propio: apoya 8.° y 9.°.
 **Contexto.** El docente aprobó hacer doce videos nuevos, en tandas de tres (uno por sitio). Este es el primero de BioNom.
 
 **Cambios.**
-- `sistemas.html` §04: tercera pestaña, «🍽️ La comida», con el video «¿Cómo llega un bocado hasta tus células?» (81 s, voz sintética y subtítulos): boca, esófago, estómago, intestino delgado, vellosidades e intestino grueso. Trae pregunta previa, saltos, tres chequeos y transcripción.
+- `sistemas.html` §04: tercera pestaña, «🍽️ La comida», con el video «¿Cómo llega un bocado hasta tus células?» (82 s, voz sintética y subtítulos): boca, esófago, estómago, intestino delgado, vellosidades e intestino grueso. Trae pregunta previa, saltos, tres chequeos y transcripción.
 - `videos-datos.js`, `video/`, `?v=2`, `MATRIZ_MEN.md` y `sw.js` (`bionom-v158`).
 
 **Auditoría.** Cinco agentes expertos. Del guion: biología, química, Icfes y currículo del MEN con didáctica; todas las claves coincidieron resolviendo a ciegas. Se fortalecieron distractores débiles y se emparejó el largo de las opciones. Del video terminado: sin errores científicos; se dibujaron los conductos del hígado, la vesícula y el páncreas, los nutrientes ahora se van por la vena y no por la arteria, y las bacterias se ven dentro del intestino.

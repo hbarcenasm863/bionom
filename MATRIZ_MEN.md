@@ -114,7 +114,7 @@ parte y se completó.
 |---|---|---|
 | Analizo el potencial de los recursos naturales en la obtención de energía para diferentes usos. | ✅ | Ambiente · Energías |
 | Establezco relaciones entre el deporte y la salud física y mental. | 🆕 | Nutrición y salud · Deporte y salud |
-| Explico el funcionamiento de algún antibiótico y reconozco la importancia de su uso correcto. | 🆕 | **Nutrición y salud** · Los antibióticos; Virus · Resistencia y uso correcto |
+| Explico el funcionamiento de algún antibiótico y reconozco la importancia de su uso correcto. | 🆕 | **Nutrición y salud** · Los antibióticos; Virus · Resistencia y uso correcto; video «¿Cómo se multiplica un virus?» (por qué un antibiótico no sirve contra un virus) |
 | Reconozco los efectos nocivos del exceso en el consumo de cafeína, tabaco, drogas y licores. | 🆕 | Nutrición y salud · Sustancias que hacen daño |
 | Verifico la utilidad de microorganismos en la industria alimenticia. | 🆕 | Reinos · Microorganismos que trabajan para nosotros |
 | Describo factores culturales y tecnológicos que inciden en la sexualidad y la reproducción humanas. | ✅ | Reproducción |
