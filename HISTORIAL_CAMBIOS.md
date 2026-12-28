@@ -19,6 +19,8 @@
 
 **Auditoría de los videos terminados.** Otros dos agentes (clima; Icfes, MEN y didáctica): nada que impida publicar y las seis claves correctas. Se aplicaron sus observaciones: el CO₂ junto al ozono absorbe la onda que lo toca, los episodios de la gráfica quedan separados por varios años, los letreros breves duran más y el chequeo de la pesca explica el papel del plancton. En el dibujo interactivo de la §04, el rótulo «agua fría» ya no sale sobre el agua cálida en El Niño.
 
+**Revisión de vientos y nubes.** A pedido del docente se comparó cada dibujo con lo que dice la voz en ese momento. Se corrigió: los alisios ya no retroceden al cambiar de fuerza y en La Niña se ven más; la nube y la lluvia aparecen cuando se nombran; en El Niño cambian primero los vientos, luego el agua y después la lluvia; y se ve desaparecer la nube sobre Colombia cuando se dice que se forman menos nubes.
+
 **Currículo.** Efecto invernadero: estándar de 8.° y 9.° sobre contaminación atmosférica; causas del calentamiento global en el DBA 11.5; en 7.° a 10.° va sin DBA propio. Aprendizajes priorizados (SED Bogotá) relacionados: 6.° (gases de las energías no renovables), 7.° (causas del cambio climático), 9.° (calentamiento global) y 10.° (uso del suelo y gases de efecto invernadero). El Niño y La Niña: aprendizaje priorizado de 8.° (SED Bogotá); ningún DBA los nombra.
 
 **Pasos manuales.** Ninguno.
