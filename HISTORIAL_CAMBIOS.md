@@ -6,6 +6,24 @@
 
 ---
 
+## Versión 2.150 — 29 de diciembre de 2026 · Videos de mitosis y meiosis y de la selección natural
+
+**Contexto.** El docente aprobó hacer los 18 videos que faltaban en los tres sitios. Estos son los dos primeros de BioNom.
+
+**Cambios.**
+- `division.html`, sección de comparación: «Mitosis y meiosis» (89 s). Las dos divisiones avanzan lado a lado con la misma célula de cuatro cromosomas.
+- `evolucion.html`, final de «Selección natural»: «¿Cómo actúa la selección natural?» (83 s). El caso del zancudo del dengue y el insecticida: los zancudos no se acostumbran, cambia la población.
+- Cada uno lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. `videos-datos.js` (`?v=4`) y `sw.js` (`bionom-v162`).
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (ciencias naturales; Icfes, currículo del MEN y didáctica) y otros tres revisaron los videos terminados cuadro por cuadro. Las claves de los chequeos son correctas y ningún error impedía publicar. Lo corregido:
+- Mitosis y meiosis: las parejas ya no se cruzan al juntarse y el huso crece con la célula.
+- Selección natural: el letrero dice «Muchas generaciones después»; los resistentes se distinguen desde el comienzo; *Aedes aegypti* va en cursiva.
+
+**Currículo.** Mitosis y meiosis, DBA 6.4 y 9.4; selección natural, DBA 9.6.
+
+**Pasos manuales.** Ninguno. No se puede comprobar el audio de oído desde aquí: un programa lo transcribió y coincide con el guion; el docente da el visto bueno a la pronunciación.
+
+
 ## Versión 2.149 — 28 de diciembre de 2026 · Videos del efecto invernadero y de El Niño y La Niña
 
 **Contexto.** El docente pidió videos que expliquen el efecto invernadero y los fenómenos de El Niño y La Niña.
