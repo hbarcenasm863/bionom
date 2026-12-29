@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'bionom-v162';
+const CACHE = 'bionom-v163';
 const FONT_CACHE = 'bionom-fonts-v1';
 
 const ASSETS = [
@@ -30,6 +30,10 @@ const ASSETS = [
   './videos.js','./videos-datos.js','./video/recorrido-circulatorio.webp','./video/recorrido-respiratorio.webp','./video/viaje-de-un-bocado.webp','./video/un-virus-usa-una-celula.webp','./video/viaje-del-carbono.webp','./video/montanas-que-crean-especies.webp','./video/como-funciona-el-efecto-invernadero.webp','./video/el-nino-y-la-nina.webp',
   './video/mitosis-y-meiosis.webp',
   './video/como-actua-la-seleccion-natural.webp',
+  './video/el-cuadro-de-punnett.webp',
+  './video/por-que-se-ablanda-la-papa.webp',
+  './video/por-que-hay-pocos-jaguares.webp',
+  './video/el-ciclo-menstrual.webp',
   './fotos.js',
   './fotos-datos.js',
   './genetica.html',

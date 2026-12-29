@@ -280,5 +280,117 @@ window.VIDEOS_DATOS={
   ["Cambia la población", "Tres grupos de veinte zancudos, cada vez con más morados. En pantalla: Antes: 10 % resistentes · Después de 1 fumigación: 65 % · Después de 2: 95 % · Modelo simplificado: en la realidad suele tardar más · Ningún zancudo cambió: cambió la población.", "Con cada fumigación aumenta la proporción de resistentes. Ningún zancudo cambió: cambió la población."],
   ["Las tres condiciones", "Tres recuadros con zancudos y sus crías. En pantalla: 1 Variación: hay individuos distintos · 2 Herencia: la diferencia pasa a las crías · 3 Más crías: con insecticida, unos dejan más crías.", "Eso es la selección natural. Necesita tres cosas: que haya variación, que se herede y que unos dejen más crías que otros por esa diferencia."],
   ["Depende del ambiente", "Con insecticida mueren los no resistentes; sin insecticida, viven todos. En pantalla: El insecticida no creó la resistencia: favoreció a quienes ya la tenían · Con insecticida: resistir ayuda · Sin insecticida: resistir puede no servir de nada.", "El insecticida no creó la resistencia: favoreció a quienes ya la tenían. Y la ventaja depende del ambiente: sin insecticida, resistirlo puede no servir de nada."],
-  ["Ahora tú", "Un suelo café con insectos verdes y cafés, y un pájaro. En pantalla: 15 verdes y 5 cafés · El color se hereda · Ve mejor a los verdes · ¿Qué pasará con el tiempo?", "Ahora tú: en un suelo seco y café viven insectos verdes y cafés. Los pájaros ven mejor a los verdes. ¿Qué pasará con el tiempo?"]]}
+  ["Ahora tú", "Un suelo café con insectos verdes y cafés, y un pájaro. En pantalla: 15 verdes y 5 cafés · El color se hereda · Ve mejor a los verdes · ¿Qué pasará con el tiempo?", "Ahora tú: en un suelo seco y café viven insectos verdes y cafés. Los pájaros ven mejor a los verdes. ¿Qué pasará con el tiempo?"]]},
+'el-cuadro-de-punnett':{tit:"¿Dónde quedó el verde? El cuadro de Punnett",src:'video/el-cuadro-de-punnett.mp4',sub:'video/el-cuadro-de-punnett.vtt',img:'video/el-cuadro-de-punnett.webp',seg:86.3,
+ saltos:[["Alelos", 9.1], ["Gametos", 21.2], ["Armar el cuadro", 33.1], ["Llenarlo", 41.9], ["Tres a una", 52.2], ["Es probabilidad", 63.9]],
+ antes:{q:"si cruzas arvejas amarillas y verdes y todas las hijas salen amarillas, ¿qué crees que pasó con el verde?",o:["Se perdió para siempre.", "Se mezcló con el amarillo.", "Sigue en las hijas, pero no se ve.", "No lo sé todavía."]},
+ chk:[
+  {q:"Se cruza una planta Aa (amarilla) con una aa (verde). ¿Qué parte de las hijas se espera que sea verde?",o:[
+   ["La mitad: 50 %.", "Correcto: en el cuadro, dos casillas son Aa y dos son aa."],
+   ["La cuarta parte: 25 %.", "No: eso pasa en el cruce Aa × Aa."],
+   ["Ninguna: el amarillo es dominante.", "No: la que recibe a de los dos progenitores es verde."],
+   ["Todas: el verde estaba en las dos.", "No: la mitad recibe el alelo A."]]},
+  {q:"En una vaina de un cruce Aa × Aa hay cuatro semillas, todas amarillas. ¿Contradice esto la proporción 3 : 1?",o:[
+   ["No: es una probabilidad, y con cuatro semillas puede variar.", "Correcto: cada semilla tiene 25 % de probabilidad de ser verde, sin importar las demás."],
+   ["Sí: de cada cuatro semillas, una tiene que ser verde.", "No: la proporción no se cumple exacta en grupos pequeños."],
+   ["Sí: ya no puede salir una verde en las siguientes vainas.", "No: cada semilla nueva sigue teniendo 25 % de probabilidad de ser verde."],
+   ["No: el alelo verde se perdió en ese cruce.", "No: el resultado es posible, y el alelo verde puede seguir escondido en semillas Aa."]]},
+  {q:"Una planta tiene semillas amarillas y se quiere saber si es AA o Aa. ¿Qué cruce lo muestra mejor?",o:[
+   ["Con una planta verde (aa) y revisar muchas hijas.", "Correcto: si aparece alguna verde, la planta era Aa."],
+   ["Con una planta AA y revisar muchas hijas.", "No: todas saldrían amarillas en los dos casos."],
+   ["Con una planta verde (aa) y revisar una sola hija.", "No: una sola amarilla no permite decidir."],
+   ["Con otra amarilla de alelos desconocidos y contar pocas hijas.", "No: si no se conoce la otra planta, el resultado se puede explicar de varias formas."]]}],
+ trans:[
+  ["La pregunta", "Una planta de semillas amarillas y otra de semillas verdes; las hijas son todas amarillas. En pantalla: De raza pura · ¿Dónde quedó el verde?", "Mendel cruzó arvejas amarillas con verdes, de raza pura. Todas las hijas salieron amarillas. ¿Dónde quedó el verde?"],
+  ["Alelos", "Tres parejas de cromosomas con sus alelos y la semilla que dan. En pantalla: A: amarillo, dominante · a: verde, recesivo · AA y Aa: amarilla · aa: verde.", "Cada planta tiene dos alelos para el color, uno de cada progenitor. El amarillo es dominante: basta uno para verlo. El verde es recesivo: necesita los dos."],
+  ["Gametos", "La planta AA da gametos A; la aa, gametos a. En pantalla: Cada gameto lleva un solo alelo · Todas Aa · El verde está escondido.", "Al formar los gametos, los dos alelos se separan. Una planta dio el alelo amarillo y la otra, el verde. Todas las hijas tienen los dos: el verde está escondido."],
+  ["Armar el cuadro", "Un cuadro de cuatro casillas vacías. En pantalla: Aa × Aa · Arriba: gametos de una · A la izquierda: gametos de la otra.", "Ahora cruza dos de esas hijas. Dibuja un cuadro: arriba, los gametos de una; a la izquierda, los de la otra."],
+  ["Llenarlo", "Las cuatro casillas se llenan una por una. En pantalla: 1 AA · 2 Aa · 1 aa.", "Llena cada casilla con la letra de arriba y la de la izquierda. Quedan una con dos dominantes, dos con uno de cada uno y una con dos recesivos."],
+  ["Tres a una", "Tres casillas amarillas y una verde. En pantalla: 3 amarillas : 1 verde · 75 % y 25 % · Mendel contó 6022 amarillas y 2001 verdes · 6022 ÷ 2001 = 3,01.", "Tres casillas dan amarillo y una da verde. ¡El verde reaparece! Mendel contó seis mil veintidós amarillas y dos mil una verdes: casi tres a uno."],
+  ["Es probabilidad", "Tres vainas de cuatro semillas con 0, 2 y 1 verdes; luego 2000 semillas. En pantalla: Con pocas, varía mucho · Con muchas, se acerca a 3 : 1 · Ejemplo: 2000 semillas, 503 verdes.", "Ojo: es una probabilidad. De cuatro semillas pueden salir cero verdes, o dos. Con miles, el resultado se acerca a tres a uno."],
+  ["Ahora tú", "Una planta Aa y una aa, con el cuadro vacío. En pantalla: ¿Qué parte será verde?", "Ahora tú: cruza una amarilla que lleva el verde escondido con una verde. ¿Qué parte de las hijas esperas que sea verde?"]]},
+'por-que-se-ablanda-la-papa':{tit:"¿Por qué se ablanda la papa en agua salada?",src:'video/por-que-se-ablanda-la-papa.mp4',sub:'video/por-que-se-ablanda-la-papa.vtt',img:'video/por-que-se-ablanda-la-papa.webp',seg:77.6,
+ saltos:[["La membrana", 11.0], ["Ósmosis", 19.1], ["Glóbulo rojo", 27.5], ["Célula vegetal", 39.7], ["La papa", 49.6], ["En la vida diaria", 57.4]],
+ antes:{q:"¿por qué crees que una papa se ablanda en agua muy salada?",o:["Porque sale agua de sus células.", "Porque la sal entra y la derrite.", "Porque la sal rompe la pared de sus células.", "No lo sé todavía."]},
+ chk:[
+  {q:"Se pone una uva pasa, llena de azúcar, en agua sola. ¿Qué le pasa?",o:[
+   ["Le entra agua y se hincha.", "Correcto: adentro hay más azúcar disuelta que afuera."],
+   ["Le sale agua y se arruga más.", "No: eso pasaría si afuera hubiera más azúcar o sal."],
+   ["Le entra azúcar del agua y se endurece.", "No: el agua sola no tiene azúcar."],
+   ["No cambia, porque la piel no deja pasar nada.", "No: el agua sí pasa."]]},
+  {q:"¿Por qué un glóbulo rojo puede reventar en agua sin sal y una célula de papa no?",o:[
+   ["Porque la pared de la célula de papa la sostiene.", "Correcto: a las dos les entra agua, pero la pared resiste."],
+   ["Porque a la célula de papa no le entra agua.", "No: sí le entra; por eso queda firme."],
+   ["Porque el glóbulo rojo tiene una pared más dura.", "No: el glóbulo rojo no tiene pared."],
+   ["Porque al glóbulo rojo le sale el agua.", "No: en agua sin sal, el agua entra."]]},
+  {q:"Un grupo quiere saber si la cantidad de sal cambia la masa de la papa. ¿Qué debe hacer?",o:[
+   ["Usar trozos iguales en agua con distinta sal y pesarlos antes y después.", "Correcto: solo cambia la sal, y la masa muestra si entró o salió agua."],
+   ["Usar trozos de distinto tamaño en agua con la misma sal.", "No: así no cambia la sal, que es lo que quieren probar."],
+   ["Usar trozos de distinto tamaño en agua con distinta sal y pesarlos solo al final.", "No: si los trozos eran distintos y no se pesaron al comienzo, no se sabe cuánto cambió cada uno."],
+   ["Usar un trozo en agua salada por un día y otro en agua sola por una hora.", "No: cambia también el tiempo."]]}],
+ trans:[
+  ["La pregunta", "Dos trozos de papa iguales: en agua sola sigue firme; en agua con mucha sal queda blando y pesa menos. En pantalla: ¿Qué pasó?", "Dos trozos de papa: uno en agua sola y otro en agua muy salada. Horas después, el de agua salada está blando y pesa menos. ¿Qué pasó?"],
+  ["La membrana", "Una membrana con poros: pasan las bolas azules del agua y rebotan los cuadros naranjas de la sal. En pantalla: Membrana semipermeable · Pasa el agua · La sal casi no pasa.", "La membrana de la célula es semipermeable: deja pasar el agua con facilidad, pero la sal casi no."],
+  ["Ósmosis", "Dos lados separados por la membrana; pasa más agua hacia el lado con más sal y su nivel sube. En pantalla: Menos sal · Más sal · Pasa más · Pasa menos.", "El agua cruza en los dos sentidos, pero pasa más hacia el lado con más sal disuelta. Eso es la ósmosis."],
+  ["Glóbulo rojo", "Un glóbulo rojo en tres vasos. En pantalla: Agua sin sal: entra agua, se hincha y puede reventar · Agua con mucha sal: sale agua, se arruga · 0,9 % de sal: sigue igual.", "Mira un glóbulo rojo. En agua sin sal, le entra agua y puede reventar. En agua muy salada, la pierde y se arruga. Con cero coma nueve por ciento de sal, sigue igual."],
+  ["Célula vegetal", "Una célula vegetal en agua y otra en agua salada, con la membrana separada de la pared. En pantalla: Firme: la pared la sostiene · Pierde agua y se afloja.", "La célula vegetal tiene pared. En agua sola se hincha, pero la pared la sostiene y queda firme. En agua salada pierde agua y se afloja."],
+  ["La papa", "Los dos trozos de papa con flechas de agua. En pantalla: Agua sola: entra más agua · Agua salada: sale más agua · Perdió agua: quedó blanda y con menos masa.", "Vuelve a la papa: en el agua salada salió agua de sus células. Por eso quedó blanda y perdió masa."],
+  ["En la vida diaria", "Carne con sal y una planta que se marchita. En pantalla: Los microbios pierden agua · Regada con agua de mar: pierde agua y se marchita.", "Por eso la sal conserva la carne: los microbios pierden agua. Y por eso una planta regada con agua de mar se marchita."],
+  ["Ahora tú", "Uvas pasas en un vaso de agua. En pantalla: Adentro, mucha azúcar · ¿Qué le pasará?", "Ahora tú: pones una uva pasa, llena de azúcar, en agua sola. ¿Qué le pasará?"]]},
+'por-que-hay-pocos-jaguares':{tit:"¿Por qué hay tan pocos jaguares?",src:'video/por-que-hay-pocos-jaguares.mp4',sub:'video/por-que-hay-pocos-jaguares.vtt',img:'video/por-que-hay-pocos-jaguares.webp',seg:86.2,
+ saltos:[["El camino de la energía", 7.6], ["Lo que se pierde", 19.1], ["La pirámide", 30.8], ["Arriba llega poca", 41.5], ["Materia y energía", 52.1], ["Si falta el pasto", 62.0]],
+ antes:{q:"¿por qué crees que en un ecosistema hay muchas plantas y pocos animales cazadores grandes?",o:["Porque los cazadores se pelean entre ellos.", "Porque arriba de la cadena llega poca energía.", "Porque las plantas no se mueren.", "No lo sé todavía."]},
+ chk:[
+  {q:"En una laguna, el fitoplancton tiene 20 000 kJ y los peces pequeños que lo comen, 2000 kJ. ¿Cuánto se espera en los peces grandes que comen a los pequeños?",o:[
+   ["Cerca de 200 kJ.", "Correcto: pasa cerca del 10 % de 2000."],
+   ["Cerca de 2000 kJ.", "No: los peces pequeños gastan la mayor parte y sale como calor."],
+   ["Cerca de 18 000 kJ.", "No: eso es lo que no pasó del fitoplancton a los peces pequeños."],
+   ["Cerca de 20 000 kJ.", "No: la energía disponible disminuye en cada paso."]]},
+  {q:"¿A dónde va la mayor parte de la energía que un chigüiro come y no queda en su cuerpo?",o:[
+   ["Sale como calor mientras vive y se mueve.", "Correcto: moverse, respirar y mantener la temperatura cuesta energía. Otra parte queda en las heces."],
+   ["Se destruye y deja de existir.", "No: la energía no se destruye; se transforma en calor."],
+   ["Vuelve al pasto para que crezca de nuevo.", "No: el pasto usa la energía del Sol; del suelo toma nutrientes, no energía."],
+   ["Pasa completa al jaguar que se lo come.", "No: el jaguar solo recibe la que quedó en el cuerpo."]]},
+  {q:"Un grupo afirma: «si hay menos pasto, habrá menos jaguares». ¿Qué datos permiten comprobarlo?",o:[
+   ["Pasto, chigüiros y jaguares de la zona por varios años.", "Correcto: así se ve si los tres cambian juntos."],
+   ["El número de jaguares de la zona en un solo mes.", "No: un dato aislado no muestra un cambio."],
+   ["La masa de un jaguar y la de un chigüiro adultos.", "No: eso no dice cuántos hay."],
+   ["El pasto de una zona y los jaguares de otra lejana.", "No: hay que comparar la misma cadena."]]}],
+ trans:[
+  ["La pregunta", "Un llano con mucho pasto, siete chigüiros y un jaguar. En pantalla: ¿Por qué tan pocos?", "En los Llanos hay muchísimo pasto, muchos chigüiros y muy pocos jaguares. ¿Por qué tan pocos?"],
+  ["El camino de la energía", "Sol, pasto, chigüiro y jaguar unidos por flechas. En pantalla: Productor · Consumidor primario · Consumidor secundario · Flecha: hacia dónde va la energía.", "El pasto capta energía del Sol: es el productor. El chigüiro se come el pasto y el jaguar se come al chigüiro. La flecha indica hacia dónde va la energía."],
+  ["Lo que se pierde", "Una barra que reparte lo que come el chigüiro. En pantalla: Come 1000 kJ · Moverse, respirar, calentarse: calor · Heces: para los descomponedores · En su cuerpo queda cerca del 10 % · Valores didácticos.", "El chigüiro no guarda toda la energía que come. Gasta la mayor parte en vivir y sale como calor; otra parte queda en las heces. En su cuerpo queda cerca del diez por ciento."],
+  ["La pirámide", "Cuatro escalones que se arman. En pantalla: Productor: 10 000 kJ · Consumidor primario: 1000 · Secundario: 100 · Terciario: 10 · Regla del 10 %: aproximada, entre 5 y 20 % · El ancho no está a escala.", "En cada paso queda disponible cerca de una décima parte. De diez mil kilojulios en el pasto, llegan mil al siguiente nivel, luego cien y luego diez."],
+  ["Arriba llega poca", "La pirámide con pasto, cuatro chigüiros y un jaguar. En pantalla: Un jaguar necesita muchos chigüiros · Por eso las cadenas son cortas.", "Por eso arriba caben pocos: un jaguar necesita muchos chigüiros, y los chigüiros, muchísimo pasto. Y por eso las cadenas son cortas."],
+  ["Materia y energía", "A la izquierda, un ciclo entre el pasto, el chigüiro y los descomponedores; a la derecha, la luz entra y sale calor. En pantalla: La materia se recicla · La energía no.", "Los descomponedores devuelven los nutrientes al suelo: la materia se recicla. La energía no: entra como luz y sale como calor."],
+  ["Si falta el pasto", "La mitad del pasto se cambia por un cultivo y los tres niveles se encogen. En pantalla: Antes · Después · Cuidar al jaguar es cuidar toda la cadena.", "Si se pierde la mitad del pasto, hay energía para menos chigüiros y para menos jaguares. Cuidar al jaguar es cuidar toda la cadena."],
+  ["Ahora tú", "Fitoplancton, peces pequeños y peces grandes. En pantalla: 20 000 kJ · 2000 kJ · ? kJ · ¿Cuánta energía esperas?", "Ahora tú: el fitoplancton de una laguna tiene veinte mil kilojulios y los peces pequeños, dos mil. ¿Cuánto esperas en los peces grandes?"]]},
+'el-ciclo-menstrual':{tit:"¿Qué pasa en el ciclo menstrual?",src:'video/el-ciclo-menstrual.mp4',sub:'video/el-ciclo-menstrual.vtt',img:'video/el-ciclo-menstrual.webp',seg:84.5,
+ saltos:[["Los órganos", 9.5], ["La menstruación", 19.0], ["La ovulación", 30.4], ["La progesterona", 40.4], ["Con y sin fecundación", 49.1], ["La implantación", 60.1]],
+ antes:{q:"¿dónde crees que se une normalmente el espermatozoide con el óvulo?",o:["En el útero.", "En el ovario.", "En la trompa de Falopio.", "No lo sé todavía."]},
+ chk:[
+  {q:"La ovulación ocurre unos 14 días antes de la siguiente menstruación. En un ciclo de 35 días, ¿hacia qué día ocurre?",o:[
+   ["Hacia el día 21.", "Correcto: 35 − 14 = 21. Es una estimación: el cuerpo puede variar de un ciclo a otro."],
+   ["Hacia el día 14.", "No: eso corresponde a un ciclo de 28 días."],
+   ["Hacia el día 18.", "No: esa es la mitad del ciclo; hay que restar 14 días desde el final."],
+   ["Hacia el día 35.", "No: ese es el final del ciclo."]]},
+  {q:"Si no hay fecundación, ¿por qué se desprende el endometrio?",o:[
+   ["Porque bajan el estrógeno y la progesterona.", "Correcto: sin esas hormonas, el endometrio no se mantiene."],
+   ["Porque sube la hormona LH y lo rompe.", "No: el aumento de LH causa la ovulación, unas dos semanas antes."],
+   ["Porque el óvulo lo empuja al salir del ovario.", "No: el óvulo va por la trompa y no empuja el endometrio."],
+   ["Porque la sangre está sucia y debe salir.", "No: no es sangre sucia; es tejido que ya no se necesita."]]},
+  {q:"Una estudiante tiene ciclos de 24, 31 y 27 días y quiere saber si puede calcular el día exacto de su ovulación con el calendario. ¿Qué es correcto decirle?",o:[
+   ["No puede: sus ciclos varían y solo obtiene una estimación.", "Correcto: por eso contar días es poco seguro como método anticonceptivo."],
+   ["Sí puede: siempre es el día 14, sin importar la duración.", "No: depende de cuánto dure cada ciclo."],
+   ["Sí puede: basta con dividir cada ciclo entre dos.", "No: lo más estable son los días que van de la ovulación a la siguiente menstruación."],
+   ["No puede: con esos ciclos no hay ovulación.", "No: ciclos entre 21 y 35 días son normales y puede haber ovulación."]]}],
+ trans:[
+  ["La pregunta", "Un calendario de 28 días con los cinco primeros marcados. En pantalla: 28 días en promedio · Normal: entre 21 y 35 (en la adolescencia varía más) · Es un proceso natural · ¿Qué pasa adentro?", "Cada mes, el cuerpo de muchas mujeres se prepara para un posible embarazo. Es un proceso natural. ¿Qué pasa adentro?"],
+  ["Los órganos", "Un esquema visto de frente. En pantalla: Ovario · Trompa de Falopio · Útero · Endometrio: capa interna.", "En los ovarios maduran los óvulos. Las trompas llegan al útero, cubierto por dentro por una capa que cambia: el endometrio."],
+  ["La menstruación", "El endometrio se desprende y sale; en el ovario crece un folículo con un óvulo. En pantalla: Días 1 a 5, más o menos.", "El ciclo empieza el primer día de la menstruación: el endometrio se desprende y sale. Mientras tanto, en el ovario crece un folículo con un óvulo."],
+  ["La ovulación", "El endometrio crece; una gráfica muestra subir el estrógeno y después la LH, y el óvulo sale del ovario. En pantalla: Ovulación: cerca del día 14 en un ciclo de 28.", "El estrógeno hace crecer el endometrio de nuevo. Luego sube otra hormona, la LH, y el ovario suelta el óvulo: es la ovulación."],
+  ["La progesterona", "El óvulo entra a la trompa y el folículo queda como cuerpo lúteo. En pantalla: El óvulo vive cerca de 1 día · Progesterona: mantiene listo el endometrio.", "El óvulo entra a la trompa y vive cerca de un día. El ovario produce progesterona, que mantiene listo el endometrio."],
+  ["Con y sin fecundación", "Dos recuadros. En pantalla: Sin fecundación: bajan las hormonas → menstruación · Con fecundación: en la trompa se forma el cigoto.", "Si no hay fecundación, bajan las hormonas y empieza otro ciclo. Si un espermatozoide llega al óvulo, se unen en la trompa y se forma el cigoto."],
+  ["La implantación", "El cigoto se divide mientras viaja por la trompa hasta el útero. En pantalla: Cigoto · 2 células · 4 células · Mórula · Blastocisto · Hacia el día 7 después de la fecundación: implantación · La menstruación se suspende.", "El cigoto se divide mientras viaja. Unos siete días después se implanta en el endometrio, y la menstruación se suspende."],
+  ["Ahora tú", "Dos ciclos, uno de 28 y otro de 35 días. En pantalla: Ovulación: día 14 · Pista: la ovulación ocurre unos 14 días antes de la siguiente menstruación · ¿Hacia qué día ocurre la ovulación?", "Ahora tú: la ovulación ocurre unos catorce días antes de la siguiente menstruación. En un ciclo de treinta y cinco días, ¿hacia qué día ocurre?"]]}
 };

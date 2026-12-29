@@ -6,6 +6,31 @@
 
 ---
 
+## Versión 2.151 — 29 de diciembre de 2026 · Videos de Punnett, ósmosis, pirámide de energía y ciclo menstrual
+
+**Contexto.** Se terminaron los otros cuatro videos de BioNom de la lista que aprobó el docente.
+
+**Cambios.**
+- `genetica.html`: el cuadro de Punnett, con las arvejas de Mendel.
+- `celula.html`: la ósmosis, a partir de una papa que se ablanda en agua salada.
+- `ecosistemas.html`: por qué hay pocos jaguares (la energía en la cadena del pasto, el chigüiro y el jaguar).
+- `reproduccion.html`: el ciclo menstrual y las hormonas.
+- Cada uno lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. `videos-datos.js` (`?v=5`) y `sw.js` (`bionom-v163`).
+
+**Auditoría.** Dos agentes expertos revisaron los guiones antes de grabar (ciencias naturales; Icfes, currículo del MEN y didáctica) y otros cuatro, en dos grupos, revisaron los videos cuadro por cuadro. Todas las claves de las preguntas son correctas. Se corrigió lo que señalaron:
+- Ósmosis: el agua pasa por los poros de la membrana y se lee completo «Membrana separada».
+- Pirámide: ahora sí aparece «Regla del 10 %: aproximada, entre 5 y 20 %» y los niveles salen junto con la voz.
+- Ciclo menstrual: después de la ovulación el folículo queda vacío, se aclara que en la adolescencia el ciclo varía más, y el signo de pregunta ya no señala un día equivocado.
+- Punnett: las flechas muestran que cada semilla recibe un alelo de cada progenitor.
+
+**Currículo.** Punnett, DBA 9.4; ósmosis, DBA 6.4; pirámide de energía, DBA 7.3; ciclo menstrual, DBA 8.4, con apoyo en 8.5.
+
+**Voz.** Desde aquí no se puede oír el audio: un programa lo transcribe y se compara con el guion. El docente da el visto bueno a la pronunciación.
+
+**Pasos manuales.** Ninguno.
+
+**Pendiente.** El docente revisa las vistas previas antes de publicar en `main`.
+
 ## Versión 2.150 — 29 de diciembre de 2026 · Videos de mitosis y meiosis y de la selección natural
 
 **Contexto.** El docente aprobó hacer los 18 videos que faltaban en los tres sitios. Estos son los dos primeros de BioNom.
@@ -21,7 +46,7 @@
 
 **Currículo.** Mitosis y meiosis, DBA 6.4 y 9.4; selección natural, DBA 9.6.
 
-**Pasos manuales.** Ninguno. No se puede comprobar el audio de oído desde aquí: un programa lo transcribió y coincide con el guion; el docente da el visto bueno a la pronunciación.
+**Pasos manuales.** Ninguno. Al transcribir el video completo, un programa escribió «mitosis» donde se dice «meiosis»; al repetirlo frase por frase la entendió bien, así que la voz quedó igual. El docente da el visto bueno a la pronunciación.
 
 
 ## Versión 2.149 — 28 de diciembre de 2026 · Videos del efecto invernadero y de El Niño y La Niña
