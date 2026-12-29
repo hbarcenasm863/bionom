@@ -29,7 +29,7 @@
 
 **Pasos manuales.** Ninguno.
 
-**Pendiente.** El docente revisa las vistas previas antes de publicar en `main`.
+**Publicación.** El docente recibió las vistas previas y pidió subir todo a `main`, también los dos videos de la entrada anterior.
 
 ## Versión 2.150 — 29 de diciembre de 2026 · Videos de mitosis y meiosis y de la selección natural
 
