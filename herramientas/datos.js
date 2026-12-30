@@ -62,6 +62,12 @@ function absorber(src, orden) {
 }
 const AF = { I: 'uso', E: 'exp', N: 'ind' };
 const POSICION = /\b(opci[oó]n|opciones|distractor|alternativa)\s+[A-D]\b|\b(primera|segunda|tercera|cuarta|[uú]ltima)( y (primera|segunda|tercera|cuarta|[uú]ltima))?\s+(opci[oó]n|opciones|alternativa)/i;
+/* «B es falsa», «C y D cuentan…»: letra suelta al comenzar una frase. No vale si el enunciado ya llama A, B, C o D a sus muestras, gráficas o sustancias. */
+const LETRA = /(^|[.;:]\s+)(La |Las )?(A( y |, )[B-D]( y [B-D])?|[B-D]( y [B-D]|, [B-D] y [B-D])?)\s+(?=[a-záéíóú])(?!la |las |los |el |una? |partir |pesar |diferencia |veces |menudo |mayor |menor |menos |temperatura|presi[oó]n|pH |estas? |estos? |cada )/;
+function letraSuelta(q) {
+  const x = texto(q.exp); if (!LETRA.test(x)) return false;
+  return !/(^|[^A-Za-zÁ-ú₀-₉])[BD]($|[^A-Za-zÁ-ú₀-₉⁺⁻=≡−-])/.test([q.ctx, q.q, ...(q.o || []), JSON.stringify(q.tabla || ''), JSON.stringify(q.graf || '')].map(v => v && v.source ? v.source : String(v || '')).join(' '));
+}
 function revisar(S, orden) {
   const mal = [], avisos = [], ids = {}, textos = {}; let largas = 0, n = 0;
   for (const t in S) {
@@ -76,6 +82,7 @@ function revisar(S, orden) {
       if (!q.af || !/^(I[1-3]|E[1-3]|N[1-4])$/.test(q.af)) mal.push(donde + 'sin afirmación del Icfes (af)');
       else if (['uso', 'exp', 'ind'].includes(q.c) && AF[q.af[0]] !== q.c) mal.push(donde + 'la afirmación ' + q.af + ' no es de la competencia ' + q.c);
       if (!texto(q.exp)) mal.push(donde + 'sin explicación'); else if (POSICION.test(texto(q.exp))) mal.push(donde + 'la explicación nombra opciones por su posición, y el sitio las baraja');
+      else if (letraSuelta(q)) mal.push(donde + 'la explicación llama a las opciones por su letra («B es falsa»), y el sitio las baraja');
       const k = t + '|' + texto(q.ctx) + '|' + texto(q.q) + '|' + texto(q.o[q.r || 0]) + '|' + (q.f || '') + J(q.tabla || q.graf || q.esq || ''); if (textos[k]) mal.push(donde + 'repetida (igual a ' + textos[k] + ')'); textos[k] = q.id;
       if (!q.fijo && !q.r && !q.fuente) { const L = q.o.map(x => texto(x).length), m = Math.max(L[1], L[2], L[3]); if (L[0] - m >= 5 && L[0] / m >= 1.15) largas++; }
     });
