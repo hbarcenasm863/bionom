@@ -36,6 +36,7 @@ const ASSETS = [
   './video/el-ciclo-menstrual.webp',
   './video/del-gen-a-la-proteina.webp',
   './video/para-que-respiran-las-celulas.webp',
+  './video/tipos-de-mutaciones.webp',
   './fotos.js',
   './fotos-datos.js',
   './genetica.html',

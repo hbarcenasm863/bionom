@@ -6,20 +6,22 @@
 
 ---
 
-## Versión 2.152 — 30 de diciembre de 2026 · Videos del gen a la proteína y de la respiración celular
+## Versión 2.152 — 30 de diciembre de 2026 · Videos del gen a la proteína, la respiración celular y los tipos de mutaciones
 
-**Contexto.** El docente pidió estos dos videos y revisarlos antes de publicarlos.
+**Contexto.** El docente pidió estos videos y revisarlos antes de publicarlos.
 
 **Cambios.**
 - `genetica.html`, «Del gen a la proteína»: «¿Cómo se pasa de un gen a una proteína?» (94 s), con el gen de la beta-globina.
 - `celula.html`, «Fotosíntesis y respiración celular»: «¿Para qué respiramos? La respiración celular» (94 s). No nombra las etapas (eso es de 10.°).
+- `genetica.html`, «Mutaciones»: «¿Qué tipos de mutaciones hay?» (107 s): génicas (silenciosa, cambio de sentido, sin sentido, deleción e inserción) y cromosómicas (de trozos y de número), causas y herencia.
 - Cada uno lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. `videos-datos.js` (`?v=6`) y `sw.js` (`bionom-v164`).
 
 **Auditoría.** Cuatro agentes expertos: dos revisaron los guiones (ciencias naturales; Icfes, currículo del MEN y didáctica) y dos revisaron los videos cuadro por cuadro. Las seis claves son correctas. Se corrigió, entre otras cosas:
 - Gen: se marcan los extremos 3′ y 5′ y la cadena molde, porque sin ellos el primer chequeo tenía dos respuestas defendibles; el mensajero sale por un poro; la anemia falciforme queda junto al codón que la causa; la voz dice que los cambios también dan diversidad.
 - Respiración: la mitocondria no crea la energía; entran 6 O₂, como en la ecuación; el agua entra por la raíz; la glucosa queda en la planta; la sangre con CO₂ es rojo oscuro, no azul; el oxígeno no desaparece antes de que la voz lo nombre.
+- Mutaciones (otros cuatro agentes, dos del guion y dos del video): claves correctas. Los trozos del cromosoma van con números para no confundirlos con las letras del ADN; se aclara que las letras son del ARN copiado del gen; el segundo chequeo tenía datos poco posibles; se heredan las mutaciones de los gametos y de las células que los forman; la trisomía 21 se explica sin tono de alarma ni de culpa.
 
-**Currículo.** Del gen a la proteína, DBA 9.5; respiración celular, DBA 6.4 y, en parte, 7.3 (no trata redes tróficas).
+**Currículo.** Del gen a la proteína, DBA 9.5; respiración celular, DBA 6.4 y, en parte, 7.3 (no trata redes tróficas); mutaciones, DBA 9.5, con los nombres de los cambios de trozos marcados como profundización de 10.°–11.°
 
 **Voz.** Un programa transcribe el audio y se compara con el guion; el docente da el visto bueno a la pronunciación.
 
