@@ -392,5 +392,61 @@ window.VIDEOS_DATOS={
   ["La progesterona", "El óvulo entra a la trompa y el folículo queda como cuerpo lúteo. En pantalla: El óvulo vive cerca de 1 día · Progesterona: mantiene listo el endometrio.", "El óvulo entra a la trompa y vive cerca de un día. El ovario produce progesterona, que mantiene listo el endometrio."],
   ["Con y sin fecundación", "Dos recuadros. En pantalla: Sin fecundación: bajan las hormonas → menstruación · Con fecundación: en la trompa se forma el cigoto.", "Si no hay fecundación, bajan las hormonas y empieza otro ciclo. Si un espermatozoide llega al óvulo, se unen en la trompa y se forma el cigoto."],
   ["La implantación", "El cigoto se divide mientras viaja por la trompa hasta el útero. En pantalla: Cigoto · 2 células · 4 células · Mórula · Blastocisto · Hacia el día 7 después de la fecundación: implantación · La menstruación se suspende.", "El cigoto se divide mientras viaja. Unos siete días después se implanta en el endometrio, y la menstruación se suspende."],
-  ["Ahora tú", "Dos ciclos, uno de 28 y otro de 35 días. En pantalla: Ovulación: día 14 · Pista: la ovulación ocurre unos 14 días antes de la siguiente menstruación · ¿Hacia qué día ocurre la ovulación?", "Ahora tú: la ovulación ocurre unos catorce días antes de la siguiente menstruación. En un ciclo de treinta y cinco días, ¿hacia qué día ocurre?"]]}
+  ["Ahora tú", "Dos ciclos, uno de 28 y otro de 35 días. En pantalla: Ovulación: día 14 · Pista: la ovulación ocurre unos 14 días antes de la siguiente menstruación · ¿Hacia qué día ocurre la ovulación?", "Ahora tú: la ovulación ocurre unos catorce días antes de la siguiente menstruación. En un ciclo de treinta y cinco días, ¿hacia qué día ocurre?"]]},
+'del-gen-a-la-proteina':{tit:"¿Cómo se pasa de un gen a una proteína?",src:'video/del-gen-a-la-proteina.mp4',sub:'video/del-gen-a-la-proteina.vtt',img:'video/del-gen-a-la-proteina.webp',seg:94.0,
+ saltos:[["Dónde ocurre", 9.2], ["Transcripción", 19.7], ["Sale el mensajero", 32.9], ["Traducción", 42.3], ["La proteína", 53.9], ["Si cambia una letra", 65.3]],
+ antes:{q:"las proteínas se fabrican fuera del núcleo, pero la receta está en el ADN. ¿Cómo crees que llega la receta?",o:["El ADN sale del núcleo y vuelve.", "Una copia del gen sale del núcleo.", "El ADN se convierte en proteína y sale.", "No lo sé todavía."]},
+ chk:[
+  {q:"En la cadena molde del ADN dice 3′-A C G-5′, y el ARN mensajero se arma en ese mismo orden. ¿Qué codón queda y qué aminoácido le corresponde? Tabla: ACG, treonina; UGC, cisteína; UCG, serina.",o:[
+   ["UGC, que corresponde a cisteína.", "Correcto: frente a A va U, frente a C va G y frente a G va C."],
+   ["ACG, que corresponde a treonina.", "No: el ARN no repite las letras de la cadena molde; pone las que se emparejan con ellas."],
+   ["UCG, que corresponde a serina.", "No: ahí solo cambió la A por U; frente a C va G y frente a G va C."],
+   ["TGC, que corresponde a cisteína.", "No: el ARN no tiene T; en su lugar lleva U."]]},
+  {q:"Un medicamento impide que salgan del núcleo nuevos ARN mensajeros. ¿Qué pasará en esa célula cuando se gasten los que ya estaban afuera?",o:[
+   ["Deja de fabricar proteínas nuevas en los ribosomas.", "Correcto: los ribosomas están afuera y, sin mensajeros, no tienen qué leer."],
+   ["Pierde el ADN que tenía guardado en el núcleo.", "No: el ADN no se gasta ni se va; sigue en el núcleo."],
+   ["Fabrica las proteínas dentro del núcleo.", "No: la traducción ocurre en los ribosomas, fuera del núcleo."],
+   ["El ADN sale del núcleo para reemplazar al mensajero.", "No: el ADN no sale; por eso hace falta la copia."]]},
+  {q:"En un gen cambia una letra, y el codón CUU del mensajero pasa a ser CUC. Los dos corresponden a leucina. ¿Qué se espera en la proteína y en el fenotipo?",o:[
+   ["Que los dos sigan iguales, porque los aminoácidos son los mismos.", "Correcto: varios codones pueden corresponder al mismo aminoácido, y la misma proteína da el mismo fenotipo."],
+   ["Que no se fabrique la proteína, porque el gen tiene un error.", "No: el ribosoma lee CUC y sigue; solo un codón de parada detiene la lectura."],
+   ["Que los dos cambien, porque toda mutación daña la proteína.", "No: la forma depende de los aminoácidos, y aquí son los mismos."],
+   ["Que la proteína tenga un aminoácido de más, porque el gen cambió.", "No: cambió una letra, no se agregó ninguna."]]}],
+ trans:[
+  ["La pregunta", "Glóbulos rojos en un vaso y una célula de la médula ósea con un gen marcado en su ADN. En pantalla: Hemoglobina: lleva el oxígeno · Seguimos el gen de una de sus cadenas: la beta-globina.", "Tu sangre es roja por una proteína: la hemoglobina. Su receta está en los genes. ¿Cómo se pasa de un gen a una proteína?"],
+  ["Dónde ocurre", "El ADN dentro del núcleo, los ribosomas afuera y una copia que va de un lugar al otro. En pantalla: ADN: no sale · ARN mensajero: la copia.", "El ADN no sale del núcleo, y las proteínas se fabrican afuera, en los ribosomas. Por eso sale una copia del gen: el ARN mensajero."],
+  ["Transcripción", "El ADN se abre y una enzima arma el ARN frente a la cadena molde. En pantalla: ADN 3′ TAC CAC GTA GAC 5′ · ARN 5′ AUG GUG CAU CUG 3′ · C→G, G→C, T→A, A→U · El ARN usa U en vez de T.", "Primero, la transcripción: una enzima lee una cadena del ADN y arma el ARN. Las letras van por parejas: la G con C, y la U con A. El ARN no tiene T."],
+  ["Sale el mensajero", "El mensajero sale por un poro y un ribosoma se une a él. En pantalla: El ADN se queda · Profundización 10.°–11.°: antes de salir, el mensajero se recorta y se protege.", "El mensajero se prepara y sale por un poro del núcleo. El ADN se queda adentro. Afuera, un ribosoma se une al mensajero."],
+  ["Traducción", "El ribosoma lee los codones y llegan los ARN de transferencia. En pantalla: Codón: tres letras · AUG → metionina · GUG → valina.", "Ahora, la traducción. El ribosoma lee de a tres letras: cada trío es un codón. Para cada codón, un ARN de transferencia trae un aminoácido."],
+  ["La proteína", "La cadena crece hasta el codón de parada UAA, se suelta y se pliega. En pantalla: Beta-globina · Hemoglobina: dos cadenas beta y dos cadenas alfa.", "El ribosoma avanza y une los aminoácidos en una cadena. Un codón de parada indica el final. La cadena se pliega y toma su forma."],
+  ["Si cambia una letra", "Tres codones con su aminoácido y la forma del glóbulo rojo. En pantalla: GAG → glutamato → redondo · GUG → valina → forma de hoz · GAA → glutamato → redondo · Cambia el fenotipo: anemia falciforme, si los dos alelos tienen el cambio · Las mutaciones también dan diversidad.", "¿Y si cambia una sola letra del gen? En la hemoglobina, un cambio así puede darle al glóbulo rojo forma de hoz. Otros cambios dejan igual la proteína. Y los cambios en el ADN también dan diversidad."],
+  ["Ahora tú", "La cadena molde 3′ ACG 5′ y tres casillas vacías. En pantalla: Tabla: ACG, treonina; UGC, cisteína; UCG, serina · ¿Qué aminoácido le corresponde?", "Ahora tú: mira las tres letras del ADN. ¿Qué codón tendrá el mensajero? Búscalo en la tabla: ¿qué aminoácido le corresponde?"]]},
+'para-que-respiran-las-celulas':{tit:"¿Para qué respiramos? La respiración celular",src:'video/para-que-respiran-las-celulas.mp4',sub:'video/para-que-respiran-las-celulas.vtt',img:'video/para-que-respiran-las-celulas.webp',seg:93.9,
+ saltos:[["Respirar no es lo mismo", 8.8], ["Dos lugares", 20.1], ["La energía", 32.5], ["Entra y sale", 45.4], ["Más trabajo", 55.1], ["Las plantas", 67.0]],
+ antes:{q:"cuando corres respiras más rápido. ¿Para qué crees que usan tus células ese oxígeno?",o:["Para enfriarse.", "Para sacar energía de la glucosa.", "Para convertirlo en sangre.", "No lo sé todavía."]},
+ chk:[
+  {q:"A una célula del músculo le llegan glucosa y oxígeno, pero sus mitocondrias están dañadas. ¿Qué le va a faltar?",o:[
+   ["Suficiente ATP para contraerse y trabajar.", "Correcto: casi todo el ATP se produce en la mitocondria con ayuda del oxígeno."],
+   ["Glucosa para alimentarse.", "No: la glucosa sigue llegando por la sangre; lo que falla es aprovecharla."],
+   ["Oxígeno, que la mitocondria fabrica.", "No: la mitocondria no produce oxígeno, lo usa."],
+   ["Nada, porque ya tiene glucosa y oxígeno.", "No: tenerlos no basta; sin mitocondrias sanas se produce muy poco ATP."]]},
+  {q:"Se guarda una planta de fríjol en una caja oscura y bien cerrada, sin entrada de aire, con un medidor de CO₂. ¿Qué se espera en las primeras horas?",o:[
+   ["El CO₂ sube, porque la planta respira y no hace fotosíntesis.", "Correcto: sin luz no gasta CO₂, pero sus células lo siguen produciendo."],
+   ["El CO₂ baja, porque la planta lo toma siempre.", "No: sin luz, el fríjol no hace fotosíntesis y no gasta ese CO₂."],
+   ["El CO₂ no cambia, porque las plantas no respiran.", "No: las células de las plantas también tienen mitocondrias y respiran."],
+   ["El CO₂ no cambia, porque una planta quieta no gasta energía.", "No: aunque no se mueva, gasta energía para vivir y crecer."]]},
+  {q:"Se mide cuánto oxígeno usa y cuánto CO₂ produce por minuto una persona, primero en reposo y luego corriendo. ¿Qué se espera?",o:[
+   ["Corriendo: usa más oxígeno y produce más CO₂.", "Correcto: sus músculos hacen más respiración celular para reponer el ATP."],
+   ["Corriendo: usa más oxígeno y produce menos CO₂.", "No: los dos aumentan juntos; el CO₂ es un producto del mismo proceso."],
+   ["Corriendo: usa menos oxígeno y produce más CO₂.", "No: para producir más ATP hace falta más oxígeno."],
+   ["Corriendo: usa igual oxígeno y produce igual CO₂.", "No: los músculos gastan más ATP, así que aumenta la respiración celular."]]}],
+ trans:[
+  ["La pregunta", "Una niña corre y respira más rápido; se acerca una de sus células. En pantalla: ¿Para qué tanto aire?", "Corres y empiezas a respirar más rápido. ¿Para qué necesita tanto aire tu cuerpo? La respuesta está dentro de tus células."],
+  ["Respirar no es lo mismo", "Los pulmones, la sangre y una célula con su mitocondria. En pantalla: Respirar: entra y sale aire · Oxígeno: de los pulmones · Glucosa: de los alimentos · Respiración celular.", "Respirar es mover aire en los pulmones. La sangre lleva oxígeno y glucosa a las células, y allí ocurre otro proceso: la respiración celular."],
+  ["Dos lugares", "La glucosa se parte en dos y los pedazos entran a la mitocondria. En pantalla: 1. En el citoplasma: se parte en dos · 2. En la mitocondria: se usa el oxígeno · Sale CO₂.", "Primero, la glucosa se parte en dos fuera de la mitocondria. Después, esos pedazos entran a ella y se terminan de deshacer con ayuda del oxígeno."],
+  ["La energía", "Una llama junto a una escalera por la que baja la energía y carga pilas de ATP. En pantalla: Quemar: todo de golpe · Célula: poco a poco · ATP: lleva energía lista para usar · La energía no se crea: pasa de la glucosa al ATP y al calor.", "La energía ya estaba en la glucosa: la mitocondria no la crea. La célula la saca poco a poco, y no de golpe como el fuego. Una parte pasa al ATP y el resto sale como calor."],
+  ["Entra y sale", "Glucosa y oxígeno forman dióxido de carbono y agua; el CO₂ va por la sangre a los pulmones. En pantalla: + energía (ATP y calor) · C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O · Lo exhalas.", "Al final quedan dióxido de carbono y agua. El dióxido de carbono viaja por la sangre hasta los pulmones, y lo botas al exhalar."],
+  ["Más trabajo", "Una célula del corazón llena de mitocondrias y una de la piel con pocas. En pantalla: Las mitocondrias ocupan cerca de un tercio · Más trabajo → más ATP → más oxígeno.", "Las células que más trabajan, como las del corazón, tienen muchas mitocondrias. Al correr, tus músculos gastan más ATP: por eso respiras más rápido."],
+  ["Las plantas", "Una planta de día y de noche. En pantalla: Respiración celular, en las dos · Fotosíntesis, solo de día: entran CO₂ y agua, se produce glucosa y sale oxígeno · Lo que una produce, la otra lo usa.", "Las plantas también hacen respiración celular, de día y de noche. Con luz hacen, además, fotosíntesis: con dióxido de carbono y agua producen glucosa y oxígeno."],
+  ["Ahora tú", "Una célula del músculo con las mitocondrias dañadas. En pantalla: Hay glucosa · Hay oxígeno · ¿Qué le faltará?", "Ahora tú: a una célula del músculo le llegan glucosa y oxígeno, pero sus mitocondrias están dañadas. ¿Qué le va a faltar?"]]}
 };
