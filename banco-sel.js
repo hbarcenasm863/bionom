@@ -150,6 +150,7 @@ function filtrar(){
     if(F.datos==='si'&&!it.datos)return false;
     if(F.datos==='mdec'&&!it.q.mdec)return false;
     if(F.datos==='sinmdec'&&it.q.mdec)return false;
+    if(F.datos==='prof'&&!it.q.prof)return false;
     if(qlow&&it.texto.indexOf(qlow)<0)return false;
     return true;
   });
@@ -163,6 +164,7 @@ function tarjeta(it,sel){
     '<span class="bs-t">'+nombreComp(it.c)+(it.af?' · '+e(it.af):'')+'</span>'+
     it.dba.map(function(d){return '<span class="bs-t">DBA '+e(d)+'</span>';}).join('')+
     (q.ev?'<span class="bs-t" title="Evidencia del Marco de referencia Saber 11.° (Icfes, 2019)">Evidencia '+e(q.ev)+'</span>':'')+(q.nd?'<span class="bs-t" title="Nivel de desempeño Saber 11.° que exige la pregunta">Nivel '+e(q.nd)+'</span>':'')+
+    (q.prof?'<span class="bs-t" title="Exige mecanismos de reacción: no sale al azar en guías, talleres ni evaluaciones">Profundización</span>':'')+
     (q.mdec?'<span class="bs-t" title="Método MDEC: modelo propio del docente, sin DBA ni estándar">Método MDEC</span>':'')+
     (q.icfes?'<span class="bs-t">Oficial Icfes '+e(q.icfes)+'</span>':'')+(it.datos?'<span class="bs-t">Con datos</span>':'');
   return '<div class="bs-q'+(sel?' on':'')+'" data-k="'+e(it.key)+'"><div class="bs-cab"><input type="checkbox" aria-label="Elegir esta pregunta"'+(sel?' checked':'')+'><div style="flex:1"><div class="bs-tags">'+tags+'</div>'+
@@ -189,7 +191,7 @@ function pintar(){
   var h='<div class="bsel"><h3>📚 Banco de preguntas</h3><p class="bs-sub">Filtra por grado, DBA, estándar básico o aprendizaje priorizado, elige las preguntas y úsalas en las guías, talleres y evaluaciones. Hay '+items.length+' preguntas tipo Saber 11.</p>'+
    '<div class="bs-filtros">'+selectHTML('bs-grado','Grado',gOpts,F.grado)+selectHTML('bs-dba','DBA (MEN, 2016)',dOpts,F.dba)+selectHTML('bs-est','Estándar básico (MEN, 2004)',eOpts,F.est)+selectHTML('bs-pri','Aprendizaje priorizado (SED Bogotá, 2025)',pOpts,F.pri)+
    selectHTML('bs-tema','Tema',tOpts,F.tema)+selectHTML('bs-comp','Competencia',[['uso','Uso comprensivo'],['exp','Explicación de fenómenos'],['ind','Indagación']],F.comp)+selectHTML('bs-af','Afirmación (Icfes)',aOpts,F.af)+selectHTML('bs-nd','Nivel de desempeño (Icfes)',[['1','Nivel 1'],['2','Nivel 2'],['3','Nivel 3'],['4','Nivel 4']],F.nd)+
-   selectHTML('bs-datos','Datos y tipo',[['si','Con tabla o gráfica'],['mdec','Solo método MDEC'],['sinmdec','Sin método MDEC']],F.datos)+
+   selectHTML('bs-datos','Datos y tipo',[['si','Con tabla o gráfica'],['mdec','Solo método MDEC'],['sinmdec','Sin método MDEC']].concat(TODAS.some(function(x){return x.q.prof;})?[['prof','Solo Profundización']]:[]),F.datos)+
    '<div><label for="bs-q">Buscar en el texto</label><input type="search" id="bs-q" value="'+e(F.q)+'" placeholder="palabra o frase"></div></div>'+
    infoRef()+
    '<div class="bs-barra" id="bs-sel"><b>'+e(resumenSel())+'</b>'+

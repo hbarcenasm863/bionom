@@ -241,9 +241,9 @@
     </div>
     <div class="dato ojo">El alcohol, el cigarrillo y otras drogas pasan a través de la placenta y pueden causar daños graves al bebé, sobre todo en las primeras semanas, cuando se forman los órganos. Por eso el control prenatal empieza lo antes posible.</div>
     <div class="aviso-s">💬 Un embarazo en la adolescencia tiene más riesgos para la salud de la madre y del bebé y puede cambiar el proyecto de vida. Conocer el cuerpo y los métodos anticonceptivos ayuda a decidir de manera informada y responsable.</div>
-      <div class="chequeo" data-ok="2" data-exp="El espermatozoide se encuentra con el óvulo en la trompa de Falopio. El cigoto baja hacia el útero mientras se divide y hacia el día 7 se implanta.">
-      <div class="q">¿Dónde ocurre normalmente la fecundación?</div>
-      <div class="ops"><button class="op" data-por="En el útero se implanta el embrión unos días después, pero la fecundación ocurre antes.">En el útero.</button><button class="op" data-por="En el ovario madura el óvulo; luego sale hacia la trompa.">En el ovario.</button><button class="op">En la trompa de Falopio.</button></div>
+      <div class="chequeo" data-ok="0" data-exp="El cigoto se divide mientras baja por la trompa. Hacia el día 7 el blastocisto se implanta en el endometrio, que le da alimento hasta que se forma la placenta.">
+      <div class="q">¿Dónde se implanta el embrión, hacia el día 7 después de la fecundación?</div>
+      <div class="ops"><button class="op">En el endometrio, la capa interna del útero.</button><button class="op" data-por="En la trompa ocurre la fecundación; de ahí el embrión baja al útero.">En la pared de la trompa de Falopio.</button><button class="op" data-por="Del ovario sale el óvulo; el embrión no vuelve allí.">En el ovario del que salió el óvulo.</button></div>
     </div>
   </section>
 
@@ -539,7 +539,7 @@ function grafCiclo(dia){var cv=document.getElementById('ciclo-c'),c=cv.getContex
   CUR.forEach(function(k,i){var lx=X(17)+i*92;c.fillStyle=k[2];c.fillRect(lx,py+2,14,4);c.font='700 12px Outfit';c.fillText(k[1],lx+18,py+8);});
   // endometrio
   for(var d=1;d<=28;d+=0.5){var e=hormonas(d).endo;c.fillStyle='rgba(217,121,141,'+(0.35+e*0.5)+')';c.fillRect(X(d),H-6-hb*e,X(d+0.5)-X(d)+1,hb*e);}
-  c.fillStyle='#3c5446';c.font='11px Outfit';c.fillText('grosor del endometrio',X(1),H-hb-14+10);
+  c.fillStyle='#3c5446';c.font='11px Outfit';c.fillText('grosor del endometrio',X(8),H-hb-14+10);
   [1,7,14,21,28].forEach(function(d){c.fillText('día '+d,X(d)-14,H-hb-16+0);});
   c.strokeStyle='#10261a';c.lineWidth=2;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(dia),py);c.lineTo(X(dia),H-4);c.stroke();c.setLineDash([]);}
 var dia=document.getElementById('dia');
@@ -555,9 +555,9 @@ dia.oninput=verDia;verDia();
 var SEM=[['Semana 3 · día 1','cigoto','Cigoto','El óvulo fecundado (día 1 después de la fecundación): una sola célula con 46 cromosomas. Empieza a dividirse por mitosis mientras baja por la trompa.'],
  ['Semana 3','blasto','Blastocisto','Una esfera hueca de unas 100 células que, hacia el día 7 después de la fecundación, llega al útero y se implanta en el endometrio. Las células de adentro formarán al bebé; las de afuera, la placenta.'],
  ['Semana 6','s4','Embrión en forma de C','(4 semanas después de la fecundación). Se forman el tubo neural (futuro cerebro y médula espinal) y el corazón, que ya late: en una ecografía se puede ver su latido. Tiene una pequeña cola.'],
- ['Semana 8','s6','Ojos y extremidades','(6 semanas después de la fecundación). Aparecen los esbozos de brazos y piernas y se forman los ojos. El corazón late unas 150 veces por minuto, el doble que el de la madre.'],
+ ['Semana 8','s6','Ojos y extremidades','(6 semanas después de la fecundación). Los brazos y las piernas ya tienen forma de paletas y se forman los ojos. El corazón late unas 150 veces por minuto, el doble que el de la madre.'],
  ['Semana 10','s8','Fin de la etapa de embrión','(8 semanas después de la fecundación). Todos los órganos principales ya están formados y se ven los dedos. Desde ahora se llama <b>feto</b>. Las semanas anteriores son el periodo más sensible al alcohol, al cigarrillo y a los medicamentos.'],
- ['Semana 12','s12','Fin del primer trimestre','Mueve brazos y piernas, aunque la madre aún no lo siente. Sus órganos sexuales ya se formaron, aunque en la ecografía se distinguen bien desde la semana 16 a 20.'],
+ ['Semana 12','s12','Fin del primer trimestre','Mueve brazos y piernas, aunque la madre aún no lo siente. Sus órganos sexuales empiezan a distinguirse; en la ecografía se ven bien desde las semanas 16 a 20.'],
  ['Semana 20','s20','Segundo trimestre','La madre siente sus movimientos. Ya oye sonidos, como los latidos y la voz de su madre.'],
  ['Semana 28','s28','Tercer trimestre','Abre los ojos y duerme y despierta en ciclos. Los pulmones siguen madurando.'],
  ['Semana 36','s36','Cabeza abajo','Gana peso rápidamente y casi siempre gira cabeza abajo para el parto.'],

@@ -126,7 +126,7 @@
 
   <section class="sec" id="meiosis">
     <h2><span class="n">05</span> La meiosis</h2>
-    <p class="lead">Para formar óvulos y espermatozoides (o, en las plantas, las células que darán el polen), la célula hace <b>dos divisiones seguidas</b> y reparte <b>un cromosoma de cada pareja</b>. Esta célula tiene dos parejas de cromosomas (rojo: de la madre; azul: del padre). Las letras A, a, B y b marcan versiones de un mismo gen, llamadas <span class="term" data-def="Cada una de las versiones de un mismo gen, por ejemplo semilla amarilla (A) o verde (a).">alelos</span>: síguelas.</p>
+    <p class="lead">Para formar óvulos y espermatozoides (o, en las plantas, las células que darán el polen), la célula hace <b>dos divisiones seguidas</b> y reparte <b>un cromosoma de cada pareja</b>. Esta célula tiene dos parejas de cromosomas (rojo: de la madre; azul: del padre). Las letras A y a marcan las dos versiones de un gen, y B y b, las de otro gen. Esas versiones se llaman <span class="term" data-def="Cada una de las versiones de un mismo gen, por ejemplo semilla amarilla (A) o verde (a).">alelos</span>: síguelas.</p>
     <h3>🎬 La película en 3D</h3>
     <p>Las dos divisiones de la meiosis, paso a paso, con entrecruzamiento y alelos. Toca «Otra orientación» para ver cómo cambia el reparto.</p>
     <div class="card" id="peli-meiosis" data-pantalla="La meiosis en 3D" data-div3d="meiosis"><p class="ayuda" data-msg>Cargando la película 3D…</p></div>
@@ -250,7 +250,7 @@ function cr(x,y,col,alelo,largo,doble,cruce){ // cromosoma vertical; doble = dos
   var h=largo,w=6,s='';
   function una(dx,c2){return '<rect x="'+(x+dx-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="3" fill="'+col+'"/>'+(c2?'<rect x="'+(x+dx-w/2)+'" y="'+(y+h/2-h*0.35)+'" width="'+w+'" height="'+(h*0.35)+'" rx="3" fill="'+c2+'"/>':'');}
   if(doble){s+=una(-4)+una(4,cruce||null);s+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="#333"/>';}else s+=una(0,cruce||null);
-  s+='<text x="'+(x+(doble?12:8))+'" y="'+(y-h/2+12)+'" style="font:800 12px JetBrains Mono" fill="#10261a">'+alelo+'</text>';
+  var zq=doble&&((mk===2&&(x===150||x===205))||(mk===3&&x===168));s+='<text x="'+(x+(zq?-19:doble?12:8))+'" y="'+(y-h/2+12)+'" style="font:800 12px JetBrains Mono" fill="#10261a">'+alelo+'</text>';
   return s;
 }
 function cel(x,y,rx,ry,dentro,borde){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="#fff4ee" stroke="'+(borde||'#e07a5f')+'" stroke-width="3"/>'+dentro;}

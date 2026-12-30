@@ -43,10 +43,16 @@ function replicacion(paso,u){
   // puentes entre las cadenas viejas mientras siguen unidas
   for(i=0;i<NB;i++){var a2=ab(i);o+=puente(X(i),yT[i]+8,yB[i]-8,1-a2/.35);}
   // cadenas nuevas (verdes) y sus puentes con las viejas
-  for(i=0;i<n;i++){o+=puente(X(i),145+dy1+8,189+dy1-8,1)+puente(X(i),255+dy2+8,299+dy2-8,1);}
-  if(n>0){var p1=[],p2=[];for(i=0;i<n;i++){p1.push([X(i),201+dy1]);p2.push([X(i),243+dy2]);}
-    o+=linea(p1,NUEVA,4)+linea(p2,NUEVA,4);
-    for(i=0;i<n;i++)o+=caja(X(i),189+dy1,MOLDE[i],{nueva:1})+caja(X(i),255+dy2,CODIF[i],{nueva:1});}
+  // La copia de abajo va de corrido (→). La de arriba se arma por pedazos: 3 tramos que crecen al revés (←).
+  var TR=11,visto=function(i){if(paso!==2)return true;var k=Math.floor(i/TR),fin=Math.min(NB,k*TR+TR)-1;return fin-i<n-k*TR;};
+  for(i=0;i<n;i++)o+=puente(X(i),255+dy2+8,299+dy2-8,1);
+  if(n>0)for(i=0;i<NB;i++)if(visto(i))o+=puente(X(i),145+dy1+8,189+dy1-8,1);
+  if(n>0){var p1=[],p2=[];for(i=0;i<n;i++)p2.push([X(i),243+dy2]);
+    if(paso===2){for(var k=0;k*TR<NB;k++){p1=[];for(i=k*TR;i<Math.min(NB,k*TR+TR);i++)if(visto(i))p1.push([X(i),201]);o+=linea(p1,NUEVA,4);}}
+    else{for(i=0;i<NB;i++)p1.push([X(i),201+dy1]);o+=linea(p1,NUEVA,4);}
+    o+=linea(p2,NUEVA,4);
+    for(i=0;i<n;i++)o+=caja(X(i),255+dy2,CODIF[i],{nueva:1});
+    for(i=0;i<NB;i++)if(visto(i))o+=caja(X(i),189+dy1,MOLDE[i],{nueva:1});}
   // cadenas viejas (azul oscuro)
   var q1=[],q2=[];for(i=0;i<NB;i++){q1.push([X(i),yT[i]-12+(paso>=2?dy1:0)]);q2.push([X(i),yB[i]+12+(paso>=2?dy2:0)]);}
   o+=linea(q1,VIEJA,4)+linea(q2,VIEJA,4);
@@ -57,8 +63,9 @@ function replicacion(paso,u){
   if(hx!==null&&hx<660){var ym=222;
     o+='<path d="M'+(hx-16)+' '+(ym-34)+' Q'+(hx+26)+' '+ym+' '+(hx-16)+' '+(ym+34)+' Q'+(hx-4)+' '+ym+' '+(hx-16)+' '+(ym-34)+' Z" fill="#7c3aed" opacity=".85"/>'+T(hx,345,'helicasa',{s:13,c:'#6d28d9'});}
   if(paso===2&&n<NB){var px=X(Math.max(0,n-1))+10;
-    o+='<ellipse cx="'+px+'" cy="167" rx="17" ry="12" fill="#fb923c" opacity=".85"/><ellipse cx="'+px+'" cy="277" rx="17" ry="12" fill="#fb923c" opacity=".85"/>'+T(px,118,'ADN polimerasa',{s:12,c:'#c2410c'});
-    if(u<.3)o+=T(X(0)+30,348,'la primasa pone un cebador para empezar',{a:'start',s:12,c:'#be185d'});}
+    var kt=Math.floor(Math.max(0,n-1)/TR),fk=Math.min(NB,kt*TR+TR)-1,px1=X(Math.max(kt*TR,fk-(n-kt*TR)+1))-10;
+    o+='<ellipse cx="'+px1+'" cy="167" rx="17" ry="12" fill="#fb923c" opacity=".85"/><ellipse cx="'+px+'" cy="277" rx="17" ry="12" fill="#fb923c" opacity=".85"/>'+T(340,112,'← por pedazos (fragmentos de Okazaki)',{s:13,c:'#c2410c'})+T(340,338,'de corrido →',{s:13,c:'#c2410c'})+T(34,112,'● ADN polimerasa',{a:'start',s:12,c:'#c2410c'});
+    if(u<.3)o+=T(34,358,'la primasa pone un cebador para empezar',{a:'start',s:12,c:'#be185d'});}
   if(paso===3){o+=T(646,145+dy1-24,'Molécula 1',{a:'end',s:13,c:'#334155',op:u})+T(646,299+dy2+34,'Molécula 2',{a:'end',s:13,c:'#334155',op:u});
     o+='<g opacity="'+u.toFixed(2)+'"><line x1="34" y1="350" x2="60" y2="350" stroke="'+VIEJA+'" stroke-width="5"/>'+T(66,355,'cadena vieja',{a:'start',s:12,c:VIEJA})+'<line x1="170" y1="350" x2="196" y2="350" stroke="'+NUEVA+'" stroke-width="5"/>'+T(202,355,'cadena nueva',{a:'start',s:12,c:'#15803d'})+'</g>';}
   return o;
@@ -78,7 +85,7 @@ function adn2(px,abre,op){ // ADN del gen; se abre cerca de la polimerasa
   for(i=0;i<NB;i++){var d=px==null?99:X(i)-px,a=abre*(d>-36&&d<28?1:d>-50&&d<=-36?(d+50)/14:d>=28&&d<40?(40-d)/12:0);yt.push(YT-16*a);yb.push(YB+16*a);o+=puente(X(i),yt[i]+8,yb[i]-8,1-a/.35);}
   o+=linea(yt.map(function(y,i){return [X(i),y-12];}),VIEJA,4)+linea(yb.map(function(y,i){return [X(i),y+12];}),VIEJA,4);
   for(i=0;i<NB;i++)o+=caja(X(i),yt[i],CODIF[i])+caja(X(i),yb[i],MOLDE[i]);
-  o+=T(34,YT-28,'cadena codificante',{a:'start',s:12,c:VIEJA})+T(34,YB+36,'cadena molde (la que se lee)',{a:'start',s:12,c:VIEJA});
+  o+=T(34,YT-28,'cadena codificante',{a:'start',s:12,c:VIEJA,op:px==null||px>190?1:0})+T(34,YB+60,'cadena molde (la que se lee)',{a:'start',s:12,c:VIEJA});
   o+='<path d="M'+(X(I0)-8)+' '+(YB+24)+' L'+(X(I0)-8)+' '+(YB+30)+' L'+(X(I1-1)+8)+' '+(YB+30)+' L'+(X(I1-1)+8)+' '+(YB+24)+'" fill="none" stroke="#64748b" stroke-width="1.5"/>'+T((X(I0)+X(I1-1))/2,YB+44,'intrón',{s:11,c:'#475569'});
   return o+'</g>';
 }
@@ -201,7 +208,7 @@ var CAPS=[{n:'Replicación',e:'🧬',lugar:'núcleo',f:replicacion,vb:[0,78,680,
 var PASOS=[
  [0,0,2500,'El ADN: dos cadenas unidas','El ADN está en el núcleo. Tiene dos cadenas unidas por sus bases, que siempre se emparejan igual: <b>A con T</b> y <b>C con G</b>. Antes de que la célula se divida, el ADN se copia completo: eso es la <b>replicación</b>.'],
  [0,1,4500,'La helicasa abre el ADN','La enzima <b>helicasa</b> avanza como un cierre que se abre: rompe los puentes de hidrógeno entre las bases y separa las dos cadenas. Cada cadena va a servir de <b>molde</b>.'],
- [0,2,6500,'La ADN polimerasa copia cada cadena','La <b>primasa</b> pone un cebador corto de ARN. Luego la <b>ADN polimerasa</b> recorre cada cadena vieja y le pone enfrente el nucleótido que le corresponde: A frente a T y C frente a G. Las cadenas nuevas se ven en verde. Como solo construye de <b>5′ a 3′</b> y las cadenas van en sentidos opuestos, una se copia por pedazos (fragmentos de Okazaki).'],
+ [0,2,6500,'La ADN polimerasa copia cada cadena','La <b>primasa</b> pone un cebador corto de ARN. Luego la <b>ADN polimerasa</b> recorre cada cadena vieja y le pone enfrente el nucleótido que le corresponde: A frente a T y C frente a G. Las cadenas nuevas se ven en verde. Como solo construye de <b>5′ a 3′</b> y las cadenas van en sentidos opuestos, una se copia por pedazos (fragmentos de Okazaki), que la enzima ADN ligasa une.'],
  [0,3,2600,'Dos moléculas iguales','Resultan <b>dos moléculas de ADN idénticas</b>. Cada una tiene una cadena vieja (azul) y una nueva (verde): por eso la replicación es <b>semiconservativa</b>. Una molécula va para cada célula hija.'],
  [1,0,3000,'La ARN polimerasa llega al gen','Para fabricar una proteína no se copia todo el ADN: solo <b>un gen</b>. La <b>ARN polimerasa</b> se pega al <b>promotor</b>, justo antes de la parte que se copia. De las dos cadenas, solo se lee una: la <b>cadena molde</b>.'],
  [1,1,14000,'Copia la cadena molde en ARN','La ARN polimerasa abre un tramo pequeño del ADN y avanza. Frente a cada base de la cadena molde pone la base de ARN que le corresponde: frente a C pone G, frente a G pone C, frente a T pone A y <b>frente a A pone U</b>, porque el ARN no tiene T sino <b>U (uracilo)</b>. El ARN siempre crece en un solo sentido, del extremo <b>5′ al 3′</b>.'],

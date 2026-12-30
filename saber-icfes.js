@@ -95,6 +95,8 @@ function tieneCtx(q){return !!(q.icfes||(q.ctx&&String(q.ctx).replace(/<[^>]+>/g
    Devuelve las preguntas en orden mezclado. */
 function elegir(pool,n,r,op){
   op=op||{};var prio=op.prioIcfes!==false;
+  // Las de Profundización (prof:1) exigen mecanismos: solo salen si el docente las escoge en el Banco de preguntas.
+  pool=pool.filter(function(q){return !q.prof;});
   if(!n||!pool.length)return [];
   var cubo={uso:[],exp:[],ind:[]},mez=mezclar(pool,r);
   // Las oficiales tienen prioridad, pero como máximo la mitad de la prueba:

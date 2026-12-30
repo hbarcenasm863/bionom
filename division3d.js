@@ -213,7 +213,7 @@ function meiosis(ori){
   // lado[i]: -1 si el cromosoma i va al polo izquierdo en la anafase I
   lado[0]=ori[0]>0?-1:1;lado[1]=-lado[0];lado[2]=ori[1]>0?-1:1;lado[3]=-lado[2];
   interfase(P);
-  F.push({n:'Interfase',t:'Como en la mitosis, la célula <b>copia su ADN</b> antes de empezar. Esta célula tiene 2 parejas de cromosomas homólogos (rojo: de la madre; azul: del padre). Las letras A, a, B y b son versiones de un gen (alelos).',P:clon(P),att:null});
+  F.push({n:'Interfase',t:'Como en la mitosis, la célula <b>copia su ADN</b> antes de empezar. Esta célula tiene 2 parejas de cromosomas homólogos (rojo: de la madre; azul: del padre). Las letras A y a son los alelos (versiones) de un gen; B y b, los de otro gen.',P:clon(P),att:null});
   var PC=[[-0.3,0.8,0.2],[0.4,-0.8,-0.2]],PQ=[qE(.5,.4,.3),qE(1.3,.2,.8)];
   function pares(P,d,sw){
     for(var p=0;p<2;p++){var q=PQ[p],lx=new V3(1,0,0).applyQuaternion(q);
@@ -224,7 +224,7 @@ function meiosis(ori){
   F.push({n:'Profase I: se juntan las parejas',t:'Los cromosomas se condensan y cada uno busca a su <b>pareja homóloga</b> (el rojo con el azul del mismo tamaño). Se aparean y forman una <b>tétrada</b>: cuatro cromátidas juntas.',P:clon(P),att:null});
   P=clon(P);pares(P,0.24,1);
   for(var p=0;p<2;p++){var q=PQ[p],Lr=p?1.0:1.45,off=new V3(0,0.2*Lr,0).applyQuaternion(q);P.qui[p]={p:[PC[p][0]+off.x,PC[p][1]+off.y,PC[p][2]+off.z],v:1};}
-  F.push({n:'Profase I: entrecruzamiento',t:'Las cromátidas de los dos homólogos se cruzan y <b>intercambian trozos</b> (puntos naranjas). Fíjate en los extremos: ahora dos de las cuatro cromátidas de cada pareja (una de cada homólogo) mezclan segmentos del padre y de la madre; las otras dos quedan iguales. Esto ayuda a que los gametos sean distintos.',P:clon(P),att:null});
+  F.push({n:'Profase I: entrecruzamiento',t:'Las cromátidas de los dos homólogos se cruzan e <b>intercambian trozos</b> (puntos naranjas). Fíjate en los extremos: ahora dos de las cuatro cromátidas de cada pareja (una de cada homólogo) mezclan segmentos del padre y de la madre; las otras dos quedan iguales. Esto ayuda a que los gametos sean distintos.',P:clon(P),att:null});
   P=clon(P);P.nuc[0].o=0;P.ku=1;P.as=.35;P.qui[0].v=0;P.qui[1].v=0;att=[];
   for(i=0;i<4;i++){var py=i<2?0.95:-0.95;
     for(j=0;j<2;j++){P.cro[i*2+j]={p:[lado[i]*0.42,py,0],q:qa(qE(Math.PI/2,0,0)),a:0.2,sep:0.05,h:0,v:1,sw:1};att[i*2+j]=lado[i]<0?0:1;}}

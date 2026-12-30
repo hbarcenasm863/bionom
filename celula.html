@@ -281,7 +281,7 @@
       <div class="flip"><div class="in"><div class="fr"><span class="e">📤</span><b>Exocitosis</b><small>toca para voltear</small></div><div class="bk">Vesículas del aparato de Golgi se funden con la membrana y sueltan su contenido afuera: así salen las hormonas y las enzimas digestivas.</div></div></div>
       <div class="flip"><div class="in"><div class="fr"><span class="e">🔋</span><b>Bomba de sodio y potasio</b><small>toca para voltear</small></div><div class="bk">Proteína de la membrana que <b>gasta energía</b> para mover sustancias «cuesta arriba», de donde hay poco a donde hay mucho. Así la célula mantiene adentro lo que necesita.</div></div></div>
     </div>
-    <div class="dato">Una membrana semipermeable deja pasar unas sustancias y otras no, como un colador. No la confundas con el efecto invernadero, que es otra cosa: la atmósfera deja entrar la luz del Sol, pero gases como el CO₂ y el metano retienen parte del calor. Lo verás en el módulo de <a href="ambiente.html">ambiente</a>.</div>
+    <div class="dato">Una membrana semipermeable deja pasar unas sustancias y otras no, como un colador.</div>
     <h3 style="margin-top:18px">🎯 Clasifica membranas y cubiertas según su permeabilidad</h3>
     <p>Una cubierta <b>permeable</b> deja pasar casi todo; una <b>semipermeable</b> (selectiva) deja pasar unas sustancias y otras no; una <b>impermeable</b> casi no deja pasar el agua.</p>
     <div class="card" id="clas-mem"></div>
@@ -353,7 +353,7 @@
     <h3 style="margin-top:18px">Las etapas, paso a paso <span class="nivel-prof" title="Contenido de profundización para 10.° y 11.°">Profundización 10.°–11.°</span></h3>
     <div class="pasos" data-titulo="Fotosíntesis">
       <div class="paso" data-t="Luz"><h3>1. Fase luminosa (en los tilacoides)</h3><p>La clorofila absorbe la luz. Con esa energía se rompe el agua (H₂O): se libera <b>oxígeno</b> al aire y se fabrican moléculas cargadas de energía (ATP y NADPH). Solo ocurre con luz.</p></div>
-      <div class="paso" data-t="Calvin"><h3>2. Fase oscura o ciclo de Calvin (en el estroma)</h3><p>Con el ATP y el NADPH de la fase anterior, el cloroplasto toma el <b>CO₂</b> del aire y lo fija, una molécula de CO₂ a la vez, y con esos carbonos forma azúcares como la <b>glucosa</b>. Se llama «oscura» porque no usa luz directamente, aunque ocurre de día.</p></div>
+      <div class="paso" data-t="Calvin"><h3>2. Fase oscura o ciclo de Calvin (en el estroma)</h3><p>Con el ATP y el NADPH de la fase anterior, el cloroplasto toma el <b>CO₂</b> del aire y la enzima <b>RuBisCO</b> lo fija, una molécula de CO₂ a la vez: lo une a un azúcar de 5 carbonos. Con esos carbonos forma azúcares como la <b>glucosa</b>. Se llama «oscura» porque no usa luz directamente, aunque ocurre de día.</p></div>
       <div class="paso" data-t="Uso"><h3>3. ¿Qué hace la planta con la glucosa?</h3><p>La usa en su respiración, la guarda como <b>almidón</b> (en la papa, el maíz, la yuca) o la convierte en <b>celulosa</b> para construir sus paredes. Todo lo que comemos viene, al final, de la fotosíntesis.</p></div>
     </div>
     <div class="card" data-pantalla="La respiración celular, paso a paso">
@@ -482,7 +482,7 @@ window.pasoPasteur=function(k){if(pasC.parentNode!==pasF[k].parentNode)pasF[k].p
 /* ═══ Escala ═══ */
 var ESC=[
  {ico:'🥚',t:'Óvulo humano: 0,1 mm',d:'La célula más grande del cuerpo humano. Apenas se alcanza a ver a simple vista, como un punto.',in:'👁️ A simple vista (casi)'},
- {ico:'🥬',t:'Célula de cebolla: 100–200 µm',d:'Las células de la piel de la cebolla se ven muy bien con el microscopio del colegio.',in:'🔬 Microscopio óptico (100×)'},
+ {ico:'🥬',t:'Célula de cebolla: 100–300 µm',d:'Las células de la piel de la cebolla se ven muy bien con el microscopio del colegio.',in:'🔬 Microscopio óptico (100×)'},
  {ico:'🔴',t:'Glóbulo rojo: 7 µm',d:'En una gota de sangre hay unos 250 millones de glóbulos rojos.',in:'🔬 Microscopio óptico (400×)'},
  {ico:'🦠',t:'Bacteria: 1–2 µm',d:'Una bacteria como <i>E. coli</i> mide más o menos lo mismo que una mitocondria. ¡Por algo la teoría endosimbiótica!',in:'🔬 Microscopio óptico (1000×, es el límite)'},
  {ico:'🦠',t:'Virus: 20–300 nm',d:'Los virus son mucho más pequeños que una bacteria y no son células. Un ribosoma mide unos 25 nm.',in:'⚡ Microscopio electrónico'},
@@ -754,7 +754,7 @@ function pintarDif(){
 }
 function bucle(){pasoDif();pintarDif();animD=requestAnimationFrame(bucle);}
 var TXT_TR={simple:'<b>Difusión simple:</b> las partículas pequeñas (como el O₂ y el CO₂) atraviesan la capa de lípidos solas, de donde hay <b>más</b> a donde hay <b>menos</b>, hasta que se reparten parejo. No gasta energía.',
- facil:'<b>Difusión facilitada:</b> partículas como la glucosa o algunos iones no pasan por los lípidos; necesitan una <b>proteína canal</b> (en morado). Siguen yendo a favor de la diferencia de concentración, sin gastar energía.',
+ facil:'<b>Difusión facilitada:</b> partículas como la glucosa y los iones no pasan solas por los lípidos; necesitan una <b>proteína de transporte</b> (en morado). Siguen yendo a favor de la diferencia de concentración, sin gastar energía.',
  activo:'<b>Transporte activo:</b> una <b>proteína bomba</b> (en rojo) mete partículas aunque adentro ya haya más. Va en contra de la diferencia de concentración, así que <b>gasta energía (ATP)</b>. Toca el botón para bombear.'};
 document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){modo=b.getAttribute('data-tr');vistoTr[modo]=1;document.querySelectorAll('[data-tr]').forEach(function(x){x.classList.toggle('on',x===b);});
   document.getElementById('dif-atp').hidden=modo!=='activo';document.getElementById('dif-txt').innerHTML=TXT_TR[modo];iniDif();if(Object.keys(vistoTr).length>=3)BIO.marcarSeccion('transporte');};});

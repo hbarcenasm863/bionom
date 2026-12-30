@@ -14,8 +14,8 @@ var CFG={
   bionom:{scripts:['dba-bio.js','banco.js','docente-datos.js','ahorcado-datos.js'],
     cuentas:{juego:'BANCO_BIO.length',saber:'DOCENTE_DATOS.SABER.length',
       abiertas:'('+SUMA_OBJ+')(DOCENTE_DATOS.ABIERTAS)',palabras:'BANCO_AHORCADO.length'}},
-  chromanom:{scripts:['fundamentos.js','temas-extra.js','temas-11.js','docente-datos.js','mdec-moleculas.js','mdec-saber.js','ahorcado-datos.js'],
-    cuentas:{juego:'FUND_BANCO.length+(window.MDEC_JUEGO_N||0)',saber:'('+SUMA_OBJ+')(DOCENTE_DATOS.SABER)',
+  chromanom:{scripts:['fundamentos.js','temas-extra.js','temas-11.js','temas-lab.js','docente-datos.js','mdec-moleculas.js','mdec-saber.js','ahorcado-datos.js'],
+    cuentas:{juego:'FUND_BANCO.filter(function(q){return !q.saber&&!q.prof;}).length+(window.MDEC_JUEGO_N||0)',saber:'('+SUMA_OBJ+')(DOCENTE_DATOS.SABER)',
       abiertas:'('+SUMA_OBJ+')(DOCENTE_DATOS.ABIERTAS)',palabras:'BANCO_AHORCADO.length'},
     /* el juego de ChromaNom tiene además bancos escritos dentro de juego.html, y las preguntas MDEC que
        arma al cargar (MDEC_JUEGO_N, en mdec-moleculas.js) */
