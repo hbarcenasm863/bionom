@@ -6,6 +6,28 @@
 
 ---
 
+## Versión 2.152 — 30 de diciembre de 2026 · Videos del gen a la proteína, la respiración celular y los tipos de mutaciones
+
+**Contexto.** El docente pidió estos videos y revisarlos antes de publicarlos.
+
+**Cambios.**
+- `genetica.html`, «Del gen a la proteína»: «¿Cómo se pasa de un gen a una proteína?» (115 s), con el gen de la beta-globina. A pedido del docente nombra las enzimas para que los estudiantes de 11.° las conozcan y las comprendan: ARN polimerasa II, espliceosoma, poli-A polimerasa, aminoacil-ARNt sintetasa y peptidil transferasa, y también el factor de liberación.
+- `celula.html`, «Fotosíntesis y respiración celular»: «¿Para qué respiramos? La respiración celular» (94 s). No nombra las etapas (eso es de 10.°).
+- `genetica.html`, «Mutaciones»: «¿Qué tipos de mutaciones hay?» (139 s), con un ejemplo real de cada tipo, a pedido del docente. Génicas, en el gen de la beta-globina: silenciosa (CAU→CAC), cambio de sentido (GAG→GUG, anemia falciforme), sin sentido (CAG→UAG) y deleción de una letra (beta talasemia); se explica la inserción. Cromosómicas: síndrome 5p−, Charcot-Marie-Tooth 1A, hemofilia A, leucemia mieloide crónica, trisomía 21, Turner y Klinefelter. Causas, herencia y efectos (la persistencia de la lactasa como mutación útil).
+- Cada uno lleva pregunta previa, saltos por parte, tres chequeos, subtítulos y transcripción. `videos-datos.js` (`?v=6`) y `sw.js` (`bionom-v164`).
+
+**Auditoría.** Cuatro agentes expertos: dos revisaron los guiones (ciencias naturales; Icfes, currículo del MEN y didáctica) y dos revisaron los videos cuadro por cuadro. Las seis claves son correctas. Se corrigió, entre otras cosas:
+- Gen: se marcan los extremos 3′ y 5′ y la cadena molde, porque sin ellos el primer chequeo tenía dos respuestas defendibles; el mensajero sale por un poro; la anemia falciforme queda junto al codón que la causa; la voz dice que los cambios también dan diversidad.
+- Gen, versión con enzimas: otro agente (bioquímica e Icfes) revisó el guion. Se aclara que la peptidil transferasa es ARN del ribosoma (ribozima), que el factor de liberación es una proteína que reconoce el codón de parada, y que el dibujo del intrón es simplificado. El segundo chequeo ahora pregunta qué se detiene si se bloquea la ARN polimerasa II.
+- Respiración: la mitocondria no crea la energía; entran 6 O₂, como en la ecuación; el agua entra por la raíz; la glucosa queda en la planta; la sangre con CO₂ es rojo oscuro, no azul; el oxígeno no desaparece antes de que la voz lo nombre.
+- Mutaciones (otros cinco agentes: dos del guion, dos del video y uno, genetista, de los ejemplos reales): claves correctas. Los trozos del cromosoma van con números para no confundirlos con las letras del ADN; se aclara que las letras son del ARN copiado del gen; el segundo chequeo tenía datos poco posibles; se heredan las mutaciones de los gametos y de las células que los forman; la trisomía 21 se explica sin tono de alarma ni de culpa.
+
+**Currículo.** Del gen a la proteína, DBA 9.5; respiración celular, DBA 6.4 y, en parte, 7.3 (no trata redes tróficas); mutaciones, DBA 9.5, con los nombres de los cambios de trozos marcados como profundización de 10.°–11.°
+
+**Voz.** El docente oyó «mitococondrias» en la última escena de la respiración celular: se volvió a grabar esa frase. Desde ahora un programa compara palabra por palabra lo que se oye con el guion y repite la frase que salga mal.
+
+**Pasos manuales.** Ninguno. **Publicación.** El docente revisó las vistas previas y aprobó publicarlos.
+
 ## Versión 2.151 — 29 de diciembre de 2026 · Videos de Punnett, ósmosis, pirámide de energía y ciclo menstrual
 
 **Contexto.** Se terminaron los otros cuatro videos de BioNom de la lista que aprobó el docente.
