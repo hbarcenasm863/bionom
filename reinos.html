@@ -210,7 +210,7 @@
     </div>
       <h3 style="margin-top:18px">🧩 Casos para pensar</h3>
     <div class="grid g3">
-      <div class="card"><h3>🐴 La mula: ¿qué es una especie?</h3><p>Un caballo y una burra pueden tener una <b>mula</b>, pero la mula casi siempre es <b>estéril</b>. Por eso el caballo y el burro se consideran <b>especies distintas</b>: no tienen crías fértiles entre sí. Ojo: esta definición no sirve para organismos que no se reproducen sexualmente, como muchas bacterias, ni para los fósiles.</p></div>
+      <div class="card"><h3>🐴 La mula: ¿qué es una especie?</h3><p>Un burro y una yegua pueden tener una <b>mula</b>, pero la mula casi siempre es <b>estéril</b>. Por eso el caballo y el burro se consideran <b>especies distintas</b>: no tienen crías fértiles entre sí. Ojo: esta definición no sirve para organismos que no se reproducen sexualmente, como muchas bacterias, ni para los fósiles.</p></div>
       <div class="card"><h3>🍂 Los líquenes: dos en uno</h3><p>Un <b>liquen</b> es una asociación entre un <b>hongo</b> y un <b>alga</b> (o una cianobacteria): el alga hace fotosíntesis y el hongo da protección y agua. Es una <b>simbiosis</b>. Los líquenes son pioneros en las rocas desnudas y, como son sensibles a la contaminación, indican si el aire está limpio.</p></div>
       <div class="card"><h3>📍 Las especies endémicas</h3><p>Una especie <b>endémica</b> vive solo en una región del mundo. Colombia tiene muchas, como varios frailejones y ranas de los Andes. Si desaparecen de allí, desaparecen del planeta: por eso protegerlas es una responsabilidad de todos.</p></div>
     </div>
@@ -372,7 +372,7 @@ var NODO={
  protozoa:['💧','Protozoa','#7b4bb7',{'Célula':'Eucariota, casi siempre unicelular.','Nutrición':'Sobre todo heterótrofos; se mueven con pseudópodos o flagelos.','Ejemplos':'Amebas, euglenas, tripanosoma (enfermedad de Chagas).'}],
  chromista:['🌊','Chromista','#0e7490',{'Célula':'Eucariota, unicelular o pluricelular.','Origen':'Su línea ganó cloroplastos al tragarse un alga roja.','Ejemplos':'Algas pardas (sargazo), diatomeas, paramecio, plasmodio de la malaria, gota de la papa (Phytophthora).'}],
  fungi:['🍄','Fungi (hongos)','#a16207',{'Célula':'Eucariota.','N.º de células':'Unicelulares (levaduras) o pluricelulares (hifas).','Nutrición':'Heterótrofos por absorción.','Pared':'De quitina.','Ejemplos':'Champiñón, levadura del pan, moho, roya del café.'}],
- plantae:['🌿','Plantae (plantas)','#2e7d4f',{'Célula':'Eucariota con cloroplastos.','N.º de células':'Pluricelulares, casi todos con tejidos (las esponjas no tienen tejidos verdaderos).','Nutrición':'Autótrofos: fotosíntesis.','Pared':'De celulosa.','Ejemplos':'Frailejón, palma de cera, orquídea Cattleya trianae, musgos y helechos.'}],
+ plantae:['🌿','Plantae (plantas)','#2e7d4f',{'Célula':'Eucariota con cloroplastos.','N.º de células':'Pluricelulares, con tejidos.','Nutrición':'Autótrofos: fotosíntesis.','Pared':'De celulosa.','Ejemplos':'Frailejón, palma de cera, orquídea Cattleya trianae, musgos y helechos.'}],
  animalia:['🐾','Animalia (animales)','#c2410c',{'Célula':'Eucariota sin pared celular.','N.º de células':'Pluricelulares, casi todos con tejidos (las esponjas no tienen tejidos verdaderos).','Nutrición':'Heterótrofos por ingestión.','Ejemplos':'Cóndor, jaguar, rana dorada, coral, esponja de mar.'}],
  dBac:['🦠','Dominio Bacteria','#64748b',{'Qué es':'Una de las tres grandes ramas de la vida. Agrupa a las bacterias «verdaderas».','Célula':'Procariota con pared de peptidoglucano.'}],
  dArq:['🌋','Dominio Archaea','#b45309',{'Qué es':'La segunda rama de procariotas. Por sus genes, está más cerca de los eucariotas que de las bacterias.','Célula':'Procariota con membrana de enlaces éter.'}],
@@ -603,7 +603,7 @@ BIO.clasificar(document.getElementById('clas-plantas'),{
 BIO.clasificar(document.getElementById('clas-vert'),{
   cajas:[{id:'pez',titulo:'🐟 Peces'},{id:'anf',titulo:'🐸 Anfibios'},{id:'rep',titulo:'🐊 Reptiles'},{id:'ave',titulo:'🦅 Aves'},{id:'mam',titulo:'🐆 Mamíferos'}],
   fichas:[{t:'Bagre del Magdalena',caja:'pez',exp:'respira por branquias y tiene aletas.'},{t:'Tiburón ballena',caja:'pez',exp:'aunque es enorme, respira por branquias: es un pez.',pista:'Respira por branquias.'},
-   {t:'Rana dorada',caja:'anf',exp:'tiene piel húmeda y sin escamas.'},{t:'Salamandra',caja:'anf',exp:'piel húmeda y larvas en el agua: es un anfibio.',pista:'Parece un lagarto, pero su piel es húmeda y sin escamas.'},
+   {t:'Rana dorada',caja:'anf',exp:'tiene piel húmeda y sin escamas.'},{t:'Salamandra',caja:'anf',exp:'piel húmeda y sin escamas: es un anfibio.',pista:'Parece un lagarto, pero su piel es húmeda y sin escamas.'},
    {t:'Caimán del Orinoco',caja:'rep',exp:'tiene escamas y huevos con cáscara.'},{t:'Tortuga carey',caja:'rep',exp:'tiene escamas y pone huevos en la playa.'},
    {t:'Cóndor de los Andes',caja:'ave',exp:'tiene plumas y pico.'},{t:'Colibrí',caja:'ave',exp:'tiene plumas: es un ave.'},
    {t:'Murciélago',caja:'mam',exp:'tiene pelo y sus crías toman leche.',pista:'Vuela, pero tiene pelo.'},{t:'Delfín rosado',caja:'mam',exp:'respira por pulmones y amamanta a sus crías.',pista:'Vive en el agua, pero respira aire y da leche.'}]});

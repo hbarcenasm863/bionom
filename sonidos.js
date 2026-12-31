@@ -65,7 +65,7 @@ function toca(n,x){if(callado()||!S[n]||!abrir())return;ultimo=Date.now();try{S[
 function pasos(p){return '.pasos[data-alcambiar='+p+'] ';}
 var CLIC=[
   ['.pol','pico'],['#bosque','pico'],
-  ['#an-1,#r-dia,#lev-go,[data-tr],#dif-reset','burbujas'],['#dif-atp','chispa'],
+  ['#an-1,#r-dia,#lev-go,[data-tr]','burbujas'],
   [pasos('pasoPapa')+'[data-c]','gota'],
   ['#lab-re button,#lab-al button,#an-2,#mu-ins','gota'],['#mu-del,#mu-falci','corte'],
   ['#cor-b button','latido'],

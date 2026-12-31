@@ -269,12 +269,10 @@
   <!-- ═══ TRANSPORTE ═══ -->
   <section class="sec" id="transporte">
     <h2><span class="n">07</span> ¿Cómo entran y salen las sustancias?</h2>
-    <p class="lead">La membrana está hecha de una doble capa de lípidos con proteínas incrustadas, como un mosaico que se mueve. Las sustancias la cruzan de dos maneras: <b>sin gastar energía</b> (transporte pasivo), a favor de la diferencia de concentración, o <b>gastando energía</b> (transporte activo), en contra. Prueba los tres modos de la simulación.</p>
-    <div class="card">
-      <div class="chips" role="group" aria-label="Tipo de transporte"><button class="chip on" data-tr="simple">💧 Difusión simple</button><button class="chip" data-tr="facil">🚪 Difusión facilitada</button><button class="chip" data-tr="activo">⚡ Transporte activo</button></div>
-      <canvas id="dif" width="900" height="300" style="width:100%;height:auto;margin-top:10px;border-radius:12px;background:#f4faf6;border:1px solid var(--cn-brd)" aria-label="Simulación de partículas a los dos lados de una membrana"></canvas>
-      <div class="ctrl" style="justify-content:space-between"><span id="dif-cnt" class="marcador" aria-live="polite"></span><span><button type="button" class="cn-btn" id="dif-atp" hidden>⚡ Gastar 1 ATP (bombear)</button> <button type="button" class="cn-btn" id="dif-reset">🔄 Reiniciar</button></span></div>
-      <p id="dif-txt" style="margin-top:6px"></p>
+    <p class="lead">La membrana está hecha de una doble capa de lípidos con proteínas incrustadas, como un mosaico que se mueve. Las sustancias la cruzan de dos maneras: <b>sin gastar energía</b> (transporte pasivo), a favor de la diferencia de concentración, o <b>gastando energía</b> (transporte activo), en contra. Mira los tres casos, uno por uno, y al final compáralos.</p>
+    <div class="card" data-pantalla="Transporte por la membrana">
+      <div class="chips" role="group" aria-label="Tipo de transporte" style="margin-bottom:10px"><button class="chip on" data-tr="0">Difusión simple</button><button class="chip" data-tr="1">Difusión facilitada</button><button class="chip" data-tr="2">Transporte activo</button><button class="chip" data-tr="3">Comparar los tres</button></div>
+      <div id="tr-esc"></div>
     </div>
     <div class="grid g3" style="margin-top:14px">
       <div class="flip"><div class="in"><div class="fr"><span class="e">🍽️</span><b>Endocitosis</b><small>toca para voltear</small></div><div class="bk">La membrana envuelve partículas grandes y forma una vesícula para meterlas a la célula. Así los glóbulos blancos «se comen» a las bacterias (fagocitosis).</div></div></div>
@@ -426,6 +424,7 @@
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=39"></script>
+<script src="escenas.js?v=1"></script>
 <script src="sonidos.js?v=1"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
@@ -723,47 +722,61 @@ function activarF3(){
 })();
 
 /* ═══ Transporte: simulación de partículas ═══ */
-var cv=document.getElementById('dif'),cx=cv.getContext('2d'),modo='simple',P=[],atp=0,animD=null,vistoTr={};
-var MX=450,POROS=[60,150,240];
-function iniDif(){P=[];for(var i=0;i<70;i++)P.push({x:20+Math.random()*(MX-40),y:12+Math.random()*276,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,lado:0});
-  for(i=0;i<10;i++)P.push({x:MX+20+Math.random()*(MX-40),y:12+Math.random()*276,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,lado:1});atp=0;}
-function enPoro(y,ancho){return POROS.some(function(p){return Math.abs(y-p)<ancho;});}
-function pasoDif(){
-  P.forEach(function(p){
-    var nx=p.x+p.vx,ny=p.y+p.vy;
-    if(ny<6||ny>294){p.vy*=-1;ny=p.y;}
-    if(nx<6||nx>894){p.vx*=-1;nx=p.x;}
-    var cruza=(p.x<MX)!==(nx<MX);
-    if(cruza){
-      var puede=modo==='simple'?Math.random()<.18:modo==='facil'?enPoro(ny,16):false;
-      if(!puede){p.vx*=-1;nx=p.x;}
-    }
-    p.x=nx;p.y=ny;p.vx+= (Math.random()-.5)*.4;p.vy+=(Math.random()-.5)*.4;var v=Math.hypot(p.vx,p.vy);if(v>3.2){p.vx*=3.2/v;p.vy*=3.2/v;}
-  });
+(function(){
+var E=ESCENAS,T=E.T,su=E.suave,NAR='#b45309',MOR='#6d3fb0',ROJ='#b42318',visto={},chips=document.querySelectorAll('[data-tr]');
+/* n: [afuera, adentro] al empezar; cruzan 3: d=1 entran, d=-1 salen */
+var C=[{t:'Difusión simple',c:NAR,n:[9,3],q:'O₂',f:'#e8590c',d:1,e:'No gasta energía',v:'de más a menos'},
+ {t:'Difusión facilitada',c:MOR,n:[9,3],q:'glu',f:'#8a5fc7',d:1,e:'No gasta energía',v:'de más a menos',g:'Transportadora'},
+ {t:'Transporte activo',c:ROJ,n:[7,5],q:'Na⁺',f:'#d6336c',d:-1,e:'Gasta 1 ATP',v:'de menos a más',g:'Bomba'}];
+function panel(i,x,w,t,on){
+  var c=C[i],chico=w<200,R=chico?11:15,cols=chico?3:6,ln=chico?14:32,yA=chico?74:62,yM=206,alto=chico?104:112,s='',cx=x+w/2;
+  s+='<rect x="'+x+'" y="52" width="'+w+'" height="'+(yM-52)+'" rx="12" fill="#fdf1dc"/><rect x="'+x+'" y="'+(yM+34)+'" width="'+w+'" height="'+(362-yM-34)+'" rx="12" fill="#e3f1fa"/>';
+  var ti=chico?c.t.split(' '):[c.t];
+  s+=ti.map(function(l,k){return T(cx,chico?18+k*17:32,l,{s:chico?14.5:21,c:c.c});}).join('');
+  s+=T(x+8,chico?68:72,'Afuera',{a:'start',s:chico?12.5:15,c:'#7a5a1d'})+T(x+8,354,'Adentro',{a:'start',s:chico?12.5:15,c:'#1f5f86'});
+  /* bicapa de lípidos */
+  var paso=chico?11:14,hueco=i?(chico?23:34):0;
+  for(var q=x+paso/2;q<x+w;q+=paso){if(Math.abs(q-cx)<hueco)continue;s+='<path d="M'+(q-2)+' '+(yM+7)+'v9M'+(q+2)+' '+(yM+7)+'v9M'+(q-2)+' '+(yM+27)+'v-9M'+(q+2)+' '+(yM+27)+'v-9" stroke="#d9a860" stroke-width="1.6"/><circle cx="'+q+'" cy="'+(yM+4)+'" r="5" fill="#e0a050"/><circle cx="'+q+'" cy="'+(yM+30)+'" r="5" fill="#e0a050"/>';}
+  /* tiempos: cada ciclo dura 9 s */
+  var u=t%9,pasan=0,g=chico?17:25;
+  function av(k){return i===2?su((u-3-k*.6)/1.5):su((u-1-k*1.9)/1.7);}
+  for(var k=0;k<3;k++)if(av(k)>.5)pasan++;
+  if(i){ /* proteína: dos piezas que se abren hacia un lado y luego hacia el otro */
+    var a=0;if(i===1){for(k=0;k<3;k++){var z=av(k);if(z>0&&z<1)a=Math.sin(z*Math.PI);}}else a=su((u-2.6)/.6)*(1-su((u-6)/.6));
+    var ab=(i===1?1-2*a:-1+2*a)*(chico?5:8),yy=yM-10,bb=yM+44,h=chico?13:19;
+    [-1,1].forEach(function(l){var X=cx+l*(h/2+3);s+='<path d="M'+(X+l*(ab+h/2))+' '+yy+' Q'+(X-l*4)+' '+(yM+17)+' '+(X+l*(-ab+h/2))+' '+bb+' L'+(X+l*(h+8))+' '+bb+' Q'+(X+l*(h+3))+' '+(yM+17)+' '+(X+l*(h+8))+' '+yy+'Z" fill="'+c.c+'" stroke="#fff" stroke-width="1.5"/>';});}
+  /* partículas */
+  function sitio(ad,n){var f=Math.floor(n/cols),m=n%cols,an=(w-ln-2*R-14)/(cols-1),x0=x+ln+R+7+an*m+(f%2?-3:3),y0=(ad?yM+34+R+(i===2?46:8):yA+R+10)+f*(R*2+(chico?5:8));return [x0,ad?y0:y0+4];}
+  function bola(P,k){var dx=on?Math.sin(t*1.7+k*2.1)*2.2:0,dy=on?Math.cos(t*1.5+k*1.7)*2.2:0;s+='<circle cx="'+(P[0]+dx).toFixed(1)+'" cy="'+(P[1]+dy).toFixed(1)+'" r="'+R+'" fill="'+c.f+'"/>'+T(P[0]+dx,P[1]+dy+(chico?3.8:4.8),c.q,{s:chico?10.5:13.5,c:'#fff'});}
+  var de=c.d>0?0:1;
+  for(k=0;k<c.n[0]-(de?0:3);k++)bola(sitio(0,k),k);
+  for(k=0;k<c.n[1]-(de?3:0);k++)bola(sitio(1,k),k+9);
+  for(k=0;k<3;k++){var A=sitio(de,c.n[de]-3+k),B=sitio(1-de,c.n[1-de]+k),z=av(k),gx=i===0?x+w*(.3+.2*k):cx,en=i===2?[gx,c.d>0?yM-20:yM+62+k*(R*2)]:[gx,yM-R-14],sa=i===2?[gx,yM-24-k*(R*2)]:[gx,yM+50+R];
+    bola(E.punto([A,en,sa,B],z),k+20);}
+  if(i===2){ /* el ATP llega por dentro, se gasta y queda ADP + P */
+    var za=su((u-.4)/1.6),X=x+w-(chico?24:34)+(cx+(chico?35:78)-(x+w-(chico?24:34)))*za,Y=322+(yM+58-322)*za,gas=u>2.6;
+    s+='<g opacity="'+(u>6.6?Math.max(0,1-(u-6.6)):1)+'">'+E.caja(X-(chico&&!gas?17:26)+(chico&&gas?3:0),Y-12,chico&&!gas?34:chico?48:52,24,gas?(chico?'ADP+P':'ADP'):'ATP',{f:gas?'#eef1ee':'#ffe066',b:gas?'#7d8a82':'#8a6d00',s:chico?11.5:15,r:8,g:1.6})+(gas&&!chico?E.caja(X+30,Y-11,26,22,'P',{f:'#ffe066',b:'#8a6d00',s:chico?11:13,r:10,g:1.4}):'')+'</g>';}
+  if(c.g&&!chico)s+='<rect x="'+(cx+42)+'" y="'+(yM+5)+'" width="'+(i===1?116:62)+'" height="24" rx="8" fill="#fff" stroke="'+c.c+'" stroke-width="1.5"/>'+T(cx+42+(i===1?58:31),yM+22,c.g,{s:14.5,c:c.c});
+  /* sentido y energía */
+  var ya=c.d>0?[yM-34,yM+72]:[yM+72,yM-34],xa=chico?x+11:x+22;
+  s+=E.flecha([[xa,ya[0]],[xa,ya[1]]],c.c,chico?6:9);
+  s+=T(cx,chico?382:388,c.v,{s:chico?13.5:18,c:c.c});
+  s+=E.caja(x+(chico?2:w/2-90),chico?392:400,chico?w-4:180,chico?26:30,c.e,{f:i===2?'#ffe066':'#e7f6ec',b:i===2?'#8a6d00':'#2e7d4f',s:chico?12:16,r:13,g:1.6});
+  /* cuenta a cada lado */
+  var o=c.n[0]-c.d*pasan,d=c.n[1]+c.d*pasan;
+  s+=T(x+w-8,chico?68:72,o,{a:'end',s:chico?14:18,c:'#7a5a1d'})+T(x+w-8,354,d,{a:'end',s:chico?14:18,c:'#1f5f86'});
+  return '<g opacity="'+(on?1:.22)+'">'+s+'</g>';
 }
-function pintarDif(){
-  cx.clearRect(0,0,900,300);
-  cx.fillStyle='#fdf6e9';cx.fillRect(0,0,MX,300);cx.fillStyle='#eaf5fb';cx.fillRect(MX,0,MX,300);
-  // membrana (bicapa) con canales o bombas
-  for(var y=0;y<300;y+=10){if(modo!=='simple'&&enPoro(y+5,14))continue;cx.fillStyle='#e0a96d';cx.beginPath();cx.arc(MX-7,y+5,4.4,0,7);cx.arc(MX+7,y+5,4.4,0,7);cx.fill();}
-  POROS.forEach(function(py){if(modo==='simple')return;cx.fillStyle=modo==='facil'?'#7b4bb7':'#c0392b';cx.fillRect(MX-14,py-16,6,32);cx.fillRect(MX+8,py-16,6,32);if(modo==='activo'){cx.fillStyle='#c0392b';cx.font='bold 13px Outfit';cx.fillText('⚡',MX-6,py+5);}});
-  P.forEach(function(p){cx.fillStyle='#2e7d4f';cx.beginPath();cx.arc(p.x,p.y,5,0,7);cx.fill();});
-  cx.fillStyle='#3c5446';cx.font='600 15px Outfit';cx.fillText('Afuera de la célula',16,22);cx.fillText('Adentro de la célula',MX+16,22);
-  var iz=P.filter(function(p){return p.x<MX;}).length;
-  document.getElementById('dif-cnt').textContent='Afuera: '+iz+' · Adentro: '+(P.length-iz)+(modo==='activo'?' · ATP gastados: '+atp:'');
-}
-function bucle(){pasoDif();pintarDif();animD=requestAnimationFrame(bucle);}
-var TXT_TR={simple:'<b>Difusión simple:</b> las partículas pequeñas (como el O₂ y el CO₂) atraviesan la capa de lípidos solas, de donde hay <b>más</b> a donde hay <b>menos</b>, hasta que se reparten parejo. No gasta energía.',
- facil:'<b>Difusión facilitada:</b> partículas como la glucosa y los iones no pasan solas por los lípidos; necesitan una <b>proteína de transporte</b> (en morado). Siguen yendo a favor de la diferencia de concentración, sin gastar energía.',
- activo:'<b>Transporte activo:</b> una <b>proteína bomba</b> (en rojo) mete partículas aunque adentro ya haya más. Va en contra de la diferencia de concentración, así que <b>gasta energía (ATP)</b>. Toca el botón para bombear.'};
-document.querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){modo=b.getAttribute('data-tr');vistoTr[modo]=1;document.querySelectorAll('[data-tr]').forEach(function(x){x.classList.toggle('on',x===b);});
-  document.getElementById('dif-atp').hidden=modo!=='activo';document.getElementById('dif-txt').innerHTML=TXT_TR[modo];iniDif();if(Object.keys(vistoTr).length>=3)BIO.marcarSeccion('transporte');};});
-document.getElementById('dif-atp').onclick=function(){var fuera=P.filter(function(p){return p.x<MX;});if(!fuera.length)return;
-  // la bomba toma la partícula más cercana a la membrana y la pasa adentro
-  fuera.sort(function(a,b){return b.x-a.x;});var p=fuera[0];p.x=MX+20;p.y=POROS[atp%3];p.vx=2;atp++;};
-document.getElementById('dif-reset').onclick=iniDif;
-document.getElementById('dif-txt').innerHTML=TXT_TR.simple;iniDif();
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!animD)bucle();}else if(animD){cancelAnimationFrame(animD);animD=null;}});}).observe(cv);}else bucle();
+var v=E.montar(document.getElementById('tr-esc'),{nombre:'Tres formas de cruzar la membrana: difusión simple, difusión facilitada y transporte activo',vb:[900,440],vbm:[360,440],quieto:3.6,
+ pasos:[['Difusión simple','El oxígeno (O₂) y el CO₂ son pequeños y cruzan solos entre los lípidos, de donde hay <b>más</b> a donde hay <b>menos</b>. No gasta energía.'],
+  ['Difusión facilitada','La glucosa (glu) no pasa sola: una <b>proteína transportadora</b> la recibe, cambia de forma y la suelta al otro lado. Los iones pasan por una <b>proteína canal</b>. También va de más a menos y no gasta energía.'],
+  ['Transporte activo','La <b>bomba de sodio y potasio</b> saca sodio (Na⁺) aunque afuera ya haya más. Va de <b>menos a más</b> y por eso gasta energía: 1 ATP saca 3 Na⁺ (y a cambio entran 2 K⁺, que aquí no se dibujan).'],
+  ['Compara los tres','Mira las flechas: las dos difusiones van de más a menos y no gastan energía. Solo el transporte activo va de menos a más y gasta ATP.']],
+ dib:function(k,t,m){var s='',i;if(m&&k<3)return panel(k,2,356,t,true);
+   for(i=0;i<3;i++)s+=m?panel(i,2+i*120,116,t,true):panel(i,4+i*302,288,k===3||k===i?t:0,k===3||k===i);return s;},
+ alPaso:function(k){chips.forEach(function(b,i){b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k);});visto[k]=1;if(visto[1]&&visto[2])BIO.marcarSeccion('transporte');}});
+chips.forEach(function(b){b.onclick=function(){v.ir(+b.getAttribute('data-tr'));};});
+})();
 
 /* ═══ Laboratorio de las papas ═══ */
 var HIP={a:'Buena hipótesis: predice qué pasará y por qué (ósmosis). Ahora hay que ponerla a prueba con datos.',b:'Es una hipótesis válida para probar. Veremos si los datos la apoyan o no.',c:'Es una hipótesis válida para probar. Veremos si los datos la apoyan o no.'};

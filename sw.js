@@ -9,6 +9,7 @@ const FONT_CACHE = 'bionom-fonts-v1';
 const ASSETS = [
   './',
   './index.html',
+  './escenas.js',
   './celula.html','./microscopio.html',
   './division.html',
   './reinos.html',

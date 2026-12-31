@@ -96,7 +96,7 @@ st.textContent=('@media screen{\n'+[
 'body.tj-on.tj-ver .tj-intro{display:none!important}',
 'body.tj-on.tj-ver '+SITIO.cab+' p,body.tj-on.tj-ver '+SITIO.cab+' .nivel-chip{display:none}',
 'body.tj-on:not(.tj-ver) .toc,body.tj-on #toc-fab,body.tj-on #toc-panel{display:none!important}',
-'@media(max-width:640px){.tj-grid{grid-template-columns:1fr 1fr;gap:10px}.tj-t{min-height:130px;padding:14px 12px 12px}.tj-t small{display:none}.tj-barra .tj-b span.tj-tx{display:none}.tj-barra .tj-donde{order:-1;flex-basis:100%}.tj-barra{position:sticky;top:'+C.tope+';z-index:60}}'
+'@media(max-width:640px){.tj-barra .tj-ir-a{display:none}.tj-grid{grid-template-columns:1fr 1fr;gap:10px}.tj-t{min-height:130px;padding:14px 12px 12px}.tj-t small{display:none}.tj-barra .tj-b span.tj-tx{display:none}.tj-barra .tj-donde{order:-1;flex-basis:100%}.tj-barra{position:sticky;top:'+C.tope+';z-index:60}}'
 ].join('\n')+'\n}');
 document.head.appendChild(st);
 

@@ -394,7 +394,6 @@ html.sin-scroll,html.sin-scroll body{overflow:hidden}
 @media(orientation:landscape) and (max-height:500px){
   .con-pantalla.en-pantalla>svg,.con-pantalla.en-pantalla>canvas{max-height:50dvh}
   .con-pantalla.en-pantalla>canvas{object-fit:contain}
-  .con-pantalla.en-pantalla #dif{max-height:46dvh;object-fit:contain}
   .con-pantalla.en-pantalla:is(.cor,.nino,.pisos,.piram,.escala,.mil-lado,.lab-n,.inv,.lev,.crom-fig,.plato)>svg{max-height:calc(100dvh - 76px)}
 }
 /* fichas vivas 3D: los controles van dentro del marco del modelo (BIO.mando) */

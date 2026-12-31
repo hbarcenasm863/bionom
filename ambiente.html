@@ -92,7 +92,7 @@
       </div>
     </div>
     <h3 style="margin-top:18px">📈 Los datos: el CO₂ medido desde 1960</h3>
-    <p>Esta gráfica resume las mediciones del observatorio de Mauna Loa (Hawái), con valores aproximados. Toca «Predecir» y escoge cómo crees que seguirá la curva.</p>
+    <p>Esta gráfica resume las mediciones del observatorio de Mauna Loa (Hawái), con valores aproximados. Escoge debajo cómo crees que seguirá la curva.</p>
     <div class="card"><canvas id="keel" width="900" height="260" aria-label="CO₂ medido entre 1960 y 2024"></canvas>
       <div class="ctrl"><b>Para 2050 predigo…</b><button class="chip" data-p="400">que baje a 400 ppm</button><button class="chip" data-p="430">que se quede en 430</button><button class="chip" data-p="490">que suba a unos 490</button></div><p id="keel-t" aria-live="polite"></p></div>
     <div class="chequeo" data-ok="0" data-exp="Sin el efecto invernadero natural, la Tierra tendría unos −18 °C de temperatura media: el problema no es el efecto, sino aumentarlo.">
@@ -429,7 +429,7 @@ function imprimirHuella(){
   w.document.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Mi huella y la de mi comunidad</title><style>body{font-family:Outfit,Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#1f2937}h1{font-size:1.4rem}h2{font-size:1.1rem;margin:18px 0 6px}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #cbd5e1;padding:5px 7px;text-align:left}.r{border:1px solid #cbd5e1;border-radius:8px;padding:8px;min-height:60px;white-space:pre-wrap;margin-bottom:8px}.m{color:#64748b}</style></head><body><h1>👣 Mi huella y la de mi comunidad</h1><p class="m">BioNom · '+f+'</p>'+cuerpo+'<h2>Para cerrar</h2><div class="r">'+es(HF.cierre)+'</div><p class="m">No son kilos de CO₂: comparan cuánto pesan los hábitos entre sí.</p></body></html>');
   w.document.close();w.focus();setTimeout(function(){w.print();},300);
 }
-var COMP=[['yo','Caminaré o iré en bici los trayectos cortos.'],['yo','Comeré menos carne de res y más fríjol, lenteja o huevo.'],['yo','Llevaré mi botella y no compraré agua en botella plástica.'],['yo','Me ducharé en 5 minutos y cerraré la llave mientras me cepillo.'],['yo','Reparé o reutilizaré antes de comprar algo nuevo.'],['com','Propondré en mi casa separar los residuos y compostar las cáscaras.'],['com','Invitaré a mi familia a revisar las fugas de agua y los aparatos encendidos.'],['com','Organizaré con mi curso una campaña de separación de residuos en el colegio.'],['com','Propondré al consejo estudiantil una huerta o una siembra de árboles nativos.'],['com','Pediré en la cafetería más comida local y menos empaques desechables.']];
+var COMP=[['yo','Caminaré o iré en bici los trayectos cortos.'],['yo','Comeré menos carne de res y más fríjol, lenteja o huevo.'],['yo','Llevaré mi botella y no compraré agua en botella plástica.'],['yo','Me ducharé en 5 minutos y cerraré la llave mientras me cepillo.'],['yo','Repararé o reutilizaré antes de comprar algo nuevo.'],['com','Propondré en mi casa separar los residuos y compostar las cáscaras.'],['com','Invitaré a mi familia a revisar las fugas de agua y los aparatos encendidos.'],['com','Organizaré con mi curso una campaña de separación de residuos en el colegio.'],['com','Propondré al consejo estudiantil una huerta o una siembra de árboles nativos.'],['com','Pediré en la cafetería más comida local y menos empaques desechables.']];
 var guard=BIO.leer('bionom_compromisos2',[]);
 document.getElementById('comp').innerHTML='<p style="margin:0 0 2px"><b>🌱 Míos</b></p>'+COMP.map(function(c,i){return c[0]==='yo'?'<label><input type="checkbox" data-c="'+i+'"'+(guard.indexOf(i)>=0?' checked':'')+'> '+c[1]+'</label>':'';}).join('')+'<p style="margin:10px 0 2px"><b>🤝 De mi comunidad (casa o colegio)</b></p>'+COMP.map(function(c,i){return c[0]==='com'?'<label><input type="checkbox" data-c="'+i+'"'+(guard.indexOf(i)>=0?' checked':'')+'> '+c[1]+'</label>':'';}).join('')+'<p style="font-size:.84rem;color:var(--cn-dim);margin-top:6px">Tus compromisos se guardan solo en este dispositivo.</p>';
 document.querySelectorAll('#comp [data-c]').forEach(function(x){x.onchange=function(){var a=[].slice.call(document.querySelectorAll('#comp [data-c]:checked')).map(function(y){return +y.getAttribute('data-c');});BIO.guardar('bionom_compromisos2',a);};});
@@ -446,7 +446,7 @@ BIO.clasificar(document.getElementById('clas-acc'),{
    {t:'Recoger agua lluvia para la temporada seca',caja:'ada'},
    {t:'Planes de emergencia y redes vecinales para recuperarse tras una inundación',caja:'res',exp:'ayudan a volver rápido a la normalidad.'},
    {t:'Seguros de cosecha para que los campesinos vuelvan a sembrar tras una sequía',caja:'res',pista:'Ayuda a recuperarse después del desastre.'},
-   {t:'Restaurar manglares que absorben carbono y frenan las olas',caja:'mit',exp:'¡también sirve para adaptarse! Muchas soluciones basadas en la naturaleza hacen las dos cosas.'}
+   {t:'Restaurar manglares para que absorban más carbono',caja:'mit',exp:'¡también sirve para adaptarse! Muchas soluciones basadas en la naturaleza hacen las dos cosas.'}
   ]});
 })();
 </script>

@@ -27,7 +27,7 @@ var ESC=[
  {n:'Contaminante',       cuenta:[11,6,3,1],  e:1, cont:1}
 ];
 var BASE=[10000,1000,100,10];
-function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+function fmt(n){n=Math.round(n);return n<10000?String(n):String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');}
 
 function montar(cont,op){
   op=op||{};
@@ -66,7 +66,7 @@ function montar(cont,op){
     for(var j=0;j<MAXN[k];j++){
       var m=new T.Mesh(G[k],mat),x,z;
       if(k===3){x=j?0.42:0;z=j?0.3:0;}
-      else{var a=j*2.39996+k,r=(0.12+0.80*Math.sqrt((j+0.5)/MAXN[k]))*(R-0.25);x=Math.cos(a)*r;z=Math.sin(a)*r;}
+      else{var ri=D.radios[k+1]+0.25,re=R-0.2,a=j*2.39996+k,r=Math.sqrt(ri*ri+(re*re-ri*ri)*rnd(j*3+k+1));x=Math.cos(a)*r;z=Math.sin(a)*r;}
       m.position.set(x,tope[k]-0.02,z);m.rotation.y=k===0?rnd(j+k)*6.28:a_(j,k);
       m.scale.setScalar(0.001);m.visible=false;scene.add(m);
       ind[k].push({m:m,s:0,ph:rnd(j*3+k)*6.28,x:x,z:z});

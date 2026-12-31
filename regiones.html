@@ -185,7 +185,7 @@
     <h3 style="margin-top:18px">Quienes la cuidan y los que llegan de afuera</h3>
     <div class="grid g2">
       <div class="card"><h3>🧑‍🌾 Guardaparques y comunidades</h3><p>Los <b>guardaparques</b> de Parques Nacionales Naturales vigilan las áreas protegidas, monitorean especies y trabajan con las comunidades que viven en ellas. Su labor es clave para frenar la tala, la caza y el tráfico.</p></div>
-      <div class="card"><h3>🦛 Una especie invasora</h3><p>Los <b>hipopótamos del Magdalena Medio</b> descienden de animales traídos a una finca en los años ochenta. Hoy son más de cien (según estimaciones), compiten con especies nativas como el manatí y alteran los humedales. Es un ejemplo de por qué no se deben soltar especies de otros lugares.</p></div>
+      <div class="card"><h3>🦛 Una especie invasora</h3><p>Los <b>hipopótamos del Magdalena Medio</b> descienden de animales traídos a una finca en los años ochenta. Hoy son cerca de 200 (según estimaciones), compiten con especies nativas como el manatí y alteran los humedales. Es un ejemplo de por qué no se deben soltar especies de otros lugares.</p></div>
     </div>
     <div class="card" style="margin-top:12px"><h3>🔬 Investiga tu entorno: inventario de especies</h3>
       <ol><li>Escoge una zona (patio del colegio, jardín o parque cercano).</li><li>Fotografía diez seres vivos distintos y anótalos en tu cuaderno o súbelos a <b>iNaturalist</b> para identificarlos.</li><li>Pregúntate: ¿cuáles son nativos?, ¿cuáles podrían estar amenazados o ser traficados?</li><li>Propón una acción individual y una colectiva para cuidarlos (no capturar, sembrar plantas nativas, avisar si ves tráfico).</li><li>Comparte tus resultados y tu propuesta con tu curso.</li></ol></div>
@@ -324,7 +324,7 @@ ley.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){
 };});
 
 /* ═══ Tarjetas de ecosistemas ═══ */
-var PL={paramo:'Páramo de Iguaque (Boyacá)',nival:'Nevado del Ruiz',andino:'Bosque de niebla en Salento (Quindío)',humedo:'Reserva Yaigojé Apaporis (Amazonas y Vaupés)',seco:'Bosque seco en La Guajira',desierto:'Desierto de la Tatacoa (Huila)',sabana:'Laguna de La Primavera (Vichada)',manglar:'Manglar en Colombia',arrecife:'Peces del arrecife en San Andrés',humedal:'Palafitos en la Ciénaga Grande de Santa Marta'};
+var PL={paramo:'Páramo de Iguaque (Boyacá)',nival:'Nevado del Ruiz',andino:'Bosque de niebla en Salento (Quindío)',humedo:'Reserva Yaigojé Apaporis (Amazonas y Vaupés)',seco:'Bosque seco en La Guajira',desierto:'La Tatacoa (Huila): se llama desierto, pero es bosque seco muy erosionado',sabana:'Laguna de La Primavera (Vichada)',manglar:'Manglar en Colombia',arrecife:'Peces del arrecife en San Andrés',humedal:'Palafitos en la Ciénaga Grande de Santa Marta'};
 document.getElementById('eco-cards').innerHTML=Object.keys(ECO).map(function(k){var e=ECO[k];
   return '<div class="card eco-c" style="border-top:6px solid '+e.c+'">'+FOTO('p_'+k,e.e+' '+e.n+(PL[k]?' · '+PL[k]:''))+'<p>'+e.d+'</p></div>';}).join('');
 BIO.montar(document.getElementById('eco-cards'));
@@ -363,7 +363,7 @@ alt.oninput=verAlt;verAlt();
 /* ═══ Reto ═══ */
 var PREG=[
  ['¿Dónde puedes ver ballenas jorobadas teniendo a sus crías?','pacifica'],
- ['¿Dónde vive el delfín rosado?','amazonia'],
+ ['¿En qué región están los lagos de Tarapoto, hogar del delfín rosado?','amazonia'],
  ['¿Dónde está el páramo más grande del mundo?','andina'],
  ['¿Dónde está el río de los cinco colores, Caño Cristales?','orinoquia'],
  ['¿Dónde queda el desierto más grande de Colombia?','caribe'],
@@ -400,7 +400,7 @@ var ESP=[
  ['🐒','Tití cabeciblanco','CR','Caribe','Endémico de Colombia. Su bosque seco fue talado casi por completo y lo capturan para venderlo como mascota.','Restaurar bosque seco, corredores y campañas contra el tráfico.'],
  ['🐸','Rana dorada','EN','Pacífica','Solo vive en un pequeño sector de la costa pacífica del Cauca (Chocó biogeográfico). Es uno de los animales más venenosos del mundo. Su bosque se pierde por minería y tala.','Proteger su hábitat y controlar la minería ilegal.'],
  ['🐬','Delfín rosado','EN','Amazonía','Se enreda en redes de pesca, lo afecta el mercurio de la minería y a veces lo matan para usarlo como carnada.','Pesca responsable, monitoreo en lagos de Tarapoto y control del mercurio.'],
- ['🌴','Palma de cera','EN','Andina','El árbol nacional. Antes se cortaban sus hojas para el Domingo de Ramos y su bosque se convirtió en potreros, donde las palmas viejas no se reproducen.','Prohibición del uso de sus hojas y siembra de nuevas palmas en bosque.'],
+ ['🌴','Palma de cera','EN','Andina','El árbol nacional; está En Peligro según la lista de Colombia. Antes se cortaban sus hojas para el Domingo de Ramos y su bosque se convirtió en potreros, donde las palmas viejas no se reproducen.','Prohibición del uso de sus hojas y siembra de nuevas palmas en bosque.'],
  ['🐢','Tortuga carey','CR','Caribe e Insular','Fue cazada por su caparazón para hacer adornos. Sus playas de anidación se urbanizan y se llenan de plástico.','Proteger playas de anidación y no comprar artesanías de carey.'],
  ['🐾','Danta de montaña','EN','Andina','Vive en bosques altos y páramos y dispersa semillas. La cazan y pierde hábitat.','Corredores entre áreas protegidas de los Andes.'],
  ['🦅','Cóndor de los Andes','VU','Andina','Ave del escudo nacional. En Colombia quedan muy pocos; muere envenenado por carnadas y por cacería.','Reintroducción de cóndores y educación con ganaderos. En Colombia se considera en peligro crítico.'],

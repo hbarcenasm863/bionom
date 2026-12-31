@@ -62,7 +62,7 @@ var ORG={
  extremidades:[['oseo'],'Hombro y brazo (clavícula, escápula, húmero)','Unen el brazo al tronco y funcionan como palancas.','#ddd0b0',0.4],
  pineal:[['endocrino'],'Glándula pineal','Produce melatonina, que regula el sueño y los ciclos de luz y oscuridad.','#c27af0'],
  paratiroides:[['endocrino'],'Paratiroides','Regulan el calcio de la sangre.','#a65fd6'],
- hipofisis:[['endocrino'],'Hipófisis','Dirige a las demás glándulas; produce la hormona del crecimiento.','#a65fd6'],
+ hipofisis:[['endocrino'],'Hipófisis','Dirige a varias glándulas; produce la hormona del crecimiento.','#a65fd6'],
  tiroides:[['endocrino'],'Tiroides','Regula la velocidad del metabolismo (necesita yodo).','#a65fd6'],
  suprarrenales:[['endocrino'],'Glándulas suprarrenales','Producen adrenalina para responder al peligro.','#a65fd6'],
  utero:[['reproductor'],'Útero y trompas (esquema)','Allí se desarrolla el embrión; las trompas llevan el óvulo.','#e690b4'],

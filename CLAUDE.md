@@ -78,6 +78,16 @@ el modelo basado en evidencias del Icfes (DCE, Marco Saber 11.° 2019).
   contra él; el historial deja constancia de lo que encontraron.
 - Si se cambia el archivo en un repositorio, se copia igual a los otros dos.
 
+## Regla: MDEC y principios de Mayer, siempre
+
+Pedido por el docente (29-12-2026). En toda página, pregunta, guía, video o simulación se tienen en cuenta el
+**MDEC** (cuando aparezcan nombres o fórmulas químicas, con los tonos de ChromaNom e IonNom) y los **principios
+del aprendizaje multimedia de Mayer**: una idea por cuadro, texto corto junto a lo que nombra, lo que no actúa
+atenuado y pasos al ritmo del estudiante («Anterior» y «Siguiente»).
+
+**Nombres específicos en 11.° (30-12-2026).** Se nombran las enzimas, los catalizadores y los reactivos concretos y
+se explica qué hacen. Simplificar no es quitar el término ni crear errores conceptuales.
+
 ## El banco del panel docente vive en `datos/` (24-12-2026)
 
 `docente-datos.js` y `saber-juego.js` se **generan**: no se editan a mano. La fuente es `datos/`:

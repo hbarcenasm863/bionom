@@ -26,20 +26,29 @@ var NIV=[
 ];
 function gasto(n){var g=n.lpm*n.vs/1000;return (Math.round(g*10)/10).toString().replace('.',',');}
 
-/* rótulos flotantes: clave de parte, texto, nota, clase de sangre, ocultar en pantallas pequeñas */
+/* rótulos flotantes: clave de parte, texto, nota, clase de sangre, 1 = siempre a la vista (las cuatro cavidades) */
 var ROT=[
- ['AD','Aurícula derecha','recibe sangre pobre en O₂','p',0],
- ['AI','Aurícula izquierda','recibe sangre rica en O₂','r',0],
- ['VD','Ventrículo derecho','la manda a los pulmones','p',0],
- ['VI','Ventrículo izquierdo','pared más gruesa: la manda a todo el cuerpo','r',0],
+ ['AD','Aurícula derecha','recibe sangre pobre en O₂','p',1],
+ ['AI','Aurícula izquierda','recibe sangre rica en O₂','r',1],
+ ['VD','Ventrículo derecho','la manda a los pulmones','p',1],
+ ['VI','Ventrículo izquierdo','pared más gruesa: la manda a todo el cuerpo','r',1],
  ['aorta','Aorta','sangre rica en O₂ hacia el cuerpo','r',0],
  ['pulmTronco','Arteria pulmonar','lleva sangre pobre en O₂ a los pulmones','p',0],
- ['cavaSup','Vena cava superior','sangre pobre en O₂ de la cabeza y los brazos','p',1],
- ['cavaInf','Vena cava inferior','sangre pobre en O₂ del abdomen y las piernas','p',1],
- ['venPulmIzqS','Venas pulmonares','traen sangre rica en O₂','r',1],
- ['pulmIzq','Pulmón','aquí la sangre recoge O₂ y suelta CO₂','n',1],
+ ['cavaSup','Vena cava superior','sangre pobre en O₂ de la cabeza y los brazos','p',0],
+ ['cavaInf','Vena cava inferior','sangre pobre en O₂ del abdomen y las piernas','p',0],
+ ['venPulmIzqS','Venas pulmonares','traen sangre rica en O₂','r',0],
+ ['pulmIzq','Pulmón','aquí la sangre recoge O₂ y suelta CO₂','n',0],
  ['#a','Capilares del cuerpo','aquí la sangre entrega O₂ (no se dibujan)','n',0,[1.0,-1.95,-0.6]],
- ['#b','Capilares de la cabeza','aquí la sangre entrega O₂ (no se dibujan)','n',1,[-0.55,2.9,-0.2]]
+ ['#b','Capilares de la cabeza','aquí la sangre entrega O₂ (no se dibujan)','n',0,[-0.55,2.9,-0.2]]
+];
+/* «Sigue la sangre»: [título, frase, partes que actúan]. Solo esas partes quedan encendidas y con rótulo */
+var RUTA=[
+ ['Llega por las venas cavas','La sangre pobre en O₂ vuelve del cuerpo y entra al corazón.',['cavaSup','cavaInf']],
+ ['Lado derecho del corazón','Pasa de la aurícula derecha al ventrículo derecho.',['AD','VD']],
+ ['Arteria pulmonar','El ventrículo derecho la manda a los pulmones.',['pulmTronco']],
+ ['Pulmones','La sangre recoge O₂ y suelta CO₂. Vuelve por las venas pulmonares.',['pulmIzq','venPulmIzqS']],
+ ['Lado izquierdo del corazón','La sangre rica en O₂ pasa de la aurícula izquierda al ventrículo izquierdo.',['AI','VI']],
+ ['Aorta','El ventrículo izquierdo la manda con fuerza a todo el cuerpo.',['aorta','#a']]
 ];
 
 function montar(cont,op){
@@ -104,8 +113,16 @@ function montar(cont,op){
 
   /* ── rótulos HTML anclados a puntos 3D ── */
   var rots=ROT.map(function(r){
-    var e=document.createElement('div');e.className='c3-rot c3-'+r[3]+(r[4]?' c3-m':'');
-    e.innerHTML='<b>'+r[1]+'</b><small>'+r[2]+'</small>';cont.appendChild(e);return {e:e,k:r[0],fijo:r[5]?new T.Vector3(r[5][0],r[5][1],r[5][2]):null};});
+    var e=document.createElement('div');e.className='c3-rot c3-'+r[3];
+    e.innerHTML='<b>'+r[1]+'</b><small>'+r[2]+'</small>';cont.appendChild(e);return {e:e,k:r[0],b:r[4],on:1,fijo:r[5]?new T.Vector3(r[5][0],r[5][1],r[5][2]):null};});
+
+  /* paso de «Sigue la sangre»: -1 = apagado (se ven las cuatro cavidades) */
+  var ruta=-1,OP={};Object.keys(M).forEach(function(c){OP[c]=M[c].mat.opacity;});
+  function enciende(c){if(ruta<0)return true;var L=RUTA[ruta][2];return L.indexOf(c)>=0||(/^P[DI]$/.test(c)&&L.indexOf(c==='PD'?'VD':'VI')>=0)||(L.indexOf('pulmIzq')>=0&&/^(pulm(Der|Izq)$|venPulm)/.test(c))||(L.indexOf('pulmTronco')>=0&&/^pulm(?!Der$|Izq$)/.test(c));}
+  function verRuta(n){ruta=n<0?-1:Math.min(RUTA.length-1,n);
+    Object.keys(M).forEach(function(c){M[c].mat.opacity=enciende(c)?(ruta<0?OP[c]:Math.max(OP[c],M[c].g==='pared'?.3:M[c].g==='pulmon'?.45:.9)):OP[c]*.22;});
+    rots.forEach(function(r){r.on=ruta<0?r.b:RUTA[ruta][2].indexOf(r.k)>=0;r.e.style.display=r.on?'':'none';});
+    cont.classList.toggle('c3-ruta',ruta>=0);if(op.alRuta)op.alRuta(ruta,ruta<0?null:RUTA[ruta],RUTA.length);}
 
   function textos_(){
     var n=NIV[niv];
@@ -175,16 +192,22 @@ function montar(cont,op){
 
     /* rótulos: se proyectan; los que quedan detrás del corazón se atenúan */
     var Wc=cont.clientWidth,Hc=cont.clientHeight,dc=cam.position.distanceTo(mira);
-    for(i=0;i<rots.length;i++){var ro=rots[i],an=ro.fijo||(M[ro.k]&&M[ro.k].anc);if(!an){ro.e.style.display='none';continue;}
+    for(i=0;i<rots.length;i++){var ro=rots[i];if(!ro.on)continue;var an=ro.fijo||(M[ro.k]&&M[ro.k].anc);if(!an){ro.e.style.display='none';continue;}
       cp.copy(an).project(cam);
       var d=cam.position.distanceTo(an);
       ro.e.style.left=((cp.x*0.5+0.5)*Wc)+'px';ro.e.style.top=((-cp.y*0.5+0.5)*Hc)+'px';
       ro.e.style.opacity=d>dc+0.9?0.12:1;}
+    separa(Wc,Hc);
     rend.render(scene,cam);
   }
+  /* si dos rótulos se tocan, se apartan hacia arriba y hacia abajo; ninguno sale del recuadro */
+  function separa(W,H){var L=rots.filter(function(r){return r.on&&r.e.style.display!=='none';}).map(function(r){return {e:r.e,x:parseFloat(r.e.style.left),y:parseFloat(r.e.style.top),w:r.e.offsetWidth/2+3,h:r.e.offsetHeight/2+3};}),v,a,b;
+    L.forEach(function(q){q.x=Math.max(q.w,Math.min(W-q.w,q.x));});
+    for(v=0;v<4;v++)for(a=0;a<L.length;a++)for(b=a+1;b<L.length;b++){var p=L[a],q=L[b],sx=p.w+q.w-Math.abs(p.x-q.x),sy=p.h+q.h-Math.abs(p.y-q.y);if(sx>0&&sy>0){if(sx<sy){var m=p.x<=q.x?1:-1;p.x-=m*sx/2;q.x+=m*sx/2;}else{m=p.y<=q.y?1:-1;p.y-=m*sy/2;q.y+=m*sy/2;}}}
+    L.forEach(function(q){q.x=Math.max(q.w,Math.min(W-q.w,q.x));q.y=Math.max(86+q.h,Math.min(H-72-q.h,q.y));q.e.style.left=q.x+'px';q.e.style.top=q.y+'px';});}
   if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cont);
-  textos_();posCam();requestAnimationFrame(marco);
-  return {nivel:nivel,el:cont,actual:function(){return niv;}};
+  textos_();verRuta(-1);posCam();requestAnimationFrame(marco);
+  return {ruta:verRuta,nivel:nivel,el:cont,actual:function(){return niv;}};
 }
 
 if(!document.getElementById('c3-css')){
@@ -206,10 +229,10 @@ if(!document.getElementById('c3-css')){
   '.c3-y{background:transparent;color:#a9d8c6;font-weight:600;font-size:12px;padding:0}'+
   '.c3-leyenda{display:flex;flex-wrap:wrap;gap:2px 12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
   '.c3-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
-  '.c3-rot{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font:700 11px Outfit,system-ui,sans-serif;padding:2px 7px;border-radius:7px;background:rgba(10,32,26,.82);color:#fff;border:1.5px solid #fff;line-height:1.2;max-width:150px;text-align:center;transition:opacity .15s;z-index:1}'+
-  '.c3-rot small{display:block;font-weight:500;font-size:11px;color:#d5efe5}'+
+  '.c3-rot{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font:700 14px Outfit,system-ui,sans-serif;padding:3px 9px;border-radius:7px;background:rgba(10,32,26,.82);color:#fff;border:1.5px solid #fff;line-height:1.2;max-width:170px;text-align:center;transition:opacity .15s;z-index:1}'+
+  '.c3-rot small{display:block;font-weight:500;font-size:12px;color:#d5efe5}.c3-rot small{display:none}.c3-ruta .c3-rot small{display:block}'+
   '.c3-p{border-color:#8fb2ff}.c3-r{border-color:#ff8f86}.c3-n{border-color:#ffc4cf}'+
-  '@media(max-width:520px){.c3{height:min(52vh,360px);min-height:0}.c3-m{display:none}.c3-rot small{display:none}.c3-rot{font-size:11px;padding:2px 5px}.c3-f{max-width:calc(100% - 175px)}.c3-y{display:none}}';
+  '@media(max-width:520px){.c3{height:min(52vh,360px);min-height:0}.c3-ruta .c3-rot small{display:none}.c3-rot{font-size:12.5px;padding:2px 6px}.c3-f{max-width:calc(100% - 175px)}.c3-y{display:none}}';
   document.head.appendChild(st);
 }
 

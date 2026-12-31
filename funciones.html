@@ -16,7 +16,7 @@
 <style>
 .cor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 @media(max-width:640px){.cor{grid-template-columns:1fr}}
-#cor-svg,#trop-svg,#vaso-svg{width:100%;max-width:340px;display:block;margin:auto}
+#trop-svg,#vaso-svg{width:100%;max-width:340px;display:block;margin:auto}
 .big{font:800 2rem var(--cn-mono);color:var(--cn-brand-d)}
 </style>
 </head>
@@ -55,7 +55,7 @@
     </div>
     <div class="chequeo" data-ok="2" data-exp="La vaca no fabrica enzimas para romper la celulosa: lo hacen los microorganismos de su rumen. Es un caso de mutualismo.">
       <div class="q">¿Cómo digiere una vaca la celulosa del pasto?</div>
-      <div class="ops"><button class="op" data-por="Los dientes la trituran, pero no la digieren químicamente.">Solo con sus dientes.</button><button class="op" data-por="La vaca no produce enzimas que rompan la celulosa.">Con enzimas que fabrica su estómago.</button><button class="op">Gracias a bacterias y arqueas que viven en su rumen.</button></div>
+      <div class="ops"><button class="op" data-por="Los dientes la trituran, pero no la digieren químicamente.">Solo con sus dientes.</button><button class="op" data-por="La vaca no produce celulasas, las enzimas que rompen la celulosa.">Con enzimas que fabrica su estómago.</button><button class="op">Gracias a bacterias, hongos y protozoos que viven en su rumen.</button></div>
     </div>
   </section>
 
@@ -81,9 +81,10 @@
   <section class="sec" id="circulacion">
     <h2><span class="n">03</span> La circulación y los corazones</h2>
     <p class="lead">En la <b>circulación abierta</b> (insectos, arañas, la mayoría de moluscos) la «sangre» sale de los vasos y baña los órganos. En la <b>cerrada</b> (lombriz, pulpo, vertebrados) siempre va dentro de vasos, con más presión. En los vertebrados el corazón cambia de un grupo a otro. Escoge uno.</p>
-    <div class="card cor">
-      <svg id="cor-svg" viewBox="0 0 300 220" role="img" aria-label="Esquema del corazón"></svg>
-      <div><div class="chips" id="cor-b" role="group" aria-label="Grupo"></div><div id="cor-t" aria-live="polite" style="margin-top:10px"></div></div>
+    <div class="card" data-pantalla="Corazones comparados">
+      <div class="chips" id="cor-b" role="group" aria-label="Grupo de vertebrados" style="margin-bottom:10px"></div>
+      <div id="cor-esc"></div>
+      <p class="ayuda" style="margin-top:8px">Azul: sangre pobre en O₂. Rojo: rica en O₂. Morado: mezclada. El lado derecho del animal se dibuja a tu izquierda.</p>
     </div>
     <div id="c3-wrap" class="ficha-p" data-pantalla="Corazón en 3D" hidden>
       <h3>El corazón de mamífero en acción</h3>
@@ -91,6 +92,8 @@
 <p class="ayuda" style="margin:4px 0 8px"><b>Los colores son un código: la sangre real siempre es roja</b> (la pobre en O₂ es rojo oscuro). El cambio de color en el cuerpo y en los pulmones representa los capilares, que no se dibujan.</p>
       <div class="chips" id="c3-b" role="group" aria-label="Nivel de actividad física"></div>
       <div id="c3-box" class="f-esc" style="margin-top:10px"></div>
+      <div class="ctrl" id="c3-ruta"><button type="button" class="cn-btn cn-btn--primary" data-r="ini">Sigue la sangre, paso a paso</button><button type="button" class="cn-btn" data-r="-1" hidden>← Anterior</button><button type="button" class="cn-btn cn-btn--primary" data-r="1" hidden>Siguiente →</button><button type="button" class="cn-btn" data-r="fin" hidden>Ver todo el corazón</button></div>
+      <div id="c3-rt" aria-live="polite" hidden></div>
       <p class="ayuda" id="c3-t" aria-live="polite" style="margin:8px 0 12px"></p>
       <p class="ayuda" style="margin:0 0 12px">Ficha viva en 3D hecha en Blender. Los valores son aproximados (adulto joven) y las formas son didácticas, no a escala clínica. Teclas 1 a 4: actividad; P: pausar. La velocidad de la sangre está acelerada para poder verla (una vuelta real dura cerca de un minuto).</p>
     </div>
@@ -106,7 +109,7 @@
     <p class="lead">Al usar las proteínas queda un desecho con nitrógeno. El <b>amoníaco</b> es muy tóxico y necesita mucha agua para salir; la <b>urea</b> es menos tóxica; el <b>ácido úrico</b> casi no necesita agua. Cada grupo usa el que conviene a su ambiente.</p>
     <div class="grid g2">
       <div class="card"><h3>Órganos excretores</h3><p><b>Vacuola contráctil</b> en protozoos de agua dulce, <b>nefridios</b> en la lombriz, <b>túbulos de Malpighi</b> en los insectos y <b>riñones</b> en los vertebrados. Las plantas guardan desechos en sus vacuolas o los sueltan con las hojas que se caen.</p></div>
-      <div class="card"><h3>¿Por qué el ácido úrico?</h3><p>Aves, reptiles e insectos (por vivir en tierra) ponen huevos con cáscara o cubierta firme: dentro del huevo no hay dónde eliminar agua. El ácido úrico se guarda sólido sin intoxicar al embrión. Por eso el excremento de las aves es blanco.</p></div>
+      <div class="card"><h3>¿Por qué el ácido úrico?</h3><p>Aves, reptiles e insectos (por vivir en tierra) ponen huevos con cáscara o cubierta firme: dentro del huevo no hay agua de sobra para diluir los desechos. El ácido úrico se guarda sólido sin intoxicar al embrión. Por eso el excremento de las aves es blanco.</p></div>
     </div>
     <h3 style="margin-top:18px">🎯 ¿Qué desecho eliminan?</h3>
     <div class="card" id="clas-exc"></div>
@@ -158,7 +161,7 @@
       <div class="paso" data-t="Presión"><h3>❤️ El corazón es una bomba</h3><p>Al contraerse, el ventrículo izquierdo empuja la sangre con una presión de unos 120 mmHg (presión sistólica); al relajarse baja a unos 80 mmHg (diastólica). Por eso la presión normal se escribe «120/80».</p></div>
       <div class="paso" data-t="Jirafa"><h3>🦒 Contra la gravedad</h3><p>Para subir la sangre 2 metros hasta la cabeza, la jirafa necesita una presión cerca del doble de la nuestra. Las válvulas de las venas evitan que la sangre se devuelva por su peso.</p></div>
       <div class="paso" data-t="Savia"><h3>🌳 El agua sube 40 metros</h3><p>Al evaporarse el agua por los estomas (transpiración), jala la columna de agua del xilema, que se mantiene unida por la <b>cohesión</b> de sus moléculas y se pega a las paredes de tubos muy delgados (<b>capilaridad</b>). Así sube sin bomba.</p></div>
-      <div class="paso" data-t="Flotar"><h3>🐟 La vejiga natatoria</h3><p>Muchos peces tienen una bolsa de gas: al llenarla, bajan su densidad y flotan (principio de Arquímedes); al vaciarla, se hunden. Sin gastar energía nadando.</p></div>
+      <div class="paso" data-t="Flotar"><h3>🐟 La vejiga natatoria</h3><p>Muchos peces tienen una bolsa de gas: al llenarla, bajan su densidad y flotan (principio de Arquímedes); al vaciarla, se hunden, casi sin gastar energía nadando.</p></div>
       <div class="paso" data-t="Forma"><h3>🐬 Formas hidrodinámicas</h3><p>El cuerpo alargado del delfín, del atún y de las aves reduce el roce con el agua o el aire. Los ingenieros copian esas formas en barcos y aviones.</p></div>
     </div>
     <h3 style="margin-top:18px">🧮 Modelo: el radio de un vaso sanguíneo</h3>
@@ -179,6 +182,7 @@
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=39"></script>
+<script src="escenas.js?v=1"></script>
 <script src="sonidos.js?v=1"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
@@ -189,22 +193,60 @@ BIO.clasificar(document.getElementById('clas-resp'),{
   fichas:[{t:'Lombriz de tierra',caja:'pie'},{t:'🐟 Bocachico',caja:'bra'},{t:'🐸 Renacuajo',caja:'bra',pista:'Vive en el agua antes de la metamorfosis.'},{t:'🐝 Abeja',caja:'tra'},{t:'🦗 Saltamontes',caja:'tra'},{t:'🦅 Cóndor',caja:'pul'},{t:'🐬 Delfín rosado',caja:'pul',pista:'Es un mamífero: sale a respirar aire.'},{t:'🌿 Frailejón',caja:'est'},{t:'☕ Cafeto',caja:'est'}]});
 
 /* ═══ Corazones ═══ */
-var COR={pez:['🐟 Pez',2,'Dos cavidades: una aurícula y un ventrículo. La sangre pasa una sola vez por el corazón en cada vuelta (<b>circulación simple</b>): va a las branquias y de allí al cuerpo.'],
- anf:['🐸 Anfibio',3,'Tres cavidades: dos aurículas y un ventrículo. En el ventrículo la sangre con oxígeno y la sin oxígeno se <b>mezclan</b> en parte. La piel también ayuda a respirar.'],
- rep:['🦎 Reptil',3.5,'Tres cavidades con el ventrículo dividido a medias: la mezcla es menor. Los cocodrilos y las babillas ya tienen cuatro cavidades completas.'],
- ave:['🐦 Ave y 🐄 mamífero',4,'Cuatro cavidades: dos aurículas y dos ventrículos. <b>Circulación doble y completa</b>: el lado derecho manda sangre a los pulmones y el izquierdo al cuerpo, sin mezclarse.']};
-var cb=document.getElementById('cor-b'),vistC={};
-cb.innerHTML=Object.keys(COR).map(function(k,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-k="'+k+'">'+COR[k][0]+'</button>';}).join('');
-function corazon(n){var R='#d64535',B='#4a6fd0',M='#9b5aa8',s='';
-  if(n===2)s='<rect x="110" y="30" width="80" height="60" rx="14" fill="'+B+'"/><text x="150" y="65" text-anchor="middle" fill="#fff" style="font:700 12px Outfit">aurícula</text><rect x="100" y="100" width="100" height="80" rx="18" fill="'+B+'"/><text x="150" y="145" text-anchor="middle" fill="#fff" style="font:700 12px Outfit">ventrículo</text>';
-  else{s='<rect x="55" y="30" width="85" height="60" rx="14" fill="'+B+'"/><text x="97" y="65" text-anchor="middle" fill="#fff" style="font:700 11px Outfit">aurícula der.</text><rect x="160" y="30" width="85" height="60" rx="14" fill="'+R+'"/><text x="202" y="65" text-anchor="middle" fill="#fff" style="font:700 11px Outfit">aurícula izq.</text>';
-    if(n===4)s+='<rect x="55" y="100" width="85" height="85" rx="18" fill="'+B+'"/><rect x="160" y="100" width="85" height="85" rx="18" fill="'+R+'"/><text x="97" y="147" text-anchor="middle" fill="#fff" style="font:700 11px Outfit">ventrículo</text><text x="202" y="147" text-anchor="middle" fill="#fff" style="font:700 11px Outfit">ventrículo</text>';
-    else s+='<defs><linearGradient id="mez"><stop offset="0" stop-color="'+B+'"/><stop offset=".5" stop-color="'+M+'"/><stop offset="1" stop-color="'+R+'"/></linearGradient></defs><rect x="55" y="100" width="190" height="85" rx="18" fill="url(#mez)"/>'+(n===3.5?'<rect x="146" y="100" width="8" height="45" fill="#fff"/>':'')+'<text x="150" y="172" text-anchor="middle" fill="#fff" style="font:700 12px Outfit">un ventrículo (sangre mezclada)</text>';}
-  return s+'<text x="10" y="210" style="font:600 11px Outfit" fill="'+B+'">■ sin oxígeno</text><text x="110" y="210" style="font:600 11px Outfit" fill="'+R+'">■ con oxígeno</text>'+(n===3||n===3.5?'<text x="210" y="210" style="font:600 11px Outfit" fill="'+M+'">■ mezclada</text>':'');}
-function verCor(k){vistC[k]=1;cb.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k);});
-  document.getElementById('cor-svg').innerHTML=corazon(COR[k][1]);document.getElementById('cor-t').innerHTML='<h3>'+COR[k][0]+'</h3><p>'+COR[k][2]+'</p>';
-  if(Object.keys(vistC).length>=4)BIO.marcarSeccion('circulacion');}
-cb.querySelectorAll('button').forEach(function(b){b.onclick=function(){verCor(b.dataset.k);};});verCor('pez');
+(function(){
+var E=ESCENAS,T=E.T,R='#cf3b2b',B='#3f66c9',M='#8d4aa3',G='#eef2ee';
+var COR={
+ pez:{n:'🐟 Pez',veces:1,p:[['Del corazón a las branquias','El corazón del pez tiene <b>dos cavidades</b>: una aurícula y un ventrículo. Manda sangre pobre en O₂ a las branquias.'],
+  ['De las branquias al cuerpo','En las branquias la sangre recoge O₂ y sigue <b>directo al cuerpo</b>, sin volver al corazón. Por eso llega con poca presión.'],
+  ['Del cuerpo al corazón','El cuerpo usa el O₂ y la sangre pobre en O₂ vuelve al corazón.'],
+  ['La vuelta completa: circulación simple','Cuenta: en cada vuelta la sangre pasa <b>una sola vez</b> por el corazón.']]},
+ anf:{n:'🐸 Anfibio',veces:2,un:1,p:[['Del cuerpo al corazón','La sangre pobre en O₂ entra a la aurícula derecha y baja al ventrículo. Hay <b>tres cavidades</b>: dos aurículas y un solo ventrículo.'],
+  ['Del corazón a los pulmones y la piel','El ventrículo manda sangre a los pulmones y a la piel, que también ayuda a respirar. Allí recoge O₂.'],
+  ['De los pulmones al corazón','La sangre rica en O₂ entra por la aurícula izquierda al <b>mismo ventrículo</b>: allí se mezcla en parte.'],
+  ['Del corazón al cuerpo','Sale hacia el cuerpo sangre <b>mezclada en parte</b>.'],
+  ['La vuelta completa: circulación doble, pero incompleta','Pasa <b>dos veces</b> por el corazón, y hay algo de mezcla en el ventrículo.']]},
+ rep:{n:'🦎 Reptil',veces:2,un:1,tab:1,p:[['Del cuerpo al corazón','La sangre pobre en O₂ entra a la aurícula derecha y baja al ventrículo.'],
+  ['Del corazón a los pulmones','El ventrículo está <b>dividido a medias</b> por una pared. La sangre pobre en O₂ va sobre todo a los pulmones.'],
+  ['De los pulmones al corazón','La sangre rica en O₂ entra por la aurícula izquierda. La pared incompleta deja que se mezcle solo un poco.'],
+  ['Del corazón al cuerpo','Sale hacia el cuerpo sangre rica en O₂, con un poco de mezcla.'],
+  ['La vuelta completa: menos mezcla','Pasa <b>dos veces</b> por el corazón y la mezcla es menor. Los cocodrilos y las babillas ya tienen cuatro cavidades completas.']]},
+ ave:{n:'🐦 Ave y 🐄 mamífero',veces:2,p:[['Del cuerpo al corazón','La sangre pobre en O₂ entra a la aurícula derecha y baja al ventrículo derecho. Hay <b>cuatro cavidades</b>.'],
+  ['Del corazón a los pulmones','El ventrículo derecho la manda a los pulmones, donde recoge O₂.'],
+  ['De los pulmones al corazón','La sangre rica en O₂ <b>vuelve al corazón</b>: entra a la aurícula izquierda y baja al ventrículo izquierdo.'],
+  ['Del corazón al cuerpo','El ventrículo izquierdo, el de pared más gruesa, la manda con fuerza a todo el cuerpo.'],
+  ['La vuelta completa: circulación doble y completa','Pasa <b>dos veces</b> por el corazón y nunca se mezcla: al cuerpo llega más O₂.']]}};
+/* tramos: [caminos seguidos, color]. El hueco entre dos caminos queda debajo de una cavidad */
+function tramos(k){
+  if(k==='pez')return [[[[[120,236],[120,52],[203,52]]],B],[[[[325,52],[400,52],[400,428],[327,428]]],R],[[[[205,428],[120,428],[120,364]],[[120,314],[120,296]]],B]];
+  var u=COR[k].un,f=COR[k].tab?'#c2483f':M,vd=u?[[260,254],[260,82]]:[[212,292],[260,292],[260,82]];
+  return [[[[[180,428],[52,428],[52,202],[90,202]],[[150,230],[150,254]]],B],[[vd],B],[[[[340,52],[468,52],[468,202],[430,202]],[[370,230],[370,254]]],R],[[[[428,292],[468,292],[468,428],[342,428]]],u?f:R]];}
+function cav(x,y,w,h,L,c,on,g){return E.caja(x,y,w,h,L,{f:on?c:G,b:on?'#10261a':'#b9c8bf',c:on?'#fff':'#5a6c61',s:15.5,r:16,g:on?(g||2.5):1.5});}
+function dib(k,p,t){
+  var C=COR[k],Q=tramos(k),fin=p===C.p.length-1,D=2.6,n=Q.length,i=fin?Math.floor(t/D)%n:p,u=(t%D)/D,s='';
+  function on(j){return i===j;}
+  Q.forEach(function(q,j){if(j!==i)s+=q[0].map(function(P){return E.flecha(P,fin?q[1]:'#cfdad3',fin?7:6,fin?.4:1);}).join('');});
+  var q=Q[i],P=[].concat.apply([],q[0]);s+=q[0].map(function(z){return E.flecha(z,q[1],9);}).join('');
+  /* gotas de sangre: pasan por debajo de las cavidades */
+  for(var g=0;g<3;g++){var z=(u-g*.09);if(z<0)continue;var a=E.punto(P,E.suave(z*1.15));s+='<circle cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r="'+(10-g*1.5)+'" fill="'+q[1]+'" stroke="#fff" stroke-width="3"/>';}
+  var org=k==='pez'?['Branquias']:k==='anf'?['Pulmones y piel']:['Pulmones'],ro=k==='pez'?[on(0)||on(1),on(1)||on(2)]:[on(1)||on(2),on(3)||on(0)];
+  var x0=k==='pez'?205:180,an=k==='pez'?120:160;
+  s+=E.caja(x0,26,an,54,org,{f:ro[0]?'#fff':G,b:ro[0]?R:'#b9c8bf',c:ro[0]?'#10261a':'#5a6c61',s:17,g:3});
+  s+=E.caja(x0,402,an,54,['Cuerpo'],{f:ro[1]?'#fff':G,b:ro[1]?B:'#b9c8bf',c:ro[1]?'#10261a':'#5a6c61',s:17,g:3});
+  if(k==='pez'){var h=on(0)||on(2);s+=cav(58,238,124,58,['Ventrículo'],B,h)+cav(58,310,124,52,['Aurícula'],B,h)+T(196,302,'Corazón',{a:'start',s:17,c:'#5a6c61'});}
+  else{var der=on(0)||on(1),izq=on(2)||on(3);
+    s+=cav(92,176,120,58,['Aurícula','derecha'],B,on(0))+cav(308,176,120,58,['Aurícula','izquierda'],R,on(2));
+    if(C.un){var cm=C.tab?(on(0)||on(1)?B:'#c2483f'):on(0)?B:M;s+=cav(92,256,336,84,C.tab?['','Un ventrículo, dividido a medias']:['','Un solo ventrículo'],cm,1);
+      if(C.tab)s+='<rect x="280" y="256" width="9" height="33" fill="#fff" stroke="#10261a" stroke-width="2"/>';}
+    else s+=cav(92,256,120,84,['Ventrículo','derecho'],B,der,3)+cav(308,256,120,84,['Ventrículo','izquierdo'],R,izq,6);}
+  var v=fin?(k==='pez'?1:i<2?1:2):0;
+  if(fin)s+=E.caja(k==='pez'?142:130,k==='pez'?150:350,k==='pez'?236:260,38,'Pasa por el corazón: '+v+(v===1?' vez':' veces'),{f:'#fff3c4',b:'#8a6d00',s:17,r:19});
+  return s;}
+var act='pez',vist={},cb=document.getElementById('cor-b');
+cb.innerHTML=Object.keys(COR).map(function(k){return '<button type="button" class="chip" data-k="'+k+'">'+COR[k].n+'</button>';}).join('');
+var v=E.montar(document.getElementById('cor-esc'),{nombre:'Recorrido de la sangre por el corazón, el órgano que respira y el cuerpo',vb:[520,476],pasos:COR.pez.p,quieto:1.5,dib:function(p,t){return dib(act,p,t);}});
+function ver(k){act=k;vist[k]=1;cb.querySelectorAll('button').forEach(function(b){var o=b.dataset.k===k;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});v.cambiar(COR[k].p,0);if(Object.keys(vist).length>=4)BIO.marcarSeccion('circulacion');}
+cb.onclick=function(e){var b=e.target.closest('button');if(b)ver(b.dataset.k);};ver('pez');
+})();
 
 /* ═══ Ficha viva 3D del corazón (carga perezosa; sin WebGL o con ahorro de datos se queda el esquema 2D) ═══ */
 (function(){
@@ -217,12 +259,17 @@ cb.querySelectorAll('button').forEach(function(b){b.onclick=function(){verCor(b.
     if(!gl)return;
     cargando=true;
     var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
-    pre.then(function(){return cargarJS('corazon3d-datos.js?v=1');}).then(function(){return cargarJS('corazon3d.js?v=2');}).then(function(){
+    pre.then(function(){return cargarJS('corazon3d-datos.js?v=1');}).then(function(){return cargarJS('corazon3d.js?v=3');}).then(function(){
       if(!window.CORAZON3D){cargando=false;return;}
       var b=document.getElementById('c3-b');
       b.innerHTML=NOM.map(function(n,i){return '<button type="button" class="chip'+(i?'':' on')+'" data-k="'+i+'">'+n+' · '+LPM[i]+' lpm</button>';}).join('');
       document.getElementById('c3-wrap').hidden=false;BIO.mando('c3-box','c3-b');
-      c3=CORAZON3D.montar(document.getElementById('c3-box'),{nivel:0,alCambiar:function(k,n){
+      var rb=document.getElementById('c3-ruta'),rt=document.getElementById('c3-rt'),paso=-1;
+      rb.onclick=function(e){var x=e.target.closest('button');if(!x)return;var d=x.dataset.r;c3.ruta(d==='ini'?0:d==='fin'?-1:paso+(+d));if(paso<0)rb.querySelector('[data-r=ini]').focus({preventScroll:true});else if(x.hidden||x.disabled)rb.querySelector(paso===0?'[data-r="1"]':'[data-r="-1"]').focus({preventScroll:true});};
+      c3=CORAZON3D.montar(document.getElementById('c3-box'),{nivel:0,alRuta:function(i,p,n){paso=i;
+        rb.querySelectorAll('button').forEach(function(x){x.hidden=(x.dataset.r==='ini')===(i>=0);});
+        rb.querySelector('[data-r="-1"]').disabled=i===0;rb.querySelector('[data-r="1"]').disabled=i===n-1;
+        rt.hidden=i<0;if(p)rt.innerHTML='<h3>'+(i+1)+' de '+n+'. '+p[0]+'</h3><p>'+p[1]+'</p>';},alCambiar:function(k,n){
         b.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',+x.dataset.k===k);x.setAttribute('aria-pressed',+x.dataset.k===k?'true':'false');});
         document.getElementById('c3-t').textContent=n.t;}});
       b.querySelectorAll('button').forEach(function(x){x.onclick=function(){c3.nivel(+x.dataset.k);};});
