@@ -33,7 +33,7 @@
 .sr-bs .chip,#sr-l .chip{min-height:44px}#sr-l .chip{padding:3px 11px;margin:2px}#sr-t ol{margin:6px 0 6px 20px;padding:0}#sr-t li{margin:3px 0}
 .anat .zona{cursor:pointer}
 .anat .zona.on{filter:drop-shadow(0 0 5px rgba(240,140,30,.9))}
-#ciclo-c{width:100%;height:auto;background:#fff;border:1px solid var(--cn-brd);border-radius:12px}
+#ciclo-c{display:block;font-family:Outfit,'Segoe UI',sans-serif;width:100%;height:auto;background:#fff;border:1px solid var(--cn-brd);border-radius:12px}
 .fase-dia{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .fase-dia .d{font:800 2rem var(--cn-mono);color:#b5527a}
 .efi{display:grid;gap:6px}
@@ -212,10 +212,11 @@
   <section class="sec" id="ciclo">
     <h2><span class="n">05</span> El ciclo menstrual</h2>
     <div data-video="el-ciclo-menstrual"></div>
-    <p class="lead">Cada mes, las hormonas preparan al útero para un posible embarazo. Un ciclo dura en promedio <b>28 días</b>, aunque es normal que varíe entre 21 y 35, sobre todo en los primeros años. Mueve el control día por día.</p>
-    <div class="card">
-      <canvas id="ciclo-c" width="900" height="260" aria-label="Hormonas y grosor del endometrio durante el ciclo"></canvas>
+    <p class="lead">Cada mes, las hormonas preparan al útero para un posible embarazo. Un ciclo dura en promedio <b>28 días</b>, aunque es normal que varíe entre 21 y 35, sobre todo en los primeros años. Avanza fase por fase o mueve el control día por día.</p>
+    <div class="card" data-pantalla="El ciclo menstrual">
+      <svg id="ciclo-c" role="img" aria-label="Tres franjas alineadas por día: ovario, hormonas y endometrio"></svg>
       <input type="range" id="dia" min="1" max="28" value="1" style="width:100%;margin-top:8px" aria-label="Día del ciclo">
+      <div class="ctrl" style="margin:8px 0"><button type="button" class="cn-btn" id="cf-ant">← Fase anterior</button><button type="button" class="cn-btn cn-btn--primary" id="cf-sig">Fase siguiente →</button></div>
       <div class="fase-dia" id="dia-t" aria-live="polite"></div>
     </div>
     <div class="dato">La menstruación es un proceso natural y saludable. Si es muy dolorosa, muy abundante o se ausenta por varios meses, vale la pena consultar al servicio de salud.</div>
@@ -530,27 +531,60 @@ pintarSR();
 function hormonas(d){var g=function(x,m,s){return Math.exp(-Math.pow((x-m)/s,2));};
   return {fsh:0.35+0.45*g(d,3,4)+0.4*g(d,13.5,1.2),lh:0.12+0.95*g(d,14,1),est:0.15+0.75*g(d,12.5,3)+0.35*g(d,21,3.5),pro:0.06+0.85*g(d,21.5,4),endo:d<=5?0.6-d*0.1:d<=14?0.1+(d-5)*0.06:Math.min(1,0.64+(d-14)*0.03)};}
 var CUR=[['fsh','FSH','#1774a6'],['lh','LH','#7b4bb7'],['est','Estrógenos','#e07a3f'],['pro','Progesterona','#2e9a5a']];
-function grafCiclo(dia){var cv=document.getElementById('ciclo-c'),c=cv.getContext('2d'),W=900,H=260,px=40,py=20,hb=40;
-  function X(d){return px+(W-px-20)*(d-1)/27;}
-  c.clearRect(0,0,W,H);
-  c.fillStyle='#fde4e8';c.fillRect(X(1),py,X(5)-X(1),H-py-hb-10);c.fillStyle='#e7f6ec';c.fillRect(X(10),py,X(15.5)-X(10),H-py-hb-10);
-  c.fillStyle='#b5527a';c.font='700 12px Outfit';c.fillText('menstruación',X(1)+4,py+14);c.fillStyle='#2e7d4f';c.fillText('días fértiles',X(10)+4,py+14);
-  CUR.forEach(function(k){c.strokeStyle=k[2];c.lineWidth=2.6;c.beginPath();for(var d=1;d<=28;d+=0.25){var v=hormonas(d)[k[0]],x=X(d),y=H-hb-14-(H-hb-py-24)*v;if(d===1)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();
-});
-  CUR.forEach(function(k,i){var lx=X(17)+i*92;c.fillStyle=k[2];c.fillRect(lx,py+2,14,4);c.font='700 12px Outfit';c.fillText(k[1],lx+18,py+8);});
-  // endometrio
-  for(var d=1;d<=28;d+=0.5){var e=hormonas(d).endo;c.fillStyle='rgba(217,121,141,'+(0.35+e*0.5)+')';c.fillRect(X(d),H-6-hb*e,X(d+0.5)-X(d)+1,hb*e);}
-  c.fillStyle='#3c5446';c.font='11px Outfit';c.fillText('grosor del endometrio',X(8),H-hb-14+10);
-  [1,7,14,21,28].forEach(function(d){c.fillText('día '+d,X(d)-14,H-hb-16+0);});
-  c.strokeStyle='#10261a';c.lineWidth=2;c.setLineDash([4,4]);c.beginPath();c.moveTo(X(dia),py);c.lineTo(X(dia),H-4);c.stroke();c.setLineDash([]);}
+/* tres franjas bajo el mismo día: ovario, hormonas y endometrio. En cada fase manda una hormona: las demás se atenúan */
+var FASC=[{d:[1,5.5],n:'Menstrual',f:'#fde4e8',c:'#a13c5e',h:'fsh'},{d:[5.5,12.5],n:'Folicular',f:'#fdeedd',c:'#a4570c',h:'est'},{d:[12.5,15.5],n:'Ovulación',f:'#efe6fb',c:'#6d3fb0',h:'lh'},{d:[15.5,28.5],n:'Lútea',f:'#e4f4ea',c:'#1f7a45',h:'pro'}];
+function faseDe(d){return d<=5?0:d<=12?1:d<=15?2:3;}
+function grafCiclo(dia){var sv=document.getElementById('ciclo-c'),E=ESCENAS,T=E.T,m=E.angosto(sv.parentNode),W=m?360:900,H=m?470:480,px=m?6:120,pw=W-px-8,k=faseDe(dia),s='',pil='',i,d;
+  function X(q){return px+pw*(q-.5)/28;}
+  sv.setAttribute('viewBox','0 0 '+W+' '+H);
+  var yf=8,yo=52,ho=108,yh=yo+ho+26,hh=126,ye=yh+hh+26,he=96;if(!m){yh=yo+ho+14;ye=yh+hh+14;he=112;}else{ho=84;yh=yo+18+ho+28;hh=128;ye=yh+hh+28;he=84;}
+  /* fases */
+  FASC.forEach(function(f,n){var x=X(f.d[0]-.5+(n?.5:0)),x2=X(f.d[1]),on=n===k;x=n?X(f.d[0]):px;
+    s+='<rect x="'+x+'" y="'+yf+'" width="'+(x2-x)+'" height="'+(ye+he-yf)+'" fill="'+f.f+'" opacity="'+(on?1:.35)+'"/>';
+    if(on){var cx=Math.max(px+58,Math.min(W-62,(x+x2)/2));pil='<rect x="'+(cx-56)+'" y="'+yf+'" width="112" height="30" rx="15" fill="'+f.c+'"/>'+T(cx,yf+21,f.n,{s:17,c:'#fff'});}});
+  s+=pil+'<path d="M'+X(dia)+' '+(yf+34)+'V'+(ye+he)+'" stroke="#10261a" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>';
+  function tit(y,h,t){return m?T(px+4,y-5,t,{a:'start',s:15,h:1}):T(px-12,y+h/2+6,t,{a:'end',s:17});}
+  function marco(y,h){return '<rect x="'+px+'" y="'+y+'" width="'+pw+'" height="'+h+'" rx="8" fill="#fff" fill-opacity=".55" stroke="#c9dccf" stroke-width="1.5"/>';}
+  /* 1. ovario: el folículo crece, se rompe y queda el cuerpo lúteo */
+  var y0=yo+(m?18:0);
+  s+=marco(y0,ho)+tit(y0,ho,'Ovario');
+  var cy=y0+ho/2-(m?4:6),R=m?.72:1;
+  function ov(q,on){var o='',x=X(q);
+    if(q<=13){var r=(7+q*1.5)*R;o='<circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="#ffe1c2" stroke="#d97706" stroke-width="2.5"/><circle cx="'+x+'" cy="'+cy+'" r="'+(6*R)+'" fill="#d6336c"/>';}
+    else if(q<=15)o='<path d="M'+(x-16*R)+' '+(cy-12*R)+'A'+(22*R)+' '+(22*R)+' 0 1 0 '+(x+16*R)+' '+(cy-12*R)+'" fill="#ffe1c2" stroke="#d97706" stroke-width="2.5"/><circle cx="'+x+'" cy="'+(cy-30*R)+'" r="'+(7*R)+'" fill="#d6336c"/>';
+    else{var g=q<=22?14+(q-15)*1.3:Math.max(8,23-(q-22)*2.5);o='<circle cx="'+x+'" cy="'+cy+'" r="'+(g*R)+'" fill="'+(q>=26?'#efe3b0':'#f5c542')+'" stroke="#a07800" stroke-width="2.5"/>';}
+    return '<g opacity="'+(on?1:.28)+'">'+o+'</g>';}
+  [2,6.5,11,14,20,26].forEach(function(q){if(Math.abs(q-dia)>1.9)s+=ov(q,0);});s+=ov(dia,1);
+  var nom=dia<=13?'folículo':dia<=15?'sale el óvulo':'cuerpo lúteo';
+  s+=T(Math.max(px+54,Math.min(W-62,X(dia))),y0+ho-7,nom,{s:16,h:1,c:'#7a4a00'});
+  /* 2. hormonas */
+  s+=marco(yh,hh)+tit(yh,hh,'Hormonas');
+  function Y(v){return yh+hh-8-(hh-34)*Math.min(1,v);}
+  CUR.slice().sort(function(a){return a[0]===FASC[k].h?1:-1;}).forEach(function(c){var on=c[0]===FASC[k].h,P=[];for(d=.6;d<=28.4;d+=.2)P.push(X(d).toFixed(1)+','+Y(hormonas(d)[c[0]]).toFixed(1));
+    s+='<polyline points="'+P.join(' ')+'" fill="none" stroke="'+c[2]+'" stroke-width="'+(on?6:3)+'" stroke-linejoin="round" opacity="'+(on?1:.3)+'"/>';
+    if(on){s+='<circle cx="'+X(dia)+'" cy="'+Y(hormonas(dia)[c[0]])+'" r="8" fill="'+c[2]+'" stroke="#fff" stroke-width="3"/>';
+      var pk={fsh:3.4,est:m?6.6:8.6,lh:m?18:16.2,pro:21.5}[c[0]];s+=T(Math.max(px+50,X(pk)),yh+19,c[1],{s:18,c:c[2],h:1});}});
+  /* 3. endometrio */
+  s+=marco(ye,he)+tit(ye,he,'Endometrio');
+  var P=[];for(d=.5;d<=28.5;d+=.25)P.push(X(d).toFixed(1)+','+(ye+he-6-(he-30)*Math.max(.08,hormonas(d).endo)).toFixed(1));
+  s+='<polygon points="'+px+','+(ye+he)+' '+P.join(' ')+' '+(px+pw)+','+(ye+he)+'" fill="#e3899c" opacity=".55"/>';
+  var ex=hormonas(dia).endo,tt=dia<=5?'se desprende':dia<=14?'se engruesa':'listo para un embrión';
+  s+='<rect x="'+(X(dia)-7)+'" y="'+(ye+he-6-(he-30)*Math.max(.08,ex))+'" width="14" height="'+(6+(he-30)*Math.max(.08,ex))+'" rx="4" fill="#b5305a"/>';
+  if(dia<=5)for(i=0;i<3;i++)s+='<circle cx="'+(X(dia)+16+i*11)+'" cy="'+(ye+he-12-i*9)+'" r="4.5" fill="#c02942"/>';
+  s+=T(Math.max(px+(dia>14?90:70),Math.min(W-94,X(dia))),ye+19,tt,{s:16,h:1,c:'#8a2145'});
+  [1,7,14,21,28].forEach(function(q){s+=T(q===28?X(28)+(m?4:0):X(q),ye+he+20,q===1?(m?'día 1':'día 1'):q,{s:15,c:'#3c5446',a:q===1?'start':q===28?'end':'middle'});});
+  sv.setAttribute('viewBox','0 0 '+W+' '+(ye+he+28));sv.innerHTML=s;}
 var dia=document.getElementById('dia');
 function verDia(){var d=+dia.value,t;
   if(d<=5)t=['🔴 Fase menstrual','El endometrio que no se usó se desprende y sale con algo de sangre por la vagina: es la <b>menstruación</b>, que dura de 3 a 7 días. Al mismo tiempo, la hormona FSH empieza a hacer madurar folículos en el ovario.'];
   else if(d<=12)t=['🌱 Fase folicular','Un folículo del ovario madura y produce <b>estrógenos</b>, que reconstruyen y engruesan el endometrio.'];
   else if(d<=15)t=['🥚 Ovulación','Un pico de la hormona <b>LH</b> hace que el folículo se rompa y suelte el óvulo hacia la trompa (hacia el día 14 en un ciclo de 28 días). El óvulo vive unas 24 horas y los espermatozoides hasta 5 días: por eso los días fértiles son varios.'];
   else t=['🛏️ Fase lútea','El folículo vacío se convierte en el <b>cuerpo lúteo</b>, que produce <b>progesterona</b> para mantener el endometrio listo. Si no hay embarazo, el cuerpo lúteo se deshace, bajan las hormonas y empieza una nueva menstruación.'];
-  document.getElementById('dia-t').innerHTML='<span class="d">Día '+d+'</span><div style="flex:1;min-width:240px"><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>';grafCiclo(d);if(d>=20)BIO.marcarSeccion('ciclo');}
-dia.oninput=verDia;verDia();
+  document.getElementById('dia-t').innerHTML='<span class="d">Día '+d+'</span><div style="flex:1;min-width:240px"><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>';grafCiclo(d);document.getElementById('cf-ant').disabled=d<=5;document.getElementById('cf-sig').disabled=d>15;if(d>=20)BIO.marcarSeccion('ciclo');}
+dia.oninput=verDia;verDia();window.addEventListener('resize',function(){grafCiclo(+dia.value);});
+/* Anterior / Siguiente: saltan de fase en fase */
+var DF=[3,9,14,21];function saltaFase(n){var k=Math.max(0,Math.min(3,faseDe(+dia.value)+n));dia.value=DF[k];verDia();}
+document.getElementById('cf-ant').onclick=function(){saltaFase(-1);};document.getElementById('cf-sig').onclick=function(){saltaFase(1);};
 
 /* ═══ Embarazo semana a semana ═══ */
 var SEM=[['Semana 3 · día 1','cigoto','Cigoto','El óvulo fecundado (día 1 después de la fecundación): una sola célula con 46 cromosomas. Empieza a dividirse por mitosis mientras baja por la trompa.'],

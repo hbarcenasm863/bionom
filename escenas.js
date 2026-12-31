@@ -54,7 +54,7 @@ if(!document.getElementById('esc-css')){var st=document.createElement('style');s
 '.esc-pts{display:flex}.esc-pts button{width:26px;height:32px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}.esc-pts button::before{content:"";width:12px;height:12px;border-radius:50%;background:#c4d9cb}.esc-pts button.on::before{background:var(--cn-brand);box-shadow:0 0 0 3px #cfe9d8}'+
 '@media(max-width:640px){.esc-ctl{display:grid;grid-template-columns:1fr 1fr}.esc-pts{grid-column:1/-1;grid-row:1;justify-content:center}.esc-pa{margin:0;grid-column:1/-1}.esc-fig{padding:4px}}'+
 '.en-pantalla .esc-fig{border:0}.en-pantalla .esc .esc-fig svg{max-height:calc(100dvh - 300px)}'+
-'@media(orientation:landscape) and (max-height:560px){.en-pantalla .esc,.en-pantalla.esc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 14px}.en-pantalla .esc-fig{grid-row:1/3}.en-pantalla .esc .esc-fig svg{max-height:calc(100dvh - 70px)}}';
+'@media(orientation:landscape) and (max-height:560px){.en-pantalla .esc,.en-pantalla.esc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 14px}.en-pantalla .esc-fig{grid-row:1/3}.en-pantalla .esc .esc-fig svg{max-height:calc(100dvh - 92px)!important}.en-pantalla:has(.chips) .esc .esc-fig svg{max-height:calc(100dvh - 142px)!important}}';
 document.head.appendChild(st);}
 window.ESCENAS={montar:montar,T:T,caja:caja,flecha:flecha,punto:punto,suave:suave,angosto:function(el){return (el.clientWidth||900)<620;}};
 })();

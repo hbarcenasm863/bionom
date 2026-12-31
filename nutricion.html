@@ -30,6 +30,8 @@
 .barra{height:16px;border-radius:999px;background:#eef3ef;overflow:hidden}
 .barra i{display:block;height:100%;background:linear-gradient(90deg,#2e9a5a,#5cb85c);transition:width .5s}
 .dieta .card h3{font-size:1.05rem}
+.e3-lado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}@media(max-width:700px){.e3-lado{grid-template-columns:1fr}}
+#e3-cur{width:100%;max-width:460px;height:auto;margin:auto;font-family:Outfit,'Segoe UI',sans-serif}#e3-cur .r{font-size:15px;font-weight:700;fill:#3c5446}#e3-cur .n{font-size:14px;font-weight:600;fill:#3c5446}#e3-cur .e{font-size:16px;font-weight:800}
 </style>
 </head>
 <body>
@@ -82,7 +84,7 @@
       <div class="ctrl" style="margin-top:10px"><label for="e3-val" id="e3-lab">pH</label><input type="range" id="e3-val" min="1" max="9" step="0.1" value="2"><b id="e3-txt"></b></div>
     </div>
     <div id="e3-wrap" class="f-cont" hidden><div id="e3-box" class="f-esc"></div><p class="ayuda" style="margin:8px 0 12px">Gira la enzima con el dedo. La enzima no se consume: queda lista para otra molécula. Es un modelo hecho en Blender: las formas son didácticas, no a escala real.</p></div>
-    <div class="card" style="margin-bottom:12px"><p id="e3-exp" aria-live="polite"></p></div>
+    <div class="card e3-lado" style="margin-bottom:12px"><svg id="e3-cur" viewBox="0 0 370 246" role="img" aria-label="Curva de la velocidad de la enzima"></svg><p id="e3-exp" aria-live="polite"></p></div>
     <div id="e3-msg" class="ayuda" hidden></div>
     </div>
     <div class="conclusion" data-lab="enzimas" data-titulo="Experimento: la enzima, el pH y la temperatura"></div>
@@ -280,7 +282,7 @@ verLab();
 /* ═══ Ficha viva 3D: enzima, pH y temperatura (carga perezosa) ═══ */
 (function(){
 var modo='ph',enz='pepsina',e3=null,carga=false;
-var OPT={pepsina:2,amilasa:6.9,tripsina:8},W={pepsina:1.2,amilasa:1.3,tripsina:1.2},NOM={pepsina:'la pepsina',amilasa:'la amilasa salival',tripsina:'la tripsina'};
+var OPT={pepsina:2,amilasa:6.9,tripsina:8},W={pepsina:1.2,amilasa:1.3,tripsina:1.2},HI={pepsina:7},LO={amilasa:4},NOM={pepsina:'la pepsina',amilasa:'la amilasa salival',tripsina:'la tripsina'};
 var SUS={pepsina:['proteína','péptidos'],amilasa:['almidón','cadenas más cortas (y al final maltosa)'],tripsina:['proteína','péptidos']};
 var val=document.getElementById('e3-val'),txt=document.getElementById('e3-txt'),exp=document.getElementById('e3-exp'),lab=document.getElementById('e3-lab');
 function fmt(v){return String(v).replace('.',',');}
@@ -288,22 +290,38 @@ function fmt(v){return String(v).replace('.',',');}
 function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
 function calcula(v){var a,d;
   if(modo==='temp'){var rate=Math.min(1,Math.pow(2,(v-37)/10));d=sm((v-45)/10);a=rate*(1-d);}
-  else{a=Math.exp(-Math.pow((v-OPT[enz])/W[enz],2));d=Math.max(0,Math.min(1,(1-a)*1.25));}
+  else{a=Math.exp(-Math.pow((v-OPT[enz])/W[enz],2));d=(1-a)*0.35+0.65*Math.max(HI[enz]?sm((v-HI[enz]+0.5)/1):0,LO[enz]?sm((LO[enz]+0.5-v)/1):0);}
   return {a:a,d:d};}
 function texto(){
   var v=+val.value,s=SUS[enz],c=calcula(v),d=c.d,pct=Math.round(c.a*100),est,fin;
-  var forma=d>0.6?'desnaturalizada':(d>0.15?'forma deformada':'forma nativa');
+  var forma=d>0.6?'desnaturalizada':modo==='temp'?(d>0.15?'pierde su forma':c.a>0.6?'funciona bien':'trabaja lento'):c.a>0.7?'funciona bien':c.a>0.1?'trabaja más lento':'casi no funciona';
   if(modo==='temp'){
     txt.textContent=v+' °C';val.setAttribute('aria-valuetext',v+' grados Celsius');
     est=d<=0.15?(v<30?'Con frío las moléculas se mueven poco y chocan menos: la reacción va lenta, pero la enzima <b>conserva su forma nativa</b>.':(v>=37&&v<=40?'Está en su temperatura óptima (unos 37–40 °C): forma nativa y sitio activo justo.':'Forma nativa: la velocidad sube con la temperatura.')):(d<=0.6?'La enzima se está <b>deformando</b>: el sitio activo cambia y el sustrato encaja peor.':'La enzima está <b>desnaturalizada</b>: perdió su forma y el sustrato ya no encaja.');
     fin=' A partir de unos 45 °C la enzima empieza a deformarse y por encima de unos 55 °C se desnaturaliza; el daño por calor no se revierte. El frío solo la hace lenta.';
   }else{
     txt.textContent='pH '+fmt(v);val.setAttribute('aria-valuetext','pH '+fmt(v));
-    est=d<=0.15?'Está cerca de su pH óptimo ('+fmt(OPT[enz])+'): <b>forma nativa</b>, el sitio activo tiene la forma justa y el sustrato encaja.':(d<=0.6?'Se aleja del óptimo ('+fmt(OPT[enz])+'): la enzima está <b>deformada</b>, el sitio activo cambia y la reacción se hace más lenta.':'Muy lejos del óptimo ('+fmt(OPT[enz])+'): la enzima está <b>desnaturalizada</b>, perdió su forma y el sustrato ya no encaja.');
+    est=d>0.6?'A un pH tan lejano ('+fmt(v)+') la enzima <b>pierde su forma</b> y el sustrato ya no encaja: está desnaturalizada.':c.a>0.7?'Está cerca de su pH óptimo ('+fmt(OPT[enz])+'): el sitio activo tiene la forma y las cargas justas, y el sustrato encaja.':c.a>0.1?'Se aleja del óptimo ('+fmt(OPT[enz])+'): cambian las cargas del sitio activo y el sustrato encaja peor.':'Lejos del óptimo ('+fmt(OPT[enz])+') el sustrato casi no encaja, pero la enzima <b>no está desnaturalizada</b>: si el pH vuelve al óptimo, puede volver a funcionar.';
     fin='';
   }
   exp.innerHTML='<b>'+(modo==='ph'?NOM[enz].charAt(0).toUpperCase()+NOM[enz].slice(1):'La enzima')+'</b>: '+forma+', velocidad '+pct+' %. '+est+fin+'<br><small>La enzima no se consume. Sustrato ('+s[0]+') + agua → 2 productos: '+s[1]+'. No se pierde ningún átomo.</small>';
+  curva(v,c.a);
   if(e3)e3.poner(modo,enz,v);
+}
+/* curva de velocidad: el punto se mueve con el control; en pH se ven las tres enzimas para compararlas */
+var COLE={pepsina:'#b45309',amilasa:'#1774a6',tripsina:'#6d3fb0'},CORTO={pepsina:'Pepsina',amilasa:'Amilasa',tripsina:'Tripsina'};
+function curva(v,a){
+  var t=modo==='temp',x0=t?0:1,x1=t?70:9,X=function(q){return 46+(q-x0)/(x1-x0)*300;},Y=function(q){return 196-q*140;},s='',g0=enz;
+  s+='<path d="M46 40V196H352" fill="none" stroke="#3c5446" stroke-width="2"/><text x="14" y="16" class="r">Velocidad (%)</text><text x="352" y="242" text-anchor="end" class="r">'+(t?'Temperatura (°C)':'pH')+'</text>';
+  [0,50,100].forEach(function(n){s+='<text x="40" y="'+(Y(n/100)+5)+'" text-anchor="end" class="n">'+n+'</text>';});
+  (t?[0,20,37,50,70]:[1,2,3,4,5,6,7,8,9]).forEach(function(n){s+='<text x="'+X(n)+'" y="221" text-anchor="middle" class="n">'+n+'</text>';});
+  function traza(col,on){var P=[];for(var i=0;i<=80;i++){var q=x0+(x1-x0)*i/80;P.push(X(q).toFixed(1)+','+Y(calcula(q).a).toFixed(1));}return '<polyline points="'+P.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(on?5:3)+'" opacity="'+(on?1:.28)+'"/>';}
+  if(t)s+=traza('#b42318',1);
+  else{Object.keys(OPT).sort(function(b){return b===g0?1:-1;}).forEach(function(k){enz=k;s+=traza(COLE[k],k===g0);});enz=g0;[['pepsina',84],['amilasa',246],['tripsina',324]].forEach(function(q){if(q[0]!==enz)s+='<text x="'+q[1]+'" y="51" text-anchor="middle" class="n" style="fill:'+COLE[q[0]]+';opacity:.75">'+CORTO[q[0]]+'</text>';});
+    s+='<text x="'+Math.max(130,Math.min(290,X(OPT[enz])))+'" y="35" text-anchor="middle" class="e" fill="'+COLE[enz]+'">'+CORTO[enz]+': óptimo '+fmt(OPT[enz])+'</text>';}
+  var c=t?'#b42318':COLE[enz];
+  s+='<path d="M'+X(v)+' 196V'+Y(a)+'" stroke="#10261a" stroke-width="2" stroke-dasharray="5 5"/><circle cx="'+X(v)+'" cy="'+Y(a)+'" r="10" fill="'+c+'" stroke="#fff" stroke-width="3"/>';
+  document.getElementById('e3-cur').innerHTML=s;
 }
 function cfg(){
   if(modo==='temp'){val.min=0;val.max=70;val.step=1;if(+val.value<0||+val.value>70||!val.dataset.t)val.value=37;val.dataset.t=1;lab.textContent='Temperatura (°C)';}
@@ -320,7 +338,7 @@ function activar(){
   if(!gl)return;
   carga=true;
   var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
-  pre.then(function(){return cargarJS('enzima3d-datos.js?v=1');}).then(function(){return cargarJS('enzima3d.js?v=2');}).then(function(){
+  pre.then(function(){return cargarJS('enzima3d-datos.js?v=1');}).then(function(){return cargarJS('enzima3d.js?v=3');}).then(function(){
     if(!window.ENZIMA3D){carga=false;return;}
     document.getElementById('e3-wrap').hidden=false;BIO.mando('e3-box','e3-ctl');
     e3=ENZIMA3D.montar(document.getElementById('e3-box'),{modo:modo,enz:enz,valor:+val.value});

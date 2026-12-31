@@ -62,6 +62,8 @@ function replicacion(paso,u){
     if(paso===0)o+=T(646,140,'A con T · C con G',{a:'end',s:13,c:'#334155',op:op});}
   if(hx!==null&&hx<660){var ym=222;
     o+='<path d="M'+(hx-16)+' '+(ym-34)+' Q'+(hx+26)+' '+ym+' '+(hx-16)+' '+(ym+34)+' Q'+(hx-4)+' '+ym+' '+(hx-16)+' '+(ym-34)+' Z" fill="#7c3aed" opacity=".85"/>'+T(hx,345,'helicasa',{s:13,c:'#6d28d9'});}
+  /* extremos de las hebras viejas: la nueva siempre crece de 5′ a 3′ */
+  if(paso===2)[[145,'5′','3′'],[299,'3′','5′']].forEach(function(e){o+=T(14,e[0]+5,e[1],{s:14,c:VIEJA,w:800})+T(X(NB-1)+20,e[0]+5,e[2],{s:14,c:VIEJA,w:800});});
   if(paso===2&&n<NB){var px=X(Math.max(0,n-1))+10;
     var kt=Math.floor(Math.max(0,n-1)/TR),fk=Math.min(NB,kt*TR+TR)-1,px1=X(Math.max(kt*TR,fk-(n-kt*TR)+1))-10;
     o+='<ellipse cx="'+px1+'" cy="167" rx="17" ry="12" fill="#fb923c" opacity=".85"/><ellipse cx="'+px+'" cy="277" rx="17" ry="12" fill="#fb923c" opacity=".85"/>'+T(340,112,'← por pedazos (fragmentos de Okazaki)',{s:13,c:'#c2410c'})+T(340,338,'de corrido →',{s:13,c:'#c2410c'})+T(34,112,'● ADN polimerasa',{a:'start',s:12,c:'#c2410c'});

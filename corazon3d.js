@@ -171,7 +171,7 @@ function montar(cont,op){
     /* chip de fase: el texto se mantiene al menos 0,6 s para poder leerlo */
     var est=uv>0.02?2:ua>0.02?1:0;
     if(est!==estMostrado&&(t0-tEst>=0.6||estMostrado<0)){estMostrado=est;tEst=t0;
-      var corto=act.lpm>=140;
+      var corto=act.lpm>=140||cont.clientWidth<520;
       cFase.textContent=est===2?(corto?'Sístole':'Sístole: los ventrículos expulsan la sangre'):est===1?(corto?'Diástole tardía':'Diástole tardía: las aurículas se contraen y terminan de llenar los ventrículos'):(corto?'Diástole':'Diástole: el corazón se relaja y se llena');
       cFase.className='c3-chip c3-s '+(est===2?'c3-sis':'c3-dia');}
     /* sonido: primer ruido al empezar la sístole, segundo al terminar */
@@ -204,7 +204,7 @@ function montar(cont,op){
   function separa(W,H){var L=rots.filter(function(r){return r.on&&r.e.style.display!=='none';}).map(function(r){return {e:r.e,x:parseFloat(r.e.style.left),y:parseFloat(r.e.style.top),w:r.e.offsetWidth/2+3,h:r.e.offsetHeight/2+3};}),v,a,b;
     L.forEach(function(q){q.x=Math.max(q.w,Math.min(W-q.w,q.x));});
     for(v=0;v<4;v++)for(a=0;a<L.length;a++)for(b=a+1;b<L.length;b++){var p=L[a],q=L[b],sx=p.w+q.w-Math.abs(p.x-q.x),sy=p.h+q.h-Math.abs(p.y-q.y);if(sx>0&&sy>0){if(sx<sy){var m=p.x<=q.x?1:-1;p.x-=m*sx/2;q.x+=m*sx/2;}else{m=p.y<=q.y?1:-1;p.y-=m*sy/2;q.y+=m*sy/2;}}}
-    L.forEach(function(q){q.x=Math.max(q.w,Math.min(W-q.w,q.x));q.y=Math.max(86+q.h,Math.min(H-72-q.h,q.y));q.e.style.left=q.x+'px';q.e.style.top=q.y+'px';});}
+    L.forEach(function(q){q.x=Math.max(q.w,Math.min(W-q.w,q.x));q.y=Math.max((ruta<0?86:50)+q.h,Math.min(base.offsetTop-4-q.h,q.y));q.e.style.left=q.x+'px';q.e.style.top=q.y+'px';});}
   if(window.IntersectionObserver)new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cont);
   textos_();verRuta(-1);posCam();requestAnimationFrame(marco);
   return {ruta:verRuta,nivel:nivel,el:cont,actual:function(){return niv;}};
@@ -230,7 +230,7 @@ if(!document.getElementById('c3-css')){
   '.c3-leyenda{display:flex;flex-wrap:wrap;gap:2px 12px;font:600 12px Outfit,system-ui,sans-serif;color:#d5efe5;pointer-events:none}'+
   '.c3-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}'+
   '.c3-rot{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font:700 14px Outfit,system-ui,sans-serif;padding:3px 9px;border-radius:7px;background:rgba(10,32,26,.82);color:#fff;border:1.5px solid #fff;line-height:1.2;max-width:170px;text-align:center;transition:opacity .15s;z-index:1}'+
-  '.c3-rot small{display:block;font-weight:500;font-size:12px;color:#d5efe5}.c3-rot small{display:none}.c3-ruta .c3-rot small{display:block}'+
+  '.c3-rot small{display:block;font-weight:500;font-size:12px;color:#d5efe5}.c3-rot small{display:none}.c3-ruta .c3-rot small{display:block}.c3-ruta .c3-f,.c3-ruta .c3-g,.c3-ruta .c3-s{display:none}'+
   '.c3-p{border-color:#8fb2ff}.c3-r{border-color:#ff8f86}.c3-n{border-color:#ffc4cf}'+
   '@media(max-width:520px){.c3{height:min(52vh,360px);min-height:0}.c3-ruta .c3-rot small{display:none}.c3-rot{font-size:12.5px;padding:2px 6px}.c3-f{max-width:calc(100% - 175px)}.c3-y{display:none}}';
   document.head.appendChild(st);

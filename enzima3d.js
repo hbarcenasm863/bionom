@@ -13,11 +13,12 @@ function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;
 function forma(k){var q=new Int16Array(b64(D[k])),f=new Float32Array(q.length);for(var i=0;i<q.length;i++)f[i]=q[i]/D.esc;return f;}
 function normales(pos,idx){var g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(new T.BufferAttribute(idx,1));g.computeVertexNormals();return g.getAttribute('normal').array.slice();}
 
-/* enzimas ilustrativas: pH óptimo y anchura de su campana */
+/* enzimas ilustrativas: pH óptimo, anchura de su campana y pH desde el que se desnaturaliza (hi: por encima; lo: por debajo).
+   Lejos del óptimo la enzima casi no funciona porque cambian las cargas del sitio activo; eso NO es estar desnaturalizada. */
 var ENZ={
- pepsina:{n:'Pepsina',lugar:'estómago',opt:2,w:1.2,sus:'proteína',pro:'péptidos'},
- amilasa:{n:'Amilasa salival',lugar:'boca',opt:6.9,w:1.3,sus:'almidón',pro:'cadenas más cortas (y al final maltosa)'},
- tripsina:{n:'Tripsina',lugar:'intestino delgado',opt:8,w:1.2,sus:'proteína',pro:'péptidos'}
+ pepsina:{n:'Pepsina',lugar:'estómago',opt:2,w:1.2,hi:7,sus:'proteína',pro:'péptidos',p1:'péptido'},
+ amilasa:{n:'Amilasa salival',lugar:'boca',opt:6.9,w:1.3,lo:4,sus:'almidón',pro:'cadenas más cortas (y al final maltosa)',p1:'cadena corta'},
+ tripsina:{n:'Tripsina',lugar:'intestino delgado',opt:8,w:1.2,sus:'proteína',pro:'péptidos',p1:'péptido'}
 };
 function calcula(modo,enz,v){
   var a,d,e=ENZ[enz]||ENZ.pepsina;
@@ -25,10 +26,12 @@ function calcula(modo,enz,v){
     var rate=Math.min(1,Math.pow(2,(v-37)/10)),den=sm((v-45)/10);   /* empieza a deformarse hacia 45 °C y a 55 °C ya está desnaturalizada */
     a=rate*(1-den);d=den;
   }else{
-    a=Math.exp(-Math.pow((v-e.opt)/e.w,2));d=Math.max(0,Math.min(1,(1-a)*1.25));
+    a=Math.exp(-Math.pow((v-e.opt)/e.w,2));d=(1-a)*0.35+0.65*Math.max(e.hi?sm((v-e.hi+0.5)/1):0,e.lo?sm((e.lo+0.5-v)/1):0);
   }
   return {a:a,d:d};
 }
+/* palabra del estado: la misma en la ficha y en nutricion.html */
+function estado_(modo,c){return c.d>0.6?'desnaturalizada':modo==='temp'?(c.d>0.15?'pierde su forma':c.a>0.6?'funciona bien':'trabaja lento'):c.a>0.7?'funciona bien':c.a>0.1?'trabaja más lento':'casi no funciona';}
 function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
 
 function montar(cont,op){
@@ -86,8 +89,9 @@ function montar(cont,op){
 
   function textos_(){
     var e=ENZ[enz],nom=modo==='temp'?'Enzima digestiva':e.n+' · '+e.lugar;
-    var dd=est.d,pct=Math.round(est.a*100),forma_=dd>0.6?'desnaturalizada':(dd>0.15?'forma deformada':'forma nativa');
+    var dd=est.d,pct=Math.round(est.a*100),forma_=estado_(modo,est);
     cInfo.innerHTML=nom+'<br>'+(modo==='temp'?val+' °C':'pH '+String(val).replace('.',','))+' · '+forma_+' · velocidad <b>'+pct+' %</b>';
+    an.sus.textContent=modo==='temp'?'Sustrato':'Sustrato: '+e.sus;an.pro.textContent=modo==='temp'?'Productos':'Producto: '+e.p1;
     if(op.alCambiar)op.alCambiar({act:est.a,d:est.d,enz:e,modo:modo,valor:val,forma:forma_});
   }
   function poner(m,e,v){modo=m||modo;enz=e||enz;val=+v;est=calcula(modo,enz,val);textos_();}
@@ -107,10 +111,10 @@ function montar(cont,op){
   var v3=new T.Vector3(),tmp=new T.Vector3(),pos=new T.Vector3(),pA=new T.Vector3(),pB=new T.Vector3(),WB=new T.Vector3(0.66,0,0.1);
   function ancla(el,x,y,z,mostrar){
     if(!mostrar){el.style.display='none';return;}
-    v3.set(x,y,z).project(cam);var W=cont.clientWidth,H=cont.clientHeight;
+    el.style.display='block';v3.set(x,y,z).project(cam);var W=cont.clientWidth,H=cont.clientHeight;
     var px=(v3.x*0.5+0.5)*W,py=(-v3.y*0.5+0.5)*H;
-    px=Math.max(46,Math.min(W-46,px));py=Math.max(W<520?100:70,Math.min(H-(W<520?70:52),py));
-    el.style.display='block';el.style.left=px+'px';el.style.top=py+'px';
+    var mw=el.offsetWidth/2+5||46;px=Math.max(mw,Math.min(W-mw,px));py=Math.max(W<520?100:70,Math.min(H-(W<520?70:52),py));
+    el.style.left=px+'px';el.style.top=py+'px';
   }
   function ease(x){return x*x*(3-2*x);}
   var S0=new T.Vector3(2.5,0.9,0.7),LIGA=new T.Vector3(0.6,0,0),SA=new T.Vector3(2.4,1.5,0.5),SB=new T.Vector3(2.3,-1.4,-0.6),AG0=new T.Vector3(1.7,0.2,1.7);
@@ -124,7 +128,7 @@ function montar(cont,op){
     enzima.morphTargetInfluences[0]=dAct;
     /* color: azul-violeta nativa → pardo grisáceo desnaturalizada */
     mat.color.setRGB(0.55-0.08*dAct,0.58-0.2*dAct,1.0-0.75*dAct);mat.emissive.setRGB(0.11-0.01*dAct,0.13-0.05*dAct,0.38-0.33*dAct);
-    var ajusta=dAct<0.6;                                        // ¿todavía encaja el sustrato? (igual que el chip «Desnaturalizada»)
+    var ajusta=dAct<0.6&&aAct>0.05;                                        // ¿todavía encaja el sustrato? (si la velocidad es casi 0, se acerca y se va)
     if(!pausa&&!reducir){tt+=dt;fase=(fase+dt*(0.06+0.5*aAct))%1;}
     var u=reducir?0.4:fase;
     calor=modo==='temp'?Math.max(0,Math.min(1,val/70)):0.35;

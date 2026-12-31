@@ -20,6 +20,7 @@
 .jir h3{text-align:center}
 .jir svg{width:100%;height:190px}
 .jir p{font-size:.92rem;min-height:4.2em}
+#sim-ad{border:1.5px solid var(--cn-brd);border-radius:12px;background:#fbfdfb;padding:12px;margin:10px 0}.ad-g{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.ad-x{font-size:2rem;font-weight:800;color:var(--cn-brand)}.ad-p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;background:#a8b39c;border-radius:10px;padding:6px;margin:4px 0}.ad-p svg{display:block;width:100%;height:auto}#seleccion .desliza:has(#graf)+.desliza-aviso{display:none}#seleccion .desliza>#graf{width:100%!important;height:200px}#sim-ad summary{cursor:pointer;font-weight:800;margin-top:10px;min-height:32px}@media(max-width:640px){.ad-g{grid-template-columns:1fr}.ad-x{transform:rotate(90deg);justify-self:center;line-height:1}}
 #bosque{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;cursor:crosshair;touch-action:manipulation;user-select:none}
 #bosque .pol{position:absolute;width:44px;height:30px;transform:translate(-50%,-50%);cursor:pointer;border:0;background:none;padding:0}
 #bosque .pol svg{width:100%;height:100%}
@@ -225,6 +226,7 @@
       </div>
       <div id="bosque" role="application" aria-label="Tronco con polillas"></div>
       <div class="sim-bar"><span id="sim-msg" aria-live="polite"></span><span><button type="button" class="cn-btn" id="sim-auto">⚡ Simular 10 generaciones</button> <button type="button" class="cn-btn" id="sim-reset">🔄 Reiniciar</button></span></div>
+      <div id="sim-ad" aria-live="polite" hidden></div>
       <canvas id="graf" width="900" height="200" aria-label="Gráfica del porcentaje de polillas oscuras por generación"></canvas>
       <p style="font-size:.88rem;color:var(--cn-dim);margin-top:4px">Gráfica: porcentaje de polillas <b>oscuras</b> en cada generación.</p>
     </div>
@@ -567,10 +569,15 @@ function nuevaGen(){
 function estado(m){var vivos=pobl.filter(function(o){return o!==null;}),os=vivos.filter(function(o){return o;}).length;
   document.getElementById('sim-stat').textContent='Generación '+gen+' · Picotazos: '+picos+' · Claras: '+(vivos.length-os)+' · Oscuras: '+os;
   document.getElementById('sim-msg').textContent=m||(picos===PICOS?'Busca bien: algunas se camuflan muy bien.':'');}
+/* al terminar cada generación: antes y después, lado a lado */
+var antes=null;
+function fila(tit,L){var os=L.filter(function(o){return o;}).length,cl=L.length-os;return '<div class="ad-f"><b>'+tit+'</b><div class="ad-p">'+L.slice().sort(function(a,b){return a-b;}).map(function(o){return '<span>'+polilla(o)+'</span>';}).join('')+'</div><span>'+cl+(cl===1?' clara':' claras')+' · '+os+(os===1?' oscura':' oscuras')+' (<b>'+Math.round(os/L.length*100)+' % oscuras</b>)</span></div>';}
+function antesDespues(A,D,g0,g1){var c=document.getElementById('sim-ad');c.hidden=false;
+  c.innerHTML='<div class="ad-g">'+fila('Antes: generación '+g0,A)+'<span class="ad-x" aria-hidden="true">→</span>'+fila('Después: generación '+g1,D)+'</div><details><summary>¿Cambió alguna polilla de color, o cambió la población?</summary><p>Ninguna polilla cambió de color. Cambió la <b>población</b>: las que se camuflaron dejaron más crías'+(A.filter(Boolean).length===D.filter(Boolean).length?' (esta vez el porcentaje quedó igual: el azar también cuenta)':'')+'.</p></details>';}
 function reproducir(){
   var vivos=pobl.filter(function(o){return o!==null;});if(!vivos.length)vivos=[true,false];
   var hijos=[];for(var i=0;i<N;i++){var p=vivos[Math.floor(Math.random()*vivos.length)];hijos.push(Math.random()<0.03?!p:p);}
-  pobl=hijos;gen++;hist.push(pct());graf();
+  antesDespues(base,hijos,gen,gen+1);pobl=hijos;gen++;hist.push(pct());graf();
   document.getElementById('sim-msg').textContent='Las sobrevivientes se reprodujeron: nueva generación.';
   if(gen>=3)BIO.marcarSeccion('seleccion');
   luego(nuevaGen,600);
@@ -578,27 +585,29 @@ function reproducir(){
 /* la población es la misma, solo cambia el ambiente: si la ronda iba a medias, se repite completa */
 function cambiaTronco(){if(espG&&picos===0&&pobl.indexOf(null)>=0)reproducir();else if(!espG)pobl=base.slice();nuevaGen();}
 function vivas(){var v=pobl.filter(function(o){return o!==null;});return v.length?v:[true,false];}
-function autoGen(){ // un pájaro automático: ve más fácil la polilla que contrasta
+function autoGen(){var A0=pobl.indexOf(null)<0?pobl.slice():base.slice(),g0=gen; // un pájaro automático: ve más fácil la polilla que contrasta
   for(var g=0;g<10;g++){
     var visib=function(o){return (tronco==='limpio')===o?0.75:0.15;};
     var vivos=vivas().filter(function(o){return Math.random()>visib(o)*0.6;});if(!vivos.length)vivos=[true,false];
     var hijos=[];for(var i=0;i<N;i++){var p=vivos[Math.floor(Math.random()*vivos.length)];hijos.push(Math.random()<0.03?!p:p);}
     pobl=hijos;gen++;hist.push(pct());
   }
-  graf();nuevaGen();BIO.marcarSeccion('seleccion');
+  antesDespues(A0,pobl,g0,gen);graf();nuevaGen();BIO.marcarSeccion('seleccion');
 }
 function graf(){
-  var cv=document.getElementById('graf'),c=cv.getContext('2d'),W=cv.width,H=cv.height,pad=34;
-  c.clearRect(0,0,W,H);c.font='12px Outfit';c.fillStyle='#3c5446';c.strokeStyle='#d6e8dc';
+  var cv=document.getElementById('graf'),c=cv.getContext('2d'),W=Math.max(280,cv.clientWidth||900),H=200,pad=38,D=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0);
+  c.clearRect(0,0,W,H);c.font='700 14px Outfit,sans-serif';c.fillStyle='#3c5446';c.strokeStyle='#d6e8dc';
   [0,50,100].forEach(function(v){var y=H-pad-(H-2*pad)*v/100;c.beginPath();c.moveTo(pad,y);c.lineTo(W-10,y);c.stroke();c.fillText(v+'%',2,y+4);});
   var n=Math.max(10,hist.length-1),x=function(i){return pad+(W-pad-14)*i/n;},y=function(v){return H-pad-(H-2*pad)*v/100;};
   c.strokeStyle='#2f2a26';c.lineWidth=3;c.beginPath();hist.forEach(function(v,i){if(i)c.lineTo(x(i),y(v));else c.moveTo(x(i),y(v));});c.stroke();
   hist.forEach(function(v,i){c.fillStyle='#2f2a26';c.beginPath();c.arc(x(i),y(v),4,0,7);c.fill();});
-  c.fillStyle='#3c5446';c.fillText('generación →',W-90,H-8);
+  c.fillStyle='#3c5446';c.textAlign='right';c.fillText('generación →',W-12,H-8);c.textAlign='left';
 }
+window.addEventListener('resize',graf);
 document.querySelectorAll('[data-tronco]').forEach(function(b){b.onclick=function(){tronco=b.getAttribute('data-tronco');document.querySelectorAll('[data-tronco]').forEach(function(x){x.classList.toggle('on',x===b);});cambiaTronco();};});
 document.getElementById('sim-auto').onclick=autoGen;
-document.getElementById('sim-reset').onclick=function(){iniciarSim();graf();};
+document.getElementById('sim-reset').onclick=function(){document.getElementById('sim-ad').hidden=true;iniciarSim();graf();};
 iniciarSim();graf();
 
 /* ═══ 4. Pinzones ═══ */
