@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=39">
+<link rel="stylesheet" href="bio.css?v=40">
 <style>
 #neurona .fig{max-width:520px}
 .escalon{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
@@ -329,8 +329,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=39"></script>
-<script src="sonidos.js?v=1"></script>
+<script src="bio.js?v=40"></script>
+<script src="sonidos.js?v=2"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script src="cuerpo.js?v=14"></script>
 <script src="videos-datos.js?v=6"></script>
@@ -560,7 +560,7 @@ grafG();document.getElementById('h-t').textContent='Empieza en 90 mg/dL, en ayun
     cargando=true;
     var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
     var car=document.getElementById('tor3-carga');if(car)car.hidden=false;
-    pre.then(function(){return cargarJS('torso3d-datos.js?v=3');}).then(function(){return cargarJS('torso3d.js?v=4');}).then(function(){
+    pre.then(function(){return cargarJS('torso3d-datos.js?v=3');}).then(function(){return cargarJS('torso3d.js?v=5');}).then(function(){
       if(!window.TORSO3D){cargando=false;return;}
       var wrap=document.getElementById('tor3-wrap');
       t3=window.TORSO3D.montar(document.getElementById('tor3-box'),{sistema:'todos',alCambiar:function(s){if(s!=='todos'&&window.__verSis&&document.querySelector('#sist-btns [data-s="'+s+'"]'))window.__verSis(s);},alFallar:function(){wrap.hidden=true;}});
@@ -571,7 +571,7 @@ grafG();document.getElementById('h-t').textContent='Empieza en 90 mg/dL, en ayun
   if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(sec);}
 })();
 </script>
-<script src="tarjetas.js?v=2"></script>
+<script src="tarjetas.js?v=3"></script>
 <script src="text-zoom.js?v=13"></script>
 <script>
 (function(){

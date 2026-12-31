@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=39">
+<link rel="stylesheet" href="bio.css?v=40">
 <style>
 .hist-card{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:16px;align-items:center}
 .hist-card .ilu{font-size:4rem;text-align:center;background:var(--cn-brand-l);border-radius:16px;padding:10px 0}
@@ -424,9 +424,9 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=39"></script>
+<script src="bio.js?v=40"></script>
 <script src="escenas.js?v=1"></script>
-<script src="sonidos.js?v=1"></script>
+<script src="sonidos.js?v=2"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -755,7 +755,7 @@ function panel(i,x,w,t,on){
   for(k=0;k<3;k++){var A=sitio(de,c.n[de]-3+k),B=sitio(1-de,c.n[1-de]+k),z=av(k),gx=i===0?x+w*(.3+.2*k):cx,en=i===2?[gx,c.d>0?yM-20:yM+62+k*(R*2)]:[gx,yM-R-14],sa=i===2?[gx,yM-24-k*(R*2)]:[gx,yM+50+R];
     bola(E.punto([A,en,sa,B],z),k+20);}
   if(i===2){ /* el ATP llega por dentro, se gasta y queda ADP + P */
-    var za=su((u-.4)/1.6),X=x+w-(chico?24:34)+(cx+(chico?35:78)-(x+w-(chico?24:34)))*za,Y=322+(yM+58-322)*za,gas=u>2.6;
+    var za=su((u-.4)/1.6),X=x+w-(chico?24:34)+(cx+(chico?31:78)-(x+w-(chico?24:34)))*za,Y=322+(yM+58-322)*za,gas=u>2.6;
     s+='<g opacity="'+(u>6.6?Math.max(0,1-(u-6.6)):1)+'">'+E.caja(X-(chico&&!gas?17:26)+(chico&&gas?3:0),Y-12,chico&&!gas?34:chico?48:52,24,gas?(chico?'ADP+P':'ADP'):'ATP',{f:gas?'#eef1ee':'#ffe066',b:gas?'#7d8a82':'#8a6d00',s:chico?11.5:15,r:8,g:1.6})+(gas&&!chico?E.caja(X+30,Y-11,26,22,'P',{f:'#ffe066',b:'#8a6d00',s:chico?11:13,r:10,g:1.4}):'')+'</g>';}
   if(c.g&&!chico)s+='<rect x="'+(cx+42)+'" y="'+(yM+5)+'" width="'+(i===1?116:62)+'" height="24" rx="8" fill="#fff" stroke="'+c.c+'" stroke-width="1.5"/>'+T(cx+42+(i===1?58:31),yM+22,c.g,{s:14.5,c:c.c});
   /* sentido y energía */
@@ -848,7 +848,7 @@ prT.oninput=priestley;document.querySelectorAll('[data-pr],#pr-luz').forEach(fun
 
 })();
 </script>
-<script src="tarjetas.js?v=2"></script>
+<script src="tarjetas.js?v=3"></script>
 <script src="text-zoom.js?v=13"></script>
 <script>
 (function(){
@@ -888,6 +888,6 @@ document.querySelectorAll('#mic-obj .chip').forEach(function(b){b.onclick=functi
 <script src="videos.js?v=2"></script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>
-<script src="respiracion-anim.js?v=3"></script>
+<script src="respiracion-anim.js?v=4"></script>
 </body>
 </html>

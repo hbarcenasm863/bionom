@@ -6,6 +6,31 @@
 
 ---
 
+## Versión 2.153 — 31 de diciembre de 2026 · Auditoría completa y simulaciones por pasos
+
+**Contexto.** El docente pidió una auditoría química, biológica, didáctica y de redacción de los tres sitios, teniendo siempre en cuenta el MDEC y los principios de Mayer, y rediseñar las animaciones que hiciera falta para que se entendieran mejor, al estilo de los videos. En 11.° se nombran las enzimas y estructuras y se explica qué hacen.
+
+**Simulaciones rehechas (un cambio por cuadro).**
+- `celula.html`: transporte por la membrana (O₂, glucosa con transportadora, bomba con ATP) y cadena respiratoria de cerca, con los complejos I a IV, la ubiquinona, el citocromo c y la ATP sintasa.
+- `funciones.html`: corazones de pez, anfibio, reptil y ave o mamífero, con las veces que la sangre pasa por el corazón; corazón 3D con «Sigue la sangre, paso a paso» y válvulas tricúspide y mitral.
+- `ecosistemas.html`: ciclos del agua, el carbono y el nitrógeno (un paso a la vez) y pirámide de energía.
+- `nutricion.html`: enzima con curva de pH y temperatura. `reproduccion.html`: ciclo menstrual en tres franjas. `division.html`: meiosis con todos los alelos a la vista. `evolucion.html`: polillas, antes y después.
+- `genetica.html`: replicación con cebadores de ARN y extremos 5′ y 3′; el procesamiento nombra el espliceosoma y la poli-A polimerasa.
+- `escenas.js` es el componente nuevo de escenas por pasos (ver `CLAUDE.md`).
+
+**Auditoría.** Participaron tres agentes expertos en la revisión de páginas, preguntas y redacción, uno que rehízo las simulaciones y otro, que no las hizo, que las auditó cuadro por cuadro (38 hallazgos, todos atendidos, salvo un respaldo que se menciona abajo). Los errores más importantes:
+- Ciclo del carbono: la flecha de «el mar toma CO₂» iba del mar al aire.
+- Ciclo del nitrógeno: la fijación apuntaba a las hojas y no a los nódulos, y la desnitrificación parecía salir del saco de abono. Se agrega el nombre «amonificación».
+- Meiosis: «4 gametos» no vale para el ovario; ahora dice 4 células haploides y explica los cuerpos polares.
+- Anfibios: la sangre que vuelve de la piel llega a la aurícula derecha.
+- Endometrio: el grosor saltaba a la mitad entre el día 28 y el 1. Cadena respiratoria: se dibujaban menos electrones y H⁺ que en la ecuación.
+- Pirámide: el 90 % que no pasa no es «casi todo calor»; también son heces y restos.
+- «Tarjetas» en el celular: la lista desplegable ya no repite el mazo.
+
+**Pruebas.** Todas las páginas abiertas a 390 y 1280 px, sin errores ni desbordes; `datos.js` y `revisar-sintaxis.js` en orden.
+
+**Pendiente.** Si un celular no puede mostrar 3D, el dibujo plano de la replicación sale con letras muy pequeñas. No se probó en un teléfono real. `sw.js` pasa a `bionom-v165`. **Pasos manuales.** Ninguno.
+
 ## Versión 2.152 — 30 de diciembre de 2026 · Videos del gen a la proteína, la respiración celular y los tipos de mutaciones
 
 **Contexto.** El docente pidió estos videos y revisarlos antes de publicarlos.

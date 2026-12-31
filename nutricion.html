@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=39">
+<link rel="stylesheet" href="bio.css?v=40">
 <style>
 .mol-tab{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,.8fr));gap:4px;font-size:.88rem}
 .mol-tab .h{font-weight:800;text-align:center;padding:6px 2px;color:var(--cn-brand-d)}
@@ -241,8 +241,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=39"></script>
-<script src="sonidos.js?v=1"></script>
+<script src="bio.js?v=40"></script>
+<script src="sonidos.js?v=2"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -297,7 +297,7 @@ function texto(){
   var forma=d>0.6?'desnaturalizada':modo==='temp'?(d>0.15?'pierde su forma':c.a>0.6?'funciona bien':'trabaja lento'):c.a>0.7?'funciona bien':c.a>0.1?'trabaja más lento':'casi no funciona';
   if(modo==='temp'){
     txt.textContent=v+' °C';val.setAttribute('aria-valuetext',v+' grados Celsius');
-    est=d<=0.15?(v<30?'Con frío las moléculas se mueven poco y chocan menos: la reacción va lenta, pero la enzima <b>conserva su forma nativa</b>.':(v>=37&&v<=40?'Está en su temperatura óptima (unos 37–40 °C): forma nativa y sitio activo justo.':'Forma nativa: la velocidad sube con la temperatura.')):(d<=0.6?'La enzima se está <b>deformando</b>: el sitio activo cambia y el sustrato encaja peor.':'La enzima está <b>desnaturalizada</b>: perdió su forma y el sustrato ya no encaja.');
+    est=d<=0.15?(v<30?'Con frío las moléculas se mueven poco y chocan menos: la reacción va lenta, pero la enzima <b>conserva su forma nativa</b>.':(v>=37&&v<=40?'Está en su temperatura óptima (unos 37–40 °C): forma nativa y sitio activo justo.':(v<37?'Forma nativa: la velocidad sube con la temperatura.':'Ya no gana velocidad: si la temperatura sigue subiendo, la enzima empieza a deformarse.'))):(d<=0.6?'La enzima se está <b>deformando</b>: el sitio activo cambia y el sustrato encaja peor.':'La enzima está <b>desnaturalizada</b>: perdió su forma y el sustrato ya no encaja.');
     fin=' A partir de unos 45 °C la enzima empieza a deformarse y por encima de unos 55 °C se desnaturaliza; el daño por calor no se revierte. El frío solo la hace lenta.';
   }else{
     txt.textContent='pH '+fmt(v);val.setAttribute('aria-valuetext','pH '+fmt(v));
@@ -385,7 +385,7 @@ BIO.clasificar(document.getElementById('clas-tr'),{
   fichas:[{t:'Dengue',caja:'vec'},{t:'Malaria',caja:'vec'},{t:'Enfermedad de Chagas',caja:'vec',pista:'La transmite el pito, un insecto.'},{t:'Cólera',caja:'agu'},{t:'Diarrea por parásitos',caja:'agu'},{t:'Hepatitis A',caja:'agu',pista:'Se transmite por agua o comida contaminada.'},{t:'Gripa',caja:'air'},{t:'Tuberculosis',caja:'air'},{t:'Sarampión',caja:'air'},{t:'VIH',caja:'con'},{t:'Hepatitis B',caja:'con',pista:'Pasa por la sangre y las relaciones sexuales.'}]});
 })();
 </script>
-<script src="tarjetas.js?v=2"></script>
+<script src="tarjetas.js?v=3"></script>
 <script src="text-zoom.js?v=13"></script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>

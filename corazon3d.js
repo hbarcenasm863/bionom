@@ -44,10 +44,10 @@ var ROT=[
 /* «Sigue la sangre»: [título, frase, partes que actúan]. Solo esas partes quedan encendidas y con rótulo */
 var RUTA=[
  ['Llega por las venas cavas','La sangre pobre en O₂ vuelve del cuerpo y entra al corazón.',['cavaSup','cavaInf']],
- ['Lado derecho del corazón','Pasa de la aurícula derecha al ventrículo derecho.',['AD','VD']],
+ ['Lado derecho del corazón','Pasa de la aurícula derecha al ventrículo derecho por la <b>válvula tricúspide</b>, que no la deja devolverse.',['AD','VD']],
  ['Arteria pulmonar','El ventrículo derecho la manda a los pulmones.',['pulmTronco']],
  ['Pulmones','La sangre recoge O₂ y suelta CO₂. Vuelve por las venas pulmonares.',['pulmIzq','venPulmIzqS']],
- ['Lado izquierdo del corazón','La sangre rica en O₂ pasa de la aurícula izquierda al ventrículo izquierdo.',['AI','VI']],
+ ['Lado izquierdo del corazón','La sangre rica en O₂ pasa de la aurícula izquierda al ventrículo izquierdo por la <b>válvula mitral</b>, que no la deja devolverse.',['AI','VI']],
  ['Aorta','El ventrículo izquierdo la manda con fuerza a todo el cuerpo.',['aorta','#a']]
 ];
 
@@ -196,7 +196,7 @@ function montar(cont,op){
       cp.copy(an).project(cam);
       var d=cam.position.distanceTo(an);
       ro.e.style.left=((cp.x*0.5+0.5)*Wc)+'px';ro.e.style.top=((-cp.y*0.5+0.5)*Hc)+'px';
-      ro.e.style.opacity=d>dc+0.9?0.12:1;}
+      ro.e.style.opacity=ruta<0&&d>dc+0.9?0.6:1;}
     separa(Wc,Hc);
     rend.render(scene,cam);
   }

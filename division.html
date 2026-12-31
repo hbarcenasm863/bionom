@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=39">
+<link rel="stylesheet" href="bio.css?v=40">
 <style>
 #mitosis,#meio,#cariot{width:100%;height:auto}#meio{font-family:Outfit,'Segoe UI',sans-serif}
 .gam{display:inline-flex;gap:4px;font:800 1rem var(--cn-mono);background:#fff7ec;border:1.5px solid #f5c58c;border-radius:10px;padding:4px 10px;margin:3px}
@@ -198,9 +198,9 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=39"></script>
+<script src="bio.js?v=40"></script>
 <script src="escenas.js?v=1"></script>
-<script src="sonidos.js?v=1"></script>
+<script src="sonidos.js?v=2"></script>
 <script>
 (function(){
 /* ═══ Mitosis ═══ */
@@ -262,7 +262,7 @@ var MF=[
  ['Profase I','Los homólogos se juntan en parejas y pueden <b>intercambiar trozos</b> (entrecruzamiento). Así se mezclan los genes de la madre y del padre en un mismo cromosoma.'],
  ['Metafase I','Las <b>parejas</b> se alinean en el centro. Cada pareja se orienta <b>al azar</b>: el rojo puede quedar a la izquierda o a la derecha, sin depender de la otra pareja.'],
  ['Meiosis I','Se separan los <b>homólogos</b>: cada célula recibe uno de cada pareja. ¡Aquí se separan casi siempre los alelos A y a (segregación)! Las células ya son haploides (n).'],
- ['Meiosis II','Se separan las cromátidas hermanas, como en una mitosis. Resultan <b>4 gametos</b> con un solo alelo de cada gen.']
+ ['Meiosis II','Se separan las cromátidas hermanas, como en una mitosis. Resultan <b>4 células haploides</b> con un solo alelo de cada gen. En los testículos, las cuatro forman espermatozoides; en el ovario, solo una llega a ser óvulo y las otras tres, los <b>cuerpos polares</b>, se pierden.']
 ];
 function dibMei(k){
   var s='',L=112,C=78,T=ESCENAS.T,F=ESCENAS.flecha;
@@ -282,7 +282,7 @@ function dibMei(k){
   if(k===5){
     var g=[['A',i2[1],MAT,i2[0]],['A',i2[1],MAT,i2[0]],['a',d2[1],PAT,d2[0]],['a',d2[1],PAT,d2[0]]];
     g.forEach(function(q,i){var x=62+i*119;s+=cel(x,150,56,100,cr(x-18,125,q[2],q[0],84,0,i%2?null:(q[2]===MAT?PAT:MAT))+cr(x+14,185,q[3],q[1],62,0))+T(x,290,q[0]+q[1],{s:28,c:'#14532d'});});
-    s+=T(240,318,'4 gametos',{s:18,c:'#3c5446'});
+    s+=T(240,318,'4 células haploides (n)',{s:18,c:'#3c5446'});
   }
   var N=['Hay parejas de cromosomas: 2n = 4','Cada cromosoma tiene 2 cromátidas: 2n = 4','Los homólogos se juntan','Las parejas se alinean en el centro','Se separan los homólogos: 2n → n','Se separan las cromátidas hermanas: n → n'][k];
   return s+ESCENAS.caja(30,336,420,38,N,{f:'#fff3c4',b:'#8a6d00',s:18,r:19});
@@ -364,7 +364,7 @@ BIO.clasificar(document.getElementById('clas-div'),{cajas:[{id:'mi',titulo:'➗ 
 var cajas=document.querySelectorAll('[data-div3d]');if(!cajas.length)return;
 var gl=false;try{var c=document.createElement('canvas');gl=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
 function js(src){return new Promise(function(ok,mal){var x=document.createElement('script');x.src=src;x.onload=ok;x.onerror=function(){mal(new Error(src));};document.head.appendChild(x);});}
-var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=2');}).then(function(){return js('division3d.js?v=3');}));}
+var cargado=null;function cargar(){return cargado||(cargado=js('vendor/three.min.js?v=1').then(function(){return js('division3d-datos.js?v=2');}).then(function(){return js('division3d.js?v=4');}));}
 function montar(el){if(el.getAttribute('data-listo'))return;el.setAttribute('data-listo','1');
   if(!gl){el.querySelector('[data-msg]').textContent='Tu equipo no puede mostrar 3D; usa el esquema de abajo.';return;}
   /* la película va en su propio recuadro: si se monta sobre la tarjeta, borra el botón de pantalla completa */
@@ -377,7 +377,7 @@ cajas.forEach(function(el){
 });
 })();
 </script>
-<script src="tarjetas.js?v=2"></script>
+<script src="tarjetas.js?v=3"></script>
 <script src="text-zoom.js?v=13"></script>
 <script src="videos-datos.js?v=6"></script>
 <script src="videos.js?v=2"></script>

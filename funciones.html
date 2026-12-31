@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=39">
+<link rel="stylesheet" href="bio.css?v=40">
 <style>
 .cor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 @media(max-width:640px){.cor{grid-template-columns:1fr}}
@@ -181,9 +181,9 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=39"></script>
+<script src="bio.js?v=40"></script>
 <script src="escenas.js?v=1"></script>
-<script src="sonidos.js?v=1"></script>
+<script src="sonidos.js?v=2"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -201,11 +201,11 @@ var COR={
   ['Del cuerpo al corazón','El cuerpo usa el O₂ y la sangre pobre en O₂ vuelve al corazón.'],
   ['La vuelta completa: circulación simple','Cuenta: en cada vuelta la sangre pasa <b>una sola vez</b> por el corazón.']]},
  anf:{n:'🐸 Anfibio',veces:2,un:1,p:[['Del cuerpo al corazón','La sangre pobre en O₂ entra a la aurícula derecha y baja al ventrículo. Hay <b>tres cavidades</b>: dos aurículas y un solo ventrículo.'],
-  ['Del corazón a los pulmones y la piel','El ventrículo manda sangre a los pulmones y a la piel, que también ayuda a respirar. Allí recoge O₂.'],
-  ['De los pulmones al corazón','La sangre rica en O₂ entra por la aurícula izquierda al <b>mismo ventrículo</b>: allí se mezcla en parte.'],
+  ['Del corazón a los pulmones y la piel','El ventrículo manda <b>sobre todo sangre pobre en O₂</b> a los pulmones y a la piel, que también ayuda a respirar. Allí recoge O₂.'],
+  ['De los pulmones al corazón','La sangre que se oxigenó en los pulmones entra por la aurícula izquierda al <b>mismo ventrículo</b>: allí se mezcla en parte. La que viene de la piel llega a la aurícula derecha, junto con la del cuerpo.'],
   ['Del corazón al cuerpo','Sale hacia el cuerpo sangre <b>mezclada en parte</b>.'],
   ['La vuelta completa: circulación doble, pero incompleta','Pasa <b>dos veces</b> por el corazón, y hay algo de mezcla en el ventrículo.']]},
- rep:{n:'🦎 Reptil',veces:2,un:1,tab:1,p:[['Del cuerpo al corazón','La sangre pobre en O₂ entra a la aurícula derecha y baja al ventrículo.'],
+ rep:{n:'🦎 Reptil',veces:2,un:1,tab:1,p:[['Del cuerpo al corazón','La sangre pobre en O₂ entra a la aurícula derecha y baja al ventrículo. La mayoría de los reptiles tiene <b>tres cavidades</b>: dos aurículas y un ventrículo dividido a medias.'],
   ['Del corazón a los pulmones','El ventrículo está <b>dividido a medias</b> por una pared. La sangre pobre en O₂ va sobre todo a los pulmones.'],
   ['De los pulmones al corazón','La sangre rica en O₂ entra por la aurícula izquierda. La pared incompleta deja que se mezcle solo un poco.'],
   ['Del corazón al cuerpo','Sale hacia el cuerpo sangre rica en O₂, con un poco de mezcla.'],
@@ -316,7 +316,7 @@ function verRad(){var r=+rad.value/100,q=Math.pow(r,4);art3.poner({r:r});documen
 rad.oninput=verRad;verRad();
 })();
 </script>
-<script src="tarjetas.js?v=2"></script>
+<script src="tarjetas.js?v=3"></script>
 <script src="text-zoom.js?v=13"></script>
 <script src="narracion.js?v=14"></script>
 <script src="pwa-install.js?v=14"></script>

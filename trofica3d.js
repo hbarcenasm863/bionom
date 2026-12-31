@@ -4,7 +4,7 @@
      0 equilibrio · 1 sin depredador tope · 2 sin productor · 3 contaminante que se bioacumula
    - Se gira con el dedo (en el celular solo de lado) y con las flechas; las teclas 1 a 4 cambian la perturbación.
    - MODELO SIMPLIFICADO: las poblaciones suben o bajan con reglas cualitativas; no son cálculos reales.
-   - Regla del 10 %: de 10 000 kJ de los productores pasan 1 000, 100 y 10; el resto se pierde como calor. */
+   - Regla del 10 %: de 10 000 kJ de los productores pasan 1 000, 100 y 10; el resto sale como calor o queda en restos y heces. */
 (function(){
 var T=window.THREE,D=window.TROFICA3D_DATOS;
 if(!T||!D){window.TROFICA3D=null;return;}

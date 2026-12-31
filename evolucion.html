@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=39">
+<link rel="stylesheet" href="bio.css?v=40">
 <style>
 .jir{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.jir{grid-template-columns:1fr}}
@@ -468,9 +468,9 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=39"></script>
+<script src="bio.js?v=40"></script>
 <script src="escenas.js?v=1"></script>
-<script src="sonidos.js?v=1"></script>
+<script src="sonidos.js?v=2"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -573,7 +573,7 @@ function estado(m){var vivos=pobl.filter(function(o){return o!==null;}),os=vivos
 var antes=null;
 function fila(tit,L){var os=L.filter(function(o){return o;}).length,cl=L.length-os;return '<div class="ad-f"><b>'+tit+'</b><div class="ad-p">'+L.slice().sort(function(a,b){return a-b;}).map(function(o){return '<span>'+polilla(o)+'</span>';}).join('')+'</div><span>'+cl+(cl===1?' clara':' claras')+' · '+os+(os===1?' oscura':' oscuras')+' (<b>'+Math.round(os/L.length*100)+' % oscuras</b>)</span></div>';}
 function antesDespues(A,D,g0,g1){var c=document.getElementById('sim-ad');c.hidden=false;
-  c.innerHTML='<div class="ad-g">'+fila('Antes: generación '+g0,A)+'<span class="ad-x" aria-hidden="true">→</span>'+fila('Después: generación '+g1,D)+'</div><details><summary>¿Cambió alguna polilla de color, o cambió la población?</summary><p>Ninguna polilla cambió de color. Cambió la <b>población</b>: las que se camuflaron dejaron más crías'+(A.filter(Boolean).length===D.filter(Boolean).length?' (esta vez el porcentaje quedó igual: el azar también cuenta)':'')+'.</p></details>';}
+  c.innerHTML='<div class="ad-g">'+fila('Antes: generación '+g0,A)+'<span class="ad-x" aria-hidden="true">→</span>'+fila('Después: generación '+g1,D)+'</div><details><summary>¿Cambió alguna polilla de color, o cambió la población?</summary><p>Ninguna polilla cambió de color. Cambió la <b>población</b>: '+(function(){var x=D.filter(Boolean).length-A.filter(Boolean).length;if(tronco==='limpio')x=-x;return x>0?'las que se camuflaron dejaron más crías':x?'esta vez aumentaron las que más se ven, por el azar o por las que picaste':'esta vez el porcentaje quedó igual, porque el azar también cuenta';})()+'.</p></details>';}
 function reproducir(){
   var vivos=pobl.filter(function(o){return o!==null;});if(!vivos.length)vivos=[true,false];
   var hijos=[];for(var i=0;i<N;i++){var p=vivos[Math.floor(Math.random()*vivos.length)];hijos.push(Math.random()<0.03?!p:p);}
@@ -857,7 +857,7 @@ function activar(){
 if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();activar();}},{rootMargin:'400px'});io.observe(wrap);}else activar();
 })();
 </script>
-<script src="tarjetas.js?v=2"></script>
+<script src="tarjetas.js?v=3"></script>
 <script src="text-zoom.js?v=13"></script>
 <script>
 (function(){

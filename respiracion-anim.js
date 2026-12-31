@@ -210,8 +210,8 @@ var COMP=[['I',['NADH','deshidrogenasa']],['II',['succinato','deshidrogenasa']],
 function cerca(paso,u,m){
   var W=m?400:900,XX=m?[44,122,200,278,358]:[100,262,424,586,776],w=m?60:108,y1=180,y2=236,o='',i,q,t,act={};
   function fl(a,b,c,g){var d=b[1]>a[1]?1:-1,h=g*2;return '<path d="M'+a[0]+' '+a[1]+'V'+(b[1]-d*h)+'" stroke="'+c+'" stroke-width="'+g+'" stroke-linecap="round"/><path d="M'+(a[0]-g*1.5)+' '+(b[1]-d*h)+'h'+(g*3)+'L'+a[0]+' '+b[1]+'Z" fill="'+c+'"/>';}
-  function H(x,y,op){return '<g opacity="'+cl(op==null?1:op).toFixed(2)+'"><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="13" fill="#d6336c"/>'+T(x,y+5,'H⁺',{s:14,c:'#fff',w:800})+'</g>';}
-  function el(x,y,op){return '<g opacity="'+cl(op==null?1:op).toFixed(2)+'"><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="13" fill="#facc15" stroke="#a16207" stroke-width="2"/>'+T(x,y+5,'e⁻',{s:14,c:'#422006',w:800})+'</g>';}
+  function H(x,y,op,tx){return '<g opacity="'+cl(op==null?1:op).toFixed(2)+'"><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="13" fill="#d6336c"/>'+T(x,y+5,tx||'H⁺',{s:tx?12:14,c:'#fff',w:800})+'</g>';}
+  function el(x,y,op){return '<g opacity="'+cl(op==null?1:op).toFixed(2)+'"><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="13" fill="#facc15" stroke="#a16207" stroke-width="2"/>'+T(x,y+4.5,'2 e⁻',{s:12,c:'#422006',w:800})+'</g>';}
   function pil(x,y,tx,f,b,op){var an=tx.length*(m?8.2:8.7)+20;x=Math.max(an/2+4,Math.min(W-an/2-4,x));return '<g opacity="'+cl(op==null?1:op).toFixed(2)+'"><rect x="'+f1(x-an/2)+'" y="'+f1(y-15)+'" width="'+f1(an)+'" height="30" rx="9" fill="'+f+'" stroke="'+b+'" stroke-width="2"/>'+T(x,y+5.5,tx,{s:m?15:16,w:800})+'</g>';}
   o+='<rect width="'+W+'" height="210" fill="#fff4e6"/><rect y="208" width="'+W+'" height="192" fill="#eaf6ee"/>';
   o+=T(12,24,'Espacio entre las membranas',{a:'start',s:16,c:'#9a3412',w:800})+T(12,388,'Matriz',{a:'start',s:16,c:'#166534',w:800});
@@ -251,7 +251,7 @@ function cerca(paso,u,m){
     o+=nube(m?6:10,.35);
     var gx=XX[3]-(m?120:150);t=tramo(u,.05,.4);var ju=tramo(u,.45,.6);
     if(u<.55)o+=el(XX[3]-(m?16:28),205,1)+el(XX[3]+(m?16:28),205,1);
-    o+=pil(L(gx-60,XX[3]-(m?70:96),t),m?262:290,'O₂','#fecaca','#b91c1c',1-ju)+(m?H(XX[3]-34,338,1-ju)+H(XX[3]+6,338,1-ju):H(L(XX[3]+120,XX[3]+78,t),262,1-ju)+H(L(XX[3]+150,XX[3]+100,t),294,1-ju));
+    o+=pil(L(gx-60,XX[3]-(m?70:96),t),m?262:290,'O₂','#fecaca','#b91c1c',1-ju)+(m?H(XX[3]-34,338,1-ju,'2 H⁺')+H(XX[3]+6,338,1-ju,'2 H⁺'):H(L(XX[3]+120,XX[3]+78,t),262,1-ju,'2 H⁺')+H(L(XX[3]+150,XX[3]+100,t),294,1-ju,'2 H⁺'));
     var ga=tramo(u,.6,.8);
     o+=pil(XX[3]-(m?10:0),m?338:342,'2 H₂O','#bae6fd','#0369a1',ga);
     o+=pil(m?W/2+20:400,m?376:366,'O₂ + 4 e⁻ + 4 H⁺ → 2 H₂O','#fff','#0369a1');
@@ -275,7 +275,7 @@ var PASOS=[
  [1,0,5200,'El piruvato pierde un carbono','Cada piruvato pierde 1 carbono, que sale como <b>CO₂</b> (el gas que exhalas), y queda un fragmento de 2 carbonos: el <b>acetil</b>. El CO₂ atraviesa las membranas solo, sin puerta. Se carga otro NADH. Este paso previo ocurre en la matriz.'],
  [1,1,9000,'El ciclo de Krebs gira','Los fragmentos de 2 carbonos entran al <b>ciclo de Krebs</b>, una serie de reacciones que se repite como una rueda: se unen a una molécula de 4 carbonos, que al final de la vuelta queda lista para recibir otro. En cada vuelta salen 2 CO₂, se produce 1 ATP y se cargan varios transportadores (<b>NADH</b> y <b>FADH₂</b>). Por cada glucosa el ciclo da dos vueltas.'],
  [1,2,5000,'Los 6 carbonos de la glucosa salieron como CO₂','Al final del ciclo, <b>los 6 carbonos de la glucosa ya salieron como 6 CO₂</b>: ese es el CO₂ que exhalas. Lo que queda son transportadores cargados de electrones que se acercan a las <b>crestas</b>.'],
- [2,0,6000,'Los transportadores entregan sus electrones','En las crestas (la membrana interna plegada) hay una cadena de <b>complejos de proteínas</b>. El NADH entrega sus electrones (e⁻) al complejo I (<b>NADH deshidrogenasa</b>) y el FADH₂, al complejo II (<b>succinato deshidrogenasa</b>). Desde cualquiera de los dos, los electrones pasan al complejo III (<b>citocromo c reductasa</b>) y luego al IV (<b>citocromo c oxidasa</b>).'],
+ [2,0,10000,'Los transportadores entregan sus electrones','En las crestas (la membrana interna plegada) hay una cadena de <b>complejos de proteínas</b>. El NADH entrega sus electrones (e⁻) al complejo I (<b>NADH deshidrogenasa</b>) y el FADH₂, al complejo II (<b>succinato deshidrogenasa</b>). Desde cualquiera de los dos, la <b>ubiquinona</b> los lleva al complejo III (<b>citocromo c reductasa</b>), y el <b>citocromo c</b>, una proteína pequeña, los lleva al IV (<b>citocromo c oxidasa</b>).'],
  [2,1,6500,'Se bombean protones (H⁺)','La energía de los electrones se usa para <b>bombear protones (H⁺)</b> hacia el espacio entre las dos membranas. Los H⁺ se acumulan allí, como el agua detrás de una represa.'],
  [2,2,5500,'El oxígeno recibe los electrones','Al final de la cadena, en el complejo IV, el <b>oxígeno (O₂)</b> que respiras recibe los electrones y los H⁺ y forma <b>agua (H₂O)</b>. Sin oxígeno, los electrones no tendrían a dónde ir y la cadena se detendría.'],
  [2,3,9000,'La ATP sintasa fabrica el ATP','Los H⁺ regresan a la matriz pasando por la <b>ATP sintasa</b>, una proteína que gira como una turbina. Con esa energía une ADP y fosfato para formar <b>ATP</b>: unos 26 a 28. En total, la respiración con oxígeno rinde <b>30 a 32 ATP por glucosa</b>.'],

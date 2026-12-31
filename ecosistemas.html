@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>try{var z=parseInt(localStorage.getItem('bionom_text_zoom'),10);if(z)document.documentElement.style.fontSize=z+'%';}catch(e){}</script>
-<link rel="stylesheet" href="bio.css?v=39">
+<link rel="stylesheet" href="bio.css?v=40">
 <style>
 #red{width:100%;height:auto;background:linear-gradient(180deg,#eef7fb,#f3faf1);border-radius:14px}
 #red .nd{cursor:pointer}
@@ -126,7 +126,7 @@
     <div data-video="por-que-hay-pocos-jaguares"></div>
     <p class="lead">En cada paso de la cadena, el ser vivo usa casi toda la energía que come para vivir (moverse, respirar, mantener su temperatura) y la pierde como <b>calor</b>. Solo cerca del <b>10 %</b> (entre 5 y 20 %, según el ecosistema) queda en su cuerpo para el siguiente nivel. Mueve el control.</p>
     <div class="card piram">
-      <svg id="pir" viewBox="0 0 420 300" aria-hidden="true"></svg>
+      <svg id="pir" viewBox="0 0 520 300" aria-hidden="true"></svg>
       <div>
         <label for="ene" style="font-weight:800">Energía que captan los productores (kJ, valores didácticos)</label>
         <input type="range" id="ene" min="1000" max="100000" step="1000" value="10000" style="width:100%">
@@ -307,8 +307,8 @@
 <footer class="site-foot"></footer>
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
-<script src="bio.js?v=39"></script>
-<script src="sonidos.js?v=1"></script>
+<script src="bio.js?v=40"></script>
+<script src="sonidos.js?v=2"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
 (function(){
@@ -403,9 +403,9 @@ var PN=[['🌿 Productores','#2e9a5a'],['🐛 Consumidores 1.°','#e0a024'],['�
 function fmt(v){return v>=10?String(Math.round(v)).replace(/^\d{5,}$/,function(n){return n.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');}):v.toLocaleString('es-CO',{maximumFractionDigits:1});}
 function verEne(){var E=+ene.value,h='',vals=[E,E/10,E/100,E/1000];
   for(var i=0;i<4;i++){var y=240-i*58,wb=380-i*90,wt=380-(i+1)*90+ (i===3?40:0),xb=(420-wb)/2,xt=(420-wt)/2;
-    h+='<path d="M'+xb+' '+(y+52)+' L'+(xb+wb)+' '+(y+52)+' L'+(xt+wt)+' '+y+' L'+xt+' '+y+'Z" fill="'+PN[i][1]+'" opacity=".9" stroke="#fff" stroke-width="2"/><text x="210" y="'+(y+24)+'" text-anchor="middle" style="font:800 13px Outfit" fill="#fff">'+PN[i][0]+'</text><text x="210" y="'+(y+42)+'" text-anchor="middle" style="font:700 12px JetBrains Mono" fill="#fff">'+fmt(vals[i])+' kJ</text>';
-    if(i<3)h+='<text x="'+(xb+wb-4)+'" y="'+(y+8)+'" text-anchor="end" style="font:700 11px Outfit" fill="#b42318">🔥 −90 % calor</text>';}
-  h+='<text x="210" y="14" text-anchor="middle" style="font:700 12px Outfit" fill="#a4570c">☀️ Energía del Sol</text>';
+    h+='<path d="M'+xb+' '+(y+52)+' L'+(xb+wb)+' '+(y+52)+' L'+(xt+wt)+' '+y+' L'+xt+' '+y+'Z" fill="'+PN[i][1]+'" opacity=".9" stroke="#fff" stroke-width="2"/><text x="210" y="'+(y+24)+'" text-anchor="middle" style="font:800 13px Outfit" fill="#fff">'+(i<3?PN[i][0]:'')+'</text><text x="210" y="'+(y+42)+'" text-anchor="middle" style="font:700 12px JetBrains Mono" fill="#fff">'+fmt(vals[i])+' kJ</text>';
+    if(i<3)h+='<text x="'+(xt+wt+14)+'" y="'+(y+4)+'" text-anchor="start" style="font:700 11px Outfit" fill="#b42318">−90 %: calor y restos</text>';}
+  h+='<text x="272" y="98" text-anchor="start" style="font:800 13px Outfit" fill="#c0392b">'+PN[3][0]+'</text><text x="210" y="14" text-anchor="middle" style="font:700 12px Outfit" fill="#a4570c">☀️ Energía del Sol</text>';
   pir.innerHTML=h;
   document.getElementById('ene-info').innerHTML='<p>Si los productores captan <b>'+fmt(E)+' kJ</b>, a los herbívoros les llegan <b>'+fmt(E/10)+'</b>, a los carnívoros <b>'+fmt(E/100)+'</b> y al superdepredador solo <b>'+fmt(E/1000)+' kJ</b>: ¡el 0,1 %!</p><p style="margin-top:6px;font-size:.92rem">Por eso las cadenas tróficas rara vez tienen más de 4 o 5 eslabones: arriba ya no queda energía suficiente.</p>';}
 ene.oninput=function(){verEne();BIO.marcarSeccion('energia');};verEne();
@@ -421,14 +421,14 @@ var T3TXT=[
 function t3Tabla(en){
   var N=['Productor','Consumidor primario','Consumidor secundario','Consumidor terciario'],tot=0,h='<table style="width:100%;border-collapse:collapse;font-size:.92rem"><tr style="text-align:left"><th>Nivel</th><th>Recibe</th><th>Pasa al siguiente</th><th>Se pierde (calor y restos)</th></tr>';
   for(var i=0;i<4;i++){var r=en[i],pasa=i<3?en[i+1]:0,pierde=r-pasa;tot+=pierde;
-    h+='<tr style="border-top:1px solid #d6e2dc"><td>'+N[i]+'</td><td><b>'+fmt(r)+' kJ</b></td><td>'+(pasa>0?fmt(pasa)+' kJ ('+Math.round(pasa/r*100)+' %)':'—')+'</td><td>'+fmt(pierde)+' kJ'+(r>0?' ('+Math.round(pierde/r*100)+' %)':'')+'</td></tr>';}
-  h+='</table><p style="margin-top:8px;font-size:.9rem">Lo que no pasa no desaparece: casi todo es calor de la respiración y el resto son heces, restos y cadáveres que van a los descomponedores. ';
+    h+='<tr style="border-top:1px solid #d6e2dc"><td>'+N[i]+'</td><td><b>'+fmt(r)+' kJ</b></td><td>'+(pasa>0?fmt(pasa)+' kJ ('+Math.round(pasa/r*100)+'\u00a0%)':'—')+'</td><td>'+fmt(pierde)+' kJ'+(r>0?' ('+Math.round(pierde/r*100)+'\u00a0%)':'')+'</td></tr>';}
+  h+='</table><p style="margin-top:8px;font-size:.9rem">Lo que no pasa no desaparece: una parte es calor de la respiración y otra parte son heces, restos y cadáveres que van a los descomponedores. ';
   if(en[3]===0)h+='Como el último nivel no recibe nada, los 100 kJ del nivel secundario se quedan en ese nivel y terminan como calor o en los descomponedores. ';
   else h+='Los 10 kJ del último nivel también terminan como calor o en los descomponedores. ';
   return h+'Suma de lo que se pierde: <b>'+fmt(tot)+' kJ</b> = los '+fmt(en[0])+' kJ que entraron.</p>';}
 function t3Info(k,e,en){
   t3k=k;en=en||T3EN[k];
-  document.getElementById('t3-info').innerHTML=T3TXT[k]+(k===2?'<p style="font-size:.92rem">Sin productores no entran los 10 000 kJ: todos los niveles quedan en 0 kJ.</p>':'<p style="font-size:.92rem"><b>Se pierde: 90 %</b> (casi todo calor de la respiración; el resto, restos que van a los descomponedores).</p>'+t3Tabla(en));
+  document.getElementById('t3-info').innerHTML=T3TXT[k]+(k===2?'<p style="font-size:.92rem">Sin productores no entran los 10 000 kJ: todos los niveles quedan en 0 kJ.</p>':'<p style="font-size:.92rem"><b>Se pierde: 90 %</b> (calor de la respiración y restos que van a los descomponedores).</p>'+t3Tabla(en));
   var bs=document.querySelectorAll('#t3-btns [data-p]');for(var i=0;i<bs.length;i++)bs[i].setAttribute('aria-pressed',+bs[i].dataset.p===k?'true':'false');}
 function t3Elegir(k){if(t3)t3.perturbar(k);else t3Info(k,null,T3EN[k]);BIO.marcarSeccion('energia');}
 function activarT3(){
@@ -437,7 +437,7 @@ function activarT3(){
   if(!gl){document.getElementById('t3-ver3d').hidden=true;return;}      // sin WebGL: la actividad sigue con los botones y la tabla
   t3carga=true;document.getElementById('t3-ver3d').hidden=true;
   var pre=window.THREE?Promise.resolve():cargarJS('vendor/three.min.js?v=1');
-  pre.then(function(){return cargarJS('trofica3d-datos.js?v=2');}).then(function(){return cargarJS('trofica3d.js?v=2');}).then(function(){
+  pre.then(function(){return cargarJS('trofica3d-datos.js?v=2');}).then(function(){return cargarJS('trofica3d.js?v=3');}).then(function(){
     if(!window.TROFICA3D){t3carga=false;return;}
     document.getElementById('t3-box').hidden=false;BIO.mando('t3-box','t3-btns');
     t3=TROFICA3D.montar(document.getElementById('t3-box'),{alCambiar:t3Info,perturbacion:t3k});
@@ -465,26 +465,26 @@ function paisaje(){return '<rect width="600" height="380" fill="url(#cielo2)"/><
 function flecha(id,d,col,txt,tx,ty,cam){var w=Math.max(txt.length*11.2,(cam||'').length*10.4)+26,h=cam?56:34,x=Math.max(w/2+6,Math.min(594-w/2,tx)),y=Math.max(h/2+6,Math.min(374-h/2,ty));
   return '<g class="fl" data-f="'+id+'"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-dasharray="12 9" marker-end="url(#pc)"/><g class="fl-r"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="10" fill="#fff" stroke="'+col+'" stroke-width="2.5"/><text x="'+x+'" y="'+(cam?y-5:y+7)+'" text-anchor="middle" style="font:800 20px Outfit,sans-serif" fill="'+col+'">'+txt+'</text>'+(cam?'<text x="'+x+'" y="'+(y+19)+'" text-anchor="middle" style="font:700 18px Outfit,sans-serif" fill="#10261a">'+cam+'</text>':'')+'</g></g>';}
 var CIC={
- agua:{svg:paisaje()+flecha('evap','M150 270 C150 200 200 130 250 90','#d9480f','Evaporación',110,130,'agua → vapor')+flecha('trans','M520 180 C510 140 420 100 380 80','#2f9e44','Transpiración',470,60,'agua → vapor')+flecha('cond','M260 60 C280 40 320 36 345 44','#5f3dc4','Condensación',470,36,'vapor → gotitas')+
-   flecha('prec','M390 90 L410 150 M370 90 L390 150 M350 90 L370 150','#1971c2','Precipitación',248,150,'cae lluvia o nieve')+flecha('esc','M420 160 C380 200 330 240 270 268','#0c8599','Escorrentía',230,210,'los ríos van al mar')+flecha('inf','M470 220 C470 260 420 300 330 320','#8a5a2b','Infiltración',190,330,'agua subterránea'),
+ agua:{svg:paisaje()+flecha('evap','M150 270 C150 200 200 130 250 90','#d9480f','Evaporación',110,130,'agua → vapor')+flecha('trans','M520 180 C510 140 420 100 380 80','#2f9e44','Transpiración',500,56,'agua → vapor')+flecha('cond','M260 60 C280 40 320 36 345 44','#5f3dc4','Condensación',470,36,'vapor → gotitas')+
+   flecha('prec','M390 90 L410 150 M370 90 L390 150 M350 90 L370 150','#1971c2','Precipitación',220,150,'cae lluvia o nieve')+flecha('esc','M420 160 C380 200 330 240 270 268','#0c8599','Escorrentía',180,205,'los ríos van al mar')+flecha('inf','M470 220 C470 260 420 300 330 320','#8a5a2b','Infiltración',190,330,'agua subterránea'),
   p:[['evap','☀️ Evaporación','El Sol calienta el agua del mar, los ríos y los lagos, y la convierte en vapor que sube.'],['trans','🌳 Transpiración','Las plantas absorben agua por las raíces y la sueltan como vapor por los estomas de sus hojas. La Amazonia «bombea» tanta agua que forma «ríos voladores».'],['cond','☁️ Condensación','Al subir, el vapor se enfría y se condensa en gotitas diminutas que forman las nubes.'],['prec','🌧️ Precipitación','Cuando las gotas crecen, caen como lluvia, granizo o nieve.'],['esc','🏞️ Escorrentía','El agua corre por la superficie, forma quebradas y ríos y vuelve al mar.'],['inf','⬇️ Infiltración','Parte del agua se mete en el suelo y forma depósitos subterráneos (acuíferos). Los páramos la guardan como esponjas y la sueltan poco a poco.'],['','Todo el ciclo','']]},
  carb:{svg:paisaje()+'<g transform="translate(318 236)"><rect x="-26" y="-22" width="52" height="30" fill="#7a7f87"/><rect x="10" y="-52" width="10" height="34" fill="#5f646b"/><circle cx="16" cy="-62" r="8" fill="#9aa"/><circle cx="24" cy="-76" r="10" fill="#bbb"/></g><g transform="translate(560 240)"><ellipse rx="16" ry="10" fill="#c2410c"/><circle cx="14" cy="-6" r="6" fill="#c2410c"/></g><text x="380" y="364" style="font:700 17px Outfit,sans-serif" fill="#fff">petróleo y carbón</text>'+
    '<text x="215" y="122" style="font:800 20px Outfit,sans-serif" fill="#343a40">CO₂ en el aire</text>'+
-   flecha('foto','M330 128 C420 150 480 170 500 182','#2f9e44','Fotosíntesis',450,120,'CO₂ → glucosa')+flecha('resp','M548 228 C560 180 460 140 360 125','#e8590c','Respiración',490,84,'glucosa → CO₂')+flecha('desc','M520 280 C470 240 420 160 330 132','#8a5a2b','Descomposición',300,320,'restos → CO₂')+flecha('comb','M336 168 C334 150 326 138 312 128','#495057','Combustión',462,176,'petróleo → CO₂')+flecha('ocean','M240 274 C240 210 250 160 270 128','#1971c2','Disolución en el mar',130,210,'el mar toma CO₂')+flecha('alim','M520 205 C535 215 545 222 552 232','#c2410c','Alimentación',400,270,'planta → animal'),
-  p:[['foto','🌿 Fotosíntesis','Las plantas toman CO₂ del aire y, con la energía del Sol, lo convierten en glucosa. Así el carbono entra a los seres vivos.'],['alim','🐄 Alimentación','Cuando un animal se come una planta, el carbono pasa a su cuerpo.'],['resp','💨 Respiración','Casi todos los seres vivos, también las plantas, «queman» glucosa en la respiración celular (en sus mitocondrias; las bacterias, en su membrana) y devuelven CO₂ al aire.'],['desc','🍄 Descomposición','Hongos y bacterias descomponen los restos y liberan su carbono como CO₂. Los restos enterrados por millones de años formaron el petróleo y el carbón.'],['comb','🏭 Combustión','Al quemar petróleo, gasolina, carbón o bosques, devolvemos al aire en pocos años el carbono que estuvo guardado millones. Ese exceso de CO₂ aumenta el efecto invernadero y calienta el planeta.'],['ocean','🌊 Océanos','El mar disuelve mucho CO₂; los corales y moluscos lo usan para sus esqueletos. Demasiado CO₂ vuelve el mar más ácido.'],['','Todo el ciclo','']]},
+   flecha('foto','M330 128 C420 150 480 170 500 182','#2f9e44','Fotosíntesis',480,84,'CO₂ → glucosa')+flecha('resp','M548 228 C560 180 460 140 360 125','#e8590c','Respiración',490,84,'glucosa → CO₂')+flecha('desc','M520 280 C470 240 420 160 330 132','#8a5a2b','Descomposición',300,320,'restos → CO₂')+flecha('comb','M336 168 C334 150 326 138 312 128','#495057','Combustión',462,176,'petróleo → CO₂')+flecha('ocean','M270 128 C250 160 240 210 240 270','#1971c2','Disolución en el mar',130,210,'el mar toma CO₂')+flecha('alim','M520 205 C535 215 545 222 552 232','#c2410c','Alimentación',400,270,'planta → animal'),
+  p:[['foto','🌿 Fotosíntesis','Las plantas toman CO₂ del aire y, con la energía del Sol, lo convierten en glucosa. Así el carbono entra a los seres vivos.'],['alim','🐄 Alimentación','Cuando un animal se come una planta, el carbono pasa a su cuerpo.'],['resp','💨 Respiración','Casi todos los seres vivos, también las plantas, «queman» glucosa en la respiración celular (en sus mitocondrias; las bacterias, en su membrana) y devuelven CO₂ al aire.'],['desc','🍄 Descomposición','Hongos y bacterias descomponen los restos y liberan su carbono como CO₂. Los restos enterrados por millones de años formaron el petróleo y el carbón.'],['comb','🏭 Combustión','Al quemar petróleo, gasolina, carbón o bosques, devolvemos al aire en pocos años el carbono que estuvo guardado millones. Ese exceso de CO₂ aumenta el efecto invernadero y calienta el planeta.'],['ocean','🌊 Océanos','El mar disuelve mucho CO₂; los corales y los moluscos lo usan para formar sus esqueletos y sus conchas. Demasiado CO₂ vuelve el mar más ácido.'],['','Todo el ciclo','']]},
  nitr:{svg:paisaje()+'<text x="222" y="114" style="font:800 20px Outfit,sans-serif" fill="#343a40">N₂ en el aire (78 %)</text>'+
    '<path d="M190 70 L176 100 L188 100 L172 132" stroke="#f5c542" stroke-width="4" fill="none"/>'+
    '<g transform="translate(440 214)"><path d="M0 0 L0 -40 M0 -28 C-14 -36 -22 -30 -24 -24 C-14 -22 -6 -24 0 -28 M0 -36 C12 -46 22 -40 24 -34 C12 -32 6 -32 0 -36" stroke="#2f7d3a" stroke-width="3" fill="#57b05f"/><path d="M0 0 L-10 22 M0 0 L8 24 M0 0 L0 26" stroke="#8a5a2b" stroke-width="2"/><circle cx="-8" cy="16" r="3.5" fill="#e07a5f"/><circle cx="6" cy="18" r="3.5" fill="#e07a5f"/><circle cx="0" cy="22" r="3" fill="#e07a5f"/></g>'+
    '<g transform="translate(540 236)"><ellipse rx="18" ry="11" fill="#fff" stroke="#555"/><circle cx="-6" cy="-2" r="4" fill="#333"/><circle cx="16" cy="-8" r="7" fill="#fff" stroke="#555"/></g>'+
    '<g transform="translate(330 268)"><rect x="-34" y="-16" width="68" height="28" rx="4" fill="#d9c9a4" stroke="#8a6d3b"/><text x="0" y="5" text-anchor="middle" style="font:800 16px Outfit,sans-serif" fill="#5b4a2b">abono</text></g>'+
-   flecha('fij','M320 118 C380 140 420 160 436 186','#7b4bb7','Fijación',470,110,'N₂ → NH₃')+flecha('ray','M200 120 C230 150 260 190 300 230','#d4a017','Rayos',140,190,'N₂ → nitratos')+
+   flecha('fij','M320 118 C350 170 380 215 422 234','#7b4bb7','Fijación',470,110,'N₂ → NH₃')+flecha('ray','M200 120 C230 150 260 190 300 230','#d4a017','Rayos',140,190,'N₂ → nitratos')+
    flecha('amon','M530 250 C500 280 470 300 440 314','#8a5a2b','Descomposición',470,350,'restos → NH₃')+flecha('nitri','M400 320 C410 300 420 280 432 258','#0c8599','Nitrificación',300,280,'NH₃ → NO₃⁻')+
-   flecha('asim','M446 208 C470 200 505 210 526 226','#2f9e44','Alimentación',470,160,'planta → animal')+flecha('desn','M360 330 C320 280 300 170 300 120','#e8590c','Desnitrificación',170,240,'NO₃⁻ → N₂')+flecha('fert','M330 256 C350 250 380 250 410 270','#495057','Fertilizantes',240,220,'abono → suelo'),
+   flecha('asim','M446 208 C470 200 505 210 526 226','#2f9e44','Alimentación',470,160,'planta → animal')+flecha('desn','M285 332 C270 285 283 180 298 122','#e8590c','Desnitrificación',170,240,'NO₃⁻ → N₂')+flecha('fert','M330 256 C350 250 380 250 410 270','#495057','Fertilizantes',240,220,'abono → suelo'),
   p:[['fij','🌰 Fijación del nitrógeno','El aire tiene 78 % de nitrógeno (N₂), pero ni las plantas ni los animales lo pueden usar así. Unas bacterias (como <i>Rhizobium</i>, que vive en los nódulos de las raíces del fríjol, la arveja y otras leguminosas) lo convierten en amoníaco. Por eso los campesinos alternan maíz y fríjol: el fríjol abona el suelo.'],
      ['ray','⚡ Los rayos','La energía de los rayos también rompe el N₂ y forma compuestos de nitrógeno que la lluvia lleva al suelo.'],
      ['nitri','🦠 Nitrificación','Otras bacterias del suelo transforman el amoníaco en nitratos (NO₃⁻), la forma que las plantas absorben mejor por sus raíces.'],
      ['asim','🐄 Asimilación y alimentación','Las plantas usan el nitrógeno para fabricar proteínas y ADN. Los animales lo obtienen al comer plantas o a otros animales.'],
-     ['amon','🍄 Descomposición','Los descomponedores degradan excrementos, orina y restos, y devuelven el nitrógeno al suelo como amoníaco.'],
+     ['amon','🍄 Descomposición','Los descomponedores degradan excrementos, orina y restos, y devuelven el nitrógeno al suelo como amoníaco. Este paso se llama <b>amonificación</b>.'],
      ['desn','💨 Desnitrificación','En suelos sin oxígeno (pantanos, arrozales), algunas bacterias convierten los nitratos otra vez en N₂ que regresa al aire. El ciclo se cierra.'],
      ['fert','🧪 Los fertilizantes','El ser humano fabrica fertilizantes nitrogenados. Usados en exceso, la lluvia los arrastra a ríos y lagos, las algas crecen sin control y el agua se queda sin oxígeno (eutrofización): mueren los peces.'],['','Todo el ciclo','']]}
 };
@@ -494,7 +494,7 @@ function montarCiclo(k){var C=CIC[k],box=document.getElementById('c-'+k);if(box.
   /* números del último cuadro, en la mitad de cada flecha */
   C.p.slice(0,N).forEach(function(p,n){var g=box.querySelector('.fl[data-f="'+p[0]+'"]'),q=g.querySelector('path'),z={x:300,y:190};try{z=q.getPointAtLength(q.getTotalLength()*.45);}catch(e){}
     var c=q.getAttribute('stroke');g.insertAdjacentHTML('beforeend','<g class="fl-n"><circle cx="'+z.x+'" cy="'+z.y+'" r="16" fill="'+c+'" stroke="#fff" stroke-width="3"/><text x="'+z.x+'" y="'+(z.y+7)+'" text-anchor="middle" style="font:800 20px Outfit,sans-serif" fill="#fff">'+(n+1)+'</text></g>');});
-  C.p[N][2]='Sigue los números en el dibujo:<span class="fl-lista">'+C.p.slice(0,N).map(function(p,n){return '<span><b>'+(n+1)+'</b> '+box.querySelector('.fl[data-f="'+p[0]+'"] text').textContent+'</span>';}).join('')+'</span>'+(k==='agua'?'El agua es siempre la misma: solo cambia de lugar y de estado.':'Ningún átomo se pierde: cambia de lugar o de molécula, y vuelve a empezar.');
+  C.p[N][2]='Sigue los números en el dibujo:<span class="fl-lista">'+C.p.slice(0,N).map(function(p,n){return '<span><b>'+(n+1)+'</b> '+box.querySelector('.fl[data-f="'+p[0]+'"] text').textContent+'</span>';}).join('')+'</span>'+(k==='agua'?'La cantidad total de agua casi no cambia: pasa de un lugar a otro y de un estado a otro.':'Ningún átomo se pierde: cambia de lugar o de molécula, y vuelve a empezar.');
   var i=0;function ver(){var p=C.p[i];cic.classList.toggle('todo',i===N);box.querySelectorAll('.fl').forEach(function(f){var o=f.getAttribute('data-f')===p[0];f.classList.toggle('on',o);if(o)f.parentNode.appendChild(f);});
     document.getElementById('cic-'+k).innerHTML='<h3>'+p[1]+'</h3><p>'+p[2]+'</p>';document.getElementById('cn-'+k).textContent=(i+1)+' de '+C.p.length;
     box.querySelector('[data-c="-1"]').disabled=i===0;box.querySelector('[data-c="1"]').disabled=i===C.p.length-1;if(i===C.p.length-1)BIO.marcarSeccion('ciclos');}
@@ -546,7 +546,7 @@ BIO.clasificar(document.getElementById('clas-adap'),{
   ]});
 })();
 </script>
-<script src="tarjetas.js?v=2"></script>
+<script src="tarjetas.js?v=3"></script>
 <script src="text-zoom.js?v=13"></script>
 <script>
 (function(){
