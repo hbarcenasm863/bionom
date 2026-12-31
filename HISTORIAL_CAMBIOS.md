@@ -18,7 +18,7 @@
 - `genetica.html`: replicación con cebadores de ARN y extremos 5′ y 3′; el procesamiento nombra el espliceosoma y la poli-A polimerasa.
 - `escenas.js` es el componente nuevo de escenas por pasos (ver `CLAUDE.md`).
 
-**Auditoría.** Participaron tres agentes expertos en la revisión de páginas, preguntas y redacción, uno que rehízo las simulaciones y otro, que no las hizo, que las auditó cuadro por cuadro (38 hallazgos, todos atendidos, salvo un respaldo que se menciona abajo). Los errores más importantes:
+**Auditoría.** Participaron cuatro agentes: dos biólogos (uno de ellos rehízo después las simulaciones), uno en didáctica, MDEC y redacción (para los tres sitios) y otro, que no hizo las simulaciones, que las auditó cuadro por cuadro (38 hallazgos, todos atendidos, salvo un respaldo que se menciona abajo). Los errores más importantes:
 - Ciclo del carbono: la flecha de «el mar toma CO₂» iba del mar al aire.
 - Ciclo del nitrógeno: la fijación apuntaba a las hojas y no a los nódulos, y la desnitrificación parecía salir del saco de abono. Se agrega el nombre «amonificación».
 - Meiosis: «4 gametos» no vale para el ovario; ahora dice 4 células haploides y explica los cuerpos polares.
