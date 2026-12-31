@@ -26,7 +26,7 @@
 
 **Voz.** El docente oyó «mitococondrias» en la última escena de la respiración celular: se volvió a grabar esa frase. Desde ahora un programa compara palabra por palabra lo que se oye con el guion y repite la frase que salga mal.
 
-**Pasos manuales.** Ninguno. **Publicación.** Pendiente del visto bueno del docente.
+**Pasos manuales.** Ninguno. **Publicación.** El docente revisó las vistas previas y aprobó publicarlos.
 
 ## Versión 2.151 — 29 de diciembre de 2026 · Videos de Punnett, ósmosis, pirámide de energía y ciclo menstrual
 
