@@ -6,6 +6,31 @@
 
 ---
 
+## Versión 2.154 — 1 de enero de 2027 · Seis videos nuevos y cuatro correcciones de contenido
+
+**Contexto.** El docente preguntó qué videos faltaban en los tres sitios y pidió hacerlos todos (18). Estos son los seis de BioNom. Los revisó antes de publicarlos.
+
+**Videos.**
+- `celula.html`: «¿En qué se diferencian las células?» (bacteria, animal y vegetal).
+- `sistemas.html`: «¿Cómo te defiende tu cuerpo?», «¿Cómo viaja un mensaje por tus nervios?» (marcado «Profundización 10.°–11.°») y «¿Por qué orinas tan poco si filtras tanto?».
+- `virus.html`: «¿Por qué un antibiótico deja de servir?».
+- `reinos.html`: «¿Cómo se clasifica un ser vivo?» (clave dicotómica; sirve con cualquier modelo de reinos). La página carga ahora `videos.js`.
+
+**Cómo son.** Duran entre 92 y 109 segundos y llevan pregunta previa, saltos por parte, tres chequeos con la explicación de cada error, subtítulos y transcripción. Una idea por escena y lo que no actúa, atenuado. La voz fue generada con inteligencia artificial (Supertonic, voz masculina elegida por el docente).
+
+**Auditoría.** Participaron nueve agentes expertos en los 18 videos de los tres sitios: cinco revisaron los guiones antes de grabar y cuatro los videos terminados, cuadro a cuadro. Resolvieron a ciegas todos los chequeos y las preguntas finales: las claves son correctas y únicas. En los de BioNom aparecieron dos errores de fondo, los dos en «defensas», ya corregidos: los anticuerpos se pegaban a la bacteria al revés, y la curva de la segunda respuesta quedaba por debajo de la primera. También: los neutrófilos ahora rodean a las bacterias antes de digerirlas, en el impulso nervioso solo cruza una parte de los iones, el glomérulo tiene arteriola de salida y el champiñón ya no lleva las manchas de un hongo venenoso.
+
+**Correcciones en las páginas**, encontradas al preparar los videos y confirmadas por el agente biólogo:
+- `celula.html`: los cloroplastos están en las partes verdes de la planta; las células de la raíz, por lo general, no tienen.
+- `reinos.html`: la clave pregunta «¿Tiene muchas células, sin pared…?» en vez de «con tejidos», porque la esponja es un animal sin tejidos verdaderos; la tarjeta Animalia lo aclara.
+- `sistemas.html`: se agrega el glutamato a los ejemplos de neurotransmisores.
+
+**Currículo.** Células y clave dicotómica, DBA 6.5 (y 6.4 y 7.3 en células); defensas y orina, DBA 8.4; resistencia, DBA 9.6, con los plásmidos como profundización; impulso nervioso, estándar de 10.° y 11.°, sin DBA propio.
+
+**Voz.** Desde aquí no se puede oír el audio: un programa lo transcribe y se compara con el guion. El docente da el visto bueno a la pronunciación. Las versiones verticales para TikTok, con código QR al final, no van en el sitio: están en el Drive del docente.
+
+`videos-datos.js` queda en `?v=7` y `sw.js` en `bionom-v166`. **Pasos manuales.** Ninguno.
+
 ## Versión 2.153 — 31 de diciembre de 2026 · Auditoría completa y simulaciones por pasos
 
 **Contexto.** El docente pidió una auditoría química, biológica, didáctica y de redacción de los tres sitios, teniendo siempre en cuenta el MDEC y los principios de Mayer, y rediseñar las animaciones que hiciera falta para que se entendieran mejor, al estilo de los videos. En 11.° se nombran las enzimas y estructuras y se explica qué hacen.

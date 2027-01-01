@@ -3,7 +3,7 @@
 // JS y CSS: red primero. Íconos y fuentes: stale-while-revalidate (rápido y se
 // autoactualiza en segundo plano). Todo funciona offline como respaldo.
 
-const CACHE = 'bionom-v165';
+const CACHE = 'bionom-v166';
 const FONT_CACHE = 'bionom-fonts-v1';
 
 const ASSETS = [
@@ -29,6 +29,12 @@ const ASSETS = [
   './dogma-anim.js','./respiracion-anim.js','./nivel-bio.js','./dba-bio.js','./dba-ajustes.js',
   './embrion-fig.js','./modelo3d.js','./microlab.js','./lab3d-carga.js','./sin-internet.js','./lab3d.js',
   './videos.js','./videos-datos.js','./video/recorrido-circulatorio.webp','./video/recorrido-respiratorio.webp','./video/viaje-de-un-bocado.webp','./video/un-virus-usa-una-celula.webp','./video/viaje-del-carbono.webp','./video/montanas-que-crean-especies.webp','./video/como-funciona-el-efecto-invernadero.webp','./video/el-nino-y-la-nina.webp',
+  './video/tipos-de-celula.webp',
+  './video/defensas-del-cuerpo.webp',
+  './video/resistencia-antibioticos.webp',
+  './video/impulso-nervioso.webp',
+  './video/como-se-forma-la-orina.webp',
+  './video/clave-dicotomica.webp',
   './video/mitosis-y-meiosis.webp',
   './video/como-actua-la-seleccion-natural.webp',
   './video/el-cuadro-de-punnett.webp',

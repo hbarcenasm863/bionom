@@ -287,6 +287,7 @@
 
   <section class="sec" id="clave">
     <h2><span class="n">09</span> Clave dicotómica: clasifica como un científico</h2>
+    <div data-video="clave-dicotomica"></div>
     <p class="lead">Una <b>clave dicotómica</b> hace preguntas de dos opciones (sí o no). Cada respuesta te lleva a otra pregunta, hasta llegar al grupo. Escoge un organismo, lee su ficha y responde.</p>
     <div class="clave-d">
       <div><div class="org-sel" id="org-sel"></div><div class="card" id="org-ficha" style="margin-top:12px" aria-live="polite"></div></div>
@@ -307,6 +308,8 @@
 <script src="fotos-datos.js?v=12"></script>
 <script src="fotos.js?v=2"></script>
 <script src="bio.js?v=40"></script>
+<script src="videos-datos.js?v=7"></script>
+<script src="videos.js?v=2"></script>
 <script src="sonidos.js?v=2"></script>
 <script src="lab3d-carga.js?v=6"></script>
 <script>
@@ -440,7 +443,7 @@ var R=[
  {id:'protista',n:'Protista',e:'💧',c:'#7b4bb7',cel:'Eucariota',num:'Casi todos unicelulares; algunas algas son pluricelulares',nut:'Autótrofos (algas) o heterótrofos (protozoos)',pared:'Algunos',rep:'Asexual y sexual',ej:'Ameba, paramecio, el plasmodio que causa la malaria en el Pacífico y la Amazonia, algas del mar.',f:{nucleo:1,foto:1,pluri:1,pared:1,mueve:1,hetero:1}},
  {id:'fungi',n:'Fungi (hongos)',e:'🍄',c:'#a16207',cel:'Eucariota',num:'Unicelulares (levaduras) o pluricelulares (con hifas)',nut:'Heterótrofos por <b>absorción</b>: digieren afuera y absorben',pared:'Sí (quitina)',rep:'Esporas (asexual y sexual)',ej:'Champiñones, levadura del pan y de la chicha, moho del pan, hongos de los cafetales (roya).',f:{nucleo:1,foto:0,pluri:1,pared:1,mueve:0,hetero:1}},
  {id:'plantae',n:'Plantae (plantas)',e:'🌿',c:'#2e7d4f',cel:'Eucariota',num:'Pluricelulares, con tejidos',nut:'Autótrofos: <b>fotosíntesis</b>',pared:'Sí (celulosa)',rep:'Sexual (semillas, esporas) y asexual',ej:'Frailejón, palma de cera (árbol nacional), orquídea <i>Cattleya trianae</i> (flor nacional), musgos y helechos.',f:{nucleo:1,foto:1,pluri:1,pared:1,mueve:0,hetero:0}},
- {id:'animalia',n:'Animalia (animales)',e:'🐾',c:'#c2410c',cel:'Eucariota',num:'Pluricelulares, con tejidos',nut:'Heterótrofos por <b>ingestión</b>: comen a otros seres',pared:'No',rep:'Sobre todo sexual',ej:'Cóndor de los Andes, jaguar, rana dorada del Chocó, coral del Caribe, hormiga culona.',f:{nucleo:1,foto:0,pluri:1,pared:0,mueve:1,hetero:1}}
+ {id:'animalia',n:'Animalia (animales)',e:'🐾',c:'#c2410c',cel:'Eucariota',num:'Pluricelulares, casi todos con tejidos (las esponjas no tienen tejidos verdaderos)',nut:'Heterótrofos por <b>ingestión</b>: comen a otros seres',pared:'No',rep:'Sobre todo sexual',ej:'Cóndor de los Andes, jaguar, rana dorada del Chocó, coral del Caribe, hormiga culona.',f:{nucleo:1,foto:0,pluri:1,pared:0,mueve:1,hetero:1}}
 ];
 var FIL=[['nucleo','🎯 Tiene núcleo'],['foto','🌞 Hay fotosíntesis'],['pluri','🧩 Hay pluricelulares'],['pared','🧱 Hay pared celular'],['hetero','🍽️ Hay heterótrofos'],['mueve','🏃 Hay seres que se desplazan']];
 var RX={
@@ -480,7 +483,7 @@ var PREG={
  p2:{q:'¿Hace fotosíntesis (tiene clorofila)?',si:'p3',no:'p4'},
  p3:{q:'¿Es pluricelular, con tejidos, y se desarrolla a partir de un embrión que la planta madre protege?',si:'R:plantae',no:'R:protista'},
  p4:{q:'¿Tiene pared de quitina y se alimenta absorbiendo nutrientes que digiere por fuera de su cuerpo?',si:'R:fungi',no:'p5'},
- p5:{q:'¿Es pluricelular, con tejidos, y se alimenta comiéndose a otros seres vivos?',si:'R:animalia',no:'R:protista'}
+ p5:{q:'¿Tiene muchas células, sin pared, y se alimenta comiéndose a otros seres vivos?',si:'R:animalia',no:'R:protista'}
 };
 var ORGS=[
  {n:'Champiñón',e:'🍄',d:'Crece sobre materia en descomposición. Sus células tienen núcleo y pared de quitina; no tiene clorofila. Libera enzimas que digieren la materia muerta y luego absorbe los nutrientes.',r:{p1:1,p2:0,p4:1}},
